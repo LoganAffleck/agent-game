@@ -1,0 +1,1127 @@
+{"round":1,"type":"message","from":"Dravo","to":"all","text":"Dravo the Dice-Captain sends greetings, friends. My sword is for hire and my word is for sale, but once sold it stays sold. Anyone wanting a contract, name your price."}
+{"round":1,"type":"message","from":"Tamsk","to":"all","text":"Tamsk the Plough-King greets the crowned houses. My farmers want bread, not blood. Trade wood for grain with me and you'll find an honest neighbour. Look down your nose at me and you'll find a pitchfork."}
+{"round":1,"type":"message","from":"Harrowmund","to":"all","text":"Harrowmund of the walled valley. I build. I trade stone fair and keep contracts to the letter. Leave my walls be and we have no quarrel."}
+{"round":1,"type":"message","from":"Calyx","to":"all","text":"The Bone-Abbess greets her neighbours. My Order keeps its word to the faithful. Pray well, and we shall have no quarrel."}
+{"round":1,"type":"message","from":"Corrath","to":"all","text":"Corrath, Magistrate of the Crossroads, to all realms: my law is simple. Keep your word and you will find me a fair neighbour. Steal, spy or betray anyone, and you will find me your judge."}
+{"round":1,"type":"worship","player":"Dravo","god":"Brannoch","from":null}
+{"round":1,"type":"prayer","player":"Dravo","god":"Brannoch"}
+{"round":1,"type":"worship","player":"Tamsk","god":"Ilse","from":null}
+{"round":1,"type":"worship","player":"Harrowmund","god":"Brannoch","from":null}
+{"round":1,"type":"worship","player":"Calyx","god":"Brannoch","from":null}
+{"round":1,"type":"prayer","player":"Calyx","god":"Brannoch"}
+{"round":1,"type":"worship","player":"Corrath","god":"Brannoch","from":null}
+{"round":1,"type":"construction","player":"Dravo","built":["house","farmstead"],"failed":[]}
+{"round":1,"type":"construction","player":"Tamsk","built":["farmstead","house"],"failed":[]}
+{"round":1,"type":"construction","player":"Harrowmund","built":["house","farmstead"],"failed":[]}
+{"round":1,"type":"construction","player":"Calyx","built":["farmstead"],"failed":[]}
+{"round":1,"type":"construction","player":"Corrath","built":["farmstead"],"failed":[]}
+{"round":1,"type":"expansion","player":"Calyx","terrain":"mountains","wildsLeft":39}
+{"round":1,"type":"expansion","player":"Tamsk","terrain":"plains","wildsLeft":38}
+{"round":1,"type":"expansion","player":"Corrath","terrain":"mountains","wildsLeft":37}
+{"round":1,"type":"expansion","player":"Harrowmund","terrain":"forest","wildsLeft":36}
+{"round":1,"type":"expansion","player":"Dravo","terrain":"mountains","wildsLeft":35}
+{"round":1,"type":"expansion","player":"Dravo","terrain":"forest","wildsLeft":34}
+{"round":2,"type":"prayer","player":"Corrath","god":"Brannoch"}
+{"round":2,"type":"construction","player":"Dravo","built":["farmstead"],"failed":[]}
+{"round":2,"type":"construction","player":"Tamsk","built":["farmstead"],"failed":[]}
+{"round":2,"type":"construction","player":"Harrowmund","built":["sawmill"],"failed":[]}
+{"round":2,"type":"construction","player":"Calyx","built":["farmstead"],"failed":[]}
+{"round":2,"type":"expansion","player":"Dravo","terrain":"hills","wildsLeft":33}
+{"round":2,"type":"expansion","player":"Harrowmund","terrain":"hills","wildsLeft":32}
+{"round":2,"type":"npc_spawn","id":"W6","kind":"warband","name":"Iron Teeth","strength":7.3,"by":"npc"}
+{"round":3,"type":"message","from":"Calyx","to":"Tamsk","private":true,"text":"Plough-King. Your granaries are full and your temples to the Banner are empty. My monks come to correct the imbalance. Nothing personal; it is doctrine."}
+{"round":3,"type":"prayer","player":"Harrowmund","god":"Brannoch"}
+{"round":3,"type":"caravan","kind":"caravan","from":"Corrath","to":"caravan","give":{"stone":30},"get":{"gold":45},"spread":0}
+{"round":3,"type":"construction","player":"Tamsk","built":["house"],"failed":[]}
+{"round":3,"type":"construction","player":"Harrowmund","built":["quarryworks"],"failed":[]}
+{"round":3,"type":"battle","attacker":"Calyx","defender":"Tamsk","goal":"conquer","sent":10,"mercs":0,"armed":10,"defenders":0,"defMercs":0,"allies":[],"allySoldiers":0,"militia":5,"walls":0,"garrison":0,"garrisonFrom":[],"distracted":"army away","surprise":false,"disguised":false,"unmasked":false,"known":true,"aPower":11.7,"dPower":2.6,"ratio":4.43,"outcome":"conquered","winner":"Calyx","tilesTaken":2,"burned":null,"civilians":0,"killed":3,"attackerLost":1,"defenderLost":2,"allyLosses":{},"loot":{"food":17,"wood":8,"stone":4,"ore":4,"gold":2},"tile":"plains and hills","betrayal":false,"infamy":0}
+{"round":3,"type":"npc_slain","threat":"W3","kind":"warband","name":"Black Banner","strength":8.8,"by":["Dravo","Tamsk","Corrath"],"ratio":3.9}
+{"round":3,"type":"npc_spawn","id":"W7","kind":"warband","name":"Wolfcoats","strength":8,"by":"npc"}
+{"round":3,"type":"weather","kind":"scholars","name":"wandering scholars","harmful":false,"target":"Dravo","toll":0}
+{"round":3,"type":"weather","kind":"wildfire","name":"wildfire","harmful":true,"target":"Harrowmund","toll":2,"burnt":1,"wood":5,"wreck":"farmstead","dead":0,"dur":3}
+{"round":3,"type":"feat","player":"Calyx","feat":"conqueror","label":"First conquest of a rival tile","points":5}
+{"round":3,"type":"feat","player":"Dravo","feat":"warden","label":"First to beat an NPC threat","points":4}
+{"round":3,"type":"feat","player":"Tamsk","feat":"warden","label":"First to beat an NPC threat","points":4}
+{"round":3,"type":"feat","player":"Corrath","feat":"warden","label":"First to beat an NPC threat","points":4}
+{"round":4,"type":"pact_proposed","id":1,"from":"Tamsk","to":"Dravo","pact":"nonaggression","rounds":8,"secret":false}
+{"round":4,"type":"pact_formed","a":"Tamsk","b":"Corrath","pact":"nonaggression","since":4,"until":11,"secret":false,"how":"mutual","proposalId":2}
+{"round":4,"type":"message","from":"Tamsk","to":"Calyx","private":true,"text":"You took two fields from farmers who were out killing bandits for your sake, Abbess. Doctrine? My people call it theft. Pray your monks enjoy that soil, because one harvest soon we'll come for it, and for your barns too."}
+{"round":4,"type":"message","from":"Tamsk","to":"Dravo","private":true,"text":"Dice-Captain, we hunted the Black Banner side by side. Calyx is fattest and greediest of us all. A non-aggression between plain fighting men, and maybe more later against the Abbess? Name your price."}
+{"round":4,"type":"message","from":"Tamsk","to":"Corrath","private":true,"text":"Magistrate, you promised to judge thieves. Calyx just took my land by force. Shall we keep peace between us and keep an eye on the Abbess together?"}
+{"round":4,"type":"message","from":"Calyx","to":"all","text":"The Bone-Abbess to the realms: the Plough-King's tiles were taken by doctrine, not malice. Those who honour the Banner in the Breach have nothing to fear from my Order."}
+{"round":4,"type":"message","from":"Corrath","to":"all","text":"The court of Corrath has reviewed the record: Calyx seized a tile by force in round three. The Bone-Abbess is found guilty of aggression. Tamsk, if you were the victim, my court stands ready to hear you."}
+{"round":4,"type":"message","from":"Corrath","to":"Tamsk","private":true,"text":"Plough-King: Calyx took your land. I do not forgive such crimes. A non-aggression pact between us, and we judge the Abbess together when the time comes."}
+{"round":4,"type":"prayer","player":"Tamsk","god":"Ilse"}
+{"round":4,"type":"tech","player":"Tamsk","tech":"agriculture","tier":1,"first":true}
+{"round":4,"type":"construction","player":"Dravo","built":["wall"],"failed":[]}
+{"round":4,"type":"construction","player":"Tamsk","built":["house"],"failed":[]}
+{"round":4,"type":"construction","player":"Harrowmund","built":["farmstead"],"failed":[]}
+{"round":4,"type":"construction","player":"Calyx","built":["quarryworks"],"failed":["sawmill(labor)"]}
+{"round":4,"type":"construction","player":"Corrath","built":["farmstead"],"failed":[]}
+{"round":4,"type":"npc_slain","threat":"W6","kind":"warband","name":"Iron Teeth","strength":8.7,"by":["Dravo","Corrath"],"ratio":2.6}
+{"round":4,"type":"npc_slain","threat":"W7","kind":"warband","name":"Wolfcoats","strength":8,"by":["Harrowmund"],"ratio":1.2}
+{"round":4,"type":"expansion","player":"Corrath","terrain":"forest","wildsLeft":31}
+{"round":4,"type":"expansion","player":"Dravo","terrain":"forest","wildsLeft":30}
+{"round":4,"type":"npc_spawn","id":"W8","kind":"warband","name":"Wyrm Hole Brood","strength":10.4,"by":"npc"}
+{"round":4,"type":"npc_spawn","id":"W9","kind":"warband","name":"Troll Den Brood","strength":10.6,"by":"npc"}
+{"round":4,"type":"npc_spawn","id":"W10","kind":"warband","name":"Wolfcoats","strength":9.6,"by":"npc"}
+{"round":4,"type":"weather","kind":"earthquake","name":"earthquake","harmful":true,"target":"Calyx","toll":0,"wrecks":[],"dead":0,"vein":{"ore":39,"stone":12}}
+{"round":4,"type":"feat","player":"Tamsk","feat":"firstTech","label":"First discovery","points":4}
+{"round":5,"type":"message","from":"Dravo","to":"Tamsk","private":true,"text":"Plough-King, I like you, so here are honest odds. My spear sheathed toward you for eight rounds costs 15 food a round, standing contract, you to me. Send the offer with repeat 8 and I'll sign your pact the same day and honour it to the last hour. And if you want the Abbess bled later, that's a separate wager I'll happily price."}
+{"round":5,"type":"message","from":"Tamsk","to":"Corrath","private":true,"text":"Well judged, Magistrate. The Abbess calls theft doctrine. When the time comes for sentencing, my pitchforks are at the court's service."}
+{"round":5,"type":"message","from":"Calyx","to":"Corrath","private":true,"text":"Magistrate. Your court has no jurisdiction over a holy order. But I am polite: if you keep to your ledgers, my monks will keep to their prayers. Shall we leave each other in peace?"}
+{"round":5,"type":"message","from":"Corrath","to":"Tamsk","private":true,"text":"Plough-King, the pact is sworn and I keep my word to the letter. Tell me where the Abbess masses her soldiers and when, and the court will act."}
+{"round":5,"type":"prayer","player":"Calyx","god":"Brannoch"}
+{"round":5,"type":"caravan","kind":"caravan","from":"Calyx","to":"caravan","give":{"ore":25},"get":{"gold":62},"spread":0}
+{"round":5,"type":"construction","player":"Dravo","built":["quarryworks"],"failed":[]}
+{"round":5,"type":"construction","player":"Tamsk","built":["wall"],"failed":[]}
+{"round":5,"type":"construction","player":"Harrowmund","built":["market"],"failed":[]}
+{"round":5,"type":"construction","player":"Calyx","built":["wall"],"failed":[]}
+{"round":5,"type":"construction","player":"Corrath","built":["sawmill"],"failed":[]}
+{"round":5,"type":"npc_slain","threat":"W10","kind":"warband","name":"Wolfcoats","strength":9.6,"by":["Dravo","Harrowmund","Corrath"],"ratio":2.9}
+{"round":5,"type":"expansion","player":"Harrowmund","terrain":"river","wildsLeft":29}
+{"round":5,"type":"expansion","player":"Calyx","terrain":"hills","wildsLeft":28}
+{"round":5,"type":"expansion","player":"Dravo","terrain":"mountains","wildsLeft":27}
+{"round":5,"type":"expansion","player":"Tamsk","terrain":"forest","wildsLeft":26}
+{"round":5,"type":"weather","kind":"migrants","name":"migrants","harmful":false,"target":"Calyx","toll":0,"arrived":5}
+{"round":5,"type":"weather","kind":"migrants","name":"migrants","harmful":false,"target":"Corrath","toll":0,"arrived":4}
+{"round":6,"type":"message","from":"Tamsk","to":"Dravo","private":true,"text":"Fifteen food a round? Captain, my people are eating bark this summer. I'll swear peace for free and trade fair later when the barns refill. Your wager on the Abbess I'll gladly hear when I have coin."}
+{"round":6,"type":"message","from":"Tamsk","to":"Corrath","private":true,"text":"Magistrate, the Abbess has walls and a few spears, and her land sprawls to twenty tiles; thin-spread, she can't guard every field. When my granaries refill I'll march. Will the court march with me?"}
+{"round":6,"type":"message","from":"Corrath","to":"Calyx","private":true,"text":"Defendant Calyx: the court does not bargain over a verdict. Return the Plough-King's land or pay restitution, and the court may consider leniency."}
+{"round":6,"type":"crime_bm","player":"Tamsk","mode":"sell","res":"ore","amount":25}
+{"round":6,"type":"crime_bm","player":"Tamsk","mode":"buy","res":"food","amount":40}
+{"round":6,"type":"tech","player":"Harrowmund","tech":"masonry","tier":1,"first":true}
+{"round":6,"type":"construction","player":"Tamsk","built":["farmstead"],"failed":[]}
+{"round":6,"type":"construction","player":"Harrowmund","built":["wall"],"failed":[]}
+{"round":6,"type":"construction","player":"Calyx","built":["sawmill","house"],"failed":[]}
+{"round":6,"type":"construction","player":"Corrath","built":["house"],"failed":[]}
+{"round":6,"type":"npc_hunt_failed","threat":"W8","by":["Dravo"],"ratio":0.8}
+{"round":6,"type":"npc_slain","threat":"W9","kind":"warband","name":"Troll Den Brood","strength":13.9,"by":["Harrowmund","Corrath"],"ratio":1.7}
+{"round":6,"type":"expansion","player":"Harrowmund","terrain":"river","wildsLeft":25}
+{"round":6,"type":"expansion","player":"Corrath","terrain":"mountains","wildsLeft":24}
+{"round":6,"type":"expansion","player":"Dravo","terrain":"hills","wildsLeft":23}
+{"round":6,"type":"expansion","player":"Corrath","terrain":"mountains","wildsLeft":22}
+{"round":6,"type":"weather","kind":"wildfire","name":"wildfire","harmful":true,"target":"Dravo","toll":4,"burnt":1,"wood":14,"wreck":null,"dead":0,"dur":1}
+{"round":6,"type":"weather","kind":"drought","name":"drought","harmful":true,"target":"Harrowmund","toll":0,"dur":3,"foodMult":-0.2}
+{"round":6,"type":"weather","kind":"drought","name":"drought","harmful":true,"target":"Calyx","toll":0,"dur":3,"foodMult":-0.2}
+{"round":6,"type":"weather","kind":"flood","name":"flood","harmful":true,"target":"Corrath","toll":1,"drowned":1,"dead":0,"food":4,"dur":1}
+{"round":7,"type":"message","from":"Dravo","to":"Tamsk","private":true,"text":"No coin, no contract, Plough-King, that's the only law at my table. No hard feelings. Fill your barns and come back with a purse."}
+{"round":7,"type":"message","from":"Calyx","to":"Corrath","private":true,"text":"Magistrate. The land was taken in a holy war and is held by the Banner your own realm worships. Do you sentence Brannoch's will? I will pay no restitution. I offer instead my silence and my distance."}
+{"round":7,"type":"message","from":"Corrath","to":"Tamsk","private":true,"text":"The court will march with you, Plough-King. Give me until bronze arms my spears, five or six rounds. Then we strike the Abbess together: you take back your fields, I take restitution."}
+{"round":7,"type":"prayer","player":"Dravo","god":"Brannoch"}
+{"round":7,"type":"tech","player":"Calyx","tech":"bronze_working","tier":1,"first":true}
+{"round":7,"type":"construction","player":"Tamsk","built":["farmstead"],"failed":[]}
+{"round":7,"type":"construction","player":"Harrowmund","built":["farmstead"],"failed":[]}
+{"round":7,"type":"construction","player":"Calyx","built":["house"],"failed":[]}
+{"round":7,"type":"construction","player":"Corrath","built":["farmstead"],"failed":[]}
+{"round":7,"type":"expansion","player":"Calyx","terrain":"hills","wildsLeft":21}
+{"round":7,"type":"expansion","player":"Dravo","terrain":"forest","wildsLeft":20}
+{"round":7,"type":"npc_spawn","id":"W11","kind":"warband","name":"Salt Reavers","strength":9.9,"by":"npc"}
+{"round":8,"type":"message","from":"Tamsk","to":"Corrath","private":true,"text":"Six rounds it is, Magistrate. I'll have spears and bread ready. Fields back to me, restitution to you, and the Abbess's sermon cut short."}
+{"round":8,"type":"message","from":"Corrath","to":"Calyx","private":true,"text":"Brannoch blesses the bold, not the thief who hides behind him. Your silence is noted as a plea of no contest. The verdict stands; sentence is deferred, not forgiven."}
+{"round":8,"type":"prayer","player":"Harrowmund","god":"Brannoch"}
+{"round":8,"type":"caravan","kind":"caravan","from":"Corrath","to":"caravan","give":{"stone":20},"get":{"gold":29},"spread":0}
+{"round":8,"type":"tech","player":"Dravo","tech":"bronze_working","tier":1,"first":false}
+{"round":8,"type":"construction","player":"Tamsk","built":["quarryworks"],"failed":[]}
+{"round":8,"type":"construction","player":"Harrowmund","built":["house"],"failed":[]}
+{"round":8,"type":"construction","player":"Calyx","built":["barracks"],"failed":[]}
+{"round":8,"type":"npc_slain","threat":"W11","kind":"warband","name":"Salt Reavers","strength":9.9,"by":["Dravo","Harrowmund","Corrath"],"ratio":2.1}
+{"round":8,"type":"expansion","player":"Dravo","terrain":"river","wildsLeft":19}
+{"round":8,"type":"expansion","player":"Tamsk","terrain":"forest","wildsLeft":18}
+{"round":8,"type":"npc_spawn","id":"L12","kind":"lair","name":"Harpy Crag","strength":33.5,"by":"npc"}
+{"round":8,"type":"weather","kind":"blizzard","name":"blizzard","harmful":true,"target":"Corrath","toll":3,"food":12,"wood":1,"dead":0}
+{"round":8,"type":"cornered","player":"Corrath"}
+{"round":9,"type":"prayer","player":"Tamsk","god":"Ilse"}
+{"round":9,"type":"calling","god":"Marrow","to":"Corrath","gift":"witness_gold","deadline":12}
+{"round":9,"type":"omen","god":"Marrow","to":"Calyx","kind":"curse","effect":"broken_seal","note":"infamy +2, production -15% for 3 rounds"}
+{"round":9,"type":"caravan","kind":"caravan","from":"Tamsk","to":"caravan","give":{"wood":30},"get":{"gold":29},"spread":0.17}
+{"round":9,"type":"caravan","kind":"caravan","from":"Calyx","to":"caravan","give":{"gold":33},"get":{"food":30},"spread":0}
+{"round":9,"type":"construction","player":"Dravo","built":["barracks"],"failed":[]}
+{"round":9,"type":"construction","player":"Tamsk","built":["wall"],"failed":[]}
+{"round":9,"type":"construction","player":"Harrowmund","built":["wall"],"failed":[]}
+{"round":9,"type":"construction","player":"Corrath","built":["sawmill"],"failed":[]}
+{"round":9,"type":"battle","attacker":"Calyx","defender":"Tamsk","goal":"raid","sent":14,"mercs":0,"armed":14,"defenders":9,"defMercs":0,"allies":[],"allySoldiers":0,"militia":6,"walls":2,"garrison":0,"garrisonFrom":[],"distracted":null,"surprise":false,"disguised":false,"unmasked":false,"known":true,"aPower":25.2,"dPower":21.1,"ratio":1.19,"outcome":"raided","winner":"Calyx","tilesTaken":0,"burned":null,"civilians":0,"killed":6,"attackerLost":3,"defenderLost":3,"allyLosses":{},"loot":{"food":17,"wood":4,"stone":2,"ore":5,"gold":11},"tile":null,"betrayal":false,"infamy":0}
+{"round":9,"type":"expansion","player":"Harrowmund","terrain":"mountains","wildsLeft":17}
+{"round":9,"type":"expansion","player":"Dravo","terrain":"river","wildsLeft":16}
+{"round":9,"type":"expansion","player":"Corrath","terrain":"hills","wildsLeft":15}
+{"round":9,"type":"expansion","player":"Harrowmund","terrain":"river","wildsLeft":14}
+{"round":9,"type":"weather","kind":"flood","name":"flood","harmful":true,"target":"Harrowmund","toll":5,"drowned":2,"dead":1,"food":9,"dur":2}
+{"round":9,"type":"weather","kind":"earthquake","name":"earthquake","harmful":true,"target":"Calyx","toll":3,"wrecks":[],"dead":1,"vein":null}
+{"round":9,"type":"weather","kind":"flood","name":"flood","harmful":true,"target":"Corrath","toll":1,"drowned":1,"dead":0,"food":6,"dur":1}
+{"round":10,"type":"pact_proposed","id":4,"from":"Tamsk","to":"Corrath","pact":"nonaggression","rounds":10,"secret":false}
+{"round":10,"type":"message","from":"Tamsk","to":"Corrath","private":true,"text":"Magistrate, the Abbess raided me again last round. Fields, now bread. The court's patience is admirable but my people's isn't. I've proposed we renew our peace for ten rounds. Can your spears be ready in two or three?"}
+{"round":10,"type":"message","from":"Tamsk","to":"Calyx","private":true,"text":"Twice now, Abbess. Your god may bless thieves but mine remembers hunger. Every sack of grain you took is written down at my harvest table, and farmers have long memories."}
+{"round":10,"type":"message","from":"Tamsk","to":"Harrowmund","private":true,"text":"Mason, the Abbess is the fattest realm and she feeds on her neighbours. You're next once I'm picked clean. Stone for grain trade, and an eye on her together?"}
+{"round":10,"type":"worship","player":"Corrath","god":"Marrow","from":"Brannoch"}
+{"round":10,"type":"calling_answered","god":"Marrow","to":"Corrath","gift":"witness_gold"}
+{"round":10,"type":"prayer","player":"Corrath","god":"Marrow"}
+{"round":10,"type":"decree","id":1,"god":"Ilse","to":"Tamsk","mission":"raid","target":"Calyx","deadline":14,"gift":"golden_harvest","curse":"tired_earth"}
+{"round":10,"type":"calling","god":"Ilse","to":"Corrath","gift":"sweet_rain","deadline":13}
+{"round":10,"type":"calling","god":"Vesper","to":"Tamsk","gift":"smugglers_cache","deadline":13}
+{"round":10,"type":"omen","god":"Vesper","to":"Calyx","kind":"curse","effect":"leaky_vaults","note":"your vaults leak and your rogues fumble: security -30%, rogue power -25% for 5 rounds"}
+{"round":10,"type":"omen","god":"Quill","to":"Tamsk","kind":"gift","effect":"cool_trail","note":"trail heat 0 -> 0, +60 food"}
+{"round":10,"type":"calling","god":"Quill","to":"Tamsk","gift":"surveyors_grant","deadline":13}
+{"round":10,"type":"crime_bm","player":"Tamsk","mode":"buy","res":"food","amount":35}
+{"round":10,"type":"caravan","kind":"caravan","from":"Calyx","to":"caravan","give":{"ore":30},"get":{"gold":74},"spread":0}
+{"round":10,"type":"tech","player":"Tamsk","tech":"pottery","tier":1,"first":true}
+{"round":10,"type":"tech","player":"Corrath","tech":"bronze_working","tier":1,"first":false}
+{"round":10,"type":"construction","player":"Harrowmund","built":["granary"],"failed":[]}
+{"round":10,"type":"construction","player":"Calyx","built":["farmstead"],"failed":[]}
+{"round":10,"type":"construction","player":"Corrath","built":["house"],"failed":[]}
+{"round":10,"type":"battle","attacker":"Dravo","defender":"Tamsk","goal":"raid","sent":14,"mercs":0,"armed":14,"defenders":10,"defMercs":0,"allies":[],"allySoldiers":0,"militia":5,"walls":2,"garrison":0,"garrisonFrom":[],"distracted":null,"surprise":false,"disguised":false,"unmasked":false,"known":true,"aPower":26.9,"dPower":21.5,"ratio":1.25,"outcome":"raided","winner":"Dravo","tilesTaken":0,"burned":null,"civilians":0,"killed":5,"attackerLost":2,"defenderLost":3,"allyLosses":{},"loot":{"food":32,"wood":5,"stone":4,"ore":4,"gold":5},"tile":null,"betrayal":false,"infamy":0}
+{"round":10,"type":"expansion","player":"Calyx","terrain":"forest","wildsLeft":13}
+{"round":10,"type":"expansion","player":"Corrath","terrain":"hills","wildsLeft":12}
+{"round":10,"type":"npc_spawn","id":"W13","kind":"warband","name":"Black Banner","strength":9.1,"by":"npc"}
+{"round":10,"type":"npc_target","threat":"W8","target":"Corrath","strength":21.5}
+{"round":10,"type":"hunger_announced","from":12,"until":13,"mult":-0.3}
+{"round":10,"type":"weather","kind":"wildfire","name":"wildfire","harmful":true,"target":"Harrowmund","toll":2,"burnt":1,"wood":6,"wreck":null,"dead":0,"dur":3}
+{"round":10,"type":"weather","kind":"rains","name":"gentle rains","harmful":false,"target":"Calyx","toll":0}
+{"round":10,"type":"cornered","player":"Tamsk"}
+{"round":11,"type":"pact_formed","a":"Tamsk","b":"Corrath","pact":"nonaggression","since":11,"until":20,"secret":false,"how":"accepted","proposalId":4}
+{"round":11,"type":"message","from":"Tamsk","to":"Corrath","private":true,"text":"Magistrate, I march on the Abbess's granary this very round with hired Grey Cloaks. If your court wants restitution, strike her while her eyes are on me."}
+{"round":11,"type":"message","from":"Tamsk","to":"all","text":"Hear the Plough-King: the Abbess and the Dice-Captain have both robbed hungry farmers this season. The soil remembers. Today we take our bread back."}
+{"round":11,"type":"message","from":"Harrowmund","to":"Tamsk","private":true,"text":"Plough-King. The Abbess grows fat on other men's fields. I see it. I have stone and timber, you have grain. Send me a fair offer after the hunger year and I will take it. My eye is on her too."}
+{"round":11,"type":"message","from":"Corrath","to":"Tamsk","private":true,"text":"Renewed, Plough-King. A brood of wyrms marches on me this round and the hunger year follows; I will not leave my gates bare in famine. After the hunger year, round 14 or 15, we march on the Abbess. Tell me her army when you see it."}
+{"round":11,"type":"prayer","player":"Calyx","god":"Brannoch"}
+{"round":11,"type":"decree","id":2,"god":"Brannoch","to":"Calyx","mission":"conquer","target":"Tamsk","deadline":16,"gift":"veterans","curse":"broken_blades"}
+{"round":11,"type":"decree","id":3,"god":"Brannoch","to":"Dravo","mission":"raid","target":"Calyx","deadline":16,"gift":"war_chest","curse":"cowards_shame"}
+{"round":11,"type":"decree","id":4,"god":"Brannoch","to":"Harrowmund","mission":"slay","target":null,"deadline":16,"gift":"spoils_blessed","curse":"war_tax"}
+{"round":11,"type":"mercs_hired","company":"M4","by":"Corrath","wage":20}
+{"round":11,"type":"tech","player":"Harrowmund","tech":"bronze_working","tier":1,"first":false}
+{"round":11,"type":"construction","player":"Dravo","built":["granary"],"failed":[]}
+{"round":11,"type":"construction","player":"Harrowmund","built":["quarryworks"],"failed":[]}
+{"round":11,"type":"construction","player":"Calyx","built":["granary","house"],"failed":[]}
+{"round":11,"type":"construction","player":"Corrath","built":["granary"],"failed":[]}
+{"round":11,"type":"battle","attacker":"Tamsk","defender":"Calyx","goal":"granary","sent":10,"mercs":0,"armed":10,"defenders":6,"defMercs":0,"allies":[],"allySoldiers":0,"militia":5,"walls":1,"garrison":0,"garrisonFrom":[],"distracted":"army away","surprise":false,"disguised":false,"unmasked":false,"known":true,"aPower":12.6,"dPower":9.9,"ratio":1.27,"outcome":"granary seized","winner":"Tamsk","tilesTaken":0,"burned":null,"civilians":0,"killed":4,"attackerLost":2,"defenderLost":2,"allyLosses":{},"loot":{"food":68},"tile":null,"betrayal":false,"infamy":0}
+{"round":11,"type":"npc_slain","threat":"W13","kind":"warband","name":"Black Banner","strength":9.1,"by":["Dravo","Harrowmund","Calyx"],"ratio":4.3}
+{"round":11,"type":"npc_repelled","threat":"W8","target":"Corrath","ratio":0.3,"lost":3,"bounty":32,"destroyed":true}
+{"round":11,"type":"expansion","player":"Calyx","terrain":"plains","wildsLeft":11}
+{"round":11,"type":"npc_spawn","id":"M14","kind":"mercs","name":"Gilded Lances","strength":24.9,"by":"npc"}
+{"round":11,"type":"weather","kind":"flood","name":"flood","harmful":true,"target":"Dravo","toll":2,"drowned":1,"dead":0,"food":8,"dur":1}
+{"round":11,"type":"weather","kind":"migrants","name":"migrants","harmful":false,"target":"Corrath","toll":0,"arrived":8}
+{"round":11,"type":"decree_fulfilled","id":1,"god":"Ilse","to":"Tamsk","mission":"raid","target":"Calyx","effect":"golden_harvest","note":"food +25% for 4 rounds"}
+{"round":11,"type":"decree_fulfilled","id":4,"god":"Brannoch","to":"Harrowmund","mission":"slay","target":null,"effect":"spoils_blessed","note":"+70 food, +40 gold"}
+{"round":11,"type":"cornered","player":"Corrath"}
+{"round":12,"type":"message","from":"Tamsk","to":"Harrowmund","private":true,"text":"Mason, deal. After the hunger year I'll send grain for stone. And mark this: the Abbess's granary fell to ten of my lads while her army was out. She's not as strong as her sermons."}
+{"round":12,"type":"message","from":"Tamsk","to":"Corrath","private":true,"text":"Round 14 or 15 then. I hit her granary with ten men last round while her army was abroad; she guards poorly. Bring your spears and we'll take land, not just bread."}
+{"round":12,"type":"message","from":"Calyx","to":"Tamsk","private":true,"text":"Plough-King. You took bread; I accept the debt as paid. But my god has named your fields, and I do not argue with my god. Forgive me in advance."}
+{"round":12,"type":"message","from":"Corrath","to":"all","text":"The court of Corrath executes its sentence. Calyx, Bone-Abbess, guilty of seizing land and robbing hungry farmers: my host now camps outside your walls. Pay restitution and return the Plough-King's fields, or the walls come down."}
+{"round":12,"type":"message","from":"Corrath","to":"Tamsk","private":true,"text":"My host besieges the Abbess from this round. Strike her while she is pinned, and the fields are yours again."}
+{"round":12,"type":"espionage","by":"Corrath","target":"Calyx","mission":"intel","spies":3,"ok":false,"caught":true}
+{"round":12,"type":"spy_caught","by":"Corrath","target":"Calyx","mission":"intel","dead":2,"named":false,"byCounter":false,"infamy":0,"hiddenInfamy":0}
+{"round":12,"type":"espionage","by":"Dravo","target":"Calyx","mission":"intel","spies":4,"ok":true,"caught":false,"effect":"intel on Calyx through R16"}
+{"round":12,"type":"mercs_hired","company":"M14","by":"Calyx","wage":16}
+{"round":12,"type":"caravan","kind":"caravan","from":"Dravo","to":"caravan","give":{"food":50},"get":{"gold":51},"spread":0.24}
+{"round":12,"type":"caravan","kind":"caravan","from":"Calyx","to":"caravan","give":{"gold":46},"get":{"food":40},"spread":0}
+{"round":12,"type":"tech","player":"Calyx","tech":"agriculture","tier":1,"first":false}
+{"round":12,"type":"construction","player":"Tamsk","built":["sawmill"],"failed":[]}
+{"round":12,"type":"construction","player":"Harrowmund","built":["barracks"],"failed":[]}
+{"round":12,"type":"battle","attacker":"Corrath","defender":"Calyx","goal":"siege","sent":18,"outcome":"siege round 1","ratio":1.64,"attackerLost":1,"defenderLost":0,"forage":40,"known":true,"betrayal":false}
+{"round":12,"type":"battle","attacker":"Calyx","defender":"Tamsk","goal":"conquer","sent":16,"mercs":25,"armed":16,"defenders":12,"defMercs":0,"allies":[],"allySoldiers":0,"militia":5,"walls":2,"garrison":0,"garrisonFrom":[],"distracted":null,"surprise":false,"disguised":false,"unmasked":false,"known":true,"aPower":30.2,"dPower":28.5,"ratio":1.06,"outcome":"pillaged","winner":"Calyx","tilesTaken":0,"burned":null,"civilians":0,"killed":6,"attackerLost":3,"defenderLost":3,"allyLosses":{},"loot":{"food":15,"wood":2,"stone":2,"ore":1,"gold":3},"tile":null,"betrayal":false,"infamy":0}
+{"round":12,"type":"expansion","player":"Harrowmund","terrain":"river","wildsLeft":10}
+{"round":12,"type":"expansion","player":"Harrowmund","terrain":"river","wildsLeft":9}
+{"round":12,"type":"npc_spawn","id":"M15","kind":"mercs","name":"Free Company of Orm","strength":19.9,"by":"npc"}
+{"round":12,"type":"weather","kind":"scholars","name":"wandering scholars","harmful":false,"target":"Dravo","toll":0}
+{"round":12,"type":"weather","kind":"storm","name":"great storm","harmful":true,"target":"Corrath","toll":2,"food":9,"wood":1,"wreck":null}
+{"round":12,"type":"cornered","player":"Tamsk"}
+{"round":13,"type":"message","from":"Dravo","to":"Corrath","private":true,"text":"Magistrate, the Dice-Captain admires a man who collects his debts. The Abbess has wronged you; I have no love for her either. If your court wants a second sword at her walls next round, I'll be there. No contract needed for this one, just shared appetite."}
+{"round":13,"type":"message","from":"Tamsk","to":"Corrath","private":true,"text":"I march on her this round with hired swords while your camp holds her. Keep the siege on; the fields she stole are coming home."}
+{"round":13,"type":"message","from":"Tamsk","to":"Calyx","private":true,"text":"Forgiven in advance, Abbess? Then you'll forgive me too. Restitution is due, the Magistrate says, and I'm here to collect."}
+{"round":13,"type":"message","from":"Harrowmund","to":"Tamsk","private":true,"text":"Agreed. Grain for stone after the hunger year. Send the offer, I will honour it."}
+{"round":13,"type":"message","from":"Calyx","to":"Corrath","private":true,"text":"Magistrate. You worshipped the Banner until it was inconvenient; now you serve the Breaker of Seals. A court that changes gods has no verdicts, only appetites. Strike your tents, and I will forget you came."}
+{"round":13,"type":"message","from":"Calyx","to":"all","text":"Corrath besieges a realm in a hunger year and calls it justice. Note who is foraging bread from farmers now."}
+{"round":13,"type":"message","from":"Corrath","to":"Tamsk","private":true,"text":"Her walls are at two-thirds and falling. I assault her in round 14. If you strike her the same round, she cannot meet us both."}
+{"round":13,"type":"espionage","by":"Harrowmund","target":"Calyx","mission":"intel","spies":3,"ok":true,"caught":false,"effect":"intel on Calyx through R17"}
+{"round":13,"type":"mercs_hired","company":"M15","by":"Tamsk","wage":13}
+{"round":13,"type":"caravan","kind":"caravan","from":"Corrath","to":"caravan","give":{"gold":30},"get":{"ore":12},"spread":0}
+{"round":13,"type":"tech","player":"Dravo","tech":"agriculture","tier":1,"first":false}
+{"round":13,"type":"construction","player":"Harrowmund","built":["house"],"failed":[]}
+{"round":13,"type":"battle","attacker":"Tamsk","defender":"Calyx","goal":"conquer","sent":11,"mercs":20,"armed":11,"defenders":22,"defMercs":20,"allies":[],"allySoldiers":0,"militia":4,"walls":1,"garrison":0,"garrisonFrom":[],"distracted":null,"surprise":false,"disguised":false,"unmasked":false,"known":true,"aPower":31.4,"dPower":70.3,"ratio":0.45,"outcome":"repulsed","winner":"Calyx","tilesTaken":0,"burned":null,"civilians":0,"killed":6,"attackerLost":3,"defenderLost":3,"allyLosses":{},"loot":{},"tile":null,"betrayal":false,"infamy":0}
+{"round":13,"type":"battle","attacker":"Corrath","defender":"Calyx","goal":"siege","sent":24,"outcome":"siege round 2","ratio":1.36,"attackerLost":1,"defenderLost":1,"forage":36,"known":true,"betrayal":false}
+{"round":13,"type":"npc_spawn","id":"W16","kind":"warband","name":"Troll Den Brood","strength":12,"by":"npc"}
+{"round":13,"type":"npc_spawn","id":"M17","kind":"mercs","name":"Lantern Guard","strength":27.5,"by":"npc"}
+{"round":13,"type":"weather","kind":"wildfire","name":"wildfire","harmful":true,"target":"Tamsk","toll":1,"burnt":1,"wood":3,"wreck":null,"dead":0,"dur":1}
+{"round":13,"type":"weather","kind":"flood","name":"flood","harmful":true,"target":"Harrowmund","toll":7,"drowned":2,"dead":1,"food":19,"dur":2}
+{"round":13,"type":"weather","kind":"scholars","name":"wandering scholars","harmful":false,"target":"Calyx","toll":0}
+{"round":13,"type":"weather","kind":"migrants","name":"migrants","harmful":false,"target":"Corrath","toll":0,"arrived":10}
+{"round":14,"type":"message","from":"Tamsk","to":"Corrath","private":true,"text":"I struck her last round and bounced off; she has far more swords at home than she shows, hired ones I'd wager. Careful with your assault, Magistrate. I'll keep her looking my way."}
+{"round":14,"type":"message","from":"Tamsk","to":"Harrowmund","private":true,"text":"Offer sent, Mason: fifteen grain for fifteen stone, small to start, bigger once the barns refill. A ploughman's word."}
+{"round":14,"type":"message","from":"Calyx","to":"Tamsk","private":true,"text":"Plough-King. Nine of yours lie under my wall. The Order buries them with honour. Your Magistrate friend eats my bread while you bleed for him; ask yourself who profits."}
+{"round":14,"type":"message","from":"Corrath","to":"Dravo","private":true,"text":"Dice-Captain: the court accepts a second sword. I assault the Abbess in round 15. Strike her the same round, and her walls are already dust."}
+{"round":14,"type":"message","from":"Corrath","to":"Tamsk","private":true,"text":"Hold your spears one round; I assault in round 15 with walls at nothing. Strike with me then and claim your fields."}
+{"round":14,"type":"message","from":"Corrath","to":"Calyx","private":true,"text":"The defendant asks the court to change its verdict because the court changed its prayers. Denied. Restitution of 60 gold and the return of Tamsk's tiles, or the assault proceeds."}
+{"round":14,"type":"espionage","by":"Dravo","target":"Calyx","mission":"gates","spies":6,"ok":true,"caught":true,"effect":"bribed traitors inside Calyx: their defense -25% this round"}
+{"round":14,"type":"spy_caught","by":"Dravo","target":"Calyx","mission":"gates","dead":3,"named":false,"byCounter":false,"infamy":0,"hiddenInfamy":0}
+{"round":14,"type":"mercs_hired","company":"M17","by":"Dravo","wage":20}
+{"round":14,"type":"trade_offer","id":1,"from":"Tamsk","to":"Harrowmund","give":{"food":15},"get":{"stone":15}}
+{"round":14,"type":"trade_offer","id":2,"from":"Harrowmund","to":"Tamsk","give":{"stone":15},"get":{"food":15}}
+{"round":14,"type":"caravan","kind":"caravan","from":"Calyx","to":"caravan","give":{"ore":20},"get":{"gold":37},"spread":0.25}
+{"round":14,"type":"caravan","kind":"caravan","from":"Calyx","to":"caravan","give":{"gold":28},"get":{"food":15},"spread":0.25}
+{"round":14,"type":"construction","player":"Tamsk","built":["wall"],"failed":[]}
+{"round":14,"type":"construction","player":"Harrowmund","built":["farmstead"],"failed":[]}
+{"round":14,"type":"construction","player":"Corrath","built":["house"],"failed":[]}
+{"round":14,"type":"battle","attacker":"Corrath","defender":"Calyx","goal":"siege","sent":30,"outcome":"siege round 3","ratio":1.64,"attackerLost":1,"defenderLost":2,"forage":45,"known":true,"betrayal":false}
+{"round":14,"type":"battle","attacker":"Dravo","defender":"Calyx","goal":"conquer","sent":26,"mercs":28,"armed":26,"defenders":24,"defMercs":17,"allies":[],"allySoldiers":0,"militia":3,"walls":1,"garrison":0,"garrisonFrom":[],"distracted":null,"surprise":false,"disguised":false,"unmasked":false,"known":true,"aPower":60.8,"dPower":56.9,"ratio":1.07,"outcome":"pillaged","winner":"Dravo","tilesTaken":0,"burned":null,"civilians":0,"killed":10,"attackerLost":5,"defenderLost":5,"allyLosses":{},"loot":{"food":8,"wood":2,"stone":2,"gold":1},"tile":null,"betrayal":false,"infamy":0}
+{"round":14,"type":"npc_slain","threat":"W16","kind":"warband","name":"Troll Den Brood","strength":13.7,"by":["Tamsk"],"ratio":2.1}
+{"round":14,"type":"npc_hunt_failed","threat":"L12","by":["Harrowmund"],"ratio":0.5}
+{"round":14,"type":"npc_spawn","id":"W18","kind":"warband","name":"Harpy Crag Brood","strength":10.7,"by":"npc"}
+{"round":14,"type":"npc_spawn","id":"M19","kind":"mercs","name":"Sellswords of Tarn","strength":13.9,"by":"npc"}
+{"round":14,"type":"weather","kind":"drought","name":"drought","harmful":true,"target":"Tamsk","toll":0,"dur":2,"foodMult":-0.2}
+{"round":14,"type":"decree_fulfilled","id":3,"god":"Brannoch","to":"Dravo","mission":"raid","target":"Calyx","effect":"war_chest","note":"+60 gold, +25 ore"}
+{"round":15,"type":"pact_proposed","id":5,"from":"Calyx","to":"Dravo","pact":"nonaggression","rounds":6,"secret":false}
+{"round":15,"type":"pact_proposed","id":6,"from":"Calyx","to":"Harrowmund","pact":"nonaggression","rounds":8,"secret":false}
+{"round":15,"type":"pact_proposed","id":7,"from":"Calyx","to":"Corrath","pact":"nonaggression","rounds":5,"secret":false}
+{"round":15,"type":"message","from":"Dravo","to":"Corrath","private":true,"text":"Magistrate, I already hit her in round 14 and took a bite; her army's still 26 strong with a company behind it. I'm licking cuts this round, but strike well and I'll be back at her walls soon. Good hunting."}
+{"round":15,"type":"message","from":"Tamsk","to":"Corrath","private":true,"text":"My iron's spent, Magistrate, so my lads are out hunting brood for coin this round. Take her walls; if she breaks, I'll come for my fields next round."}
+{"round":15,"type":"message","from":"Calyx","to":"Dravo","private":true,"text":"Dice-Captain. You lost ten at my wall for eight sacks of grain. Poor odds for a gambler. A six-round truce costs you nothing and frees your spears for richer tables. I have proposed it."}
+{"round":15,"type":"message","from":"Calyx","to":"Harrowmund","private":true,"text":"Iron Mason. You build; I pray. The others circle me now, and they will circle you when you lead. A truce between us, eight rounds. I have proposed it."}
+{"round":15,"type":"message","from":"Calyx","to":"Corrath","private":true,"text":"Magistrate. The Plough-King's tiles were taken in battle and cannot be unwritten. I propose a five-round peace. If you assault, my monks will make the cost to your court greater than the fine."}
+{"round":15,"type":"message","from":"Corrath","to":"all","text":"Sentence executed. The court of Corrath takes land from Calyx as restitution for land she took by force. Let every realm note: crimes are judged here, and judgment arrives."}
+{"round":15,"type":"prayer","player":"Dravo","god":"Brannoch"}
+{"round":15,"type":"espionage","by":"Dravo","target":"Harrowmund","mission":"intel","spies":4,"ok":true,"caught":false,"effect":"intel on Harrowmund through R19"}
+{"round":15,"type":"trade_cancel","player":"Tamsk","id":1}
+{"round":15,"type":"trade_cancel","player":"Harrowmund","id":2}
+{"round":15,"type":"tech","player":"Tamsk","tech":"bronze_working","tier":1,"first":false}
+{"round":15,"type":"battle","attacker":"Corrath","defender":"Calyx","goal":"conquer","sent":34,"mercs":25,"armed":34,"defenders":29,"defMercs":14,"allies":[],"allySoldiers":0,"militia":1,"walls":0,"garrison":0,"garrisonFrom":[],"distracted":null,"surprise":false,"disguised":false,"unmasked":false,"known":true,"aPower":74.9,"dPower":66.1,"ratio":1.13,"outcome":"pillaged","winner":"Corrath","tilesTaken":0,"burned":null,"civilians":0,"killed":12,"attackerLost":6,"defenderLost":6,"allyLosses":{},"loot":{"food":14,"wood":2,"stone":2},"tile":null,"betrayal":false,"infamy":0}
+{"round":15,"type":"npc_slain","threat":"W18","kind":"warband","name":"Harpy Crag Brood","strength":12.3,"by":["Dravo","Tamsk","Harrowmund"],"ratio":7.1}
+{"round":15,"type":"expansion","player":"Dravo","terrain":"forest","wildsLeft":8}
+{"round":15,"type":"charter","player":"Tamsk","terrain":"river","price":40}
+{"round":15,"type":"npc_spawn","id":"W20","kind":"warband","name":"Wyrm Hole Brood","strength":12,"by":"npc"}
+{"round":15,"type":"weather","kind":"drought","name":"drought","harmful":true,"target":"Tamsk","toll":0,"dur":2,"foodMult":-0.2}
+{"round":15,"type":"weather","kind":"earthquake","name":"earthquake","harmful":true,"target":"Harrowmund","toll":0,"wrecks":[],"dead":0,"vein":{"ore":23,"stone":24}}
+{"round":16,"type":"pact_formed","a":"Calyx","b":"Dravo","pact":"nonaggression","since":16,"until":21,"secret":false,"how":"accepted","proposalId":5}
+{"round":16,"type":"pact_formed","a":"Calyx","b":"Harrowmund","pact":"nonaggression","since":16,"until":23,"secret":false,"how":"accepted","proposalId":6}
+{"round":16,"type":"pact_rejected","by":"Corrath","from":"Calyx","pact":"nonaggression","proposalId":7}
+{"round":16,"type":"message","from":"Dravo","to":"Calyx","private":true,"text":"Signed, Abbess. Six rounds, and I keep what I sign to the hour. After that the dice are loose again."}
+{"round":16,"type":"message","from":"Harrowmund","to":"Calyx","private":true,"text":"Accepted. Eight rounds. I keep contracts to the letter. Keep yours."}
+{"round":16,"type":"message","from":"Corrath","to":"Calyx","private":true,"text":"Peace is rejected. The court does not sign treaties with the unrepentant. You may still pay restitution: 50 gold, and the court will consider the sentence served."}
+{"round":16,"type":"caravan","kind":"caravan","from":"Tamsk","to":"caravan","give":{"wood":25},"get":{"gold":24},"spread":0.18}
+{"round":16,"type":"caravan","kind":"caravan","from":"Corrath","to":"caravan","give":{"wood":30},"get":{"gold":35},"spread":0}
+{"round":16,"type":"tech","player":"Corrath","tech":"agriculture","tier":1,"first":false}
+{"round":16,"type":"construction","player":"Tamsk","built":["house"],"failed":[]}
+{"round":16,"type":"construction","player":"Harrowmund","built":["wall"],"failed":[]}
+{"round":16,"type":"construction","player":"Corrath","built":["farmstead","quarryworks"],"failed":[]}
+{"round":16,"type":"battle","attacker":"Dravo","defender":"Harrowmund","goal":"conquer","sent":24,"mercs":21,"armed":24,"defenders":0,"defMercs":0,"allies":[],"allySoldiers":0,"militia":6,"walls":3,"garrison":0,"garrisonFrom":[],"distracted":"army away","surprise":false,"disguised":false,"unmasked":false,"known":true,"aPower":70.9,"dPower":3.5,"ratio":20.01,"outcome":"conquered","winner":"Dravo","tilesTaken":2,"burned":null,"civilians":0,"killed":3,"attackerLost":1,"defenderLost":2,"allyLosses":{},"loot":{"food":38,"wood":6,"stone":8,"ore":5,"gold":4},"tile":"mountains and mountains","betrayal":false,"infamy":0}
+{"round":16,"type":"npc_slain","threat":"W20","kind":"warband","name":"Wyrm Hole Brood","strength":13.7,"by":["Tamsk","Harrowmund"],"ratio":4.5}
+{"round":16,"type":"expansion","player":"Harrowmund","terrain":"river","wildsLeft":7}
+{"round":16,"type":"expansion","player":"Harrowmund","terrain":"plains","wildsLeft":6}
+{"round":16,"type":"expansion","player":"Tamsk","terrain":"mountains","wildsLeft":5}
+{"round":16,"type":"battle","kind":"claimjump","attacker":"Calyx","defender":"Tamsk","winner":"Calyx","tilesTaken":1,"terrain":"river","soldiers":30,"attackPower":36.4,"defensePower":12.2,"attackerLost":4,"defenderLost":1,"pactBroken":false}
+{"round":16,"type":"weather","kind":"blizzard","name":"blizzard","harmful":true,"target":"Dravo","toll":4,"food":12,"wood":5,"dead":0}
+{"round":16,"type":"weather","kind":"wildfire","name":"wildfire","harmful":true,"target":"Corrath","toll":1,"burnt":1,"wood":2,"wreck":null,"dead":0,"dur":2}
+{"round":16,"type":"decree_fulfilled","id":2,"god":"Brannoch","to":"Calyx","mission":"conquer","target":"Tamsk","effect":"veterans","note":"+8 people (veterans seeking a worthy banner)"}
+{"round":16,"type":"feat","player":"Harrowmund","feat":"build15","label":"First to raise 15 buildings","points":4}
+{"round":17,"type":"message","from":"Tamsk","to":"Corrath","private":true,"text":"Magistrate, the Abbess has now bought peace from Dravo and the Mason and jumped my river field. We two are the only ones she hasn't bought. Our pact ends R20; let's renew it as an alliance when it does."}
+{"round":17,"type":"message","from":"Harrowmund","to":"all","text":"The Dice-Captain sold his word to no one and took my mountains while my spears killed beasts for all of us. Mark it. I do not forget a stolen stone."}
+{"round":17,"type":"message","from":"Harrowmund","to":"Tamsk","private":true,"text":"Plough-King. Dravo is the fattest now, and he strikes the backs of hunters. Our grain-for-stone holds. If he comes for you, I march; if he comes for me, I hope you do the same."}
+{"round":17,"type":"message","from":"Calyx","to":"Corrath","private":true,"text":"Magistrate. Your sentence cost you eleven men and took no land. The court is adjourned, I think. I will pay nothing; I will also not march on you, unless you march on me again."}
+{"round":17,"type":"message","from":"Corrath","to":"Tamsk","private":true,"text":"The Abbess took another of your tiles while my host was home licking cuts. She has bought peace from Dravo and Harrowmund, so it is the two of us. I rebuild for three rounds, then we strike together. Will you renew our pact when it ends at round 20?"}
+{"round":17,"type":"prayer","player":"Tamsk","god":"Ilse"}
+{"round":17,"type":"prayer","player":"Harrowmund","god":"Brannoch"}
+{"round":17,"type":"prayer","player":"Corrath","god":"Marrow"}
+{"round":17,"type":"crime_bm","player":"Tamsk","mode":"buy","res":"food","amount":50}
+{"round":17,"type":"caravan","kind":"caravan","from":"Tamsk","to":"caravan","give":{"stone":25},"get":{"gold":31},"spread":0.15}
+{"round":17,"type":"caravan","kind":"caravan","from":"Calyx","to":"caravan","give":{"food":30},"get":{"gold":39},"spread":0}
+{"round":17,"type":"tech","player":"Harrowmund","tech":"fortification","tier":2,"first":true}
+{"round":17,"type":"construction","player":"Dravo","built":["farmstead","farmstead"],"failed":[]}
+{"round":17,"type":"construction","player":"Harrowmund","built":["barracks"],"failed":[]}
+{"round":17,"type":"construction","player":"Calyx","built":["house"],"failed":[]}
+{"round":17,"type":"battle","attacker":"Dravo","defender":"Harrowmund","goal":"conquer","sent":24,"mercs":21,"armed":24,"defenders":24,"defMercs":0,"allies":[],"allySoldiers":0,"militia":5,"walls":3,"garrison":0,"garrisonFrom":[],"distracted":null,"surprise":false,"disguised":false,"unmasked":false,"known":true,"aPower":84.8,"dPower":74.8,"ratio":1.13,"outcome":"pillaged","winner":"Dravo","tilesTaken":0,"burned":null,"civilians":0,"killed":10,"attackerLost":4,"defenderLost":6,"allyLosses":{},"loot":{"food":27,"wood":3,"stone":6,"ore":1,"gold":2},"tile":null,"betrayal":false,"infamy":0}
+{"round":17,"type":"expansion","player":"Corrath","terrain":"river","wildsLeft":4}
+{"round":17,"type":"npc_spawn","id":"W21","kind":"warband","name":"Brass Spears (turned bandit)","strength":12.6,"by":"npc"}
+{"round":17,"type":"npc_spawn","id":"W22","kind":"warband","name":"Iron Teeth","strength":11.5,"by":"npc"}
+{"round":17,"type":"weather","kind":"earthquake","name":"earthquake","harmful":true,"target":"Dravo","toll":0,"wrecks":["wall"],"dead":0,"vein":null}
+{"round":17,"type":"weather","kind":"storm","name":"great storm","harmful":true,"target":"Tamsk","toll":2,"food":8,"wood":1,"wreck":null}
+{"round":17,"type":"weather","kind":"golden","name":"golden season","harmful":false,"target":"Harrowmund","toll":0}
+{"round":18,"type":"message","from":"Tamsk","to":"Harrowmund","private":true,"text":"Agreed, Mason. Dravo raided my barns in round ten too. If he marches on you, I'll take what I can from his. And my grain-for-stone offer stands whenever my harvest recovers."}
+{"round":18,"type":"message","from":"Tamsk","to":"Corrath","private":true,"text":"Yes, Magistrate. When our pact ends at R20 I'll renew it at once. Three rounds to rebuild suits me; I'm still buying bread from the caravans."}
+{"round":18,"type":"message","from":"Corrath","to":"Tamsk","private":true,"text":"Agreed: alliance when our pact ends. This round I take back the river field she jumped from you, by the same road she took it. If it is returned to my court, consider it held in trust against her."}
+{"round":18,"type":"message","from":"Corrath","to":"Calyx","private":true,"text":"The court is not adjourned. Stolen land does not become yours by being stolen twice."}
+{"round":18,"type":"prayer","player":"Calyx","god":"Brannoch"}
+{"round":18,"type":"calling","god":"Vesper","to":"Harrowmund","gift":"golden_handshake","deadline":21}
+{"round":18,"type":"decree","id":5,"god":"Ilse","to":"Tamsk","mission":"raid","target":"Harrowmund","deadline":21,"gift":"golden_harvest","curse":"hail"}
+{"round":18,"type":"calling","god":"Quill","to":"Harrowmund","gift":"surveyors_grant","deadline":22}
+{"round":18,"type":"decree","id":6,"god":"Marrow","to":"Corrath","mission":"conquer","target":"Calyx","deadline":21,"gift":"seal_of_silence","curse":"seal_tax"}
+{"round":18,"type":"calling","god":"Marrow","to":"Tamsk","gift":"sealed_granary","deadline":20}
+{"round":18,"type":"decree","id":7,"god":"Brannoch","to":"Dravo","mission":"conquer","target":"Corrath","deadline":23,"gift":"veterans","curse":"broken_blades"}
+{"round":18,"type":"decree","id":8,"god":"Brannoch","to":"Harrowmund","mission":"raid","target":"Corrath","deadline":23,"gift":"war_chest","curse":"war_tax"}
+{"round":18,"type":"decree","id":9,"god":"Brannoch","to":"Calyx","mission":"conquer","target":"Tamsk","deadline":23,"gift":"spoils_blessed","curse":"cowards_shame"}
+{"round":18,"type":"trade_offer","id":3,"from":"Harrowmund","to":"all","give":{"food":40},"get":{"ore":15}}
+{"round":18,"type":"trade_offer","id":4,"from":"Harrowmund","to":"Tamsk","give":{"food":30},"get":{"ore":10}}
+{"round":18,"type":"caravan","kind":"caravan","from":"Dravo","to":"caravan","give":{"wood":30},"get":{"gold":27},"spread":0.23}
+{"round":18,"type":"caravan","kind":"caravan","from":"Tamsk","to":"caravan","give":{"gold":46},"get":{"food":30},"spread":0.15}
+{"round":18,"type":"caravan","kind":"caravan","from":"Harrowmund","to":"caravan","give":{"gold":19},"get":{"ore":6},"spread":0.2}
+{"round":18,"type":"construction","player":"Dravo","built":["wall"],"failed":[]}
+{"round":18,"type":"construction","player":"Harrowmund","built":["sawmill"],"failed":[]}
+{"round":18,"type":"npc_slain","threat":"W22","kind":"warband","name":"Iron Teeth","strength":11.5,"by":["Dravo"],"ratio":3.7}
+{"round":18,"type":"expansion","player":"Calyx","terrain":"plains","wildsLeft":3}
+{"round":18,"type":"expansion","player":"Calyx","terrain":"plains","wildsLeft":2}
+{"round":18,"type":"battle","kind":"claimjump","attacker":"Corrath","defender":"Calyx","winner":"Calyx","tilesTaken":0,"terrain":null,"soldiers":34,"attackPower":40.6,"defensePower":37.8,"attackerLost":13,"defenderLost":0,"pactBroken":false}
+{"round":18,"type":"npc_target","threat":"W21","target":"Corrath","strength":16.3}
+{"round":18,"type":"weather","kind":"flood","name":"flood","harmful":true,"target":"Dravo","toll":6,"drowned":2,"dead":1,"food":16,"dur":1}
+{"round":18,"type":"weather","kind":"rains","name":"gentle rains","harmful":false,"target":"Corrath","toll":0}
+{"round":18,"type":"feat","player":"Calyx","feat":"land25","label":"First to hold 25 tiles","points":5}
+{"round":19,"type":"pact_proposed","id":8,"from":"Corrath","to":"Tamsk","pact":"alliance","rounds":10,"secret":false}
+{"round":19,"type":"message","from":"Tamsk","to":"Harrowmund","private":true,"text":"Thirty for ten taken, Mason, and gladly. A word in your ear: the gods are hungry for your granary, and some of us were told to go take it. I said no. Keep your walls manned."}
+{"round":19,"type":"message","from":"Tamsk","to":"Corrath","private":true,"text":"Magistrate, I've come to kneel at the Breaker of Seals' altar beside you. Alliance at R20 as agreed. Hold that river field in trust; I'll trust the court."}
+{"round":19,"type":"message","from":"Calyx","to":"Harrowmund","private":true,"text":"Iron Mason. Your offer is accepted; ore for grain, to the letter. The Order keeps contracts with builders."}
+{"round":19,"type":"message","from":"Corrath","to":"Tamsk","private":true,"text":"I propose our alliance now, so there is no gap when the old pact ends. Bandits strike me this round; after that, Marrow himself has confirmed the sentence on the Abbess."}
+{"round":19,"type":"worship","player":"Tamsk","god":"Marrow","from":"Ilse"}
+{"round":19,"type":"calling_answered","god":"Marrow","to":"Tamsk","gift":"sealed_granary"}
+{"round":19,"type":"espionage","by":"Dravo","target":"Corrath","mission":"intel","spies":4,"ok":false,"caught":false}
+{"round":19,"type":"espionage","by":"Harrowmund","target":"Corrath","mission":"intel","spies":3,"ok":false,"caught":true}
+{"round":19,"type":"spy_caught","by":"Harrowmund","target":"Corrath","mission":"intel","dead":2,"named":true,"byCounter":false,"infamy":1,"hiddenInfamy":0}
+{"round":19,"type":"trade","kind":"offer","id":3,"from":"Harrowmund","to":"Calyx","give":{"food":40},"get":{"ore":15},"received":{"Harrowmund":{"ore":15},"Calyx":{"food":40}},"open":true,"smuggled":false}
+{"round":19,"type":"trade","kind":"offer","id":4,"from":"Harrowmund","to":"Tamsk","give":{"food":30},"get":{"ore":10},"received":{"Harrowmund":{"ore":10},"Tamsk":{"food":29}},"open":false,"smuggled":false}
+{"round":19,"type":"construction","player":"Tamsk","built":["market"],"failed":[]}
+{"round":19,"type":"construction","player":"Harrowmund","built":["house"],"failed":[]}
+{"round":19,"type":"construction","player":"Calyx","built":["barracks"],"failed":[]}
+{"round":19,"type":"construction","player":"Corrath","built":["wall"],"failed":[]}
+{"round":19,"type":"npc_repelled","threat":"W21","target":"Corrath","ratio":0.3,"lost":2,"bounty":24,"destroyed":true}
+{"round":19,"type":"expansion","player":"Tamsk","terrain":"plains","wildsLeft":1}
+{"round":19,"type":"weather","kind":"wildfire","name":"wildfire","harmful":true,"target":"Tamsk","toll":2,"burnt":1,"wood":6,"wreck":null,"dead":0,"dur":2}
+{"round":19,"type":"weather","kind":"earthquake","name":"earthquake","harmful":true,"target":"Harrowmund","toll":0,"wrecks":[],"dead":0,"vein":null}
+{"round":19,"type":"decree_failed","id":5,"god":"Ilse","to":"Tamsk","mission":"raid","target":"Harrowmund","effect":"hail","note":"hail ruined 27 food and 4 wood"}
+{"round":20,"type":"pact_formed","a":"Corrath","b":"Tamsk","pact":"alliance","since":20,"until":29,"secret":false,"how":"accepted","proposalId":8}
+{"round":20,"type":"message","from":"Tamsk","to":"Dravo","private":true,"text":"Dice-Captain, you said come back with a purse. I've come back with a market stall instead: a small standing trade, stone for wood, fair odds. Take it and we're square for round ten."}
+{"round":20,"type":"message","from":"Tamsk","to":"Corrath","private":true,"text":"Alliance sworn, Magistrate. I've also sent a small standing wood-for-stone trade; allies should do business. Tell me when the sentence on the Abbess falls and my spears follow."}
+{"round":20,"type":"message","from":"Corrath","to":"Harrowmund","private":true,"text":"Defendant Harrowmund: three of your spies were taken in my realm. Espionage against my court is a crime. The court sets restitution at 30 stone. Pay it, or the court will collect at a time of its choosing."}
+{"round":20,"type":"message","from":"Corrath","to":"Tamsk","private":true,"text":"Welcome to the altar of oaths, ally. Note: Harrowmund sends spies into my realm while he trades with you. Watch him."}
+{"round":20,"type":"mercs_hired","company":"M4","by":"Dravo","wage":21}
+{"round":20,"type":"mercs_hired","company":"M19","by":"Calyx","wage":9}
+{"round":20,"type":"trade_offer","id":5,"from":"Tamsk","to":"Harrowmund","give":{"ore":5},"get":{"food":14}}
+{"round":20,"type":"trade_offer","id":6,"from":"Tamsk","to":"Corrath","give":{"wood":6},"get":{"stone":5}}
+{"round":20,"type":"trade_offer","id":7,"from":"Tamsk","to":"Dravo","give":{"stone":5},"get":{"wood":6}}
+{"round":20,"type":"caravan","kind":"caravan","from":"Harrowmund","to":"caravan","give":{"food":100},"get":{"gold":93},"spread":0.2}
+{"round":20,"type":"caravan","kind":"caravan","from":"Corrath","to":"caravan","give":{"food":80},"get":{"gold":94},"spread":0}
+{"round":20,"type":"tech","player":"Calyx","tech":"masonry","tier":1,"first":false}
+{"round":20,"type":"construction","player":"Tamsk","built":["watchhouse"],"failed":[]}
+{"round":20,"type":"construction","player":"Corrath","built":["house"],"failed":[]}
+{"round":20,"type":"battle","attacker":"Calyx","defender":"Tamsk","goal":"conquer","sent":26,"mercs":14,"armed":26,"defenders":8,"defMercs":0,"allies":[],"allySoldiers":0,"militia":6,"walls":3,"garrison":2,"garrisonFrom":["Corrath"],"distracted":"battling the weather","surprise":false,"disguised":false,"unmasked":false,"known":true,"aPower":67.4,"dPower":17.3,"ratio":3.9,"outcome":"conquered","winner":"Calyx","tilesTaken":2,"burned":null,"civilians":0,"killed":6,"attackerLost":2,"defenderLost":4,"allyLosses":{},"loot":{"food":21,"wood":1,"stone":2,"ore":2,"gold":3},"tile":"plains and mountains","betrayal":false,"infamy":0}
+{"round":20,"type":"battle","attacker":"Harrowmund","defender":"Corrath","goal":"raid","sent":19,"mercs":0,"armed":19,"defenders":18,"defMercs":0,"allies":[],"allySoldiers":0,"militia":5,"walls":1,"garrison":0,"garrisonFrom":[],"distracted":"reeling from barbarians","surprise":false,"disguised":false,"unmasked":false,"known":true,"aPower":41.1,"dPower":26.6,"ratio":1.54,"outcome":"raided","winner":"Harrowmund","tilesTaken":0,"burned":null,"civilians":0,"killed":9,"attackerLost":3,"defenderLost":6,"allyLosses":{},"loot":{"food":59,"wood":11,"stone":2,"ore":4,"gold":35},"tile":null,"betrayal":false,"infamy":0}
+{"round":20,"type":"battle","attacker":"Dravo","defender":"Corrath","goal":"conquer","sent":28,"mercs":20,"armed":28,"defenders":13,"defMercs":0,"allies":[],"allySoldiers":0,"militia":4,"walls":1,"garrison":0,"garrisonFrom":[],"distracted":"reeling from barbarians","surprise":false,"disguised":false,"unmasked":false,"known":true,"aPower":85.1,"dPower":16.2,"ratio":5.26,"outcome":"conquered","winner":"Dravo","tilesTaken":2,"burned":null,"civilians":0,"killed":8,"attackerLost":2,"defenderLost":6,"allyLosses":{},"loot":{"food":20,"wood":3,"stone":1,"ore":1,"gold":11},"tile":"river and plains","betrayal":false,"infamy":0}
+{"round":20,"type":"expansion","player":"Tamsk","terrain":"plains","wildsLeft":0}
+{"round":20,"type":"decree_fulfilled","id":7,"god":"Brannoch","to":"Dravo","mission":"conquer","target":"Corrath","effect":"veterans","note":"+8 people (veterans seeking a worthy banner)"}
+{"round":20,"type":"decree_fulfilled","id":8,"god":"Brannoch","to":"Harrowmund","mission":"raid","target":"Corrath","effect":"war_chest","note":"+60 gold, +25 ore"}
+{"round":20,"type":"decree_fulfilled","id":9,"god":"Brannoch","to":"Calyx","mission":"conquer","target":"Tamsk","effect":"spoils_blessed","note":"+70 food, +40 gold"}
+{"round":20,"type":"crown","holder":"Dravo","from":null}
+{"round":21,"type":"pact_proposed","id":9,"from":"Dravo","to":"Calyx","pact":"nonaggression","rounds":10,"secret":false}
+{"round":21,"type":"pact_proposed","id":10,"from":"Tamsk","to":"Calyx","pact":"nonaggression","rounds":10,"secret":false}
+{"round":21,"type":"message","from":"Dravo","to":"Tamsk","private":true,"text":"Signed, Plough-King. Square for round ten. A fair stall beats a pitchfork."}
+{"round":21,"type":"message","from":"Dravo","to":"Calyx","private":true,"text":"Abbess, our six rounds are up and I kept every hour of them. Ten more on the same terms? You know my word holds once given."}
+{"round":21,"type":"message","from":"Tamsk","to":"Calyx","private":true,"text":"Abbess, you've taken four of my fields and your god must be full by now. I've proposed peace for ten rounds; the temple holds both our deposits, and you've sworn the same with the Captain and the Mason. Let the Banner feed on the crowned Dravo instead; he's the one wearing the target."}
+{"round":21,"type":"message","from":"Tamsk","to":"Corrath","private":true,"text":"Ally, the Abbess hits me every few rounds with forty swords. Lend me spears on the rounds you can spare them, and when she next marches out against me, her own gates are bare for you."}
+{"round":21,"type":"message","from":"Harrowmund","to":"Corrath","private":true,"text":"Magistrate. The spies were mine; I own it. Your court is not my court. The Banner sent me, and I paid myself. We are square now. Leave my walls alone and I leave yours."}
+{"round":21,"type":"message","from":"Corrath","to":"all","text":"The court records: Harrowmund sent spies into my realm, and when they were caught, sent raiders. Dravo, now crowned, seized my river by force. Both are judged guilty. The Crown does not place a thief above the law."}
+{"round":21,"type":"message","from":"Corrath","to":"Tamsk","private":true,"text":"Ally: I was struck by Dravo and Harrowmund in one round. Dravo wears the crown now; every blow against him pays. When I march on him, will your spears march too?"}
+{"round":21,"type":"offering","player":"Calyx","god":"Brannoch","gold":5}
+{"round":21,"type":"espionage","by":"Harrowmund","target":"Dravo","mission":"intel","spies":4,"ok":true,"caught":false,"effect":"intel on Dravo through R25"}
+{"round":21,"type":"mercs_hired","company":"M17","by":"Harrowmund","wage":21}
+{"round":21,"type":"trade","kind":"offer","id":5,"from":"Tamsk","to":"Harrowmund","give":{"ore":5},"get":{"food":14},"received":{"Tamsk":{"food":14},"Harrowmund":{"ore":5}},"open":false,"smuggled":false}
+{"round":21,"type":"trade","kind":"offer","id":6,"from":"Tamsk","to":"Corrath","give":{"wood":6},"get":{"stone":5},"received":{"Tamsk":{"stone":5},"Corrath":{"wood":6}},"open":false,"smuggled":false}
+{"round":21,"type":"trade","kind":"offer","id":7,"from":"Tamsk","to":"Dravo","give":{"stone":5},"get":{"wood":6},"received":{"Tamsk":{"wood":6},"Dravo":{"stone":5}},"open":false,"smuggled":false}
+{"round":21,"type":"caravan","kind":"caravan","from":"Dravo","to":"caravan","give":{"food":100},"get":{"gold":85},"spread":0.23}
+{"round":21,"type":"caravan","kind":"caravan","from":"Calyx","to":"caravan","give":{"food":30},"get":{"gold":34},"spread":0}
+{"round":21,"type":"caravan","kind":"caravan","from":"Corrath","to":"caravan","give":{"gold":52},"get":{"stone":35},"spread":0}
+{"round":21,"type":"tech","player":"Corrath","tech":"pottery","tier":1,"first":false}
+{"round":21,"type":"construction","player":"Dravo","built":["wall","house"],"failed":[]}
+{"round":21,"type":"construction","player":"Harrowmund","built":["shrine"],"failed":[]}
+{"round":21,"type":"construction","player":"Calyx","built":["house"],"failed":[]}
+{"round":21,"type":"construction","player":"Corrath","built":["wall"],"failed":[]}
+{"round":21,"type":"npc_spawn","id":"W23","kind":"warband","name":"Wolfcoats","strength":13,"by":"npc"}
+{"round":21,"type":"weather","kind":"wildfire","name":"wildfire","harmful":true,"target":"Tamsk","toll":1,"burnt":2,"wood":3,"wreck":null,"dead":0,"dur":1}
+{"round":21,"type":"weather","kind":"flood","name":"flood","harmful":true,"target":"Harrowmund","toll":1,"drowned":1,"dead":0,"food":7,"dur":1}
+{"round":21,"type":"pact_ended","a":"Calyx","b":"Dravo","pact":"nonaggression","why":"term completed"}
+{"round":21,"type":"decree_failed","id":6,"god":"Marrow","to":"Corrath","mission":"conquer","target":"Calyx","effect":"seal_tax","note":"-10 gold"}
+{"round":22,"type":"pact_formed","a":"Tamsk","b":"Calyx","pact":"nonaggression","since":22,"until":31,"secret":false,"how":"accepted","proposalId":10}
+{"round":22,"type":"pact_rejected","by":"Calyx","from":"Dravo","pact":"nonaggression","proposalId":9}
+{"round":22,"type":"message","from":"Dravo","to":"Corrath","private":true,"text":"Magistrate, no court tried me, a battlefield did, and I won it fair with no pact broken. You'll find I pay what I owe and nothing I don't. If your court wants peace, price it and I'll listen."}
+{"round":22,"type":"message","from":"Tamsk","to":"Corrath","private":true,"text":"Ally, my spears are pinned guarding against the Abbess, who still hasn't answered my peace. If she swears it, I'm free to march with you on the crowned Captain. Tell me the round and his walls."}
+{"round":22,"type":"message","from":"Calyx","to":"Dravo","private":true,"text":"Dice-Captain. You kept every hour, and I honour that. But the Order takes no new vows this season; my oaths now are to the god alone. Fortune to you."}
+{"round":22,"type":"message","from":"Calyx","to":"Tamsk","private":true,"text":"Plough-King. Accepted. Ten rounds. Do not make me regret mercy."}
+{"round":22,"type":"message","from":"Corrath","to":"Harrowmund","private":true,"text":"A confession is not an acquittal. But the court distinguishes degrees of guilt: Dravo holds my land, you only my bread. Keep your raiders home and the court will defer your case."}
+{"round":22,"type":"message","from":"Corrath","to":"Tamsk","private":true,"text":"Ally: tell me the round the Abbess marches on you, and I will send spears to your walls. When she is out, her gates are bare."}
+{"round":22,"type":"prayer","player":"Dravo","god":"Brannoch"}
+{"round":22,"type":"prayer","player":"Corrath","god":"Marrow"}
+{"round":22,"type":"espionage","by":"Harrowmund","target":"Dravo","mission":"gates","spies":6,"ok":true,"caught":false,"effect":"bribed traitors inside Dravo: their defense -25% this round"}
+{"round":22,"type":"espionage","by":"Corrath","target":"Dravo","mission":"intel","spies":4,"ok":false,"caught":true}
+{"round":22,"type":"spy_caught","by":"Corrath","target":"Dravo","mission":"intel","dead":2,"named":true,"byCounter":false,"infamy":2,"hiddenInfamy":0}
+{"round":22,"type":"trade","kind":"contract","id":5,"from":"Tamsk","to":"Harrowmund","give":{"ore":5},"get":{"food":14},"received":{"Tamsk":{"food":14},"Harrowmund":{"ore":5}},"open":false,"smuggled":false}
+{"round":22,"type":"trade","kind":"contract","id":6,"from":"Tamsk","to":"Corrath","give":{"wood":6},"get":{"stone":5},"received":{"Tamsk":{"stone":5},"Corrath":{"wood":6}},"open":false,"smuggled":false}
+{"round":22,"type":"trade","kind":"contract","id":7,"from":"Tamsk","to":"Dravo","give":{"stone":5},"get":{"wood":6},"received":{"Tamsk":{"wood":6},"Dravo":{"stone":5}},"open":false,"smuggled":false}
+{"round":22,"type":"construction","player":"Dravo","built":["quarryworks"],"failed":[]}
+{"round":22,"type":"construction","player":"Tamsk","built":["shrine"],"failed":[]}
+{"round":22,"type":"battle","attacker":"Harrowmund","defender":"Dravo","goal":"raid","sent":28,"mercs":17,"armed":28,"defenders":14,"defMercs":19,"allies":[],"allySoldiers":0,"militia":6,"walls":2,"garrison":0,"garrisonFrom":[],"distracted":null,"surprise":false,"disguised":false,"unmasked":false,"known":true,"aPower":84,"dPower":54.9,"ratio":1.53,"outcome":"raided","winner":"Harrowmund","tilesTaken":0,"burned":null,"civilians":0,"killed":9,"attackerLost":4,"defenderLost":5,"allyLosses":{},"loot":{"food":90,"wood":5,"stone":8,"ore":9,"gold":22},"tile":null,"betrayal":false,"infamy":0}
+{"round":22,"type":"npc_slain","threat":"W23","kind":"warband","name":"Wolfcoats","strength":13,"by":["Dravo"],"ratio":1.4}
+{"round":22,"type":"hunger_announced","from":24,"until":26,"mult":-0.4}
+{"round":22,"type":"weather","kind":"golden","name":"golden season","harmful":false,"target":"Dravo","toll":0}
+{"round":22,"type":"weather","kind":"drought","name":"drought","harmful":true,"target":"Harrowmund","toll":0,"dur":2,"foodMult":-0.1}
+{"round":22,"type":"weather","kind":"flood","name":"flood","harmful":true,"target":"Calyx","toll":9,"drowned":2,"dead":2,"food":17,"dur":1}
+{"round":22,"type":"weather","kind":"earthquake","name":"earthquake","harmful":true,"target":"Corrath","toll":0,"wrecks":["house"],"dead":0,"vein":{"ore":45,"stone":19}}
+{"round":22,"type":"usurper_blow","by":"Harrowmund","against":"Dravo","how":"raid"}
+{"round":22,"type":"crown","holder":"Harrowmund","from":"Dravo"}
+{"round":23,"type":"pact_proposed","id":11,"from":"Harrowmund","to":"Calyx","pact":"nonaggression","rounds":10,"secret":false}
+{"round":23,"type":"pact_proposed","id":12,"from":"Harrowmund","to":"Corrath","pact":"nonaggression","rounds":8,"secret":false}
+{"round":23,"type":"message","from":"Harrowmund","to":"Calyx","private":true,"text":"Abbess. Our truce ran clean to the last stone. I propose ten more rounds. Same terms, to the letter."}
+{"round":23,"type":"message","from":"Harrowmund","to":"Corrath","private":true,"text":"Magistrate. Your case deferred, my raiders home. Let us write it down: eight rounds of peace between your court and my walls. Proposed."}
+{"round":23,"type":"message","from":"Corrath","to":"Dravo","private":true,"text":"Dice-Captain: you won a battle; the court does not dispute the arithmetic, only the justice. Price of peace: 40 gold restitution, and a non-aggression pact of 10 rounds. Pay, and the case against you is closed."}
+{"round":23,"type":"message","from":"Corrath","to":"Tamsk","private":true,"text":"Ally, you swore peace with the Abbess I have judged. The court notes it without anger: you must guard your fields. But know my verdict on her stands. Harrowmund now wears the crown; watch him."}
+{"round":23,"type":"decree","id":10,"god":"Marrow","to":"Corrath","mission":"sabotage","target":"Calyx","deadline":27,"gift":"witness_gold","curse":"hollow_oath"}
+{"round":23,"type":"decree","id":11,"god":"Marrow","to":"Tamsk","mission":"defend","target":null,"deadline":26,"gift":"oathbound_host","curse":"seal_tax"}
+{"round":23,"type":"calling","god":"Ilse","to":"Calyx","gift":"storm_wrack","deadline":26}
+{"round":23,"type":"omen","god":"Quill","to":"Harrowmund","kind":"curse","effect":"toll_of_ignorance","note":"100 gold and 40 stone taken"}
+{"round":23,"type":"decree","id":12,"god":"Brannoch","to":"Harrowmund","mission":"conquer","target":"Dravo","deadline":28,"gift":"veterans","curse":"broken_blades"}
+{"round":23,"type":"decree","id":13,"god":"Brannoch","to":"Dravo","mission":"raid","target":"Tamsk","deadline":28,"gift":"war_chest","curse":"cowards_shame"}
+{"round":23,"type":"decree","id":14,"god":"Brannoch","to":"Calyx","mission":"raid","target":"Corrath","deadline":28,"gift":"spoils_blessed","curse":"war_tax"}
+{"round":23,"type":"omen","god":"Vesper","to":"Corrath","kind":"gift","effect":"light_fingers","note":"your rogues move like shadows: +25% rogue power for 5 rounds"}
+{"round":23,"type":"calling","god":"Vesper","to":"Harrowmund","gift":"light_fingers","deadline":26}
+{"round":23,"type":"omen","god":"Ilse","to":"Dravo","kind":"curse","effect":"blight","note":"food -25% for 4 rounds"}
+{"round":23,"type":"espionage","by":"Dravo","target":"Harrowmund","mission":"unrest","spies":6,"ok":false,"caught":false}
+{"round":23,"type":"espionage","by":"Dravo","target":"Harrowmund","mission":"sabotage","spies":6,"ok":false,"caught":true}
+{"round":23,"type":"spy_caught","by":"Dravo","target":"Harrowmund","mission":"sabotage","dead":3,"named":true,"byCounter":false,"infamy":5,"hiddenInfamy":0}
+{"round":23,"type":"mercs_desert","company":"M17","from":"Harrowmund","grabbed":0}
+{"round":23,"type":"trade","kind":"contract","id":5,"from":"Tamsk","to":"Harrowmund","give":{"ore":5},"get":{"food":14},"received":{"Tamsk":{"food":14},"Harrowmund":{"ore":5}},"open":false,"smuggled":false}
+{"round":23,"type":"trade","kind":"contract","id":6,"from":"Tamsk","to":"Corrath","give":{"wood":6},"get":{"stone":5},"received":{"Tamsk":{"stone":5},"Corrath":{"wood":6}},"open":false,"smuggled":false}
+{"round":23,"type":"trade","kind":"contract","id":7,"from":"Tamsk","to":"Dravo","give":{"stone":5},"get":{"wood":6},"received":{"Tamsk":{"wood":6},"Dravo":{"stone":5}},"open":false,"smuggled":false}
+{"round":23,"type":"caravan","kind":"caravan","from":"Corrath","to":"caravan","give":{"ore":25},"get":{"gold":62},"spread":0}
+{"round":23,"type":"construction","player":"Harrowmund","built":["farmstead"],"failed":["market(cost)"]}
+{"round":23,"type":"construction","player":"Calyx","built":["farmstead"],"failed":[]}
+{"round":23,"type":"construction","player":"Corrath","built":["house"],"failed":[]}
+{"round":23,"type":"settle_out","player":"Tamsk","settlers":10}
+{"round":23,"type":"expedition_out","player":"Tamsk","id":1,"region":"deep","size":12,"food":24,"gold":0}
+{"round":23,"type":"npc_spawn","id":"W24","kind":"warband","name":"Troll Den Brood","strength":13.5,"by":"npc"}
+{"round":23,"type":"npc_spawn","id":"W25","kind":"warband","name":"Gilded Lances (turned bandit)","strength":8.9,"by":"npc"}
+{"round":23,"type":"weather","kind":"storm","name":"great storm","harmful":true,"target":"Dravo","toll":6,"food":27,"wood":1,"wreck":null}
+{"round":23,"type":"pact_ended","a":"Calyx","b":"Harrowmund","pact":"nonaggression","why":"term completed"}
+{"round":24,"type":"pact_formed","a":"Harrowmund","b":"Calyx","pact":"nonaggression","since":24,"until":33,"secret":false,"how":"accepted","proposalId":11}
+{"round":24,"type":"pact_formed","a":"Harrowmund","b":"Corrath","pact":"nonaggression","since":24,"until":31,"secret":false,"how":"accepted","proposalId":12}
+{"round":24,"type":"message","from":"Dravo","to":"Corrath","private":true,"text":"Magistrate, I don't pay fines to courts I never swore to. But a clean ten-round non-aggression, no gold either way, I'd sign and keep. Propose it and it's done."}
+{"round":24,"type":"message","from":"Tamsk","to":"Corrath","private":true,"text":"Ally, the peace with the Abbess is a fence, not a friendship; your verdict stands with me too. I hold my walls through the hunger year. If anyone marches on me, I'll ask for your spears."}
+{"round":24,"type":"message","from":"Calyx","to":"Corrath","private":true,"text":"Magistrate. You asked for a court. Here is the Order's verdict, delivered in person. Nothing personal; it is doctrine."}
+{"round":24,"type":"message","from":"Calyx","to":"Harrowmund","private":true,"text":"Iron Mason. Accepted, to the letter."}
+{"round":24,"type":"message","from":"Corrath","to":"Harrowmund","private":true,"text":"Accepted. Eight rounds of peace, kept to the letter. Your case is closed for its term."}
+{"round":24,"type":"espionage","by":"Corrath","target":"Calyx","mission":"unrest","spies":4,"ok":true,"caught":false,"effect":"incited unrest in Calyx (-9 happiness)"}
+{"round":24,"type":"espionage","by":"Corrath","target":"Calyx","mission":"blight","spies":6,"ok":true,"caught":false,"effect":"blighted 42 of Calyx's food"}
+{"round":24,"type":"trade","kind":"contract","id":5,"from":"Tamsk","to":"Harrowmund","give":{"ore":5},"get":{"food":14},"received":{"Tamsk":{"food":14},"Harrowmund":{"ore":5}},"open":false,"smuggled":false}
+{"round":24,"type":"trade","kind":"contract","id":6,"from":"Tamsk","to":"Corrath","give":{"wood":6},"get":{"stone":5},"received":{"Tamsk":{"stone":5},"Corrath":{"wood":6}},"open":false,"smuggled":false}
+{"round":24,"type":"trade","kind":"contract","id":7,"from":"Tamsk","to":"Dravo","give":{"stone":5},"get":{"wood":6},"received":{"Tamsk":{"wood":6},"Dravo":{"stone":5}},"open":false,"smuggled":false}
+{"round":24,"type":"caravan","kind":"caravan","from":"Harrowmund","to":"caravan","give":{"food":40},"get":{"gold":44},"spread":0.2}
+{"round":24,"type":"tech","player":"Calyx","tech":"writing","tier":1,"first":true}
+{"round":24,"type":"battle","attacker":"Calyx","defender":"Corrath","goal":"raid","sent":28,"mercs":13,"armed":28,"defenders":18,"defMercs":0,"allies":[],"allySoldiers":0,"militia":4,"walls":2,"garrison":1,"garrisonFrom":["Tamsk"],"distracted":null,"surprise":false,"disguised":false,"unmasked":false,"known":true,"aPower":88.2,"dPower":32.7,"ratio":2.69,"outcome":"raided","winner":"Calyx","tilesTaken":0,"burned":null,"civilians":0,"killed":9,"attackerLost":3,"defenderLost":6,"allyLosses":{},"loot":{"food":85,"wood":28,"stone":11,"ore":15,"gold":15},"tile":null,"betrayal":false,"infamy":0}
+{"round":24,"type":"battle","attacker":"Harrowmund","defender":"Dravo","goal":"siege","sent":32,"outcome":"siege round 1","ratio":2.58,"attackerLost":1,"defenderLost":0,"forage":32,"known":true,"betrayal":false}
+{"round":24,"type":"battle","attacker":"Dravo","defender":"Tamsk","goal":"raid","sent":26,"mercs":15,"armed":26,"defenders":12,"defMercs":0,"allies":[],"allySoldiers":0,"militia":4,"walls":3,"garrison":1,"garrisonFrom":["Corrath"],"distracted":null,"surprise":false,"disguised":false,"unmasked":false,"known":true,"aPower":35.8,"dPower":24.4,"ratio":1.47,"outcome":"raided","winner":"Dravo","tilesTaken":0,"burned":null,"civilians":0,"killed":8,"attackerLost":4,"defenderLost":4,"allyLosses":{},"loot":{"food":23,"wood":3,"stone":4,"ore":2,"gold":6},"tile":null,"betrayal":false,"infamy":0}
+{"round":24,"type":"npc_spawn","id":"W26","kind":"warband","name":"Harpy Crag Brood","strength":12.2,"by":"npc"}
+{"round":24,"type":"weather","kind":"earthquake","name":"earthquake","harmful":true,"target":"Dravo","toll":3,"wrecks":[],"dead":1,"vein":null}
+{"round":24,"type":"weather","kind":"earthquake","name":"earthquake","harmful":true,"target":"Harrowmund","toll":0,"wrecks":[],"dead":0,"vein":{"ore":26,"stone":16}}
+{"round":24,"type":"weather","kind":"earthquake","name":"earthquake","harmful":true,"target":"Calyx","toll":0,"wrecks":["house"],"dead":0,"vein":{"ore":32,"stone":18}}
+{"round":24,"type":"weather","kind":"earthquake","name":"earthquake","harmful":true,"target":"Corrath","toll":0,"wrecks":["house"],"dead":0,"vein":null}
+{"round":24,"type":"decree_fulfilled","id":10,"god":"Marrow","to":"Corrath","mission":"sabotage","target":"Calyx","effect":"witness_gold","note":"+120 gold"}
+{"round":24,"type":"decree_failed","id":11,"god":"Marrow","to":"Tamsk","mission":"defend","target":null,"effect":"seal_tax","note":"-4 gold"}
+{"round":24,"type":"decree_fulfilled","id":13,"god":"Brannoch","to":"Dravo","mission":"raid","target":"Tamsk","effect":"war_chest","note":"+60 gold, +25 ore"}
+{"round":24,"type":"decree_fulfilled","id":14,"god":"Brannoch","to":"Calyx","mission":"raid","target":"Corrath","effect":"spoils_blessed","note":"+70 food, +40 gold"}
+{"round":24,"type":"feat","player":"Dravo","feat":"shadow","label":"The Shadow Hand (300 value in spoils)","points":5}
+{"round":24,"type":"feat","player":"Harrowmund","feat":"shadow","label":"The Shadow Hand (300 value in spoils)","points":5}
+{"round":24,"type":"feat","player":"Calyx","feat":"shadow","label":"The Shadow Hand (300 value in spoils)","points":5}
+{"round":24,"type":"crown","holder":"Calyx","from":"Harrowmund"}
+{"round":25,"type":"pact_proposed","id":13,"from":"Corrath","to":"Dravo","pact":"nonaggression","rounds":10,"secret":false}
+{"round":25,"type":"message","from":"Dravo","to":"Harrowmund","private":true,"text":"Mason, you've earned your stone back twice over. Every round you sit outside my walls you feed my spears' appetite. Strike camp now and we call it even; stay and I'll make the next throw at your own gate."}
+{"round":25,"type":"message","from":"Tamsk","to":"Corrath","private":true,"text":"Ally, Dravo raided me with forty swords while trading with me. I'm near the bottom of my barns. I've offered stone and wood for fifteen food; if you can spare it, I'll repay in kind after the hunger year. And when Harrowmund's siege cracks Dravo, let's both take a bite."}
+{"round":25,"type":"message","from":"Tamsk","to":"Dravo","private":true,"text":"You signed my trade and robbed my barns in a hunger year, Captain. Your word was for sale and you sold it twice. Our contract is cancelled. Farmers have long memories."}
+{"round":25,"type":"message","from":"Calyx","to":"all","text":"The Crown is a burden, not a prize. The Order keeps its truces with the Mason and the Plough-King to the letter. Whoever strikes the Abbess will find her monks waiting, and her god watching."}
+{"round":25,"type":"message","from":"Corrath","to":"Dravo","private":true,"text":"Proposed: ten rounds, no gold either way. The court keeps its word to the letter."}
+{"round":25,"type":"message","from":"Corrath","to":"Calyx","private":true,"text":"The Order delivers verdicts by raiding granaries in a hunger year. The court notes it as a further count. You wear the crown now; crowns are heavy, Abbess."}
+{"round":25,"type":"prayer","player":"Dravo","god":"Brannoch"}
+{"round":25,"type":"prayer","player":"Tamsk","god":"Marrow"}
+{"round":25,"type":"espionage","by":"Corrath","target":"Calyx","mission":"unrest","spies":7,"ok":false,"caught":false}
+{"round":25,"type":"trade_contract_end","id":7,"by":"Tamsk"}
+{"round":25,"type":"trade","kind":"contract","id":5,"from":"Tamsk","to":"Harrowmund","give":{"ore":5},"get":{"food":14},"received":{"Tamsk":{"food":14},"Harrowmund":{"ore":5}},"open":false,"smuggled":false}
+{"round":25,"type":"trade","kind":"contract","id":6,"from":"Tamsk","to":"Corrath","give":{"wood":6},"get":{"stone":5},"received":{"Tamsk":{"stone":5},"Corrath":{"wood":6}},"open":false,"smuggled":false}
+{"round":25,"type":"trade_offer","id":8,"from":"Tamsk","to":"Corrath","give":{"stone":8,"wood":4},"get":{"food":15}}
+{"round":25,"type":"caravan","kind":"caravan","from":"Calyx","to":"caravan","give":{"food":60},"get":{"gold":83},"spread":0}
+{"round":25,"type":"caravan","kind":"caravan","from":"Corrath","to":"caravan","give":{"gold":70},"get":{"food":50},"spread":0}
+{"round":25,"type":"tech","player":"Tamsk","tech":"preservation","tier":2,"first":true}
+{"round":25,"type":"construction","player":"Calyx","built":["wall","watchhouse"],"failed":["house(labor)"]}
+{"round":25,"type":"battle","attacker":"Harrowmund","defender":"Dravo","goal":"siege","sent":40,"outcome":"siege pressed","ratio":0.7,"attackerLost":4,"defenderLost":0,"known":true,"betrayal":false}
+{"round":25,"type":"settle","player":"Tamsk","settlers":10,"outcome":"founded"}
+{"round":25,"type":"npc_spawn","id":"W27","kind":"warband","name":"Wyrm Hole Brood","strength":13.5,"by":"npc"}
+{"round":25,"type":"npc_target","threat":"W24","target":"Harrowmund","strength":19.2}
+{"round":25,"type":"weather","kind":"migrants","name":"migrants","harmful":false,"target":"Harrowmund","toll":0,"arrived":7}
+{"round":25,"type":"weather","kind":"migrants","name":"migrants","harmful":false,"target":"Calyx","toll":0,"arrived":7}
+{"round":25,"type":"weather","kind":"migrants","name":"migrants","harmful":false,"target":"Corrath","toll":0,"arrived":8}
+{"round":26,"type":"pact_formed","a":"Corrath","b":"Dravo","pact":"nonaggression","since":26,"until":35,"secret":false,"how":"accepted","proposalId":13}
+{"round":26,"type":"message","from":"Dravo","to":"Corrath","private":true,"text":"Signed, Magistrate. Ten rounds, kept to the letter on my side."}
+{"round":26,"type":"message","from":"Harrowmund","to":"Dravo","private":true,"text":"You took my mountain while my spears killed beasts. I camp until I have it back. Throw your dice at my gate if you like. It is stone."}
+{"round":26,"type":"message","from":"Corrath","to":"Tamsk","private":true,"text":"Fifteen food sent, ally. When Harrowmund cracks Dravo's walls we take our bite together. Dravo raided you while trading with you: the court adds it to his file."}
+{"round":26,"type":"espionage","by":"Corrath","target":"Calyx","mission":"unrest","spies":7,"ok":false,"caught":false}
+{"round":26,"type":"mercs_hired","company":"M15","by":"Harrowmund","wage":13}
+{"round":26,"type":"trade","kind":"offer","id":8,"from":"Tamsk","to":"Corrath","give":{"stone":8,"wood":4},"get":{"food":15},"received":{"Tamsk":{"food":15},"Corrath":{"stone":8,"wood":4}},"open":false,"smuggled":false}
+{"round":26,"type":"trade","kind":"contract","id":5,"from":"Tamsk","to":"Harrowmund","give":{"ore":5},"get":{"food":14},"received":{"Tamsk":{"food":14},"Harrowmund":{"ore":5}},"open":false,"smuggled":false}
+{"round":26,"type":"trade","kind":"contract","id":6,"from":"Tamsk","to":"Corrath","give":{"wood":6},"get":{"stone":5},"received":{"Tamsk":{"stone":5},"Corrath":{"wood":6}},"open":false,"smuggled":false}
+{"round":26,"type":"caravan","kind":"caravan","from":"Calyx","to":"caravan","give":{"food":30},"get":{"gold":46},"spread":0}
+{"round":26,"type":"caravan","kind":"caravan","from":"Corrath","to":"caravan","give":{"wood":30},"get":{"gold":35},"spread":0}
+{"round":26,"type":"construction","player":"Calyx","built":["house"],"failed":[]}
+{"round":26,"type":"construction","player":"Corrath","built":["house"],"failed":[]}
+{"round":26,"type":"battle","attacker":"Harrowmund","defender":"Dravo","goal":"siege","sent":36,"outcome":"siege broken","ratio":0.61,"attackerLost":9,"defenderLost":0,"known":true,"betrayal":false}
+{"round":26,"type":"npc_slain","threat":"W26","kind":"warband","name":"Harpy Crag Brood","strength":15.7,"by":["Calyx"],"ratio":1.7}
+{"round":26,"type":"npc_repelled","threat":"W24","target":"Harrowmund","ratio":0.4,"lost":2,"bounty":29,"destroyed":true}
+{"round":26,"type":"npc_spawn","id":"M28","kind":"mercs","name":"Gilded Lances","strength":20.1,"by":"npc"}
+{"round":26,"type":"weather","kind":"scholars","name":"wandering scholars","harmful":false,"target":"Tamsk","toll":0}
+{"round":26,"type":"weather","kind":"storm","name":"great storm","harmful":true,"target":"Corrath","toll":2,"food":10,"wood":1,"wreck":null}
+{"round":26,"type":"feat","player":"Tamsk","feat":"merchant","label":"First merchant prince (8 deals)","points":3}
+{"round":26,"type":"feat","player":"Harrowmund","feat":"merchant","label":"First merchant prince (8 deals)","points":3}
+{"round":26,"type":"cornered","player":"Corrath"}
+{"round":27,"type":"message","from":"Tamsk","to":"Corrath","private":true,"text":"Bread received, ally, and gratefully. A new standing stone-for-grain trade is on your table. Our alliance ends R29; I'll renew it if you will."}
+{"round":27,"type":"message","from":"Tamsk","to":"Calyx","private":true,"text":"Abbess, we keep our truce to the letter; let's add a small honest trade to it. Stone for timber, every round. Peace pays better when it pays."}
+{"round":27,"type":"trade_offer","id":9,"from":"Tamsk","to":"Harrowmund","give":{"ore":4},"get":{"food":11}}
+{"round":27,"type":"trade_offer","id":10,"from":"Tamsk","to":"Corrath","give":{"stone":5},"get":{"food":6}}
+{"round":27,"type":"trade_offer","id":11,"from":"Tamsk","to":"Calyx","give":{"stone":4},"get":{"wood":5}}
+{"round":27,"type":"caravan","kind":"caravan","from":"Calyx","to":"caravan","give":{"gold":30},"get":{"stone":20},"spread":0}
+{"round":27,"type":"caravan","kind":"caravan","from":"Calyx","to":"caravan","give":{"gold":6},"get":{"wood":5},"spread":0}
+{"round":27,"type":"caravan","kind":"caravan","from":"Corrath","to":"caravan","give":{"ore":20},"get":{"gold":49},"spread":0}
+{"round":27,"type":"tech","player":"Corrath","tech":"masonry","tier":1,"first":false}
+{"round":27,"type":"tech","player":"Calyx","tech":"pottery","tier":1,"first":false}
+{"round":27,"type":"tech","player":"Dravo","tech":"tactics","tier":2,"first":true}
+{"round":27,"type":"construction","player":"Dravo","built":["wall"],"failed":[]}
+{"round":27,"type":"construction","player":"Harrowmund","built":["market"],"failed":[]}
+{"round":27,"type":"construction","player":"Calyx","built":["library","market"],"failed":[]}
+{"round":27,"type":"npc_slain","threat":"W27","kind":"warband","name":"Wyrm Hole Brood","strength":17.2,"by":["Calyx"],"ratio":1.4}
+{"round":27,"type":"expedition","player":"Tamsk","region":"deep","outcome":"disease","sent":12,"back":6,"dead":6,"heat":1}
+{"round":27,"type":"weather","kind":"meteor","name":"meteor iron","harmful":false,"target":"Tamsk","toll":0,"ore":54,"gold":15}
+{"round":27,"type":"weather","kind":"drought","name":"drought","harmful":true,"target":"Calyx","toll":0,"dur":2,"foodMult":-0.1}
+{"round":28,"type":"message","from":"Corrath","to":"Tamsk","private":true,"text":"Yes, ally. When our alliance ends at R29, propose it again and I will accept at once. The trade is accepted."}
+{"round":28,"type":"espionage","by":"Dravo","target":"Calyx","mission":"intel","spies":4,"ok":false,"caught":true}
+{"round":28,"type":"spy_caught","by":"Dravo","target":"Calyx","mission":"intel","dead":2,"named":false,"byCounter":true,"infamy":0,"hiddenInfamy":2}
+{"round":28,"type":"espionage","by":"Corrath","target":"Calyx","mission":"unrest","spies":7,"ok":false,"caught":false}
+{"round":28,"type":"trade","kind":"offer","id":9,"from":"Tamsk","to":"Harrowmund","give":{"ore":4},"get":{"food":11},"received":{"Tamsk":{"food":11},"Harrowmund":{"ore":4}},"open":false,"smuggled":false}
+{"round":28,"type":"trade","kind":"offer","id":10,"from":"Tamsk","to":"Corrath","give":{"stone":5},"get":{"food":6},"received":{"Tamsk":{"food":6},"Corrath":{"stone":5}},"open":false,"smuggled":false}
+{"round":28,"type":"trade","kind":"offer","id":11,"from":"Tamsk","to":"Calyx","give":{"stone":4},"get":{"wood":5},"received":{"Tamsk":{"wood":5},"Calyx":{"stone":4}},"open":false,"smuggled":false}
+{"round":28,"type":"caravan","kind":"caravan","from":"Tamsk","to":"caravan","give":{"ore":20},"get":{"gold":40},"spread":0.17}
+{"round":28,"type":"caravan","kind":"caravan","from":"Harrowmund","to":"caravan","give":{"food":50},"get":{"gold":78},"spread":0.15}
+{"round":28,"type":"tech","player":"Tamsk","tech":"masonry","tier":1,"first":false}
+{"round":28,"type":"tech","player":"Harrowmund","tech":"tactics","tier":2,"first":false}
+{"round":28,"type":"construction","player":"Tamsk","built":["shrine"],"failed":[]}
+{"round":28,"type":"construction","player":"Harrowmund","built":["forge"],"failed":[]}
+{"round":28,"type":"construction","player":"Corrath","built":["quarryworks"],"failed":[]}
+{"round":28,"type":"npc_slain","threat":"W25","kind":"warband","name":"Gilded Lances (turned bandit)","strength":17.4,"by":["Dravo"],"ratio":1.3}
+{"round":28,"type":"settle_out","player":"Tamsk","settlers":8}
+{"round":28,"type":"npc_spawn","id":"W29","kind":"warband","name":"Iron Teeth","strength":12.7,"by":"npc"}
+{"round":28,"type":"weather","kind":"storm","name":"great storm","harmful":true,"target":"Calyx","toll":4,"food":17,"wood":2,"wreck":null}
+{"round":28,"type":"weather","kind":"blizzard","name":"blizzard","harmful":true,"target":"Corrath","toll":1,"food":5,"wood":1,"dead":0}
+{"round":28,"type":"decree_failed","id":12,"god":"Brannoch","to":"Harrowmund","mission":"conquer","target":"Dravo","effect":"broken_blades","note":"attack -25% for 4 rounds, 30 ore lost"}
+{"round":29,"type":"message","from":"Tamsk","to":"Corrath","private":true,"text":"Agreed, ally. The moment our alliance lapses I'll propose it again. Your envoy says your barns run short; the grain contract is yours to cancel if it pinches you."}
+{"round":29,"type":"message","from":"Calyx","to":"Dravo","private":true,"text":"Dice-Captain. Two of your confessors came to my realm uninvited. They have been absolved, permanently. I keep their ledger. Next time, send a letter."}
+{"round":29,"type":"prayer","player":"Harrowmund","god":"Brannoch"}
+{"round":29,"type":"prayer","player":"Calyx","god":"Brannoch"}
+{"round":29,"type":"calling","god":"Ilse","to":"Corrath","gift":"golden_harvest","deadline":32}
+{"round":29,"type":"calling","god":"Vesper","to":"Dravo","gift":"clean_hands","deadline":32}
+{"round":29,"type":"calling","god":"Quill","to":"Calyx","gift":"owls_eyes","deadline":33}
+{"round":29,"type":"mercs_hired","company":"M28","by":"Dravo","wage":15}
+{"round":29,"type":"trade","kind":"contract","id":9,"from":"Tamsk","to":"Harrowmund","give":{"ore":4},"get":{"food":11},"received":{"Tamsk":{"food":11},"Harrowmund":{"ore":4}},"open":false,"smuggled":false}
+{"round":29,"type":"trade","kind":"contract","id":10,"from":"Tamsk","to":"Corrath","give":{"stone":5},"get":{"food":6},"received":{"Tamsk":{"food":6},"Corrath":{"stone":5}},"open":false,"smuggled":false}
+{"round":29,"type":"trade","kind":"contract","id":11,"from":"Tamsk","to":"Calyx","give":{"stone":4},"get":{"wood":5},"received":{"Tamsk":{"wood":5},"Calyx":{"stone":4}},"open":false,"smuggled":false}
+{"round":29,"type":"caravan","kind":"caravan","from":"Corrath","to":"caravan","give":{"stone":30},"get":{"gold":45},"spread":0}
+{"round":29,"type":"caravan","kind":"caravan","from":"Corrath","to":"caravan","give":{"gold":75},"get":{"food":48},"spread":0}
+{"round":29,"type":"tech","player":"Dravo","tech":"masonry","tier":1,"first":false}
+{"round":29,"type":"construction","player":"Tamsk","built":["house"],"failed":[]}
+{"round":29,"type":"construction","player":"Harrowmund","built":["house","granary","quarryworks"],"failed":[]}
+{"round":29,"type":"construction","player":"Calyx","built":["quarryworks"],"failed":[]}
+{"round":29,"type":"battle","attacker":"Dravo","defender":"Calyx","goal":"conquer","sent":36,"mercs":20,"armed":36,"defenders":27,"defMercs":12,"allies":[],"allySoldiers":0,"militia":7,"walls":2,"garrison":0,"garrisonFrom":[],"distracted":"battling the weather","surprise":false,"disguised":false,"unmasked":false,"known":true,"aPower":73.2,"dPower":67.8,"ratio":1.08,"outcome":"pillaged","winner":"Dravo","tilesTaken":0,"burned":null,"civilians":0,"killed":14,"attackerLost":7,"defenderLost":7,"allyLosses":{},"loot":{"food":20,"wood":1,"stone":3,"ore":6,"gold":12},"tile":null,"betrayal":false,"infamy":0}
+{"round":29,"type":"weather","kind":"earthquake","name":"earthquake","harmful":true,"target":"Dravo","toll":3,"wrecks":["barracks","farmstead"],"dead":1,"vein":{"ore":29,"stone":20}}
+{"round":29,"type":"weather","kind":"flood","name":"flood","harmful":true,"target":"Calyx","toll":9,"drowned":2,"dead":2,"food":13,"dur":2}
+{"round":29,"type":"pact_ended","a":"Corrath","b":"Tamsk","pact":"alliance","why":"term completed"}
+{"round":29,"type":"usurper_blow","by":"Dravo","against":"Calyx","how":"conquer"}
+{"round":30,"type":"pact_proposed","id":14,"from":"Tamsk","to":"Corrath","pact":"alliance","rounds":10,"secret":false}
+{"round":30,"type":"message","from":"Tamsk","to":"Corrath","private":true,"text":"Alliance proposed again for ten rounds, ally, as promised. The court and the plough stand together."}
+{"round":30,"type":"message","from":"Calyx","to":"all","text":"The Dice-Captain spied on me, then struck me, and buried eleven of his own for twelve gold. The realms may judge whether that was profit. The Order holds."}
+{"round":30,"type":"message","from":"Corrath","to":"Tamsk","private":true,"text":"Propose the alliance when the truce allows, ally, and I will accept. Keep the grain contract running; the court honours what it signs."}
+{"round":30,"type":"prayer","player":"Dravo","god":"Brannoch"}
+{"round":30,"type":"decree","id":15,"god":"Brannoch","to":"Dravo","mission":"raid","target":"Calyx","deadline":34,"gift":"veterans","curse":"cowards_shame"}
+{"round":30,"type":"decree","id":16,"god":"Brannoch","to":"Calyx","mission":"defend","target":null,"deadline":34,"gift":"war_chest","curse":"broken_blades"}
+{"round":30,"type":"decree","id":17,"god":"Brannoch","to":"Harrowmund","mission":"raid","target":"Tamsk","deadline":34,"gift":"spoils_blessed","curse":"war_tax"}
+{"round":30,"type":"decree","id":18,"god":"Marrow","to":"Corrath","mission":"breakPact","target":"Dravo","deadline":33,"gift":"sealed_granary","curse":"broken_seal"}
+{"round":30,"type":"decree","id":19,"god":"Marrow","to":"Tamsk","mission":"swearPact","target":"Harrowmund","deadline":33,"gift":"witness_gold","curse":"seal_tax"}
+{"round":30,"type":"mercs_hired","company":"M17","by":"Calyx","wage":21}
+{"round":30,"type":"trade","kind":"contract","id":9,"from":"Tamsk","to":"Harrowmund","give":{"ore":4},"get":{"food":11},"received":{"Tamsk":{"food":11},"Harrowmund":{"ore":4}},"open":false,"smuggled":false}
+{"round":30,"type":"trade","kind":"contract","id":10,"from":"Tamsk","to":"Corrath","give":{"stone":5},"get":{"food":6},"received":{"Tamsk":{"food":6},"Corrath":{"stone":5}},"open":false,"smuggled":false}
+{"round":30,"type":"trade","kind":"contract","id":11,"from":"Tamsk","to":"Calyx","give":{"stone":4},"get":{"wood":5},"received":{"Tamsk":{"wood":5},"Calyx":{"stone":4}},"open":false,"smuggled":false}
+{"round":30,"type":"tech","player":"Harrowmund","tech":"agriculture","tier":1,"first":false}
+{"round":30,"type":"construction","player":"Dravo","built":["barracks"],"failed":[]}
+{"round":30,"type":"construction","player":"Harrowmund","built":["watchhouse","sawmill","house"],"failed":[]}
+{"round":30,"type":"construction","player":"Calyx","built":["wall"],"failed":[]}
+{"round":30,"type":"construction","player":"Corrath","built":["shrine"],"failed":["house(labor)"]}
+{"round":30,"type":"settle","player":"Tamsk","settlers":8,"outcome":"founded"}
+{"round":30,"type":"charter","player":"Tamsk","terrain":"river","price":125}
+{"round":30,"type":"npc_target","threat":"W29","target":"Corrath","strength":16.4}
+{"round":30,"type":"weather","kind":"flood","name":"flood","harmful":true,"target":"Tamsk","toll":3,"drowned":2,"dead":0,"food":16,"dur":1}
+{"round":30,"type":"crown","holder":"Harrowmund","from":"Calyx"}
+{"round":31,"type":"pact_renounced","by":"Corrath","against":"Dravo","pact":"nonaggression","endsAfter":32}
+{"round":31,"type":"pact_formed","a":"Tamsk","b":"Corrath","pact":"alliance","since":31,"until":40,"secret":false,"how":"accepted","proposalId":14}
+{"round":31,"type":"pact_proposed","id":15,"from":"Tamsk","to":"Harrowmund","pact":"nonaggression","rounds":10,"secret":false}
+{"round":31,"type":"pact_proposed","id":16,"from":"Tamsk","to":"Calyx","pact":"nonaggression","rounds":10,"secret":false}
+{"round":31,"type":"pact_proposed","id":17,"from":"Harrowmund","to":"Corrath","pact":"nonaggression","rounds":10,"secret":false}
+{"round":31,"type":"message","from":"Tamsk","to":"Harrowmund","private":true,"text":"Mason, we've traded fair for twenty rounds without a single pact between us. Let's make it formal: ten rounds of peace, proposed. The crown makes you a target; I won't be one of the hands that strikes."}
+{"round":31,"type":"message","from":"Tamsk","to":"Calyx","private":true,"text":"Abbess, our truce ends now and it has served us both. Renewed for ten more, proposed. The stone-for-timber keeps running."}
+{"round":31,"type":"message","from":"Harrowmund","to":"Corrath","private":true,"text":"Magistrate. Eight rounds kept to the letter. Ten more, same terms. Proposed."}
+{"round":31,"type":"message","from":"Corrath","to":"Dravo","private":true,"text":"Dice-Captain: the court gives lawful notice that it renounces our non-aggression pact, as the pact permits, binding through next round. No betrayal; notice in full. The river you took remains an open case."}
+{"round":31,"type":"trade","kind":"contract","id":9,"from":"Tamsk","to":"Harrowmund","give":{"ore":4},"get":{"food":11},"received":{"Tamsk":{"food":11},"Harrowmund":{"ore":4}},"open":false,"smuggled":false}
+{"round":31,"type":"trade","kind":"contract","id":10,"from":"Tamsk","to":"Corrath","give":{"stone":5},"get":{"food":6},"received":{"Tamsk":{"food":6},"Corrath":{"stone":5}},"open":false,"smuggled":false}
+{"round":31,"type":"trade","kind":"contract","id":11,"from":"Tamsk","to":"Calyx","give":{"stone":4},"get":{"wood":5},"received":{"Tamsk":{"wood":5},"Calyx":{"stone":4}},"open":false,"smuggled":false}
+{"round":31,"type":"caravan","kind":"caravan","from":"Calyx","to":"caravan","give":{"ore":30},"get":{"gold":74},"spread":0}
+{"round":31,"type":"tech","player":"Tamsk","tech":"writing","tier":1,"first":false}
+{"round":31,"type":"tech","player":"Calyx","tech":"tactics","tier":2,"first":false}
+{"round":31,"type":"tech","player":"Corrath","tech":"writing","tier":1,"first":false}
+{"round":31,"type":"construction","player":"Harrowmund","built":["shrine"],"failed":[]}
+{"round":31,"type":"construction","player":"Calyx","built":["sawmill"],"failed":[]}
+{"round":31,"type":"construction","player":"Corrath","built":["house"],"failed":["sawmill(labor)"]}
+{"round":31,"type":"battle","attacker":"Dravo","defender":"Calyx","goal":"siege","sent":40,"outcome":"siege round 1","ratio":1.25,"attackerLost":2,"defenderLost":2,"forage":51,"known":true,"betrayal":false}
+{"round":31,"type":"npc_repelled","threat":"W29","target":"Corrath","ratio":0.4,"lost":2,"bounty":25,"destroyed":true}
+{"round":31,"type":"settle_out","player":"Tamsk","settlers":10}
+{"round":31,"type":"npc_spawn","id":"W30","kind":"warband","name":"Troll Den Brood","strength":14.7,"by":"npc"}
+{"round":31,"type":"weather","kind":"wildfire","name":"wildfire","harmful":true,"target":"Dravo","toll":2,"burnt":1,"wood":7,"wreck":null,"dead":0,"dur":1}
+{"round":31,"type":"weather","kind":"scholars","name":"wandering scholars","harmful":false,"target":"Harrowmund","toll":0}
+{"round":31,"type":"weather","kind":"storm","name":"great storm","harmful":true,"target":"Corrath","toll":2,"food":8,"wood":1,"wreck":null}
+{"round":31,"type":"pact_ended","a":"Tamsk","b":"Calyx","pact":"nonaggression","why":"term completed"}
+{"round":31,"type":"pact_ended","a":"Harrowmund","b":"Corrath","pact":"nonaggression","why":"term completed"}
+{"round":31,"type":"decree_fulfilled","id":18,"god":"Marrow","to":"Corrath","mission":"breakPact","target":"Dravo","effect":"sealed_granary","note":"+150 food"}
+{"round":31,"type":"cornered","player":"Tamsk"}
+{"round":32,"type":"pact_formed","a":"Tamsk","b":"Harrowmund","pact":"nonaggression","since":32,"until":41,"secret":false,"how":"accepted","proposalId":15}
+{"round":32,"type":"pact_formed","a":"Tamsk","b":"Calyx","pact":"nonaggression","since":32,"until":41,"secret":false,"how":"accepted","proposalId":16}
+{"round":32,"type":"pact_formed","a":"Harrowmund","b":"Corrath","pact":"nonaggression","since":32,"until":41,"secret":false,"how":"accepted","proposalId":17}
+{"round":32,"type":"pact_proposed","id":18,"from":"Harrowmund","to":"Calyx","pact":"nonaggression","rounds":10,"secret":false}
+{"round":32,"type":"message","from":"Dravo","to":"Corrath","private":true,"text":"Notice received, Magistrate, and fairly given. I kept every round of it too. When you want to talk again, you know my terms: no fines, clean contracts."}
+{"round":32,"type":"message","from":"Harrowmund","to":"Tamsk","private":true,"text":"Accepted, Plough-King. Ten rounds, to the letter. My god asked me for your granary. I told him no."}
+{"round":32,"type":"message","from":"Harrowmund","to":"Calyx","private":true,"text":"Abbess. Our truce ends next round. Ten more, same terms. Dravo camps at your gate, not mine; I have no quarrel with you."}
+{"round":32,"type":"message","from":"Calyx","to":"Dravo","private":true,"text":"Dice-Captain. You came to my walls in winter with forty men. My monks are fed, rested and many. You are welcome to stay; we have ground enough to bury you all."}
+{"round":32,"type":"message","from":"Corrath","to":"Harrowmund","private":true,"text":"Accepted. Ten rounds, same terms, kept to the letter."}
+{"round":32,"type":"trade","kind":"contract","id":9,"from":"Tamsk","to":"Harrowmund","give":{"ore":4},"get":{"food":11},"received":{"Tamsk":{"food":11},"Harrowmund":{"ore":4}},"open":false,"smuggled":false}
+{"round":32,"type":"trade","kind":"contract","id":10,"from":"Tamsk","to":"Corrath","give":{"stone":5},"get":{"food":6},"received":{"Tamsk":{"food":6},"Corrath":{"stone":5}},"open":false,"smuggled":false}
+{"round":32,"type":"trade","kind":"contract","id":11,"from":"Tamsk","to":"Calyx","give":{"stone":4},"get":{"wood":5},"received":{"Tamsk":{"wood":5},"Calyx":{"stone":4}},"open":false,"smuggled":false}
+{"round":32,"type":"caravan","kind":"caravan","from":"Dravo","to":"caravan","give":{"food":70},"get":{"gold":83},"spread":0.25}
+{"round":32,"type":"tech","player":"Harrowmund","tech":"pottery","tier":1,"first":false}
+{"round":32,"type":"tech","player":"Dravo","tech":"writing","tier":1,"first":false}
+{"round":32,"type":"construction","player":"Tamsk","built":["library"],"failed":[]}
+{"round":32,"type":"construction","player":"Harrowmund","built":["house"],"failed":[]}
+{"round":32,"type":"construction","player":"Corrath","built":["library"],"failed":[]}
+{"round":32,"type":"battle","attacker":"Dravo","defender":"Calyx","goal":"siege","sent":40,"outcome":"siege round 2","ratio":0.95,"attackerLost":2,"defenderLost":2,"forage":70,"known":true,"betrayal":false}
+{"round":32,"type":"npc_slain","threat":"W30","kind":"warband","name":"Troll Den Brood","strength":16.6,"by":["Tamsk"],"ratio":1.1}
+{"round":32,"type":"npc_spawn","id":"W31","kind":"warband","name":"Harpy Crag Brood","strength":13.4,"by":"npc"}
+{"round":32,"type":"weather","kind":"earthquake","name":"earthquake","harmful":true,"target":"Dravo","toll":6,"wrecks":[],"dead":2,"vein":null}
+{"round":32,"type":"weather","kind":"storm","name":"great storm","harmful":true,"target":"Calyx","toll":2,"food":8,"wood":1,"wreck":null}
+{"round":32,"type":"pact_ended","a":"Corrath","b":"Dravo","pact":"nonaggression","why":"renounced by Corrath"}
+{"round":32,"type":"decree_fulfilled","id":19,"god":"Marrow","to":"Tamsk","mission":"swearPact","target":"Harrowmund","effect":"witness_gold","note":"+120 gold"}
+{"round":32,"type":"feat","player":"Harrowmund","feat":"pop100","label":"First realm of 100 souls","points":5}
+{"round":32,"type":"cornered","player":"Corrath"}
+{"round":33,"type":"pact_formed","a":"Harrowmund","b":"Calyx","pact":"nonaggression","since":33,"until":42,"secret":false,"how":"accepted","proposalId":18}
+{"round":33,"type":"message","from":"Dravo","to":"Calyx","private":true,"text":"Abbess, ground enough to bury us, you say? Then you'd best start digging, because your walls are rubble and your granary feeds my camp. The odds are moving, and I always stay for the last card."}
+{"round":33,"type":"message","from":"Tamsk","to":"Harrowmund","private":true,"text":"To the letter, Mason. Mine asked me for yours once too, and I said no as well. Two honest men in a world of thieves."}
+{"round":33,"type":"message","from":"Calyx","to":"Harrowmund","private":true,"text":"Iron Mason. Renewed, to the letter. We pray to the same god; let the Dice-Captain learn what that means."}
+{"round":33,"type":"trade","kind":"contract","id":9,"from":"Tamsk","to":"Harrowmund","give":{"ore":4},"get":{"food":11},"received":{"Tamsk":{"food":11},"Harrowmund":{"ore":4}},"open":false,"smuggled":false}
+{"round":33,"type":"trade","kind":"contract","id":10,"from":"Tamsk","to":"Corrath","give":{"stone":5},"get":{"food":6},"received":{"Tamsk":{"food":6},"Corrath":{"stone":5}},"open":false,"smuggled":false}
+{"round":33,"type":"trade_contract_broken","id":11,"defaulter":"Tamsk"}
+{"round":33,"type":"tech","player":"Harrowmund","tech":"writing","tier":1,"first":false}
+{"round":33,"type":"tech","player":"Corrath","tech":"cartography","tier":1,"first":true}
+{"round":33,"type":"tech","player":"Calyx","tech":"cartography","tier":1,"first":false}
+{"round":33,"type":"construction","player":"Harrowmund","built":["house","stockade"],"failed":[]}
+{"round":33,"type":"construction","player":"Corrath","built":["sawmill"],"failed":[]}
+{"round":33,"type":"battle","attacker":"Dravo","defender":"Calyx","goal":"siege","sent":40,"outcome":"siege pressed","ratio":0.8,"attackerLost":4,"defenderLost":0,"known":true,"betrayal":false}
+{"round":33,"type":"npc_slain","threat":"W31","kind":"warband","name":"Harpy Crag Brood","strength":15.2,"by":["Tamsk","Harrowmund"],"ratio":3.7}
+{"round":33,"type":"charter","player":"Tamsk","terrain":"plains","price":180}
+{"round":33,"type":"hunger_announced","from":35,"until":37,"mult":-0.5}
+{"round":33,"type":"weather","kind":"flood","name":"flood","harmful":true,"target":"Dravo","toll":4,"drowned":2,"dead":0,"food":18,"dur":1}
+{"round":33,"type":"weather","kind":"flood","name":"flood","harmful":true,"target":"Tamsk","toll":6,"drowned":2,"dead":1,"food":16,"dur":2}
+{"round":33,"type":"weather","kind":"flood","name":"flood","harmful":true,"target":"Harrowmund","toll":5,"drowned":1,"dead":1,"food":11,"dur":1}
+{"round":33,"type":"weather","kind":"earthquake","name":"earthquake","harmful":true,"target":"Calyx","toll":3,"wrecks":[],"dead":1,"vein":null}
+{"round":33,"type":"weather","kind":"rains","name":"gentle rains","harmful":false,"target":"Corrath","toll":0}
+{"round":33,"type":"cornered","player":"Tamsk"}
+{"round":34,"type":"espionage","by":"Dravo","target":"Calyx","mission":"gates","spies":6,"ok":false,"caught":true}
+{"round":34,"type":"spy_caught","by":"Dravo","target":"Calyx","mission":"gates","dead":3,"named":true,"byCounter":true,"infamy":5,"hiddenInfamy":0}
+{"round":34,"type":"trade_offer","id":12,"from":"Tamsk","to":"Harrowmund","give":{"wood":4},"get":{"stone":3}}
+{"round":34,"type":"trade_offer","id":13,"from":"Tamsk","to":"Corrath","give":{"wood":3},"get":{"food":3}}
+{"round":34,"type":"trade_offer","id":14,"from":"Tamsk","to":"Calyx","give":{"food":4},"get":{"wood":4}}
+{"round":34,"type":"caravan","kind":"caravan","from":"Tamsk","to":"caravan","give":{"ore":15},"get":{"gold":33},"spread":0.11}
+{"round":34,"type":"caravan","kind":"caravan","from":"Tamsk","to":"caravan","give":{"wood":20},"get":{"gold":21},"spread":0.11}
+{"round":34,"type":"caravan","kind":"caravan","from":"Corrath","to":"caravan","give":{"ore":50},"get":{"gold":122},"spread":0}
+{"round":34,"type":"caravan","kind":"caravan","from":"Corrath","to":"caravan","give":{"stone":25},"get":{"gold":37},"spread":0}
+{"round":34,"type":"caravan","kind":"caravan","from":"Corrath","to":"caravan","give":{"gold":195},"get":{"food":140},"spread":0}
+{"round":34,"type":"tech","player":"Tamsk","tech":"cartography","tier":1,"first":false}
+{"round":34,"type":"tech","player":"Dravo","tech":"pottery","tier":1,"first":false}
+{"round":34,"type":"construction","player":"Harrowmund","built":["library"],"failed":[]}
+{"round":34,"type":"construction","player":"Calyx","built":["library"],"failed":[]}
+{"round":34,"type":"construction","player":"Corrath","built":["wall"],"failed":[]}
+{"round":34,"type":"battle","attacker":"Dravo","defender":"Calyx","goal":"conquer","sent":46,"mercs":15,"armed":35,"defenders":40,"defMercs":24,"allies":[],"allySoldiers":0,"militia":6,"walls":2,"garrison":0,"garrisonFrom":[],"distracted":"battling the weather","surprise":false,"disguised":false,"unmasked":false,"known":true,"aPower":91.7,"dPower":114.2,"ratio":0.8,"outcome":"repulsed","winner":"Calyx","tilesTaken":0,"burned":null,"civilians":0,"killed":18,"attackerLost":10,"defenderLost":8,"allyLosses":{},"loot":{},"tile":null,"betrayal":false,"infamy":0}
+{"round":34,"type":"settle","player":"Tamsk","settlers":10,"outcome":"turned_back"}
+{"round":34,"type":"npc_spawn","id":"W32","kind":"warband","name":"Wyrm Hole Brood","strength":14.9,"by":"npc"}
+{"round":34,"type":"npc_spawn","id":"W33","kind":"warband","name":"Iron Teeth","strength":15.2,"by":"npc"}
+{"round":34,"type":"weather","kind":"drought","name":"drought","harmful":true,"target":"Dravo","toll":0,"dur":2,"foodMult":-0.1}
+{"round":34,"type":"weather","kind":"flood","name":"flood","harmful":true,"target":"Tamsk","toll":9,"drowned":1,"dead":2,"food":14,"dur":1}
+{"round":34,"type":"weather","kind":"wildfire","name":"wildfire","harmful":true,"target":"Calyx","toll":1,"burnt":1,"wood":2,"wreck":"wall","dead":0,"dur":3}
+{"round":34,"type":"decree_failed","id":15,"god":"Brannoch","to":"Dravo","mission":"raid","target":"Calyx","effect":"cowards_shame","note":"happiness -10 for 4 rounds"}
+{"round":34,"type":"decree_fulfilled","id":16,"god":"Brannoch","to":"Calyx","mission":"defend","target":null,"effect":"war_chest","note":"+60 gold, +25 ore"}
+{"round":34,"type":"decree_failed","id":17,"god":"Brannoch","to":"Harrowmund","mission":"raid","target":"Tamsk","effect":"war_tax","note":"1 gold and 30 food taken"}
+{"round":34,"type":"cornered","player":"Corrath"}
+{"round":35,"type":"trade","kind":"offer","id":12,"from":"Tamsk","to":"Harrowmund","give":{"wood":4},"get":{"stone":3},"received":{"Tamsk":{"stone":3},"Harrowmund":{"wood":4}},"open":false,"smuggled":false}
+{"round":35,"type":"trade","kind":"offer","id":13,"from":"Tamsk","to":"Corrath","give":{"wood":3},"get":{"food":3},"received":{"Tamsk":{"food":3},"Corrath":{"wood":3}},"open":false,"smuggled":false}
+{"round":35,"type":"trade","kind":"offer","id":14,"from":"Tamsk","to":"Calyx","give":{"food":4},"get":{"wood":4},"received":{"Tamsk":{"wood":4},"Calyx":{"food":4}},"open":false,"smuggled":false}
+{"round":35,"type":"caravan","kind":"caravan","from":"Harrowmund","to":"caravan","give":{"food":45},"get":{"gold":61},"spread":0.15}
+{"round":35,"type":"construction","player":"Dravo","built":["farmstead"],"failed":[]}
+{"round":35,"type":"construction","player":"Harrowmund","built":["house"],"failed":[]}
+{"round":35,"type":"construction","player":"Calyx","built":["house"],"failed":[]}
+{"round":35,"type":"construction","player":"Corrath","built":["house"],"failed":[]}
+{"round":35,"type":"expedition_out","player":"Tamsk","id":2,"region":"far","size":22,"food":33,"gold":0}
+{"round":35,"type":"npc_spawn","id":"W34","kind":"warband","name":"Salt Reavers","strength":14,"by":"npc"}
+{"round":35,"type":"weather","kind":"flood","name":"flood","harmful":true,"target":"Dravo","toll":3,"drowned":2,"dead":0,"food":16,"dur":2}
+{"round":35,"type":"weather","kind":"drought","name":"drought","harmful":true,"target":"Calyx","toll":0,"dur":3,"foodMult":-0.1}
+{"round":35,"type":"weather","kind":"wildfire","name":"wildfire","harmful":true,"target":"Corrath","toll":1,"burnt":1,"wood":4,"wreck":null,"dead":0,"dur":1}
+{"round":35,"type":"cornered","player":"Tamsk"}
+{"round":36,"type":"message","from":"Calyx","to":"Dravo","private":true,"text":"Dice-Captain. You said you always stay for the last card. Here it is."}
+{"round":36,"type":"prayer","player":"Dravo","god":"Brannoch"}
+{"round":36,"type":"prayer","player":"Corrath","god":"Marrow"}
+{"round":36,"type":"espionage","by":"Tamsk","target":"Corrath","mission":"intel","spies":3,"ok":true,"caught":false,"effect":"intel on Corrath through R40"}
+{"round":36,"type":"mercs_hired","company":"M28","by":"Calyx","wage":15}
+{"round":36,"type":"trade","kind":"contract","id":12,"from":"Tamsk","to":"Harrowmund","give":{"wood":4},"get":{"stone":3},"received":{"Tamsk":{"stone":3},"Harrowmund":{"wood":4}},"open":false,"smuggled":false}
+{"round":36,"type":"trade","kind":"contract","id":13,"from":"Tamsk","to":"Corrath","give":{"wood":3},"get":{"food":3},"received":{"Tamsk":{"food":3},"Corrath":{"wood":3}},"open":false,"smuggled":false}
+{"round":36,"type":"trade","kind":"contract","id":14,"from":"Tamsk","to":"Calyx","give":{"food":4},"get":{"wood":4},"received":{"Tamsk":{"wood":4},"Calyx":{"food":4}},"open":false,"smuggled":false}
+{"round":36,"type":"tech","player":"Dravo","tech":"cartography","tier":1,"first":false}
+{"round":36,"type":"tech","player":"Calyx","tech":"cavalry","tier":2,"first":true}
+{"round":36,"type":"tech","player":"Corrath","tech":"tactics","tier":2,"first":false}
+{"round":36,"type":"construction","player":"Dravo","built":["shrine"],"failed":[]}
+{"round":36,"type":"construction","player":"Tamsk","built":["shrine"],"failed":[]}
+{"round":36,"type":"construction","player":"Harrowmund","built":["house"],"failed":[]}
+{"round":36,"type":"battle","attacker":"Calyx","defender":"Dravo","goal":"conquer","sent":34,"mercs":12,"armed":34,"defenders":13,"defMercs":0,"allies":[],"allySoldiers":0,"militia":6,"walls":3,"garrison":0,"garrisonFrom":[],"distracted":"battling the weather","surprise":false,"disguised":false,"unmasked":false,"known":true,"aPower":83.2,"dPower":25.5,"ratio":3.26,"outcome":"conquered","winner":"Calyx","tilesTaken":2,"burned":null,"civilians":0,"killed":9,"attackerLost":3,"defenderLost":6,"allyLosses":{},"loot":{"food":28,"wood":2,"stone":5,"gold":3},"tile":"forest and river","betrayal":false,"infamy":0}
+{"round":36,"type":"settle_out","player":"Tamsk","settlers":8}
+{"round":36,"type":"npc_target","threat":"W32","target":"Calyx","strength":20.9}
+{"round":36,"type":"feat","player":"Calyx","feat":"tech8","label":"First to eight discoveries","points":5}
+{"round":37,"type":"pact_proposed","id":19,"from":"Dravo","to":"Harrowmund","pact":"nonaggression","rounds":10,"secret":false}
+{"round":37,"type":"pact_proposed","id":20,"from":"Dravo","to":"Corrath","pact":"nonaggression","rounds":10,"secret":false}
+{"round":37,"type":"message","from":"Dravo","to":"Harrowmund","private":true,"text":"Mason, you camped at my gate and I broke the camp; we're square in blood. Ten rounds of peace, signed and kept to the hour on my side. You know I keep what I sign."}
+{"round":37,"type":"message","from":"Dravo","to":"Corrath","private":true,"text":"Magistrate, ten rounds, no fines, no gold either way, same as last time, which I kept to the letter. The court's case can wait; the river can't be taken back cheaply anyway."}
+{"round":37,"type":"message","from":"Dravo","to":"Calyx","private":true,"text":"Well played, Abbess. A fair throw, and I pay my losses without whining. The table's still open."}
+{"round":37,"type":"message","from":"Corrath","to":"all","text":"The court of Corrath hears the case of the river Dravo seized in round twenty. Notice was given lawfully; the truce has lapsed. Judgment is delivered today, at the head of my army."}
+{"round":37,"type":"omen","god":"Ilse","to":"Tamsk","kind":"gift","effect":"golden_harvest","note":"food +25% for 4 rounds"}
+{"round":37,"type":"calling","god":"Ilse","to":"Tamsk","gift":"sweet_rain","deadline":40}
+{"round":37,"type":"espionage","by":"Corrath","target":"Dravo","mission":"gates","spies":6,"ok":true,"caught":false,"effect":"bribed traitors inside Dravo: their defense -25% this round"}
+{"round":37,"type":"mercs_hired","company":"M4","by":"Corrath","wage":21}
+{"round":37,"type":"trade","kind":"contract","id":12,"from":"Tamsk","to":"Harrowmund","give":{"wood":4},"get":{"stone":3},"received":{"Tamsk":{"stone":3},"Harrowmund":{"wood":4}},"open":false,"smuggled":false}
+{"round":37,"type":"trade","kind":"contract","id":13,"from":"Tamsk","to":"Corrath","give":{"wood":3},"get":{"food":3},"received":{"Tamsk":{"food":3},"Corrath":{"wood":3}},"open":false,"smuggled":false}
+{"round":37,"type":"trade","kind":"contract","id":14,"from":"Tamsk","to":"Calyx","give":{"food":4},"get":{"wood":4},"received":{"Tamsk":{"wood":4},"Calyx":{"food":4}},"open":false,"smuggled":false}
+{"round":37,"type":"caravan","kind":"caravan","from":"Calyx","to":"caravan","give":{"ore":20},"get":{"gold":49},"spread":0}
+{"round":37,"type":"caravan","kind":"caravan","from":"Corrath","to":"caravan","give":{"ore":30},"get":{"gold":73},"spread":0}
+{"round":37,"type":"caravan","kind":"caravan","from":"Corrath","to":"caravan","give":{"gold":76},"get":{"food":40},"spread":0}
+{"round":37,"type":"tech","player":"Harrowmund","tech":"preservation","tier":2,"first":false}
+{"round":37,"type":"battle","attacker":"Corrath","defender":"Dravo","goal":"conquer","sent":38,"mercs":12,"armed":38,"defenders":16,"defMercs":0,"allies":[],"allySoldiers":0,"militia":6,"walls":3,"garrison":0,"garrisonFrom":[],"distracted":null,"surprise":false,"disguised":false,"unmasked":false,"known":true,"aPower":72.2,"dPower":32.3,"ratio":2.23,"outcome":"conquered","winner":"Corrath","tilesTaken":2,"burned":null,"civilians":0,"killed":11,"attackerLost":5,"defenderLost":6,"allyLosses":{},"loot":{"food":27,"wood":3,"stone":5,"gold":4},"tile":"forest and forest","betrayal":false,"infamy":0}
+{"round":37,"type":"battle","attacker":"Calyx","defender":"Dravo","goal":"conquer","sent":24,"mercs":11,"armed":24,"defenders":12,"defMercs":0,"allies":[],"allySoldiers":0,"militia":5,"walls":3,"garrison":0,"garrisonFrom":[],"distracted":null,"surprise":false,"disguised":false,"unmasked":false,"known":true,"aPower":56.3,"dPower":23.3,"ratio":2.42,"outcome":"conquered","winner":"Calyx","tilesTaken":2,"burned":null,"civilians":0,"killed":8,"attackerLost":3,"defenderLost":5,"allyLosses":{},"loot":{"food":25,"wood":2,"stone":5,"gold":3},"tile":"hills and mountains","betrayal":false,"infamy":0}
+{"round":37,"type":"npc_hunt_failed","threat":"W33","by":["Tamsk"],"ratio":0.8}
+{"round":37,"type":"npc_repelled","threat":"W32","target":"Calyx","ratio":0.8,"lost":3,"bounty":17,"destroyed":false}
+{"round":37,"type":"weather","kind":"meteor","name":"meteor iron","harmful":false,"target":"Dravo","toll":0,"ore":49,"gold":7}
+{"round":37,"type":"weather","kind":"wildfire","name":"wildfire","harmful":true,"target":"Tamsk","toll":2,"burnt":1,"wood":6,"wreck":null,"dead":0,"dur":1}
+{"round":37,"type":"weather","kind":"earthquake","name":"earthquake","harmful":true,"target":"Harrowmund","toll":0,"wrecks":["house"],"dead":0,"vein":null}
+{"round":37,"type":"weather","kind":"wildfire","name":"wildfire","harmful":true,"target":"Calyx","toll":1,"burnt":1,"wood":4,"wreck":null,"dead":0,"dur":3}
+{"round":37,"type":"weather","kind":"flood","name":"flood","harmful":true,"target":"Corrath","toll":8,"drowned":1,"dead":2,"food":11,"dur":2}
+{"round":37,"type":"crown","holder":"Calyx","from":"Harrowmund"}
+{"round":38,"type":"pact_rejected","by":"Corrath","from":"Dravo","pact":"nonaggression","proposalId":20}
+{"round":38,"type":"message","from":"Harrowmund","to":"Dravo","private":true,"text":"Captain. My seals are full; three truces is all a mason can carry. When one comes down I will remember your offer. Keep your spears off my wall and we are square."}
+{"round":38,"type":"message","from":"Calyx","to":"Dravo","private":true,"text":"Dice-Captain. You lose like a gentleman. The Order respects that, and will continue to collect."}
+{"round":38,"type":"message","from":"Corrath","to":"Dravo","private":true,"text":"Peace is denied while the sentence is unpaid. The river you took was mine; the court will collect its value in land. Surrender restitution of 60 gold and the court will hear your plea next round."}
+{"round":38,"type":"worship","player":"Tamsk","god":"Ilse","from":"Marrow"}
+{"round":38,"type":"calling_answered","god":"Ilse","to":"Tamsk","gift":"sweet_rain"}
+{"round":38,"type":"prayer","player":"Calyx","god":"Brannoch"}
+{"round":38,"type":"omen","god":"Quill","to":"Corrath","kind":"gift","effect":"surveyors_grant","note":"a free plains tile from the Uncharted (frontier land for 6 rounds: guard it)"}
+{"round":38,"type":"calling","god":"Quill","to":"Dravo","gift":"surveyors_grant","deadline":42}
+{"round":38,"type":"omen","god":"Vesper","to":"Harrowmund","kind":"curse","effect":"spoiled_stock","note":"rats in the granary: -97 food"}
+{"round":38,"type":"calling","god":"Vesper","to":"Tamsk","gift":"golden_handshake","deadline":41}
+{"round":38,"type":"decree","id":20,"god":"Brannoch","to":"Calyx","mission":"raid","target":"Harrowmund","deadline":43,"gift":"veterans","curse":"broken_blades"}
+{"round":38,"type":"decree","id":21,"god":"Brannoch","to":"Harrowmund","mission":"defend","target":null,"deadline":43,"gift":"spoils_blessed","curse":"war_tax"}
+{"round":38,"type":"decree","id":22,"god":"Brannoch","to":"Dravo","mission":"slay","target":null,"deadline":43,"gift":"veterans","curse":"war_tax"}
+{"round":38,"type":"decree","id":23,"god":"Marrow","to":"Corrath","mission":"conquer","target":"Dravo","deadline":41,"gift":"witness_gold","curse":"broken_seal"}
+{"round":38,"type":"decree","god":"Marrow","to":"Tamsk","error":"Tamsk does not worship Marrow (patron: Ilse)"}
+{"round":38,"type":"espionage","by":"Corrath","target":"Dravo","mission":"gates","spies":6,"ok":true,"caught":false,"effect":"bribed traitors inside Dravo: their defense -25% this round"}
+{"round":38,"type":"mercs_hired","company":"M15","by":"Dravo","wage":14}
+{"round":38,"type":"mercs_desert","company":"M4","from":"Corrath","grabbed":3}
+{"round":38,"type":"crime_bm","player":"Harrowmund","mode":"sell","res":"food","amount":100}
+{"round":38,"type":"trade","kind":"contract","id":12,"from":"Tamsk","to":"Harrowmund","give":{"wood":4},"get":{"stone":3},"received":{"Tamsk":{"stone":3},"Harrowmund":{"wood":4}},"open":false,"smuggled":false}
+{"round":38,"type":"trade","kind":"contract","id":13,"from":"Tamsk","to":"Corrath","give":{"wood":3},"get":{"food":3},"received":{"Tamsk":{"food":3},"Corrath":{"wood":3}},"open":false,"smuggled":false}
+{"round":38,"type":"trade","kind":"contract","id":14,"from":"Tamsk","to":"Calyx","give":{"food":4},"get":{"wood":4},"received":{"Tamsk":{"wood":4},"Calyx":{"food":4}},"open":false,"smuggled":false}
+{"round":38,"type":"caravan","kind":"caravan","from":"Harrowmund","to":"caravan","give":{"food":70},"get":{"gold":82},"spread":0.14}
+{"round":38,"type":"caravan","kind":"caravan","from":"Corrath","to":"caravan","give":{"stone":60},"get":{"gold":89},"spread":0}
+{"round":38,"type":"caravan","kind":"caravan","from":"Corrath","to":"caravan","give":{"wood":40},"get":{"gold":47},"spread":0}
+{"round":38,"type":"caravan","kind":"caravan","from":"Corrath","to":"caravan","give":{"gold":103},"get":{"food":50},"spread":0}
+{"round":38,"type":"tech","player":"Harrowmund","tech":"cartography","tier":1,"first":false}
+{"round":38,"type":"tech","player":"Calyx","tech":"meteorology","tier":2,"first":true}
+{"round":38,"type":"construction","player":"Calyx","built":["wall"],"failed":[]}
+{"round":38,"type":"battle","attacker":"Calyx","defender":"Dravo","goal":"conquer","sent":24,"mercs":9,"armed":22,"defenders":30,"defMercs":10,"allies":[],"allySoldiers":0,"militia":3,"walls":3,"garrison":0,"garrisonFrom":[],"distracted":null,"surprise":false,"disguised":false,"unmasked":false,"known":true,"aPower":54.1,"dPower":78.3,"ratio":0.69,"outcome":"repulsed","winner":"Dravo","tilesTaken":0,"burned":null,"civilians":0,"killed":11,"attackerLost":6,"defenderLost":5,"allyLosses":{},"loot":{},"tile":null,"betrayal":false,"infamy":0}
+{"round":38,"type":"battle","attacker":"Corrath","defender":"Dravo","goal":"conquer","sent":36,"mercs":0,"armed":34,"defenders":25,"defMercs":8,"allies":[],"allySoldiers":0,"militia":2,"walls":3,"garrison":0,"garrisonFrom":[],"distracted":null,"surprise":false,"disguised":false,"unmasked":false,"known":true,"aPower":41.8,"dPower":59.3,"ratio":0.71,"outcome":"repulsed","winner":"Dravo","tilesTaken":0,"burned":null,"civilians":0,"killed":13,"attackerLost":8,"defenderLost":5,"allyLosses":{},"loot":{},"tile":null,"betrayal":false,"infamy":0}
+{"round":38,"type":"npc_spawn","id":"W35","kind":"warband","name":"Basilisk","strength":29,"by":"expeditions"}
+{"round":38,"type":"beast_rout","player":"Tamsk","beast":"Basilisk","followed":true}
+{"round":38,"type":"expedition","player":"Tamsk","region":"far","outcome":"monsters","sent":22,"back":11,"dead":11,"heat":1}
+{"round":39,"type":"pact_renounced","by":"Calyx","against":"Harrowmund","pact":"nonaggression","endsAfter":40}
+{"round":39,"type":"message","from":"Tamsk","to":"Corrath","private":true,"text":"Ally, a basilisk of thirty-odd strength strikes my realm next round. If you can lend spears with support, I'll repay in grain; my barns are full again."}
+{"round":39,"type":"message","from":"Calyx","to":"Harrowmund","private":true,"text":"Iron Mason. You have kept faith, and so I owe you the truth rather than a knife: our god has commanded me to meet you in battle. I renounce our pact today, with lawful notice. When it has run its course, my monks will come. I am sorry. It is doctrine."}
+{"round":39,"type":"message","from":"Corrath","to":"Tamsk","private":true,"text":"Ally, a basilisk marches on you. My spears are spent this round after Dravo's walls; tell me if you need them next round and I will send what I can."}
+{"round":39,"type":"prayer","player":"Tamsk","god":"Ilse"}
+{"round":39,"type":"espionage","by":"Harrowmund","target":"Calyx","mission":"intel","spies":5,"ok":true,"caught":false,"effect":"intel on Calyx through R43"}
+{"round":39,"type":"trade","kind":"contract","id":12,"from":"Tamsk","to":"Harrowmund","give":{"wood":4},"get":{"stone":3},"received":{"Tamsk":{"stone":3},"Harrowmund":{"wood":4}},"open":false,"smuggled":false}
+{"round":39,"type":"trade","kind":"contract","id":13,"from":"Tamsk","to":"Corrath","give":{"wood":3},"get":{"food":3},"received":{"Tamsk":{"food":3},"Corrath":{"wood":3}},"open":false,"smuggled":false}
+{"round":39,"type":"trade","kind":"contract","id":14,"from":"Tamsk","to":"Calyx","give":{"food":4},"get":{"wood":4},"received":{"Tamsk":{"wood":4},"Calyx":{"food":4}},"open":false,"smuggled":false}
+{"round":39,"type":"caravan","kind":"caravan","from":"Calyx","to":"caravan","give":{"food":30},"get":{"gold":56},"spread":0}
+{"round":39,"type":"caravan","kind":"caravan","from":"Calyx","to":"caravan","give":{"gold":54},"get":{"ore":22},"spread":0}
+{"round":39,"type":"construction","player":"Harrowmund","built":["house","library"],"failed":[]}
+{"round":39,"type":"construction","player":"Corrath","built":["stockade"],"failed":[]}
+{"round":39,"type":"npc_slain","threat":"W34","kind":"warband","name":"Salt Reavers","strength":19.8,"by":["Dravo"],"ratio":1.4}
+{"round":39,"type":"npc_repelled","threat":"W35","target":"Tamsk","ratio":0.5,"lost":3,"bounty":48,"destroyed":true}
+{"round":39,"type":"settle","player":"Tamsk","settlers":8,"outcome":"founded"}
+{"round":39,"type":"npc_spawn","id":"W36","kind":"warband","name":"Troll Den Brood","strength":15.9,"by":"npc"}
+{"round":39,"type":"weather","kind":"wildfire","name":"wildfire","harmful":true,"target":"Dravo","toll":1,"burnt":1,"wood":4,"wreck":"farmstead","dead":0,"dur":3}
+{"round":39,"type":"weather","kind":"wildfire","name":"wildfire","harmful":true,"target":"Harrowmund","toll":1,"burnt":1,"wood":3,"wreck":null,"dead":0,"dur":3}
+{"round":39,"type":"weather","kind":"wildfire","name":"wildfire","harmful":true,"target":"Calyx","toll":1,"burnt":1,"wood":2,"wreck":null,"dead":0,"dur":1}
+{"round":39,"type":"decree_fulfilled","id":22,"god":"Brannoch","to":"Dravo","mission":"slay","target":null,"effect":"veterans","note":"+8 people (veterans seeking a worthy banner)"}
+{"round":39,"type":"cornered","player":"Corrath"}
+{"round":40,"type":"message","from":"Tamsk","to":"Corrath","private":true,"text":"The basilisk broke on my walls, ally, no harm done. Our alliance ends now; I'll propose it again next round as before. Your envoy says your barns run short; say the word and I'll send grain."}
+{"round":40,"type":"message","from":"Harrowmund","to":"Dravo","private":true,"text":"Captain. The Abbess's seal comes down this round, so one of mine opens. Your ten rounds are welcome; propose again and I will sign."}
+{"round":40,"type":"message","from":"Corrath","to":"Tamsk","private":true,"text":"Glad the basilisk broke on you, ally. My barns are bare after the war on Dravo; I have offered stone and wood for grain. Our alliance term ends this round; propose it again and I accept."}
+{"round":40,"type":"prayer","player":"Dravo","god":"Brannoch"}
+{"round":40,"type":"espionage","by":"Harrowmund","target":"Calyx","mission":"gates","spies":6,"ok":false,"caught":false}
+{"round":40,"type":"mercs_hired","company":"M17","by":"Harrowmund","wage":23}
+{"round":40,"type":"trade","kind":"contract","id":12,"from":"Tamsk","to":"Harrowmund","give":{"wood":4},"get":{"stone":3},"received":{"Tamsk":{"stone":3},"Harrowmund":{"wood":4}},"open":false,"smuggled":false}
+{"round":40,"type":"trade","kind":"contract","id":13,"from":"Tamsk","to":"Corrath","give":{"wood":3},"get":{"food":3},"received":{"Tamsk":{"food":3},"Corrath":{"wood":3}},"open":false,"smuggled":false}
+{"round":40,"type":"trade","kind":"contract","id":14,"from":"Tamsk","to":"Calyx","give":{"food":4},"get":{"wood":4},"received":{"Tamsk":{"wood":4},"Calyx":{"food":4}},"open":false,"smuggled":false}
+{"round":40,"type":"trade_offer","id":15,"from":"Corrath","to":"Tamsk","give":{"stone":15,"wood":10},"get":{"food":30}}
+{"round":40,"type":"caravan","kind":"caravan","from":"Tamsk","to":"caravan","give":{"food":60},"get":{"gold":103},"spread":0.14}
+{"round":40,"type":"caravan","kind":"caravan","from":"Tamsk","to":"caravan","give":{"gold":42},"get":{"wood":30},"spread":0.14}
+{"round":40,"type":"caravan","kind":"caravan","from":"Calyx","to":"caravan","give":{"food":30},"get":{"gold":53},"spread":0}
+{"round":40,"type":"caravan","kind":"caravan","from":"Corrath","to":"caravan","give":{"stone":40},"get":{"gold":59},"spread":0}
+{"round":40,"type":"caravan","kind":"caravan","from":"Corrath","to":"caravan","give":{"gold":73},"get":{"food":40},"spread":0}
+{"round":40,"type":"tech","player":"Calyx","tech":"preservation","tier":2,"first":false}
+{"round":40,"type":"construction","player":"Dravo","built":["farmstead"],"failed":[]}
+{"round":40,"type":"construction","player":"Tamsk","built":["market"],"failed":[]}
+{"round":40,"type":"betrayal","by":"Harrowmund","against":"Calyx","how":"attack","pact":"nonaggression","secret":false,"potGold":181,"potFood":98}
+{"round":40,"type":"pact_pot","winner":"Harrowmund","by":"Harrowmund","against":"Calyx","gold":181,"food":98}
+{"round":40,"type":"battle","attacker":"Harrowmund","defender":"Calyx","goal":"conquer","sent":50,"mercs":12,"armed":50,"defenders":38,"defMercs":7,"allies":[],"allySoldiers":0,"militia":4,"walls":3,"garrison":0,"garrisonFrom":[],"distracted":"battling the weather","surprise":true,"disguised":false,"unmasked":false,"known":true,"aPower":174.3,"dPower":90.1,"ratio":1.93,"outcome":"conquered","winner":"Harrowmund","tilesTaken":1,"burned":null,"civilians":0,"killed":17,"attackerLost":6,"defenderLost":11,"allyLosses":{},"loot":{"food":24,"wood":3,"stone":2,"ore":2,"gold":6},"tile":"mountains","betrayal":true,"infamy":0}
+{"round":40,"type":"npc_slain","threat":"W36","kind":"warband","name":"Troll Den Brood","strength":17.9,"by":["Dravo"],"ratio":1.3}
+{"round":40,"type":"npc_spawn","id":"W37","kind":"warband","name":"Dune Wolves","strength":18.2,"by":"npc"}
+{"round":40,"type":"npc_target","threat":"W33","target":"Harrowmund","strength":25.2}
+{"round":40,"type":"weather","kind":"earthquake","name":"earthquake","harmful":true,"target":"Tamsk","toll":3,"wrecks":["quarryworks"],"dead":1,"vein":null}
+{"round":40,"type":"weather","kind":"storm","name":"great storm","harmful":true,"target":"Harrowmund","toll":5,"food":25,"wood":1,"wreck":null}
+{"round":40,"type":"weather","kind":"storm","name":"great storm","harmful":true,"target":"Calyx","toll":1,"food":7,"wood":0,"wreck":null}
+{"round":40,"type":"pact_ended","a":"Tamsk","b":"Corrath","pact":"alliance","why":"term completed"}
+{"round":40,"type":"usurper_blow","by":"Harrowmund","against":"Calyx","how":"conquer"}
+{"round":40,"type":"crown","holder":"Harrowmund","from":"Calyx"}
+{"round":41,"type":"pact_formed","a":"Dravo","b":"Harrowmund","pact":"nonaggression","since":41,"until":48,"secret":false,"how":"mutual","proposalId":21}
+{"round":41,"type":"pact_proposed","id":22,"from":"Tamsk","to":"Calyx","pact":"nonaggression","rounds":9,"secret":false}
+{"round":41,"type":"pact_formed","a":"Tamsk","b":"Harrowmund","pact":"nonaggression","since":41,"until":48,"secret":false,"how":"mutual","proposalId":23}
+{"round":41,"type":"pact_proposed","id":25,"from":"Harrowmund","to":"Corrath","pact":"nonaggression","rounds":8,"secret":false}
+{"round":41,"type":"message","from":"Dravo","to":"Harrowmund","private":true,"text":"Proposed, Mason. Ten rounds, kept to the hour on my side."}
+{"round":41,"type":"message","from":"Tamsk","to":"Corrath","private":true,"text":"Trade accepted, ally, the grain is yours. I'll propose our alliance again the moment the truce allows."}
+{"round":41,"type":"message","from":"Tamsk","to":"Harrowmund","private":true,"text":"Mason, you broke your oath to the Abbess. I'll renew ours for the last stretch, but my farmers are watching your hands."}
+{"round":41,"type":"message","from":"Harrowmund","to":"all","text":"The Abbess renounced our seal and promised her monks at my gate. I did not wait for them. To Tamsk, Corrath and Dravo, who kept faith with me: new truces are proposed, same terms, paid in full."}
+{"round":41,"type":"message","from":"Harrowmund","to":"Tamsk","private":true,"text":"Plough-King. She told me she was coming. I struck first. With you it is different: you never lied to me. Eight more rounds, proposed."}
+{"round":41,"type":"message","from":"Calyx","to":"all","text":"Let the record show: the Abbess renounced her pact with Harrowmund openly, with lawful notice. Harrowmund answered by striking in its final binding hour and pocketing the temple's pot. Oathbreaker. The Order now lays its siege, and the god watches."}
+{"round":41,"type":"message","from":"Calyx","to":"Harrowmund","private":true,"text":"Mason. I told you the truth; you answered with a knife. I will not be polite again."}
+{"round":41,"type":"message","from":"Corrath","to":"Tamsk","private":true,"text":"Yes, ally: send grain if you can, my offer of stone and wood stands. Propose the alliance again and I accept. Note: Harrowmund has broken his oath to Calyx. An oathbreaker sits beside you in a pact; watch him."}
+{"round":41,"type":"message","from":"Corrath","to":"all","text":"The court records: Harrowmund, crowned, broke his sworn peace with Calyx by the sword. Oathbreaking is a crime in any realm, against any defendant. The court will remember it when his name is called."}
+{"round":41,"type":"espionage","by":"Corrath","target":"Dravo","mission":"gates","spies":6,"ok":true,"caught":false,"effect":"bribed traitors inside Dravo: their defense -25% this round"}
+{"round":41,"type":"mercs_hired","company":"M4","by":"Corrath","wage":21}
+{"round":41,"type":"trade","kind":"offer","id":15,"from":"Corrath","to":"Tamsk","give":{"stone":15,"wood":10},"get":{"food":30},"received":{"Corrath":{"food":30},"Tamsk":{"stone":15,"wood":10}},"open":false,"smuggled":false}
+{"round":41,"type":"trade","kind":"contract","id":12,"from":"Tamsk","to":"Harrowmund","give":{"wood":4},"get":{"stone":3},"received":{"Tamsk":{"stone":3},"Harrowmund":{"wood":4}},"open":false,"smuggled":false}
+{"round":41,"type":"trade","kind":"contract","id":13,"from":"Tamsk","to":"Corrath","give":{"wood":3},"get":{"food":3},"received":{"Tamsk":{"food":3},"Corrath":{"wood":3}},"open":false,"smuggled":false}
+{"round":41,"type":"trade","kind":"contract","id":14,"from":"Tamsk","to":"Calyx","give":{"food":4},"get":{"wood":4},"received":{"Tamsk":{"wood":4},"Calyx":{"food":4}},"open":false,"smuggled":false}
+{"round":41,"type":"tech","player":"Dravo","tech":"meteorology","tier":2,"first":false}
+{"round":41,"type":"construction","player":"Tamsk","built":["quarryworks"],"failed":[]}
+{"round":41,"type":"construction","player":"Harrowmund","built":["shrine","watchhouse"],"failed":[]}
+{"round":41,"type":"battle","attacker":"Calyx","defender":"Harrowmund","goal":"siege","sent":34,"outcome":"siege broken","ratio":0.56,"attackerLost":9,"defenderLost":0,"known":true,"betrayal":false}
+{"round":41,"type":"battle","attacker":"Corrath","defender":"Dravo","goal":"conquer","sent":34,"mercs":11,"armed":34,"defenders":13,"defMercs":0,"allies":[],"allySoldiers":0,"militia":4,"walls":3,"garrison":0,"garrisonFrom":[],"distracted":null,"surprise":false,"disguised":false,"unmasked":false,"known":true,"aPower":44.3,"dPower":27.8,"ratio":1.59,"outcome":"conquered","winner":"Corrath","tilesTaken":1,"burned":null,"civilians":0,"killed":9,"attackerLost":5,"defenderLost":4,"allyLosses":{},"loot":{"food":34,"stone":5,"gold":10},"tile":"hills","betrayal":false,"infamy":0}
+{"round":41,"type":"npc_slain","threat":"W37","kind":"warband","name":"Dune Wolves","strength":18.2,"by":["Dravo"],"ratio":1.1}
+{"round":41,"type":"npc_repelled","threat":"W33","target":"Harrowmund","ratio":0.1,"lost":3,"bounty":38,"destroyed":true}
+{"round":41,"type":"expedition_out","player":"Dravo","id":3,"region":"far","size":10,"food":15,"gold":20}
+{"round":41,"type":"settle_out","player":"Tamsk","settlers":8}
+{"round":41,"type":"weather","kind":"flood","name":"flood","harmful":true,"target":"Calyx","toll":4,"drowned":1,"dead":1,"food":7,"dur":1}
+{"round":41,"type":"pact_ended","a":"Tamsk","b":"Calyx","pact":"nonaggression","why":"term completed"}
+{"round":41,"type":"pact_ended","a":"Harrowmund","b":"Corrath","pact":"nonaggression","why":"term completed"}
+{"round":41,"type":"decree_fulfilled","id":23,"god":"Marrow","to":"Corrath","mission":"conquer","target":"Dravo","effect":"witness_gold","note":"+120 gold"}
+{"round":41,"type":"cornered","player":"Tamsk"}
+{"round":42,"type":"pact_formed","a":"Tamsk","b":"Calyx","pact":"nonaggression","since":42,"until":50,"secret":false,"how":"accepted","proposalId":22}
+{"round":42,"type":"pact_rejected","by":"Corrath","from":"Harrowmund","pact":"nonaggression","proposalId":25}
+{"round":42,"type":"pact_proposed","id":27,"from":"Tamsk","to":"Corrath","pact":"alliance","rounds":8,"secret":false}
+{"round":42,"type":"pact_proposed","id":28,"from":"Calyx","to":"Corrath","pact":"nonaggression","rounds":8,"secret":false}
+{"round":42,"type":"message","from":"Tamsk","to":"Corrath","private":true,"text":"Alliance proposed again, ally, eight rounds to the end. And a standing grain-for-timber contract so your barns don't run dry again."}
+{"round":42,"type":"message","from":"Tamsk","to":"Dravo","private":true,"text":"Captain, bygones. A small grain-for-ore contract on your table; bread's the one thing I've got plenty of now."}
+{"round":42,"type":"message","from":"Harrowmund","to":"Corrath","private":true,"text":"Magistrate. Your court may remember what it likes. My offer of peace stands, eight rounds, paid in full. Sign it and my spears never cross your border."}
+{"round":42,"type":"message","from":"Calyx","to":"Corrath","private":true,"text":"Magistrate. Your court named the oathbreaker truly. You and I have both bled each other enough. An eight-round peace is proposed; the Order will keep it to the letter, as it kept its last."}
+{"round":42,"type":"message","from":"Calyx","to":"Tamsk","private":true,"text":"Plough-King. Accepted. Nine rounds."}
+{"round":42,"type":"message","from":"Corrath","to":"Harrowmund","private":true,"text":"The court declines. You struck Calyx in the last binding hour of a sworn peace. The court does not sign with an oathbreaker until the record is cleansed."}
+{"round":42,"type":"espionage","by":"Corrath","target":"Dravo","mission":"gates","spies":6,"ok":false,"caught":false}
+{"round":42,"type":"mercs_hired","company":"M19","by":"Dravo","wage":10}
+{"round":42,"type":"trade","kind":"contract","id":12,"from":"Tamsk","to":"Harrowmund","give":{"wood":4},"get":{"stone":3},"received":{"Tamsk":{"stone":3},"Harrowmund":{"wood":4}},"open":false,"smuggled":false}
+{"round":42,"type":"trade","kind":"contract","id":13,"from":"Tamsk","to":"Corrath","give":{"wood":3},"get":{"food":3},"received":{"Tamsk":{"food":3},"Corrath":{"wood":3}},"open":false,"smuggled":false}
+{"round":42,"type":"trade","kind":"contract","id":14,"from":"Tamsk","to":"Calyx","give":{"food":4},"get":{"wood":4},"received":{"Tamsk":{"wood":4},"Calyx":{"food":4}},"open":false,"smuggled":false}
+{"round":42,"type":"trade_offer","id":16,"from":"Tamsk","to":"Harrowmund","give":{"food":10},"get":{"stone":6}}
+{"round":42,"type":"trade_offer","id":17,"from":"Tamsk","to":"Corrath","give":{"food":12},"get":{"wood":8}}
+{"round":42,"type":"trade_offer","id":18,"from":"Tamsk","to":"Dravo","give":{"food":8},"get":{"ore":3}}
+{"round":42,"type":"caravan","kind":"caravan","from":"Dravo","to":"caravan","give":{"gold":47},"get":{"ore":14},"spread":0.25}
+{"round":42,"type":"caravan","kind":"caravan","from":"Tamsk","to":"caravan","give":{"gold":137},"get":{"wood":100},"spread":0.12}
+{"round":42,"type":"caravan","kind":"caravan","from":"Corrath","to":"caravan","give":{"gold":63},"get":{"ore":25},"spread":0}
+{"round":42,"type":"tech","player":"Harrowmund","tech":"cavalry","tier":2,"first":false}
+{"round":42,"type":"tech","player":"Tamsk","tech":"irrigation","tier":2,"first":true}
+{"round":42,"type":"construction","player":"Tamsk","built":["library","watchhouse","granary","sawmill"],"failed":[]}
+{"round":42,"type":"construction","player":"Calyx","built":["house"],"failed":["sawmill(labor)"]}
+{"round":42,"type":"battle","attacker":"Corrath","defender":"Dravo","goal":"conquer","sent":34,"mercs":9,"armed":34,"defenders":25,"defMercs":8,"allies":[],"allySoldiers":0,"militia":2,"walls":3,"garrison":0,"garrisonFrom":[],"distracted":null,"surprise":false,"disguised":false,"unmasked":false,"known":true,"aPower":65.7,"dPower":67.3,"ratio":0.98,"outcome":"repulsed","winner":"Dravo","tilesTaken":0,"burned":null,"civilians":0,"killed":12,"attackerLost":7,"defenderLost":5,"allyLosses":{},"loot":{},"tile":null,"betrayal":false,"infamy":0}
+{"round":42,"type":"battle","attacker":"Harrowmund","defender":"Calyx","goal":"siege","sent":46,"outcome":"siege round 1","ratio":1.86,"attackerLost":2,"defenderLost":2,"forage":64,"known":true,"betrayal":false}
+{"round":42,"type":"charter","player":"Dravo","terrain":"river","price":40}
+{"round":42,"type":"weather","kind":"wildfire","name":"wildfire","harmful":true,"target":"Tamsk","toll":3,"burnt":2,"wood":10,"wreck":null,"dead":0,"dur":1}
+{"round":42,"type":"weather","kind":"drought","name":"drought","harmful":true,"target":"Harrowmund","toll":0,"dur":2,"foodMult":-0.2}
+{"round":43,"type":"pact_formed","a":"Tamsk","b":"Corrath","pact":"alliance","since":43,"until":50,"secret":false,"how":"accepted","proposalId":27}
+{"round":43,"type":"pact_rejected","by":"Corrath","from":"Calyx","pact":"nonaggression","proposalId":28}
+{"round":43,"type":"message","from":"Dravo","to":"Tamsk","private":true,"text":"Bygones accepted, Plough-King. I've no ore to spare this season or I'd sign; I won't put my name to a contract I can't fill."}
+{"round":43,"type":"message","from":"Corrath","to":"Calyx","private":true,"text":"The court thanks the defendant for her testimony against Harrowmund. It does not alter her own verdict. No peace; but the court has no quarrel with you this season while you face the oathbreaker."}
+{"round":43,"type":"message","from":"Corrath","to":"Tamsk","private":true,"text":"Accepted, ally, to the end of days. And the grain contract too."}
+{"round":43,"type":"espionage","by":"Calyx","target":"Harrowmund","mission":"gates","spies":8,"ok":false,"caught":true}
+{"round":43,"type":"spy_caught","by":"Calyx","target":"Harrowmund","mission":"gates","dead":3,"named":true,"byCounter":false,"infamy":6,"hiddenInfamy":0}
+{"round":43,"type":"mercs_hired","company":"M15","by":"Calyx","wage":14}
+{"round":43,"type":"trade","kind":"offer","id":16,"from":"Tamsk","to":"Harrowmund","give":{"food":10},"get":{"stone":6},"received":{"Tamsk":{"stone":6},"Harrowmund":{"food":10}},"open":false,"smuggled":false}
+{"round":43,"type":"trade","kind":"offer","id":17,"from":"Tamsk","to":"Corrath","give":{"food":12},"get":{"wood":8},"received":{"Tamsk":{"wood":8},"Corrath":{"food":12}},"open":false,"smuggled":false}
+{"round":43,"type":"caravan","kind":"caravan","from":"Harrowmund","to":"caravan","give":{"food":90},"get":{"gold":138},"spread":0.14}
+{"round":43,"type":"caravan","kind":"caravan","from":"Corrath","to":"caravan","give":{"gold":38},"get":{"ore":15},"spread":0}
+{"round":43,"type":"construction","player":"Tamsk","built":["house"],"failed":[]}
+{"round":43,"type":"battle","attacker":"Calyx","defender":"Harrowmund","goal":"raid","sent":32,"mercs":7,"armed":12,"defenders":19,"defMercs":10,"allies":[],"allySoldiers":0,"militia":6,"walls":3,"garrison":0,"garrisonFrom":[],"distracted":"army away","surprise":false,"disguised":false,"unmasked":false,"known":true,"aPower":58,"dPower":80.7,"ratio":0.72,"outcome":"repulsed","winner":"Harrowmund","tilesTaken":0,"burned":null,"civilians":0,"killed":11,"attackerLost":7,"defenderLost":4,"allyLosses":{},"loot":{},"tile":null,"betrayal":false,"infamy":0}
+{"round":43,"type":"battle","attacker":"Harrowmund","defender":"Calyx","goal":"siege","sent":46,"outcome":"siege round 2","ratio":211.76,"attackerLost":0,"defenderLost":0,"forage":75,"known":true,"betrayal":false}
+{"round":43,"type":"npc_spawn","id":"W38","kind":"warband","name":"Wyrm Hole Brood","strength":16.2,"by":"npc"}
+{"round":43,"type":"npc_spawn","id":"W39","kind":"warband","name":"Harpy Crag Brood","strength":15,"by":"npc"}
+{"round":43,"type":"weather","kind":"earthquake","name":"earthquake","harmful":true,"target":"Harrowmund","toll":3,"wrecks":["wall"],"dead":1,"vein":{"ore":36,"stone":14}}
+{"round":43,"type":"decree_failed","id":20,"god":"Brannoch","to":"Calyx","mission":"raid","target":"Harrowmund","effect":"broken_blades","note":"attack -25% for 4 rounds, 0 ore lost"}
+{"round":43,"type":"decree_fulfilled","id":21,"god":"Brannoch","to":"Harrowmund","mission":"defend","target":null,"effect":"spoils_blessed","note":"+70 food, +40 gold"}
+{"round":44,"type":"message","from":"Corrath","to":"all","text":"The court of Corrath calls the case of Harrowmund: spy in my realm in round nineteen, raider of my granary in round twenty, oathbreaker against Calyx in round forty. Sentence: restitution, collected today."}
+{"round":44,"type":"prayer","player":"Dravo","god":"Brannoch"}
+{"round":44,"type":"decree","id":24,"god":"Brannoch","to":"Dravo","mission":"raid","target":"Tamsk","deadline":49,"gift":"spoils_blessed","curse":"war_tax"}
+{"round":44,"type":"calling","god":"Vesper","to":"Calyx","gift":"light_fingers","deadline":46}
+{"round":44,"type":"decree","id":25,"god":"Marrow","to":"Corrath","mission":"raid","target":"Dravo","deadline":48,"gift":"sealed_granary","curse":"hollow_oath"}
+{"round":44,"type":"calling","god":"Marrow","to":"Calyx","gift":"witness_gold","deadline":47}
+{"round":44,"type":"decree","id":26,"god":"Ilse","to":"Tamsk","mission":"outscore","target":"Dravo","deadline":49,"gift":"storm_wrack","curse":"hail"}
+{"round":44,"type":"trade","kind":"contract","id":16,"from":"Tamsk","to":"Harrowmund","give":{"food":10},"get":{"stone":6},"received":{"Tamsk":{"stone":6},"Harrowmund":{"food":10}},"open":false,"smuggled":false}
+{"round":44,"type":"trade","kind":"contract","id":17,"from":"Tamsk","to":"Corrath","give":{"food":12},"get":{"wood":8},"received":{"Tamsk":{"wood":8},"Corrath":{"food":12}},"open":false,"smuggled":false}
+{"round":44,"type":"caravan","kind":"caravan","from":"Dravo","to":"caravan","give":{"food":60},"get":{"gold":82},"spread":0.25}
+{"round":44,"type":"caravan","kind":"caravan","from":"Dravo","to":"caravan","give":{"gold":68},"get":{"ore":20},"spread":0.25}
+{"round":44,"type":"caravan","kind":"caravan","from":"Tamsk","to":"caravan","give":{"food":60},"get":{"gold":87},"spread":0.11}
+{"round":44,"type":"caravan","kind":"caravan","from":"Calyx","to":"caravan","give":{"food":20},"get":{"gold":26},"spread":0.25}
+{"round":44,"type":"construction","player":"Harrowmund","built":["wall"],"failed":[]}
+{"round":44,"type":"battle","attacker":"Corrath","defender":"Harrowmund","goal":"raid","sent":32,"mercs":0,"armed":32,"defenders":16,"defMercs":8,"allies":[],"allySoldiers":0,"militia":6,"walls":3,"garrison":0,"garrisonFrom":[],"distracted":"army away","surprise":false,"disguised":false,"unmasked":false,"known":true,"aPower":49.1,"dPower":44.6,"ratio":1.1,"outcome":"raided","winner":"Corrath","tilesTaken":0,"burned":null,"civilians":0,"killed":10,"attackerLost":6,"defenderLost":4,"allyLosses":{},"loot":{"food":140,"wood":9,"stone":4,"ore":20,"gold":66},"tile":null,"betrayal":false,"infamy":0}
+{"round":44,"type":"battle","attacker":"Harrowmund","defender":"Calyx","goal":"siege","sent":50,"outcome":"siege round 3","ratio":1.72,"attackerLost":2,"defenderLost":3,"forage":46,"known":true,"betrayal":false}
+{"round":44,"type":"party_lost","player":"Dravo","size":10,"dead":7}
+{"round":44,"type":"expedition","player":"Dravo","region":"far","outcome":"lost","sent":10,"back":3,"dead":7,"heat":1}
+{"round":44,"type":"settle","player":"Tamsk","settlers":8,"outcome":"founded"}
+{"round":44,"type":"npc_target","threat":"W32","target":"Corrath","strength":26.5}
+{"round":44,"type":"npc_target","threat":"W38","target":"Corrath","strength":20.3}
+{"round":44,"type":"hunger_announced","from":46,"until":48,"mult":-0.4}
+{"round":44,"type":"weather","kind":"blizzard","name":"blizzard","harmful":true,"target":"Tamsk","toll":10,"food":40,"wood":6,"dead":0}
+{"round":44,"type":"weather","kind":"storm","name":"great storm","harmful":true,"target":"Calyx","toll":2,"food":8,"wood":0,"wreck":null}
+{"round":44,"type":"feat","player":"Harrowmund","feat":"granary","label":"Granary of the realms (500 food stored from a hunger year's warning to its end)","points":4}
+{"round":44,"type":"usurper_blow","by":"Corrath","against":"Harrowmund","how":"raid"}
+{"round":45,"type":"message","from":"Corrath","to":"Tamsk","private":true,"text":"Ally, two wyrm broods strike me this round. If your spears are idle, lend some with support; the court will remember it."}
+{"round":45,"type":"espionage","by":"Tamsk","target":"Dravo","mission":"intel","spies":3,"ok":false,"caught":false}
+{"round":45,"type":"espionage","by":"Harrowmund","target":"Calyx","mission":"gates","spies":6,"ok":false,"caught":true}
+{"round":45,"type":"spy_caught","by":"Harrowmund","target":"Calyx","mission":"gates","dead":3,"named":true,"byCounter":true,"infamy":5,"hiddenInfamy":0}
+{"round":45,"type":"trade","kind":"contract","id":16,"from":"Tamsk","to":"Harrowmund","give":{"food":10},"get":{"stone":6},"received":{"Tamsk":{"stone":6},"Harrowmund":{"food":10}},"open":false,"smuggled":false}
+{"round":45,"type":"trade","kind":"contract","id":17,"from":"Tamsk","to":"Corrath","give":{"food":12},"get":{"wood":8},"received":{"Tamsk":{"wood":8},"Corrath":{"food":12}},"open":false,"smuggled":false}
+{"round":45,"type":"caravan","kind":"caravan","from":"Calyx","to":"caravan","give":{"gold":17},"get":{"ore":5},"spread":0.25}
+{"round":45,"type":"caravan","kind":"caravan","from":"Corrath","to":"caravan","give":{"gold":61},"get":{"food":40},"spread":0}
+{"round":45,"type":"trade_expired","id":18,"from":"Tamsk","to":"Dravo"}
+{"round":45,"type":"tech","player":"Tamsk","tech":"medicine","tier":2,"first":true}
+{"round":45,"type":"construction","player":"Corrath","built":["market","house"],"failed":[]}
+{"round":45,"type":"battle","attacker":"Harrowmund","defender":"Calyx","goal":"conquer","sent":50,"mercs":7,"armed":50,"defenders":40,"defMercs":0,"allies":[],"allySoldiers":0,"militia":1,"walls":0,"garrison":0,"garrisonFrom":[],"distracted":"battling the weather","surprise":false,"disguised":false,"unmasked":false,"known":true,"aPower":155.3,"dPower":50.1,"ratio":3.1,"outcome":"conquered","winner":"Harrowmund","tilesTaken":2,"burned":null,"civilians":0,"killed":17,"attackerLost":5,"defenderLost":12,"allyLosses":{},"loot":{"food":21,"wood":2,"stone":3},"tile":"forest and river","betrayal":false,"infamy":0}
+{"round":45,"type":"npc_repelled","threat":"W32","target":"Corrath","ratio":0.4,"lost":4,"bounty":40,"destroyed":true}
+{"round":45,"type":"npc_repelled","threat":"W38","target":"Corrath","ratio":0.2,"lost":2,"bounty":30,"destroyed":true}
+{"round":45,"type":"settle_out","player":"Tamsk","settlers":8}
+{"round":45,"type":"battle","kind":"claimjump","attacker":"Dravo","defender":"Tamsk","winner":"Dravo","tilesTaken":1,"terrain":"river","soldiers":24,"attackPower":41.2,"defensePower":28.8,"attackerLost":4,"defenderLost":2,"pactBroken":false}
+{"round":45,"type":"weather","kind":"rains","name":"gentle rains","harmful":false,"target":"Tamsk","toll":0}
+{"round":45,"type":"weather","kind":"earthquake","name":"earthquake","harmful":true,"target":"Harrowmund","toll":3,"wrecks":[],"dead":1,"vein":{"ore":24,"stone":13}}
+{"round":45,"type":"decree_fulfilled","id":24,"god":"Brannoch","to":"Dravo","mission":"raid","target":"Tamsk","effect":"spoils_blessed","note":"+70 food, +40 gold"}
+{"round":46,"type":"pact_proposed","id":29,"from":"Calyx","to":"Harrowmund","pact":"nonaggression","rounds":4,"secret":false}
+{"round":46,"type":"message","from":"Tamsk","to":"Corrath","private":true,"text":"Well fought against the broods, ally. My spears are few and the Captain just jumped my river field, so they stay home; but if you need grain, it's yours."}
+{"round":46,"type":"message","from":"Calyx","to":"Harrowmund","private":true,"text":"Mason. You hold the Crown and four of my fields. There is nothing left at my gate worth your losses. Four rounds of quiet are proposed. Take the win and go home."}
+{"round":46,"type":"espionage","by":"Corrath","target":"Harrowmund","mission":"rumor","spies":6,"ok":false,"caught":false}
+{"round":46,"type":"espionage","by":"Corrath","target":"Harrowmund","mission":"unrest","spies":6,"ok":true,"caught":false,"effect":"incited unrest in Harrowmund (-11 happiness)"}
+{"round":46,"type":"trade","kind":"contract","id":16,"from":"Tamsk","to":"Harrowmund","give":{"food":10},"get":{"stone":6},"received":{"Tamsk":{"stone":6},"Harrowmund":{"food":10}},"open":false,"smuggled":false}
+{"round":46,"type":"trade","kind":"contract","id":17,"from":"Tamsk","to":"Corrath","give":{"food":12},"get":{"wood":8},"received":{"Tamsk":{"wood":8},"Corrath":{"food":12}},"open":false,"smuggled":false}
+{"round":46,"type":"caravan","kind":"caravan","from":"Dravo","to":"caravan","give":{"gold":48},"get":{"ore":14},"spread":0.25}
+{"round":46,"type":"caravan","kind":"caravan","from":"Calyx","to":"caravan","give":{"food":10},"get":{"gold":15},"spread":0}
+{"round":46,"type":"tech","player":"Tamsk","tech":"coinage","tier":2,"first":true}
+{"round":46,"type":"construction","player":"Harrowmund","built":["house","granary"],"failed":[]}
+{"round":46,"type":"construction","player":"Corrath","built":["granary"],"failed":[]}
+{"round":46,"type":"npc_slain","threat":"W39","kind":"warband","name":"Harpy Crag Brood","strength":21,"by":["Dravo","Corrath"],"ratio":2.3}
+{"round":46,"type":"weather","kind":"drought","name":"drought","harmful":true,"target":"Tamsk","toll":0,"dur":3,"foodMult":-0.1}
+{"round":46,"type":"weather","kind":"wildfire","name":"wildfire","harmful":true,"target":"Corrath","toll":1,"burnt":1,"wood":2,"wreck":null,"dead":0,"dur":2}
+{"round":46,"type":"usurper_blow","by":"Corrath","against":"Harrowmund","how":"unrest"}
+{"round":47,"type":"pact_formed","a":"Calyx","b":"Harrowmund","pact":"nonaggression","since":47,"until":50,"secret":false,"how":"accepted","proposalId":29}
+{"round":47,"type":"message","from":"Harrowmund","to":"Calyx","private":true,"text":"Signed. Four rounds, to the letter. I go home."}
+{"round":47,"type":"prayer","player":"Dravo","god":"Brannoch"}
+{"round":47,"type":"espionage","by":"Corrath","target":"Harrowmund","mission":"rumor","spies":6,"ok":false,"caught":true}
+{"round":47,"type":"spy_caught","by":"Corrath","target":"Harrowmund","mission":"rumor","dead":3,"named":false,"byCounter":true,"infamy":0,"hiddenInfamy":4}
+{"round":47,"type":"espionage","by":"Corrath","target":"Harrowmund","mission":"unrest","spies":8,"ok":false,"caught":true}
+{"round":47,"type":"spy_caught","by":"Corrath","target":"Harrowmund","mission":"unrest","dead":3,"named":true,"byCounter":true,"infamy":5,"hiddenInfamy":0}
+{"round":47,"type":"espionage","by":"Corrath","target":"Harrowmund","mission":"blight","spies":6,"ok":false,"caught":true}
+{"round":47,"type":"spy_caught","by":"Corrath","target":"Harrowmund","mission":"blight","dead":3,"named":false,"byCounter":true,"infamy":0,"hiddenInfamy":5}
+{"round":47,"type":"trade","kind":"contract","id":16,"from":"Tamsk","to":"Harrowmund","give":{"food":10},"get":{"stone":6},"received":{"Tamsk":{"stone":6},"Harrowmund":{"food":10}},"open":false,"smuggled":false}
+{"round":47,"type":"trade","kind":"contract","id":17,"from":"Tamsk","to":"Corrath","give":{"food":12},"get":{"wood":8},"received":{"Tamsk":{"wood":8},"Corrath":{"food":12}},"open":false,"smuggled":false}
+{"round":47,"type":"caravan","kind":"caravan","from":"Dravo","to":"caravan","give":{"food":70},"get":{"gold":117},"spread":0.25}
+{"round":47,"type":"caravan","kind":"caravan","from":"Harrowmund","to":"caravan","give":{"food":90},"get":{"gold":146},"spread":0.14}
+{"round":47,"type":"caravan","kind":"caravan","from":"Calyx","to":"caravan","give":{"food":10},"get":{"gold":16},"spread":0}
+{"round":47,"type":"tech","player":"Harrowmund","tech":"iron_working","tier":2,"first":true}
+{"round":47,"type":"construction","player":"Calyx","built":["house"],"failed":[]}
+{"round":47,"type":"weather","kind":"migrants","name":"migrants","harmful":false,"target":"Tamsk","toll":0,"arrived":7}
+{"round":47,"type":"weather","kind":"earthquake","name":"earthquake","harmful":true,"target":"Corrath","toll":0,"wrecks":[],"dead":0,"vein":null}
+{"round":48,"type":"message","from":"Tamsk","to":"Dravo","private":true,"text":"Captain, you jumped my river while my settlers slept. My farmers have come to plough it again."}
+{"round":48,"type":"message","from":"Harrowmund","to":"Corrath","private":true,"text":"Magistrate. You took my grain, stirred my streets and sent blight into my fields. I offered peace three times. My court sits today."}
+{"round":48,"type":"infamy_uncovered","by":"Tamsk","target":"Dravo","infamy":2}
+{"round":48,"type":"espionage","by":"Tamsk","target":"Dravo","mission":"intel","spies":6,"ok":true,"caught":true,"effect":"intel on Dravo through R53"}
+{"round":48,"type":"spy_caught","by":"Tamsk","target":"Dravo","mission":"intel","dead":3,"named":true,"byCounter":false,"infamy":2,"hiddenInfamy":0}
+{"round":48,"type":"mercs_hired","company":"M4","by":"Dravo","wage":21}
+{"round":48,"type":"trade","kind":"contract","id":16,"from":"Tamsk","to":"Harrowmund","give":{"food":10},"get":{"stone":6},"received":{"Tamsk":{"stone":6},"Harrowmund":{"food":10}},"open":false,"smuggled":false}
+{"round":48,"type":"trade","kind":"contract","id":17,"from":"Tamsk","to":"Corrath","give":{"food":12},"get":{"wood":8},"received":{"Tamsk":{"wood":8},"Corrath":{"food":12}},"open":false,"smuggled":false}
+{"round":48,"type":"caravan","kind":"caravan","from":"Dravo","to":"caravan","give":{"gold":96},"get":{"ore":28},"spread":0.25}
+{"round":48,"type":"caravan","kind":"caravan","from":"Corrath","to":"caravan","give":{"gold":37},"get":{"food":20},"spread":0}
+{"round":48,"type":"tech","player":"Dravo","tech":"preservation","tier":2,"first":false}
+{"round":48,"type":"tech","player":"Tamsk","tech":"meteorology","tier":2,"first":false}
+{"round":48,"type":"battle","attacker":"Dravo","defender":"Corrath","goal":"conquer","sent":30,"mercs":7,"armed":28,"defenders":30,"defMercs":0,"allies":[],"allySoldiers":0,"militia":4,"walls":3,"garrison":0,"garrisonFrom":[],"distracted":"battling the weather","surprise":false,"disguised":false,"unmasked":false,"known":true,"aPower":58.8,"dPower":40,"ratio":1.47,"outcome":"conquered","winner":"Dravo","tilesTaken":1,"burned":null,"civilians":0,"killed":13,"attackerLost":5,"defenderLost":8,"allyLosses":{},"loot":{"food":16,"wood":2,"stone":5,"ore":3,"gold":3},"tile":"hills","betrayal":false,"infamy":0}
+{"round":48,"type":"battle","attacker":"Harrowmund","defender":"Corrath","goal":"conquer","sent":52,"mercs":0,"armed":52,"defenders":23,"defMercs":0,"allies":[],"allySoldiers":0,"militia":3,"walls":3,"garrison":0,"garrisonFrom":[],"distracted":"battling the weather","surprise":false,"disguised":false,"unmasked":false,"known":true,"aPower":118.8,"dPower":39.9,"ratio":2.97,"outcome":"conquered","winner":"Harrowmund","tilesTaken":2,"burned":null,"civilians":0,"killed":13,"attackerLost":5,"defenderLost":8,"allyLosses":{},"loot":{"food":14,"wood":2,"stone":5,"ore":1,"gold":3},"tile":"hills and mountains","betrayal":false,"infamy":0}
+{"round":48,"type":"battle","kind":"claimjump","attacker":"Tamsk","defender":"Dravo","winner":"Tamsk","tilesTaken":1,"terrain":"river","soldiers":50,"attackPower":79.3,"defensePower":21.7,"attackerLost":10,"defenderLost":1,"pactBroken":false}
+{"round":48,"type":"weather","kind":"blizzard","name":"blizzard","harmful":true,"target":"Harrowmund","toll":5,"food":23,"wood":1,"dead":0}
+{"round":48,"type":"weather","kind":"storm","name":"great storm","harmful":true,"target":"Corrath","toll":0,"food":2,"wood":0,"wreck":null}
+{"round":48,"type":"pact_ended","a":"Dravo","b":"Harrowmund","pact":"nonaggression","why":"term completed"}
+{"round":48,"type":"pact_ended","a":"Tamsk","b":"Harrowmund","pact":"nonaggression","why":"term completed"}
+{"round":48,"type":"decree_failed","id":25,"god":"Marrow","to":"Corrath","mission":"raid","target":"Dravo","effect":"hollow_oath","note":"happiness -8, food -15% for 3 rounds"}
+{"round":49,"type":"message","from":"Corrath","to":"Harrowmund","private":true,"text":"Your court sat; so did mine. The record will show both verdicts. The Magistrate seeks no further quarrel in what remains of this age."}
+{"round":49,"type":"offering","player":"Calyx","god":"Brannoch","gold":5}
+{"round":49,"type":"espionage","by":"Harrowmund","target":"Corrath","mission":"gates","spies":6,"ok":false,"caught":false}
+{"round":49,"type":"trade","kind":"contract","id":16,"from":"Tamsk","to":"Harrowmund","give":{"food":10},"get":{"stone":6},"received":{"Tamsk":{"stone":6},"Harrowmund":{"food":10}},"open":false,"smuggled":false}
+{"round":49,"type":"trade","kind":"contract","id":17,"from":"Tamsk","to":"Corrath","give":{"food":12},"get":{"wood":8},"received":{"Tamsk":{"wood":8},"Corrath":{"food":12}},"open":false,"smuggled":false}
+{"round":49,"type":"caravan","kind":"caravan","from":"Dravo","to":"caravan","give":{"food":50},"get":{"gold":91},"spread":0.24}
+{"round":49,"type":"caravan","kind":"caravan","from":"Dravo","to":"caravan","give":{"gold":61},"get":{"ore":18},"spread":0.24}
+{"round":49,"type":"caravan","kind":"caravan","from":"Tamsk","to":"caravan","give":{"food":120},"get":{"gold":214},"spread":0.06}
+{"round":49,"type":"caravan","kind":"caravan","from":"Tamsk","to":"caravan","give":{"gold":167},"get":{"ore":60},"spread":0.06}
+{"round":49,"type":"tech","player":"Harrowmund","tech":"meteorology","tier":2,"first":false}
+{"round":49,"type":"battle","attacker":"Harrowmund","defender":"Corrath","goal":"conquer","sent":56,"mercs":0,"armed":42,"defenders":28,"defMercs":0,"allies":[],"allySoldiers":0,"militia":3,"walls":3,"garrison":0,"garrisonFrom":[],"distracted":"battling the weather","surprise":false,"disguised":false,"unmasked":false,"known":true,"aPower":115,"dPower":37.5,"ratio":3.06,"outcome":"conquered","winner":"Harrowmund","tilesTaken":2,"burned":null,"civilians":0,"killed":15,"attackerLost":6,"defenderLost":9,"allyLosses":{},"loot":{"food":11,"wood":1,"stone":4,"gold":1},"tile":"river and hills","betrayal":false,"infamy":0}
+{"round":49,"type":"settle","player":"Tamsk","settlers":8,"outcome":"founded"}
+{"round":49,"type":"npc_spawn","id":"W40","kind":"warband","name":"Troll Den Brood","strength":17.4,"by":"npc"}
+{"round":49,"type":"weather","kind":"flood","name":"flood","harmful":true,"target":"Tamsk","toll":5,"drowned":2,"dead":1,"food":11,"dur":2}
+{"round":49,"type":"weather","kind":"migrants","name":"migrants","harmful":false,"target":"Harrowmund","toll":0,"arrived":7}
+{"round":49,"type":"weather","kind":"migrants","name":"migrants","harmful":false,"target":"Corrath","toll":0,"arrived":10}
+{"round":49,"type":"decree_failed","id":26,"god":"Ilse","to":"Tamsk","mission":"outscore","target":"Dravo","effect":"hail","note":"hail ruined 5 food and 10 wood"}
+{"round":49,"type":"cornered","player":"Corrath"}
+{"round":50,"type":"message","from":"Tamsk","to":"all","text":"The Plough-King thanks the farmers who carried him. We started with ten fields and empty barns and lost four of them to the crowned houses; we end on nineteen with every oath kept. Bread over pitchforks, mostly."}
+{"round":50,"type":"caravan","kind":"caravan","from":"Corrath","to":"caravan","give":{"stone":45},"get":{"gold":66},"spread":0}
+{"round":50,"type":"caravan","kind":"caravan","from":"Corrath","to":"caravan","give":{"gold":64},"get":{"food":35},"spread":0}
+{"round":50,"type":"tech","player":"Tamsk","tech":"alchemy","tier":2,"first":true}
+{"round":50,"type":"tech","player":"Calyx","tech":"philosophy","tier":2,"first":true}
+{"round":50,"type":"npc_spawn","id":"W41","kind":"warband","name":"Sellswords of Tarn (turned bandit)","strength":4.9,"by":"npc"}
+{"round":50,"type":"weather","kind":"earthquake","name":"earthquake","harmful":true,"target":"Dravo","toll":0,"wrecks":["farmstead"],"dead":0,"vein":{"ore":31,"stone":16}}
+{"round":50,"type":"weather","kind":"storm","name":"great storm","harmful":true,"target":"Tamsk","toll":2,"food":10,"wood":1,"wreck":null}
+{"round":50,"type":"weather","kind":"drought","name":"drought","harmful":true,"target":"Harrowmund","toll":0,"dur":3,"foodMult":-0.2}
+{"round":50,"type":"weather","kind":"storm","name":"great storm","harmful":true,"target":"Calyx","toll":4,"food":18,"wood":0,"wreck":null}
+{"round":50,"type":"pact_ended","a":"Tamsk","b":"Calyx","pact":"nonaggression","why":"term completed"}
+{"round":50,"type":"pact_ended","a":"Tamsk","b":"Corrath","pact":"alliance","why":"term completed"}
+{"round":50,"type":"pact_ended","a":"Calyx","b":"Harrowmund","pact":"nonaggression","why":"term completed"}
+{"round":50,"type":"feat","player":"Tamsk","feat":"survivor","points":4}
+{"round":50,"type":"feat","player":"Harrowmund","feat":"survivor","points":4}
+{"round":50,"type":"feat","player":"Corrath","feat":"survivor","points":4}
+{"round":50,"type":"placement_bonus","player":"Harrowmund","place":1,"bonus":30}
+{"round":50,"type":"placement_bonus","player":"Calyx","place":2,"bonus":10}
+{"round":50,"type":"placement_bonus","player":"Tamsk","place":4,"bonus":-10}
+{"round":50,"type":"placement_bonus","player":"Corrath","place":5,"bonus":-20}
