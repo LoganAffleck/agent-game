@@ -15,12 +15,26 @@
 //   max 3 caravan orders/round, max 300 units each. Spread 25%, -5% per market, -0.5% per merchant
 //   (max -10%), -5% each for techs coinage & banking (min 2%); crossroads pays no spread.
 //   Global drought events push food prices up (target 1.5x), bumper harvests down (0.8x).
+// v2 (The Wild Years):
+//   * smuggling: an offer with "smuggle":true may cross an embargo. At acceptance the offerer spends
+//     1 rogue per 40 gold-value (ctx.claimRogues); 20% chance the customs men seize BOTH sides' goods,
+//     +1 infamy to each party and a public notice.
+//   * standing contracts: "repeat":2..10 on an offer — once accepted it executes again every round
+//     (if both sides still hold the goods) until done; either party may "cancel" it by id.
+//   * trusted routes: the 5% road fee is waived once you have 5+ completed deals with that partner.
+//   * volume discount: lifetime trade volume cuts your caravan spread by 1% per 400 (max -5%).
+//   * food-spiral fix: price impact is scaled by market depth (1500 + 8 x world population), at most
+//     10% per order; prices revert 25%/round; food stays within 0.6x..1.8x.
+//   * a deal counts toward deals/partners/active rounds only if worth >= 10 gold-value and it is the pair's
+//     first counted deal that round (no 1-wood-for-1-food farming); volume always counts.
+//   * tradeStats() adds activeRounds / recentDeals / recentVolume, and tradeScore() offers an uncapped,
+//     diminishing score for ongoing trade.
 'use strict';
 
 const RES = ['food', 'wood', 'stone', 'ore', 'gold'];
 const BASE = { food: 1, wood: 1.2, stone: 1.5, ore: 2.5, gold: 1 }; // gold-equivalent value
 const MAX_OFFERS = 4, MAX_CARAVAN = 3, MAX_UNITS = 300, MAX_BUNDLE = 1000, OFFER_LIFE = 3;
-const ROAD_FEE = 0.05;
+const ROAD_FEE = 0.05, MIN_DEAL_VALUE = 10, TRUSTED_DEALS = 5, SMUGGLE_PER_ROGUE = 40, SMUGGLE_CATCH = 0.20, MAX_REPEAT = 10;
 
 function st(world) {
   if (!world.ext.trade) world.ext.trade = {};
@@ -30,11 +44,14 @@ function st(world) {
   if (!Array.isArray(t.history)) t.history = [];
   if (!t.prices) t.prices = { food: 1, wood: 1, stone: 1, ore: 1, gold: 1 };
   if (!Array.isArray(t.caravanLog)) t.caravanLog = [];
+  if (!Array.isArray(t.contracts)) t.contracts = [];
   return t;
 }
 function pst(p) {
   if (!p.ext.trade) p.ext.trade = { trades: 0, partners: {}, caravans: 0, volume: 0, offersMade: 0, accepted: 0, failed: 0 };
-  return p.ext.trade;
+  const s = p.ext.trade;
+  if (!s.byRound || typeof s.byRound !== 'object') s.byRound = {}; // round -> {deals, volume}
+  return s;
 }
 const fmt = (b) => Object.entries(b || {}).map(([r, n]) => `${n} ${r}`).join('+') || 'nothing';
 const val = (b) => Object.entries(b || {}).reduce((s, [r, n]) => s + (BASE[r] || 0) * n, 0);
@@ -75,8 +92,16 @@ function embargoed(world, a, b) {
 function roadFee(world, p, partnerName) {
   if (p.special === 'crossroads') return 0;
   if (relation(world, p.name, partnerName) === 'alliance') return 0;
+  if ((pst(p).partners[partnerName] || 0) >= TRUSTED_DEALS) return 0; // trusted route
   return ROAD_FEE;
 }
+function noteRound(world, p, deals, volume) {
+  const s = pst(p), k = String(world.round);
+  const r = s.byRound[k] || (s.byRound[k] = { deals: 0, volume: 0 });
+  r.deals += deals; r.volume += Math.round(volume);
+  for (const key of Object.keys(s.byRound)) if (Number(key) < world.round - 60) delete s.byRound[key];
+}
+function addInfamy(p, n) { p.ext.infamy = Math.max(0, (p.ext.infamy || 0) + n); }
 function afterFee(bundle, fee) {
   if (!fee) return { ...bundle };
   const o = {};
@@ -90,17 +115,28 @@ function caravanSpread(p, merchants) {
   const techs = (p.ext && p.ext.techs) || [];
   if (techs.includes('coinage')) s -= 0.05; // Quill's research techs
   if (techs.includes('banking')) s -= 0.05;
+  s -= Math.min(0.05, 0.01 * Math.floor(((p.ext && p.ext.trade && p.ext.trade.volume) || 0) / 400)); // v2 volume discount
   return Math.max(0.02, s);
 }
 function unitValue(t, r) { return BASE[r] * (t.prices[r] || 1); }
 function foodTarget(world) {
-  const act = world.ext.events && world.ext.events.active;
-  if (!Array.isArray(act)) return 1;
-  const live = act.filter((e) => e && (e.until == null || e.until >= world.round) && (e.target == null || e.target === 'all'));
-  if (live.some((e) => /drought|blight|famine/i.test(String(e.id || '')))) return 1.5;
-  if (live.some((e) => /bumper|harvest/i.test(String(e.id || '')))) return 0.8;
-  return 1;
+  // reads v1 events and v2 weather (Ilse): world.ext.weather.active = [{id, kind, target|'all', until}]
+  const act = [].concat((world.ext.events && world.ext.events.active) || [], (world.ext.weather && world.ext.weather.active) || []);
+  const live = act.filter((e) => e && (e.until == null || e.until >= world.round));
+  const tag = (e) => String(e.kind || '') + ' ' + String(e.id || '');
+  const global = live.filter((e) => e.target == null || e.target === 'all');
+  let t = 1;
+  if (global.some((e) => /drought|blight|famine/i.test(tag(e)))) t = 1.35;
+  else if (live.filter((e) => /drought|blight|famine|flood|locust|blizzard/i.test(tag(e))).length >= 2) t = 1.15; // several local disasters
+  else if (global.some((e) => /bumper|harvest|boon/i.test(tag(e)))) t = 0.85;
+  return t;
 }
+const PRICE_BOUNDS = { food: [0.6, 1.8], wood: [0.4, 2.5], stone: [0.4, 2.5], ore: [0.4, 2.5] };
+function marketDepth(world) {
+  const pop = Object.values(world.players).filter((p) => p.alive).reduce((s, p) => s + (p.pop || 0), 0);
+  return 1500 + 8 * pop;
+}
+function bound(r, x) { const b = PRICE_BOUNDS[r] || [0.4, 2.5]; return Math.max(b[0], Math.min(b[1], x)); }
 
 function recordTrade(world, ctx, rec) {
   const t = st(world);
@@ -109,17 +145,71 @@ function recordTrade(world, ctx, rec) {
   ctx.log('trade', rec);
 }
 
+// Moves goods for an offer/contract delivery. Returns 'ok' | 'seized' | 'short' (smuggler lacked rogues).
+function execDeal(world, ctx, o, seller, buyer, id, open, isContract) {
+  const R = world.round;
+  const label = isContract ? `Contract #${id}` : `TRADE #${id}`;
+  if (o.smuggle && embargoed(world, seller.name, buyer.name)) {
+    const need = Math.max(1, Math.ceil((val(o.give) + val(o.get)) / 2 / SMUGGLE_PER_ROGUE));
+    const got = ctx.claimRogues(seller.name, need);
+    if (got < need) {
+      ctx.notify(seller.name, `${label}: smuggling ${fmt(o.give)} past the embargo needs ${need} rogues; only ${got} were free (workers.rogues). Deal off.`);
+      ctx.notify(buyer.name, `${label}: ${seller.name}'s smugglers never showed up. Deal off.`);
+      return 'short';
+    }
+    if (ctx.rng() < SMUGGLE_CATCH) {
+      ctx.take(seller, o.give); ctx.take(buyer, o.get); // seized by customs
+      addInfamy(seller, 1); addInfamy(buyer, 1);
+      ctx.log('smuggling_caught', { id, from: seller.name, to: buyer.name, give: o.give, get: o.get });
+      for (const q of ctx.alive()) ctx.notify(q.name, `CUSTOMS: smuggled goods between ${seller.name} and ${buyer.name} were seized at the border (+1 infamy each).`);
+      return 'seized';
+    }
+  }
+  ctx.take(seller, o.give); ctx.take(buyer, o.get);
+  const toBuyer = afterFee(o.give, roadFee(world, buyer, seller.name));
+  const toSeller = afterFee(o.get, roadFee(world, seller, buyer.name));
+  ctx.give(buyer, toBuyer); ctx.give(seller, toSeller);
+  const rec = { round: R, kind: isContract ? 'contract' : 'offer', id, from: seller.name, to: buyer.name, give: o.give, get: o.get, received: { [seller.name]: toSeller, [buyer.name]: toBuyer }, open: !!open, smuggled: !!o.smuggle };
+  recordTrade(world, ctx, rec);
+  const v = (val(o.give) + val(o.get)) / 2;
+  // anti-farming (Brannoch #50): a deal counts toward deals / partners / active rounds only if worth >= 10 and
+  // it is the first counted deal of this pair this round; volume always counts
+  const counts = v >= MIN_DEAL_VALUE && !(pst(seller).lastPair && pst(seller).lastPair[buyer.name] === R);
+  for (const [a, b] of [[seller, buyer], [buyer, seller]]) {
+    const s = pst(a);
+    if (counts) { s.trades++; s.partners[b.name] = (s.partners[b.name] || 0) + 1; s.lastPair = s.lastPair || {}; s.lastPair[b.name] = R; }
+    s.volume += Math.round(v);
+    noteRound(world, a, counts ? 1 : 0, v);
+  }
+  if (!isContract) pst(buyer).accepted++;
+  ctx.notify(seller.name, `${label} done with ${buyer.name}: you gave ${fmt(o.give)}, received ${fmt(toSeller)}.`);
+  ctx.notify(buyer.name, `${label} done with ${seller.name}: you gave ${fmt(o.get)}, received ${fmt(toBuyer)}.`);
+  return 'ok';
+}
+
+function statsOf(world, name) {
+  const p = world.players[name];
+  const s = (p && p.ext && p.ext.trade) || { trades: 0, partners: {}, caravans: 0, volume: 0, byRound: {} };
+  const br = s.byRound || {};
+  let activeRounds = 0, recentDeals = 0, recentVolume = 0;
+  for (const [k, r] of Object.entries(br)) {
+    if (r.deals > 0) activeRounds++;
+    if (Number(k) > world.round - 10) { recentDeals += r.deals || 0; recentVolume += r.volume || 0; }
+  }
+  return { trades: s.trades || 0, partners: Object.keys(s.partners || {}), caravans: s.caravans || 0, volume: Math.round(s.volume || 0), activeRounds, recentDeals, recentVolume: Math.round(recentVolume) };
+}
+
 module.exports = {
   id: 'trade',
   title: 'Trade & Caravans',
   author: 'Vesper',
   actionFields: {
-    offers: '[{to:"Name"|"all", give:{wood:20}, get:{food:25}}] — max 4/round; target accepts next round; expires after 3 rounds',
+    offers: '[{to:"Name"|"all", give:{wood:20}, get:{food:25}, repeat?:2-10, smuggle?:true}] — max 4/round; target accepts next round; expires after 3 rounds. repeat = standing contract executed every round; smuggle = cross an embargo (1 rogue per 40 value, 20% seizure + infamy)',
     accept: '[offerId,...] — accept offers made to you (or to "all"); both sides must hold the goods at acceptance',
-    cancel: '[offerId,...] — withdraw your own open offers',
+    cancel: '[offerId,...] — withdraw your own open offers, or end a standing contract you are party to',
     caravan: '[{sell:"wood", amount:20, for:"gold"}] or [{buy:"food", amount:30, with:"gold"}] — world market, max 3/round, 300 units each',
   },
-  rulesText: 'Trade: send offers {to, give, get}; the target sees the offer id next round and may "accept" it (goods checked and moved at acceptance; 5% road fee lost unless allied or crossroads; offers expire after 3 rounds; offers to "all" go to one random accepter). The caravan market converts resources at drifting rates with a 25% spread (-5% per market, -0.5% per merchant up to -10%, -5% each for coinage/banking techs, none for crossroads); selling lowers a price, buying raises it.',
+  rulesText: 'Trade: send offers {to, give, get}; the target sees the offer id next round and may "accept" it (goods checked and moved at acceptance; 5% road fee lost unless allied or crossroads; offers expire after 3 rounds; offers to "all" go to one random accepter). The caravan market converts resources at drifting rates with a 25% spread (-5% per market, -0.5% per merchant up to -10%, -5% each for coinage/banking techs, -1% per 400 lifetime trade volume up to -5%, none for crossroads); selling lowers a price, buying raises it, scaled by market depth (1500 + 8 x world pop; max 10%/order); prices revert 25%/round and food stays within 0.6-1.8x. v2: deals count for score only if worth >= 10 (one per partner per round). "repeat":N makes a standing contract that re-executes every round; 5+ deals with a partner make a trusted route (no road fee); "smuggle":true crosses embargoes for 1 rogue per 40 value with a 20% chance of seizure (+1 infamy each, public).',
   buildings: {},
 
   init(world) { st(world); },
@@ -142,7 +232,7 @@ module.exports = {
         to = hit;
         if (to === player.name) { w.push('offers: cannot trade with yourself'); continue; }
         if (!world.players[to].alive) { w.push(`offers: ${to} has fallen`); continue; }
-        if (embargoed(world, player.name, to)) { w.push(`offers: embargo between you and ${to}`); continue; }
+        if (embargoed(world, player.name, to) && !o.smuggle) { w.push(`offers: embargo between you and ${to} — add "smuggle":true to run it past customs (costs rogues, risky)`); continue; }
       }
       const give = cleanBundle(o.give, 'offers.give', w), get = cleanBundle(o.get, 'offers.get', w);
       if (!give || !get) continue;
@@ -151,7 +241,8 @@ module.exports = {
       const short = Object.entries(give).filter(([r, n]) => (player.res[r] || 0) < n);
       if (short.length) { w.push(`offers: you lack ${short.map(([r]) => r).join(',')} for offer to ${to} — not posted`); continue; }
       if (good.length >= MAX_OFFERS) { w.push(`offers: max ${MAX_OFFERS} per round, extras dropped`); break; }
-      good.push({ to, give, get });
+      const repeat = Math.max(1, Math.min(MAX_REPEAT, Math.floor(Number(o.repeat)) || 1));
+      good.push({ to, give, get, repeat, smuggle: o.smuggle === true || o.smuggle === 'true' });
     }
     action.offers = good;
     action.accept = toIdList(action.accept, 'accept', w);
@@ -184,8 +275,15 @@ module.exports = {
       // 1. cancellations
       for (const p of ctx.alive()) {
         for (const id of (actions[p.name] || {}).cancel || []) {
+          const ci = t.contracts.findIndex((k) => k.id === id && (k.a === p.name || k.b === p.name));
+          if (ci >= 0) {
+            const k = t.contracts[ci]; t.contracts.splice(ci, 1);
+            const other = k.a === p.name ? k.b : k.a;
+            ctx.notify(p.name, `Standing contract #${id} with ${other} ended.`); ctx.notify(other, `${p.name} ended standing contract #${id}.`);
+            ctx.log('trade_contract_end', { id, by: p.name }); continue;
+          }
           const i = t.offers.findIndex((o) => o.id === id);
-          if (i < 0) { ctx.notify(p.name, `Cancel #${id}: no such open offer.`); continue; }
+          if (i < 0) { ctx.notify(p.name, `Cancel #${id}: no such open offer or contract.`); continue; }
           if (t.offers[i].from !== p.name) { ctx.notify(p.name, `Cancel #${id}: not your offer.`); continue; }
           ctx.log('trade_cancel', { player: p.name, id });
           t.offers.splice(i, 1);
@@ -199,7 +297,7 @@ module.exports = {
           if (!o || o.round >= R) continue; // silently skip unknown ids (bots spray guesses)
           if (o.from === p.name) { ctx.notify(p.name, `Accept #${id}: that is your own offer.`); continue; }
           if (o.to !== 'all' && o.to !== p.name) { ctx.notify(p.name, `Accept #${id}: that offer is not addressed to you.`); continue; }
-          if (embargoed(world, o.from, p.name)) { ctx.notify(p.name, `Accept #${id}: embargo in force.`); continue; }
+          if (embargoed(world, o.from, p.name) && !o.smuggle) { ctx.notify(p.name, `Accept #${id}: embargo in force.`); continue; }
           (claims[id] = claims[id] || []).push(p.name);
         }
       }
@@ -222,33 +320,45 @@ module.exports = {
             done = true; break;
           }
           if (!ctx.has(buyer, o.get)) { ctx.notify(name, `Accept #${id} failed: you lack ${fmt(o.get)}.`); continue; }
-          ctx.take(seller, o.give); ctx.take(buyer, o.get);
-          const toBuyer = afterFee(o.give, roadFee(world, buyer, seller.name));
-          const toSeller = afterFee(o.get, roadFee(world, seller, buyer.name));
-          ctx.give(buyer, toBuyer); ctx.give(seller, toSeller);
-          const rec = { round: R, kind: 'offer', id, from: o.from, to: name, give: o.give, get: o.get, received: { [o.from]: toSeller, [name]: toBuyer }, open: o.to === 'all' };
-          recordTrade(world, ctx, rec);
-          for (const [a, b] of [[seller, buyer], [buyer, seller]]) {
-            const s = pst(a); s.trades++; s.partners[b.name] = (s.partners[b.name] || 0) + 1; s.volume += Math.round(val(o.give) + val(o.get)) / 2;
+          const res = execDeal(world, ctx, o, seller, buyer, id, o.to === 'all');
+          if (res === 'ok' && (o.repeat || 1) > 1) {
+            t.contracts.push({ id, a: seller.name, b: buyer.name, give: o.give, get: o.get, left: o.repeat - 1, smuggle: !!o.smuggle, since: R });
+            ctx.notify(o.from, `Standing contract #${id} with ${name}: ${o.repeat - 1} more deliveries, one per round.`);
+            ctx.notify(name, `Standing contract #${id} with ${o.from}: ${o.repeat - 1} more deliveries, one per round.`);
           }
-          pst(buyer).accepted++;
-          ctx.notify(o.from, `TRADE #${id} done with ${name}: you gave ${fmt(o.give)}, received ${fmt(toSeller)}.`);
-          ctx.notify(name, `TRADE #${id} done with ${o.from}: you gave ${fmt(o.get)}, received ${fmt(toBuyer)}.`);
           for (const loser of list.filter((n) => n !== name)) ctx.notify(loser, `Offer #${id} was taken by ${name} first.`);
           done = true; break;
         }
         if (done) t.offers = t.offers.filter((x) => x.id !== id);
       }
+      // 2b. standing contracts (accepted in an earlier round) deliver again
+      t.contracts = t.contracts.filter((k) => {
+        if (k.since >= R) return true; // first delivery happened at acceptance this round
+        const A = ctx.player(k.a), B = ctx.player(k.b);
+        if (!A || !B || !A.alive || !B.alive) return false;
+        if (embargoed(world, k.a, k.b) && !k.smuggle) { ctx.notify(k.a, `Contract #${k.id} halted by embargo.`); ctx.notify(k.b, `Contract #${k.id} halted by embargo.`); return false; }
+        if (!ctx.has(A, k.give) || !ctx.has(B, k.get)) {
+          const who = !ctx.has(A, k.give) ? k.a : k.b;
+          ctx.notify(k.a, `Contract #${k.id} broke down: ${who} could not deliver.`); ctx.notify(k.b, `Contract #${k.id} broke down: ${who} could not deliver.`);
+          ctx.log('trade_contract_broken', { id: k.id, defaulter: who });
+          return false;
+        }
+        const res = execDeal(world, ctx, { from: k.a, give: k.give, get: k.get, smuggle: k.smuggle }, A, B, k.id, false, true);
+        if (res === 'short') return false;
+        k.left--;
+        return k.left > 0;
+      });
       // 3. new offers
       for (const p of ctx.alive()) {
         for (const o of (actions[p.name] || {}).offers || []) {
           if (o.to !== 'all' && !(ctx.player(o.to) || {}).alive) continue;
-          const offer = { id: t.nextId++, round: R, expires: R + OFFER_LIFE, from: p.name, to: o.to, give: o.give, get: o.get };
+          const offer = { id: t.nextId++, round: R, expires: R + OFFER_LIFE, from: p.name, to: o.to, give: o.give, get: o.get, repeat: o.repeat || 1, smuggle: !!o.smuggle };
           t.offers.push(offer);
           pst(p).offersMade++;
           ctx.log('trade_offer', { id: offer.id, from: p.name, to: o.to, give: o.give, get: o.get });
-          if (o.to === 'all') for (const q of ctx.alive()) { if (q !== p) ctx.notify(q.name, `Open offer #${offer.id} from ${p.name}: gives ${fmt(o.give)} for ${fmt(o.get)}.`); }
-          else ctx.notify(o.to, `Offer #${offer.id} from ${p.name}: gives ${fmt(o.give)} for ${fmt(o.get)} (accept by R${offer.expires}).`);
+          const extra = (offer.repeat > 1 ? ` x${offer.repeat} rounds (standing contract)` : '') + (offer.smuggle ? ' [smuggled]' : '');
+          if (o.to === 'all') for (const q of ctx.alive()) { if (q !== p) ctx.notify(q.name, `Open offer #${offer.id} from ${p.name}: gives ${fmt(o.give)} for ${fmt(o.get)}${extra}.`); }
+          else ctx.notify(o.to, `Offer #${offer.id} from ${p.name}: gives ${fmt(o.give)} for ${fmt(o.get)}${extra} (accept by R${offer.expires}).`);
         }
       }
       // 4. caravans
@@ -273,9 +383,11 @@ module.exports = {
           ctx.give(p, { [c.get]: recv });
           // supply/demand drift: what you sell gets cheaper, what you buy dearer (gold is the anchor)
           const vol = pay * vGive;
-          if (c.give !== 'gold') t.prices[c.give] = Math.max(0.4, t.prices[c.give] * (1 - Math.min(0.25, vol / 1500)));
-          if (c.get !== 'gold') t.prices[c.get] = Math.min(2.5, t.prices[c.get] * (1 + Math.min(0.25, vol / 1500)));
-          const s = pst(p); s.caravans++; s.volume += Math.round(vol);
+          const impact = Math.min(0.10, vol / marketDepth(world));
+          if (c.give !== 'gold') t.prices[c.give] = bound(c.give, t.prices[c.give] * (1 - impact));
+          if (c.get !== 'gold') t.prices[c.get] = bound(c.get, t.prices[c.get] * (1 + impact));
+          const s = pst(p); s.caravans++; s.volume += Math.round(vol * 0.5); // caravans count half toward trade volume
+          noteRound(world, p, 0, vol * 0.5);
           const rec = { round: R, kind: 'caravan', from: p.name, to: 'caravan', give: { [c.give]: pay }, get: { [c.get]: recv }, spread: r2(spread) };
           t.caravanLog.push(rec);
           if (t.caravanLog.length > 400) t.caravanLog.splice(0, t.caravanLog.length - 400);
@@ -294,7 +406,7 @@ module.exports = {
       for (const r of RES) {
         if (r === 'gold') { t.prices.gold = 1; continue; }
         const target = r === 'food' ? foodT : 1;
-        t.prices[r] = r2(t.prices[r] + (target - t.prices[r]) * 0.12);
+        t.prices[r] = r2(bound(r, t.prices[r] + (target - t.prices[r]) * 0.25));
       }
     },
   },
@@ -317,22 +429,30 @@ module.exports = {
     }).join(', ');
     L.push(`Caravan (per unit, spread ${Math.round(sp * 100)}%): ${quote}`);
     const s = pst(player);
-    L.push(`Your ledger: ${s.trades} trades with ${Object.keys(s.partners).length} partners, ${s.caravans} caravan runs.`);
+    const k = t.contracts.filter((c) => c.a === me || c.b === me);
+    if (k.length) L.push('Standing contracts: ' + k.map((c) => c.a === me ? `#${c.id} you give ${fmt(c.give)} to ${c.b} for ${fmt(c.get)} (${c.left} left)` : `#${c.id} ${c.a} gives you ${fmt(c.give)} for ${fmt(c.get)} (${c.left} left)`).join('; ') + '  → cancel:[id]');
+    const st2 = statsOf(world, me);
+    const trusted = Object.entries(s.partners).filter(([, n]) => n >= TRUSTED_DEALS).map(([n]) => n);
+    L.push(`Your ledger: ${s.trades} trades with ${Object.keys(s.partners).length} partners (trusted routes: ${trusted.join(', ') || 'none'}), ${s.caravans} caravan runs, volume ${Math.round(s.volume)}, active rounds ${st2.activeRounds}.`);
     return L;
   },
 
-  publicView(player) {
+  // fog of war: exact counts only with intel; otherwise a rough band (deals between rulers are semi-public)
+  publicView(player, world, ctx, seen) {
     const s = player.ext.trade;
     if (!s || (!s.trades && !s.caravans)) return 'trade: none yet';
     const partners = Object.keys(s.partners);
-    return `trade: ${s.trades} deals${partners.length ? ' (' + partners.join(', ') + ')' : ''}, ${s.caravans} caravans`;
+    if (seen) return `trade: ${s.trades} deals${partners.length ? ' (' + partners.join(', ') + ')' : ''}, ${s.caravans} caravans`;
+    const band = s.trades < 5 ? 'a few' : s.trades < 20 ? 'some' : s.trades < 50 ? 'many' : 'a great many';
+    return `trade: ${band} deals with ${partners.length} partner${partners.length === 1 ? '' : 's'}`;
   },
 
   // helpers for other modules (scoring etc.)
-  tradeStats(world, name) {
-    const p = world.players[name];
-    const s = (p && p.ext && p.ext.trade) || { trades: 0, partners: {}, caravans: 0, volume: 0 };
-    return { trades: s.trades || 0, partners: Object.keys(s.partners || {}), caravans: s.caravans || 0, volume: Math.round(s.volume || 0) };
+  tradeStats(world, name) { return statsOf(world, name); },
+  // suggested uncapped, diminishing trade score: rewards keeping trade going, not just the first deals
+  tradeScore(world, name) {
+    const s = statsOf(world, name);
+    return Math.round((3 * Math.sqrt(s.trades) + 2 * s.partners.length + 0.5 * Math.sqrt(s.volume) + 0.5 * s.activeRounds) * 10) / 10;
   },
   BASE,
 };
