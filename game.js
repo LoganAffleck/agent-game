@@ -77,7 +77,7 @@ function view(name) {
   L.push(`=== ${w.game} — ${name} — ROUND ${w.round}/${w.maxRounds}${w.over ? ' — GAME OVER' : ''} ===`);
   if (!p.alive) L.push('Your realm has collapsed. You are out.');
   L.push(`People ${p.pop} (housing ${ctx.housing(p)}) | Happiness ${p.happiness} | Score ${p.score} [${fmtBundle(p.scoreBreakdown)}]`);
-  L.push(`Resources: ${fmtBundle(p.res)}`);
+  { const m = ctx.mods(p); L.push(`Resources: ${fmtBundle(p.res)} | food storage cap ${200 + (m.foodStorage || 0)} (excess spoils)${p.res.gold > 400 ? ' | gold over 400 loses 3%/round' : ''}`); }
   L.push(`Land ${p.tiles.total}: ${core.TERRAIN.map((t) => `${t} ${p.tiles[t]}`).join(', ')} | Special: ${p.specialDesc}`);
   L.push(`Buildings: ${fmtBundle(p.buildings)}`);
   if (p.lastProduction) L.push(`Last production: ${fmtBundle(p.lastProduction)} | last workers: ${fmtBundle(p.lastWorkers)}`);
@@ -93,6 +93,8 @@ function view(name) {
     for (const m of M) if (typeof m.publicView === 'function') { try { const v = m.publicView(o, w, ctx, seen); if (v) s += ', ' + v; } catch (_) {} }
     L.push(s);
   }
+  // v4: the order of standings is public (no numbers) so rivals know whom to chase or pull down (Hollin, v3 #115)
+  L.push('Standings (order only): ' + Object.values(w.players).slice().sort((x, y) => y.score - x.score).map((o, i) => `${i + 1}. ${o.name}${o.alive ? '' : ' (fallen)'}`).join('  '));
   L.push(`Wild tiles left: ${w.wilds.length}`);
   // only show news from the round just resolved (and the current one) so the view stays short
   const inbox = p.inbox.filter((s) => { const m = /^\[R(\d+)\]/.exec(s); return !m || Number(m[1]) >= w.round - 1; }).slice(-40);

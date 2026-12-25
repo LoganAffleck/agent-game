@@ -95,6 +95,20 @@ function run(seed, quiet) {
   while (!w.over) {
     const acts = {};
     for (const p of Object.values(w.players).filter((p) => p.alive)) acts[p.name] = flag('arch') ? archBot(p, w, r) : randomBot(p, w, r);
+    // v4: gods — bots worship a random god at round 1; every 4 rounds each patron issues a random decree from its favored missions
+    let divine = null; try { divine = require('../modules/divine'); } catch (_) {}
+    const G = divine ? divine.gods() : {}; const gnames = Object.keys(G);
+    if (gnames.length) {
+      for (const p of Object.values(w.players).filter((p) => p.alive)) if (w.round === 1) acts[p.name].worship = gnames[Math.floor(r() * gnames.length)];
+      if (w.round % 4 === 2) for (const p of Object.values(w.players).filter((p) => p.alive && p.ext.patron && G[p.ext.patron])) {
+        const g = G[p.ext.patron]; const rivals = names.filter((n) => n !== p.name && w.players[n].alive);
+        const pool = (g.favored && g.favored.length ? g.favored : Object.keys(divine.CATALOGUE));
+        const mission = pool[Math.floor(r() * pool.length)];
+        divine.queue(w, { god: g.god, to: p.name, mission, target: rivals[Math.floor(r() * rivals.length)], res: 'food', amount: mission === 'grow' ? p.pop + 10 : mission === 'tithe' ? 30 : 300, rounds: 4,
+          gift: g.gifts[Math.floor(r() * g.gifts.length)].id, curse: g.curses[Math.floor(r() * g.curses.length)].id, text: 'sim decree' });
+        acts[p.name].offering = mission === 'tithe' ? 30 : undefined;
+      }
+    }
     const rec = core.resolveRound(w, acts, M);
     for (const e of rec.events) { counts[e.type] = (counts[e.type] || 0) + 1; if (e.type === 'module_error') errors.push(e); }
   }
@@ -107,9 +121,10 @@ function run(seed, quiet) {
     }
     if (flag('arch')) {
       console.log('RANKING: ' + ranked.map((p, i) => `${i + 1}.${p.name}[${ARCH[p.name]}] ${Math.round(p.score)}`).join('  '));
-      const pick = (re) => Object.entries(counts).filter(([k]) => re.test(k)).map(([k, v]) => `${k} ${v}`).join(', ');
+      const pickD = 0; const pick = (re) => Object.entries(counts).filter(([k]) => re.test(k)).map(([k, v]) => `${k} ${v}`).join(', ');
       console.log('COVERT/WAR: ' + (pick(/crime|spy|espion|battle|siege|betray|revolt|pact_just/) || 'none'));
       console.log('WORLD: ' + (pick(/weather|famine|npc_target|npc_pillage|lean|hunger/) || 'none'));
+      console.log('DIVINE: ' + (pick(/decree|worship|offering/) || 'none'));
     }
     console.log(errors.length ? `MODULE ERRORS (${errors.length}):\n` + errors.slice(0, 20).map((e) => JSON.stringify(e)).join('\n') : 'no module errors');
   }
