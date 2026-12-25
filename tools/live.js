@@ -35,7 +35,7 @@ for (const p of rd(path.join(ROOT, 'board', 'posts.jsonl'))) {
 // turns (play-phase reasoning)
 const ORD = ['reason', 'workers', 'build', 'expand', '__submittedAt', '__missing'];
 for (const c of rd(path.join(ROOT, 'log', 'choices.jsonl'))) {
-  const key = `${version}-r${String(c.round).padStart(2, '0')}-${c.player}`;
+  const key = `r${String(c.round).padStart(2, '0')}-${c.player}`;
   if (seen.turns[key]) continue;
   const act = c.action || {};
   const extras = Object.entries(act).filter(([k, v]) => !ORD.includes(k) && v != null && !(Array.isArray(v) && !v.length) && !(typeof v === 'object' && !Array.isArray(v) && !Object.keys(v).length))
