@@ -1,4 +1,4 @@
-// modules/weather.js — Wild Weather & Seasons for REALMS v2 "The Wild Years"
+// modules/weather.js — Wild Weather, Seasons & the Lean Years (scarcity) for REALMS v3
 // Signed-off-by: Ilse
 //
 // Replaces v1 events.js (seasons folded in). Every round EACH realm gets its own weather, weighted by its
@@ -16,7 +16,8 @@
 // State: world.ext.weather = { active:[{id,kind,name,target,mods,from,until}], forecast:{name:{kind,confidence,round}},
 //                              plan:{name:kind}, history:[...], toll:{name:goldValueLost} }
 //        p.ext.weather = { barren:[{t,n,until}], stricken:round, last:{kind,round} }
-// NOTE: while tiles are barren, sum(p.tiles[terrain]) < p.tiles.total. Code that seizes or counts tiles by terrain
+// NOTE: while tiles are barren OR fallowed (fallow: from the diplomacy phase to the start of the events phase of the same round),
+// sum(p.tiles[terrain]) < p.tiles.total. Code that seizes or counts tiles by terrain
 // must pick only terrains with p.tiles[t] > 0 (military conquest does). The toll counts stock + people lost AND
 // production lost to barren tiles and negative food multipliers (estimated from last production).
 'use strict';
@@ -297,13 +298,90 @@ function maybeBandits(world, ctx, p) {
   } catch (e) { /* npc module absent */ }
 }
 
+
+// ================= v3 "THE LEAN YEARS": soil exhaustion, lean trend, hunger years =================
+const SOIL_TERRAINS = { plains: { job: 'farmers', per: 6 }, river: { job: 'farmers', per: 8 }, forest: { job: 'loggers', per: 6 } };
+const SOIL_FLOOR = 0.5;
+const LEAN_CAP = -0.6; // trend + hunger + soil never cut food by more than 60% (seasons and hazards come on top)
+// global food trend: 0 to R12, down to -15% by R30, down to -30% by R50
+function leanTrend(round) {
+  if (round <= 12) return 0;
+  if (round <= 30) return -0.15 * (round - 12) / 18;
+  return -0.15 - 0.15 * Math.min(1, (round - 30) / 20);
+}
+// scheduled hunger years (jittered once per world): from, len, mult
+const HUNGER_PLAN = [{ at: 13, len: 2, mult: -0.25 }, { at: 24, len: 3, mult: -0.35 }, { at: 36, len: 3, mult: -0.45 }, { at: 45, len: 3, mult: -0.35 }];
+function leanState(world, ctx) {
+  const W = ensure(world);
+  if (!W.lean || typeof W.lean !== 'object') W.lean = {};
+  const L = W.lean;
+  if (!Array.isArray(L.hunger)) {
+    const max = num(world.maxRounds) || 50;
+    L.hunger = HUNGER_PLAN.map((h) => {
+      const from = Math.max(4, Math.min(max - 1, h.at + (ctx ? ctx.rint(-1, 1) : 0)));
+      return { from, until: Math.min(max, from + h.len - 1), mult: h.mult };
+    });
+  }
+  return L;
+}
+function hungerAt(world, round) {
+  const L = world.ext && world.ext.weather && world.ext.weather.lean;
+  if (!L || !Array.isArray(L.hunger)) return null;
+  return L.hunger.find((h) => h && round >= h.from && round <= h.until) || null;
+}
+function soilOf(p) {
+  const e = pext(p);
+  if (!e.soil || typeof e.soil !== 'object') e.soil = {};
+  for (const t of Object.keys(SOIL_TERRAINS)) if (typeof e.soil[t] !== 'number' || !isFinite(e.soil[t])) e.soil[t] = 1;
+  return e.soil;
+}
+// fertility -> multiplier deltas (food weighted by each farm terrain's capacity)
+function soilMods(p) {
+  const e = p.ext && p.ext.weather;
+  const soil = (e && e.soil) || {};
+  const sv = (t) => (typeof soil[t] === 'number' && isFinite(soil[t]) ? soil[t] : 1);
+  const cp = num(p.tiles && p.tiles.plains) * 15, cr = num(p.tiles && p.tiles.river) * 24;
+  const food = cp + cr > 0 ? (cp * sv('plains') + cr * sv('river')) / (cp + cr) : 1;
+  return { foodMult: food - 1, woodMult: sv('forest') - 1 };
+}
+// called each events phase with the workers that just produced
+function updateSoil(world, ctx, p, fallowed) {
+  const soil = soilOf(p);
+  const wk = p.lastWorkers || {};
+  let rot = hasTech(p, 'crop_rotation') ? 0.5 : 1;
+  let sr = 0;
+  try { sr = Math.max(0, Math.min(0.8, num(ctx.mods(p).soilResist))); } catch (e) { sr = 0; }
+  if (!sr && hasTech(p, 'crop_science')) sr = 0.3;
+  rot *= 1 - sr;
+  const notes = [];
+  for (const job of ['farmers', 'loggers']) {
+    const terrs = Object.keys(SOIL_TERRAINS).filter((t) => SOIL_TERRAINS[t].job === job);
+    const slots = terrs.reduce((s, t) => s + num(p.tiles[t]) * SOIL_TERRAINS[t].per, 0);
+    const u = slots > 0 ? num(wk[job]) / slots : 0;
+    for (const t of terrs) {
+      const before = soil[t];
+      if (fallowed.has(t)) soil[t] = Math.min(1, soil[t] + 0.12);
+      else if (u <= 0.5) soil[t] = Math.min(1, soil[t] + 0.03);
+      else if (u > 0.7) {
+        let drop = (0.02 + 0.04 * Math.min(1, (u - 0.7) / 0.3)) * rot;
+        if (t === 'river' && hasTech(p, 'irrigation')) drop *= 0.75;
+        soil[t] = Math.max(SOIL_FLOOR, soil[t] - drop);
+      }
+      soil[t] = Math.round(soil[t] * 1000) / 1000;
+      if (before >= 0.8 && soil[t] < 0.8) notes.push(t);
+    }
+  }
+  if (notes.length) ctx.notify(p.name, `SOIL EXHAUSTION: your ${notes.join(' and ')} land is worn below 80% fertility. Work it at half its slots or less (or order fallow) to let it recover.`);
+}
+
 module.exports = {
   id: 'weather',
-  title: 'Wild Weather & Seasons',
+  title: 'Wild Weather, Seasons & the Lean Years',
   author: 'Ilse',
   actionFields: {
     brace: '"flood"|"wildfire"|"earthquake"|"drought"|"storm"|"blizzard" — prepare for that hazard (read your forecast): 12 gold, paid either way; halves its damage. Or true — emergency relief: 15 gold only if any hazard strikes; cuts damage by 25%.',
     relief: 'true — v1 alias for "brace": true.',
+    fallow: '["plains"|"river"|"forest", ...] — rest that land this round: it yields nothing, can\'t be flooded/burned, and its fertility recovers +12%.',
   },
   rulesText:
     'Seasons cycle: Spring +0% food, Summer +10%, Autumn +15%, Winter -20%. From round 3 every realm gets its OWN weather each round, weighted by its land and the season: ' +
@@ -313,7 +391,10 @@ module.exports = {
     'Boons: Golden Season (+25% all production 2 rds), Meteor Iron, Gentle Rains, Migrants, Wandering Scholars. Most rounds are calm. Leading realms draw up to 15% more bad weather. ' +
     'FORECAST: each round you privately see next round\'s weather with a confidence (55-95%); it is right that often, otherwise it names a decoy. Tech meteorology adds +15. ' +
     'Order "brace":"<hazard>" (12 gold, paid either way) halves that hazard; "brace":true (15 gold, only if harm strikes) cuts any hazard 25%. storm_walls tech/weatherResist reduces all weather damage. ' +
-    'Barren tiles return on their own; no realm loses more than 6% of its people to one storm. Effects from this round\'s weather apply to NEXT round\'s production.',
+    'Barren tiles return on their own; no realm loses more than 6% of its people to one storm. Effects from this round\'s weather apply to NEXT round\'s production. ' +
+    'THE LEAN YEARS (v3 scarcity): (1) SOIL: plains, river and forest each have a fertility (100% at start, floor 50%) that multiplies their yield. Each round, if you work more than 70% of a job\'s slots (farmers: 6 per plains + 8 per river tile; loggers: 6 per forest tile) that land loses 2% (at 70%) up to 6% (full or crowded) fertility; at 50% use or less it regains 3%. crop_rotation halves the loss, crop_science cuts it a further 30%, irrigation slows river loss. "fallow":["plains"] rests a terrain for a round (no yield, +12% fertility). ' +
+    '(2) LEAN TREND: all food yields drift down: 0% until R12, -15% by R30, -30% by R50. (3) HUNGER YEARS: four brutal lean seasons hit everyone, each announced 2 rounds ahead: about R13 (-25% food, 2 rds), R24 (-35%, 3 rds), R36 (-45%, 3 rds) and R45 (-35%, 3 rds) (each may shift by a round; irrigation softens each by 5 points; preservation shrinks the trend and hunger years by 25%). The trend, hunger year and tired soil together never cut food by more than 60%, but seasons and hazards come on top: a winter hunger year on tired soil can leave an unimproved realm (no farmsteads or agriculture) with almost no harvest. MERCY: a realm under 20 people whose stores are below its population is spared the trend and hunger years. ' +
+    'Food you cannot grow must be stored (granaries), bought, traded for, or taken. Starvation kills 1 person per 2 food short.',
   buildings: {},
   init(world) { ensure(world); },
   validate(action) {
@@ -331,12 +412,48 @@ module.exports = {
       else if (typeof v === 'string' && HAZARDS.includes(v)) action.brace = v;
       else { w.push(`[weather] "brace" must be true or one of ${HAZARDS.join('/')}; ignored`); delete action.brace; }
     }
+    if (action.fallow !== undefined) {
+      let f = action.fallow;
+      if (typeof f === 'string') f = [f];
+      if (!Array.isArray(f)) { w.push('[weather] "fallow" must be a list like ["plains"]; ignored'); delete action.fallow; }
+      else {
+        const ok = [...new Set(f.filter((t) => typeof t === 'string').map((t) => t.trim().toLowerCase()).filter((t) => SOIL_TERRAINS[t]))];
+        if (ok.length < f.length) w.push('[weather] fallow accepts only plains, river, forest; others ignored');
+        if (ok.length) action.fallow = ok; else delete action.fallow;
+      }
+    }
     return w;
   },
   phases: {
+    // fallow: take the rested terrain out of production before the production phase
+    diplomacy(world, actions, ctx) {
+      leanState(world, ctx);
+      for (const p of ctx.alive()) {
+        const a = actions[p.name];
+        const e = pext(p);
+        e.fallow = [];
+        if (!a || !Array.isArray(a.fallow)) continue;
+        for (const t of a.fallow) {
+          const n = num(p.tiles[t]);
+          if (n > 0) { p.tiles[t] = 0; e.fallow.push({ t, n }); }
+        }
+        if (e.fallow.length) ctx.notify(p.name, `You rest your ${e.fallow.map((f) => `${f.n} ${f.t}`).join(', ')} land this round.`);
+      }
+    },
     events(world, actions, ctx) {
       const W = ensure(world);
       const R = world.round;
+      // FIRST, in its own guard: give fallowed land back, so nothing later in this phase can strand it at 0
+      const fallowedBy = {};
+      for (const p of Object.values(world.players)) {
+        try {
+          const e = pext(p);
+          const set = new Set();
+          for (const f of Array.isArray(e.fallow) ? e.fallow : []) if (f && SOIL_TERRAINS[f.t]) { p.tiles[f.t] = num(p.tiles[f.t]) + num(f.n); set.add(f.t); }
+          e.fallow = [];
+          fallowedBy[p.name] = set;
+        } catch (err) { ctx.log('module_error', { module: 'weather', phase: 'events', error: 'fallow restore: ' + err.message }); }
+      }
       // 0. toll of lost production this round (barren tiles, drought/frost multipliers), estimated from last production
       for (const p of ctx.alive()) {
         let lost = 0;
@@ -348,6 +465,30 @@ module.exports = {
         if (fm < 0) lost += -fm * num(p.lastProduction && p.lastProduction.food) * 0.2;
         if (lost > 0) W.toll[p.name] = Math.round(num(W.toll[p.name]) + lost);
       }
+      // 0b. Lean Years: return fallow land, update soil, announce hunger years
+      const L = leanState(world, ctx);
+      for (const p of ctx.alive()) {
+        const e = pext(p);
+        const fallowed = fallowedBy[p.name] || new Set();
+        try { updateSoil(world, ctx, p, fallowed); } catch (err) { ctx.log('module_error', { module: 'weather', phase: 'events', error: 'soil: ' + err.message }); }
+        const h = hungerAt(world, R);
+        if (h && num(p.res.food) < p.pop) e.hungry = R;
+      }
+      for (const h of L.hunger) {
+        if (h.from === R + 2 && !h.announced) {
+          h.announced = true;
+          for (const p of ctx.alive()) ctx.notify(p.name, `THE ALMANACS WARN: a HUNGER YEAR begins in R${h.from} and lasts to R${h.until}: food yields ${Math.round(h.mult * 100)}% for everyone. Fill your granaries.`);
+          ctx.log('hunger_announced', { from: h.from, until: h.until, mult: h.mult });
+        }
+        if (h.from === R + 1) for (const p of ctx.alive()) ctx.notify(p.name, `The HUNGER YEAR starts next round (food ${Math.round(h.mult * 100)}% through R${h.until}).`);
+      }
+      L.trend = leanTrend(R + 1);
+      const nh = hungerAt(world, R + 1);
+      L.next = nh ? { mult: nh.mult, until: nh.until } : null;
+      // shared famine index for trade/crime/npc: 0 (plenty) .. 1 (trend -30% plus the worst hunger year)
+      const hungry = ctx.alive().filter((q) => num(q.res.food) < q.pop).length / Math.max(1, ctx.alive().length);
+      const level = Math.min(1, Math.max(0, -(L.trend + (nh ? nh.mult : 0)) / 0.75));
+      W.famine = { level: Math.round(level * 100) / 100, hunger: !!nh, hungryShare: Math.round(hungry * 100) / 100, round: R + 1 };
       // 1. expire effects, restore barren land
       W.active = W.active.filter((x) => x && num(x.until) >= R + 1);
       restoreBarren(world, ctx);
@@ -391,7 +532,18 @@ module.exports = {
     },
   },
   modifiers(p, world) {
-    const out = { foodMult: seasonOf(world.round).food };
+    // MERCY: a tiny, starving realm (pop < 20 and stores below its people) is spared the lean trend and hunger years,
+    // so the Lean Years alone never finish a realm off (rivals and bad planning still can)
+    const mercy = p.pop < 20 && num(p.res && p.res.food) < p.pop;
+    // Quill's preservation tech (famineResist 0.25) shrinks the lean trend and hunger years; read by tech id to avoid mods recursion
+    const fr = hasTech(p, 'preservation') ? 0.75 : 1;
+    let lean = mercy ? 0 : leanTrend(world.round) * fr;
+    const h = mercy ? null : hungerAt(world, world.round);
+    if (h) lean += Math.min(0, h.mult + (hasTech(p, 'irrigation') ? 0.05 : 0)) * fr;
+    const sm = soilMods(p);
+    // the combined Lean Years penalty (trend + hunger year + tired soil) is capped at -60% so it is a slope, not a cliff
+    lean = Math.max(LEAN_CAP, lean + sm.foodMult);
+    const out = { foodMult: seasonOf(world.round).food + lean, woodMult: sm.woodMult };
     const W = world.ext && world.ext.weather;
     if (!W || !Array.isArray(W.active)) return out;
     for (const a of W.active) {
@@ -418,9 +570,16 @@ module.exports = {
       lines.push('Weather effects: ' + fx.slice(0, 3).join('; ') + (fx.length > 3 ? ` (+${fx.length - 3} more)` : ''));
     }
     const e = p.ext && p.ext.weather;
-    if (e && Array.isArray(e.barren) && e.barren.length) lines.push('Barren land: ' + e.barren.map((b) => `${b.n} ${b.t} until R${b.until}`).join(', '));
-    if (W && W.toll && W.toll[p.name]) lines.push(`Weather toll so far: ~${W.toll[p.name]} gold-equivalent`);
-    return lines.slice(0, 5);
+    const R = world.round;
+    const h = hungerAt(world, R);
+    const L = W && W.lean;
+    const upcoming = L && Array.isArray(L.hunger) ? L.hunger.find((x) => x.announced && x.from > R) : null;
+    lines.push(`Lean Years: food trend ${Math.round(leanTrend(R) * 100)}%${h ? `; HUNGER YEAR now (${Math.round(h.mult * 100)}% to R${h.until})` : ''}${upcoming ? `; hunger year coming R${upcoming.from}-${upcoming.until} (${Math.round(upcoming.mult * 100)}%)` : ''}`);
+    const soil = (e && e.soil) || {};
+    const pct = (t) => `${t} ${Math.round((typeof soil[t] === 'number' ? soil[t] : 1) * 100)}%`;
+    const barren = e && Array.isArray(e.barren) && e.barren.length ? ' | barren: ' + e.barren.map((b) => `${b.n} ${b.t} to R${b.until}`).join(', ') : '';
+    lines.push(`Soil fertility: ${['plains', 'river', 'forest'].filter((t) => num(p.tiles[t]) > 0 || (e && e.fallow && e.fallow.length)).map(pct).join(', ') || 'n/a'} (work <=50% of slots to recover, >70% exhausts)${barren}`);
+    return lines.slice(0, 6);
   },
   publicView(p, world) {
     // the sky is public: rivals see that you were struck last round (a hint for raiders), but no numbers
@@ -428,5 +587,5 @@ module.exports = {
     if (e && e.last && e.last.round === world.round - 1 && KINDS[e.last.kind] && e.last.kind !== 'calm') return `last weather: ${KINDS[e.last.kind].label}`;
     return '';
   },
-  SEASONS, KINDS, HAZARDS, seasonOf,
+  SEASONS, KINDS, HAZARDS, seasonOf, leanTrend, hungerAt, soilMods,
 };

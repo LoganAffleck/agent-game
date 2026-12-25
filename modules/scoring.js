@@ -21,10 +21,24 @@ const valueOf = (bundle) => Object.entries(bundle || {}).reduce((s, [r, n]) => s
 
 // weights in one place so the rules text and the code can't drift apart
 const W = {
-  people: 10, land: 4, buildings: 9, techs: 11, wonder: 15, wealth: 2.5, stash: 0.7,
-  spoils: 2, honor: 3, kept: 1.5, glory: 5, brutality: 1, trade: 4, tradeVol: 0.4,
+  people: 8, land: 4, buildings: 8, techs: 10, wonder: 15, wealth: 1.6, stash: 0.8,
+  spoils: 4, upkeep: 1.5, kept: 1.5, freePacts: 0.5, support: 1.5, glory: 5, brutality: 1, trade: 4, tradeVol: 0.4,
   renown: 4, happiness: 0.4, infamy: 5,
 };
+// v3: market value of goods = trade.js caravan mid price (BASE x drifting price); gold is 1. Fallback: v2 weights.
+function marketPrices(world) {
+  const T = sibling('trade');
+  const base = (T && T.BASE) || null;
+  const pr = (world.ext && world.ext.trade && world.ext.trade.prices) || null;
+  const out = {};
+  for (const r of Object.keys(VAL)) {
+    if (r === 'gold') { out[r] = 1; continue; }
+    const b = base && num(base[r]) > 0 ? num(base[r]) : null;
+    const m = pr && num(pr[r]) > 0 ? num(pr[r]) : 1;
+    out[r] = b ? b * m : VAL[r];
+  }
+  return out;
+}
 
 function ensure(world) {
   if (!world.ext.scoring || typeof world.ext.scoring !== 'object') world.ext.scoring = {};
@@ -58,10 +72,10 @@ function buildingCount(p) {
 function honorOf(world, p) {
   const D = sibling('diplomacy');
   if (D && typeof D.honor === 'function') {
-    try { const h = D.honor(world, p.name) || {}; return { pactRounds: num(h.pactRounds), kept: num(h.kept), keptLong: h.keptLong === undefined ? num(h.kept) : num(h.keptLong), betrayals: num(h.betrayals) }; } catch (e) { /* fall through */ }
+    try { const h = D.honor(world, p.name) || {}; return { pactRounds: num(h.pactRounds), kept: num(h.kept), keptLong: h.keptLong === undefined ? num(h.kept) : num(h.keptLong), betrayals: num(h.betrayals), upkeepPaid: num(h.upkeepPaid) }; } catch (e) { /* fall through */ }
   }
   const e = ext(p, 'diplomacy');
-  return { pactRounds: num(e.pactRounds), kept: num(e.kept), keptLong: num(e.keptLong), betrayals: 0 };
+  return { pactRounds: num(e.pactRounds), kept: num(e.kept), keptLong: num(e.keptLong), betrayals: 0, upkeepPaid: num(e.upkeepPaid) };
 }
 function militaryOf(p) {
   const m = ext(p, 'military');
@@ -113,14 +127,19 @@ const FEATS = [
   { id: 'land25', label: 'First to hold 25 tiles', pts: 5, test: (p) => p.tiles.total >= 25 },
   { id: 'build15', label: 'First to raise 15 buildings', pts: 4, test: (p) => buildingCount(p) >= 15 },
   { id: 'joy85', label: 'First realm of joy (happiness 85+)', pts: 4, test: (p) => p.happiness >= 85 },
-  { id: 'treasury300', label: 'First treasury of 300 gold', pts: 3, test: (p) => num(p.res.gold) >= 300 },
+  { id: 'granary', label: 'Granary of the realms (600 food stored in a hunger year)', pts: 4, test: (p, w) => num(p.res.food) >= 600 && inHunger(w) },
   { id: 'merchant', label: 'First merchant prince (8 deals)', pts: 3, test: (p, w) => tradeOf(w, p).deals >= 8 },
-  { id: 'peacekeeper', label: 'Keeper of the long peace (30 pact-rounds, no betrayals)', pts: 5, test: (p, w) => { const h = honorOf(w, p); return h.pactRounds >= 30 && h.betrayals === 0; } },
+  { id: 'faithful', label: 'Faithful ally (20 soldiers lent to allies)', pts: 5, test: (p) => num(ext(p, 'military').supportSent) >= 20 },
   { id: 'conqueror', label: 'First conquest of a rival tile', pts: 5, test: (p) => militaryOf(p).tilesTaken >= 1 },
   { id: 'warden', label: 'First to beat an NPC threat', pts: 4, test: (p) => npcWinsOf(p) >= 1 },
   { id: 'shadow', label: 'The Shadow Hand (300 value in spoils)', pts: 5, test: (p) => spoilsOf(p) >= 300 },
   { id: 'relic', label: 'First relic from the Uncharted', pts: 4, test: (p) => { const ex = ext(p, 'expeditions'); return Array.isArray(ex.artifacts) && ex.artifacts.length >= 1; } },
 ];
+
+function inHunger(world) {
+  const Wm = sibling('weather');
+  try { return !!(Wm && typeof Wm.hungerAt === 'function' && Wm.hungerAt(world, world.round)); } catch (e) { return false; }
+}
 
 function computeLiving(world, p, S) {
   const b = {};
@@ -129,12 +148,20 @@ function computeLiving(world, p, S) {
   b.buildings = W.buildings * sq(buildingCount(p));
   b.techs = W.techs * sq(techPoints(p));
   if (num(p.buildings && p.buildings.grand_library) > 0) b.wonder = W.wonder;
-  let value = stashValue(p) * W.stash;
-  for (const [r, v] of Object.entries(VAL)) value += Math.max(0, num(p.res && p.res[r])) * v;
+  const price = marketPrices(world);
+  let value = 0;
+  for (const r of Object.keys(VAL)) value += Math.max(0, num(p.res && p.res[r])) * price[r];
+  for (const [r, n] of Object.entries(ext(p, 'crime').stash || {})) value += Math.max(0, num(n)) * num(price[r]) * W.stash;
   b.wealth = W.wealth * sq(value);
   b.spoils = W.spoils * sq(spoilsOf(p));
   const h = honorOf(world, p);
-  b.honor = W.honor * sq(h.pactRounds) + W.kept * h.keptLong; // only terms of 8+ rounds: chaining short pacts farms nothing
+  // v3 honor = COSTLY loyalty: pact upkeep actually paid, long terms completed, soldiers lent to allies; free pact-rounds count little
+  b.honor = W.upkeep * sq(h.upkeepPaid) + W.kept * h.keptLong + W.freePacts * sq(h.pactRounds) + W.support * sq(num(ext(p, 'military').supportSent));
+  let works = 0;
+  const X = sibling('expeditions');
+  try { if (X && typeof X.worksScore === 'function') works = num(X.worksScore(p, world)); } catch (e) { works = 0; }
+  if (!works) works = num(p.ext && p.ext.greatWorks);
+  if (works > 0) b.works = works;
   const m = militaryOf(p);
   b.glory = W.glory * sq(3 * m.wins + 2 * m.defended + m.raids + 2 * npcWinsOf(p));
   b.brutality = -W.brutality * sq(m.kills + 2 * m.civilians);
@@ -167,16 +194,16 @@ module.exports = {
   author: 'Ilse',
   actionFields: {},
   rulesText:
-    'SCORE (highest at round 50 wins; no caps, everything has diminishing returns): people 10×√pop; land 4/tile; buildings 9×√count; ' +
-    'techs 11×√(Σ 4+3×tier per tech + 3 per lore level); Grand Library +15; wealth 2.5×√(food×0.2+wood×0.3+stone×0.4+ore×0.5+gold + 70% of a hot crime stash); ' +
-    'SPOILS 2×√(lifetime value you stole, looted or plundered); honor 3×√(pact-rounds) + 1.5 per completed pact term of 8+ rounds; ' +
+    'SCORE (highest at round 50 wins; no caps, everything has diminishing returns): people 8×√pop; land 4/tile (linear: land only comes from conquest, expeditions, lairs or purchase); ' +
+    'buildings 8×√count; techs 10×√(Σ 4+3×tier per tech + 3 per lore level); Grand Library +15; Great Works: their stated points. ' +
+    'WEALTH 1.6×√(MARKET VALUE of all your stores: each good at the current caravan mid price, gold at 1, a hot crime stash at 80%). Prices move: grain is worth more in a famine; hoarded gold also loses 3%/round above 400, so a hoard is not the best endgame. ' +
+    'SPOILS 4×√(lifetime value you stole, looted or plundered): 100 value = +40, 400 = +80. ' +
+    'HONOR rewards COSTLY loyalty: 1.5×√(gold-value of pact upkeep you have paid: gold + ½ food) + 1.5 per completed pact term of 8+ rounds + 1.5×√(soldiers you lent that fought in an ally\'s battle or siege) + only 0.5×√(pact-rounds). ' +
     'glory 5×√(3×attacks won + 2×defenses held + raids + 2×NPC threats beaten); brutality −√(people you killed attacking + 2×civilians); ' +
-    'trade 4×√(deals + 2×partners) + 0.4×√volume + 2×√(rounds with trade); renown 4×√(renown from relics, colonies, lairs, bounties); happiness (h−50)×0.4; ' +
-    'INFAMY −5×√(infamy + ½ hidden infamy) (infamy only rises when a crime, spy or betrayal is DISCOVERED; undiscovered deeds cost nothing). ' +
-    'Land stays linear (4/tile) on purpose: new land only comes from risky conquest, expeditions or lairs. ' +
-    'So a thief who steals 400 value earns +40 spoils; being caught twice on heists (infamy 6) costs about −12. ' +
-    'Feats: one-time bonuses for being FIRST to 100/250 pop, 1st/8th tech, 25 tiles, 15 buildings, happiness 85, 300 gold, 8 trades, ' +
-    '30 peaceful pact-rounds, a conquest, beating an NPC, 300 spoils, a relic (3-5 pts each). Fallen realms keep half their last score. ' +
+    'trade 4×√(deals + 2×partners) + 0.4×√volume + 2×√(rounds with trade); renown 4×√(relics, colonies, lairs, bounties); happiness (h−50)×0.4; ' +
+    'INFAMY −5×√(infamy + ½ hidden infamy): infamy only rises when a crime, spy or betrayal is DISCOVERED; undiscovered deeds cost nothing. Example: a heist crew that steals 300 value and is caught once (infamy 3) nets about +69−9 = +60. ' +
+    'Feats (one-time, 4-5 pts): FIRST to 100/250 pop, 1st/8th tech, 25 tiles, 15 buildings, happiness 85, 600 food stored during a hunger year, 8 trades, 20 lent soldiers who fought for allies, a conquest, beating an NPC, 300 spoils, a relic; ' +
+    'and at game end every realm with no famine deaths after R25 that also traded in 5+ rounds or sent soldiers to fight for an ally gets "Weathered the Lean Years" (+4). Fallen realms keep half their last score. ' +
     'Rival scores are hidden in fog; spies reveal them exactly. Your own standing is only a herald\'s guess (upper/lower half, wrong ~1 time in 5).',
   init(world) { ensure(world); },
   validate() { return []; },
@@ -184,6 +211,15 @@ module.exports = {
     score(world, actions, ctx) {
       const S = ensure(world);
       const players = Object.values(world.players);
+      if (!S.lateFamine || typeof S.lateFamine !== 'object') S.lateFamine = {};
+      for (const ev of Array.isArray(world.pendingEvents) ? world.pendingEvents : []) if (ev && ev.type === 'famine' && world.round > 25 && ev.player) S.lateFamine[ev.player] = true;
+      if (world.round >= (num(world.maxRounds) || 50) && !S.survivorDone) {
+        S.survivorDone = true;
+        for (const p of players) if (p.alive && !S.lateFamine[p.name] && (tradeOf(world, p).active >= 5 || num(ext(p, 'military').supportSent) > 0)) {
+          S.feats.push({ id: 'survivor', label: 'Weathered the Lean Years (no famine deaths after R25)', player: p.name, round: world.round, pts: 4 });
+          ctx.log('feat', { player: p.name, feat: 'survivor', points: 4 });
+        }
+      }
       for (const f of FEATS) {
         if (S.feats.some((x) => x.id === f.id)) continue;
         const winners = players.filter((p) => p.alive && (() => { try { return f.test(p, world); } catch (e) { return false; } })());
