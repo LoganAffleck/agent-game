@@ -1,4 +1,4 @@
-// modules/scoring.js — Scoring & Chronicle for REALMS v2 "The Wild Years"
+// modules/scoring.js — Scoring & Chronicle for REALMS v4 "The Gods' Due" (v2/v3 lineage below)
 // Signed-off-by: Ilse
 //
 // Runs in the `score` phase and sets p.score / p.scoreBreakdown for every player (fallen realms keep half
@@ -10,6 +10,9 @@
 //     stings, but it grows slower than the loot, so a careful thief stays ahead. Betrayal has no separate
 //     score penalty; it costs honor flow, infamy (diplomacy) and trust.
 //   * Fog of war: publicView never prints an exact score unless the viewer holds intel (seen === true).
+// v4: THE CROWN (zero-sum: the leader from R20 is publicly crowned, banks +1/round, and every real blow against
+//     them pays the striker +12 USURPER and costs the crowned 6; at most one award per striker per round), a final-standing bonus, modest honor,
+//     war worth more (spoils 5√, conquest +6/tile, glory 6√), LINEAR low wealth, piety from divine decrees.
 // Every other module is read defensively; any of them may be absent or reshaped.
 'use strict';
 
@@ -21,10 +24,12 @@ const valueOf = (bundle) => Object.entries(bundle || {}).reduce((s, [r, n]) => s
 
 // weights in one place so the rules text and the code can't drift apart
 const W = {
-  people: 8, land: 4, buildings: 8, techs: 10, wonder: 15, wealth: 1.6, stash: 0.8,
-  spoils: 4, upkeep: 1.5, kept: 1.5, freePacts: 0.5, support: 1.5, glory: 5, brutality: 1, trade: 4, tradeVol: 0.4,
-  renown: 4, happiness: 0.4, infamy: 5,
+  people: 8, land: 4, buildings: 8, techs: 10, wonder: 15, wealthPer100: 1.5, stash: 0.8,
+  spoils: 5, conquest: 6, upkeep: 0.75, kept: 0.75, freePacts: 0, support: 1.5, glory: 6, brutality: 1, trade: 4, tradeVol: 0.4,
+  renown: 4, happiness: 0.4, infamy: 5, pietyWin: 3, pietyFail: 2,
+  crownFrom: 20, crownPerRound: 1, usurper: 12, crownHit: 6,
 };
+const PLACEMENT = [30, 10, 0, -10, -20];
 // v3: market value of goods = trade.js caravan mid price (BASE x drifting price); gold is 1. Fallback: v2 weights.
 function marketPrices(world) {
   const T = sibling('trade');
@@ -127,7 +132,7 @@ const FEATS = [
   { id: 'land25', label: 'First to hold 25 tiles', pts: 5, test: (p) => p.tiles.total >= 25 },
   { id: 'build15', label: 'First to raise 15 buildings', pts: 4, test: (p) => buildingCount(p) >= 15 },
   { id: 'joy85', label: 'First realm of joy (happiness 85+)', pts: 4, test: (p) => p.happiness >= 85 },
-  { id: 'granary', label: 'Granary of the realms (600 food stored in a hunger year)', pts: 4, test: (p, w) => num(p.res.food) >= 600 && inHunger(w) },
+  { id: 'granary', label: 'Granary of the realms (500 food stored from a hunger year\'s warning to its end)', pts: 4, test: (p, w) => num(p.res.food) >= 500 && inHungerWindow(w) },
   { id: 'merchant', label: 'First merchant prince (8 deals)', pts: 3, test: (p, w) => tradeOf(w, p).deals >= 8 },
   { id: 'faithful', label: 'Faithful ally (20 soldiers lent to allies)', pts: 5, test: (p) => num(ext(p, 'military').supportSent) >= 20 },
   { id: 'conqueror', label: 'First conquest of a rival tile', pts: 5, test: (p) => militaryOf(p).tilesTaken >= 1 },
@@ -136,6 +141,12 @@ const FEATS = [
   { id: 'relic', label: 'First relic from the Uncharted', pts: 4, test: (p) => { const ex = ext(p, 'expeditions'); return Array.isArray(ex.artifacts) && ex.artifacts.length >= 1; } },
 ];
 
+// v4 fix (Corvane #114): the granary window opens when a hunger year is announced (2 rounds ahead) and lasts to its end
+function inHungerWindow(world) {
+  const L = world.ext && world.ext.weather && world.ext.weather.lean;
+  if (!L || !Array.isArray(L.hunger)) return inHunger(world);
+  return L.hunger.some((h) => h && world.round >= num(h.from) - 2 && world.round <= num(h.until));
+}
 function inHunger(world) {
   const Wm = sibling('weather');
   try { return !!(Wm && typeof Wm.hungerAt === 'function' && Wm.hungerAt(world, world.round)); } catch (e) { return false; }
@@ -152,8 +163,9 @@ function computeLiving(world, p, S) {
   let value = 0;
   for (const r of Object.keys(VAL)) value += Math.max(0, num(p.res && p.res[r])) * price[r];
   for (const [r, n] of Object.entries(ext(p, 'crime').stash || {})) value += Math.max(0, num(n)) * num(price[r]) * W.stash;
-  b.wealth = W.wealth * sq(value);
+  b.wealth = W.wealthPer100 * value / 100; // v4: linear and low, so spending on works/land/buildings beats hoarding
   b.spoils = W.spoils * sq(spoilsOf(p));
+  b.conquest = W.conquest * militaryOf(p).tilesTaken;
   const h = honorOf(world, p);
   // v3 honor = COSTLY loyalty: pact upkeep actually paid, long terms completed, soldiers lent to allies; free pact-rounds count little
   b.honor = W.upkeep * sq(h.upkeepPaid) + W.kept * h.keptLong + W.freePacts * sq(h.pactRounds) + W.support * sq(num(ext(p, 'military').supportSent));
@@ -171,6 +183,12 @@ function computeLiving(world, p, S) {
   b.happiness = W.happiness * (num(p.happiness) - 50);
   b.infamy = -W.infamy * sq(infamyOf(p));
   b.feats = S.feats.filter((f) => f.player === p.name).reduce((s, f) => s + num(f.pts), 0);
+  const dv = ext(p, 'divine');
+  b.piety = W.pietyWin * num(dv.fulfilled) - W.pietyFail * num(dv.failed);
+  const cr = (S.crownLedger && S.crownLedger[p.name]) || {};
+  b.crown = num(cr.held);
+  b.usurper = num(cr.usurper) - num(cr.hit);
+  if (num(cr.claim) > 0) b.conquest = num(b.conquest) + W.conquest * num(cr.claim);
   for (const k of Object.keys(b)) { b[k] = r1(b[k]); if (b[k] === 0) delete b[k]; }
   const score = r1(Object.values(b).reduce((s, v) => s + v, 0));
   return { score, b };
@@ -194,17 +212,18 @@ module.exports = {
   author: 'Ilse',
   actionFields: {},
   rulesText:
-    'SCORE (highest at round 50 wins; no caps, everything has diminishing returns): people 8×√pop; land 4/tile (linear: land only comes from conquest, expeditions, lairs or purchase); ' +
-    'buildings 8×√count; techs 10×√(Σ 4+3×tier per tech + 3 per lore level); Grand Library +15; Great Works: their stated points. ' +
-    'WEALTH 1.6×√(MARKET VALUE of all your stores: each good at the current caravan mid price, gold at 1, a hot crime stash at 80%). Prices move: grain is worth more in a famine; hoarded gold also loses 3%/round above 400, so a hoard is not the best endgame. ' +
-    'SPOILS 4×√(lifetime value you stole, looted or plundered): 100 value = +40, 400 = +80. ' +
-    'HONOR rewards COSTLY loyalty: 1.5×√(gold-value of pact upkeep you have paid: gold + ½ food) + 1.5 per completed pact term of 8+ rounds + 1.5×√(soldiers you lent that fought in an ally\'s battle or siege) + only 0.5×√(pact-rounds). ' +
-    'glory 5×√(3×attacks won + 2×defenses held + raids + 2×NPC threats beaten); brutality −√(people you killed attacking + 2×civilians); ' +
+    'SCORE (highest at round 50 wins). people 8×√pop; land 4/tile; CONQUEST +6 per tile you took in battle or by claim-jumping a frontier outpost (on top of land); buildings 8×√count; ' +
+    'techs 10×√(Σ 4+3×tier per tech + 3 per lore level); Grand Library +15; Great Works: their stated points. ' +
+    'WEALTH is LINEAR and low: 1.5 per 100 MARKET VALUE of your stores (each good at the caravan mid price, gold 1, a hot crime stash at 80%), so 3000 hoarded = 45; spending on works, land and buildings scores better than sitting on it. ' +
+    'SPOILS 5×√(lifetime market value you stole, looted or plundered): 100 = +50, 400 = +100. GLORY 6×√(3×attacks won + 2×defenses held + raids + 2×NPC threats beaten); brutality −√(people you killed attacking + 2×civilians). ' +
+    'HONOR is modest: 0.75×√(gold value of pact upkeep you paid: gold + ½ food) + 0.75 per completed pact term of 8+ rounds + 1.5×√(soldiers you lent that fought in an ally\'s battle or siege). Free pact-rounds score nothing. ' +
     'trade 4×√(deals + 2×partners) + 0.4×√volume + 2×√(rounds with trade); renown 4×√(relics, colonies, lairs, bounties); happiness (h−50)×0.4; ' +
-    'INFAMY −5×√(infamy + ½ hidden infamy): infamy only rises when a crime, spy or betrayal is DISCOVERED; undiscovered deeds cost nothing. Example: a heist crew that steals 300 value and is caught once (infamy 3) nets about +69−9 = +60. ' +
-    'Feats (one-time, 4-5 pts): FIRST to 100/250 pop, 1st/8th tech, 25 tiles, 15 buildings, happiness 85, 600 food stored during a hunger year, 8 trades, 20 lent soldiers who fought for allies, a conquest, beating an NPC, 300 spoils, a relic; ' +
+    'INFAMY −5×√(infamy + ½ hidden infamy): infamy only rises when a crime, spy or betrayal is DISCOVERED. PIETY +3 per divine decree fulfilled, −2 per decree failed. ' +
+    'THE CROWN (zero-sum): from R20 the ruler leading the standings at the end of a round is CROWNED, and everyone sees who. The crowned banks +1 per round held. Every real blow against the crowned pays the striker +12 USURPER and costs the crowned −6 (at most one award per striker per round): a battle won against them (raid, conquest, siege or claim-jump); a theft or heist that got away clean with at least 30 value (or an arson); a racket that bled them at least 30 in the round; or a successful sabotage, blight, unrest, rumour or gates mission with 3+ spies. The Crown passes the moment someone else leads. ' +
+    'FINAL STANDING at R50: 1st +30, 2nd +10, 3rd 0, 4th −10, 5th −20. ' +
+    'Feats (one-time, 4-5 pts): FIRST to 100/250 pop, 1st/8th tech, 25 tiles, 15 buildings, happiness 85, 500 food stored between a hunger year\'s warning and its end, 8 trades, 20 lent soldiers who fought for allies, a conquest, beating an NPC, 300 spoils, a relic; ' +
     'and at game end every realm with no famine deaths after R25 that also traded in 5+ rounds or sent soldiers to fight for an ally gets "Weathered the Lean Years" (+4). Fallen realms keep half their last score. ' +
-    'Rival scores are hidden in fog; spies reveal them exactly. Your own standing is only a herald\'s guess (upper/lower half, wrong ~1 time in 5).',
+    'Rival scores are hidden in fog (the public standings order is shown); spies reveal them exactly.',
   init(world) { ensure(world); },
   validate() { return []; },
   phases: {
@@ -229,6 +248,40 @@ module.exports = {
           for (const o of ctx.alive()) ctx.notify(o.name, `CHRONICLE: ${p.name} — ${f.label} (+${f.pts}).`);
         }
       }
+      // ---- THE CROWN: blows struck this round against last round's crowned leader ----
+      if (!S.crownLedger || typeof S.crownLedger !== 'object') S.crownLedger = {};
+      const led = (n) => (S.crownLedger[n] = S.crownLedger[n] || { held: 0, usurper: 0, hit: 0, rounds: 0 });
+      // claim-jumped frontier tiles (Quill's expeditions log battle events with kind:'claimjump') count as conquest too
+      // (claim-jumps bump p.ext.military.tilesTaken directly, so they already count as conquest; only count them here if military is absent)
+      if (!sibling('military')) for (const ev of Array.isArray(world.pendingEvents) ? world.pendingEvents : []) if (ev && ev.type === 'battle' && ev.kind === 'claimjump' && ev.attacker && num(ev.tilesTaken) > 0) led(ev.attacker).claim = num(led(ev.attacker).claim) + num(ev.tilesTaken);
+      const holder = S.crown && S.crown.holder;
+      if (holder && world.players[holder] && world.players[holder].alive) {
+        led(holder).held += W.crownPerRound; led(holder).rounds++;
+        const blows = [];
+        const price = marketPrices(world);
+        const worth = (b) => (b && typeof b === 'object' ? Object.entries(b).reduce((t, [r, n]) => t + Math.max(0, num(n)) * num(price[r]), 0) : num(b));
+        for (const ev of Array.isArray(world.pendingEvents) ? world.pendingEvents : []) {
+          if (!ev) continue;
+          // a battle won against the crowned (raid, conquest, siege, claim-jump)
+          if (ev.type === 'battle' && ev.defender === holder && ev.attacker && ev.attacker !== holder && ev.winner === ev.attacker) blows.push([ev.attacker, ev.kind || ev.goal || 'battle']);
+          // a CLEAN crime (not caught) that took at least 30 market value, or arson
+          else if (ev.type === 'crime' && ev.target === holder && ev.success && ev.thief && ev.thief !== holder && (ev.kind === 'arson' || worth(ev.took) >= 30)) blows.push([ev.thief, ev.kind || 'crime']);
+          // a racket that bled at least 30 value this round
+          else if (ev.type === 'crime_racket' && ev.victim === holder && ev.player && ev.player !== holder && worth(ev.took) >= 30) blows.push([ev.player, 'racket']);
+          // a successful covert strike with 3+ spies
+          else if (ev.type === 'espionage' && ev.target === holder && ev.ok && ev.by && ev.by !== holder && num(ev.spies) >= 3 && ['sabotage', 'blight', 'unrest', 'rumor', 'gates'].includes(ev.mission)) blows.push([ev.by, ev.mission]);
+        }
+        // at most one usurper award per striker per round
+        const seen = new Set();
+        for (let i = blows.length - 1; i >= 0; i--) { if (seen.has(blows[i][0])) blows.splice(i, 1); else seen.add(blows[i][0]); }
+        for (const [who, how] of blows) {
+          if (!world.players[who]) continue;
+          led(who).usurper += W.usurper; led(holder).hit += W.crownHit;
+          ctx.log('usurper_blow', { by: who, against: holder, how });
+          ctx.notify(who, `USURPER: your ${how} struck the crowned ${holder} (+${W.usurper}).`);
+          ctx.notify(holder, `THE CROWN SHAKES: ${who}'s ${how} struck you (-${W.crownHit}).`);
+        }
+      }
       for (const p of players) {
         p.ext = p.ext || {};
         const mine = (p.ext.scoring = p.ext.scoring && typeof p.ext.scoring === 'object' ? p.ext.scoring : {});
@@ -244,7 +297,28 @@ module.exports = {
           if (!mine.fallLogged) { mine.fallLogged = true; ctx.log('fallen_score', { player: p.name, legacy: half }); }
         }
       }
-      const board = players.map((p) => [p.name, p.score]).sort((a, b) => b[1] - a[1]);
+      let board = players.map((p) => [p.name, p.score]).sort((a, b) => b[1] - a[1]);
+      // ---- final standing bonus (never changes the order, stretches the margins) ----
+      if (world.round >= (num(world.maxRounds) || 50) && !S.placementDone) {
+        S.placementDone = true;
+        board.forEach(([n], i) => {
+          const p = world.players[n]; const bonus = PLACEMENT[i] || 0;
+          if (!p || !bonus) return;
+          p.score = r1(p.score + bonus); p.scoreBreakdown = { ...p.scoreBreakdown, placement: bonus };
+          ctx.log('placement_bonus', { player: n, place: i + 1, bonus });
+        });
+        board = players.map((p) => [p.name, p.score]).sort((a, b) => b[1] - a[1]);
+      }
+      // ---- crown passes to the leader (from R20); everyone is told ----
+      if (world.round >= W.crownFrom && board[0]) {
+        const lead = board[0][0];
+        if (!S.crown || S.crown.holder !== lead) {
+          const prev = S.crown && S.crown.holder;
+          S.crown = { holder: lead, since: world.round };
+          ctx.log('crown', { holder: lead, from: prev || null });
+          for (const o of ctx.alive()) ctx.notify(o.name, `THE CROWN passes to ${lead}${prev ? ` (from ${prev})` : ''}: the realms' leader. Every battle won, theft/heist, or sabotage/blight/unrest/rumour that succeeds against the crowned pays the striker +${W.usurper}.`);
+        }
+      }
       S.leader = board[0] ? board[0][0] : null;
       S.standings = board; // kept in world state for the chronicle/report; never shown to players directly
     },
@@ -256,12 +330,15 @@ module.exports = {
     const lines = [`Score ${p.score}: ${parts}`];
     const st = standingLabel(S, p.name, world.round);
     const feats = (S.feats || []).filter((f) => f.player === p.name).map((f) => f.id);
-    lines.push([st ? `Standing: ${st}` : '', feats.length ? 'Your feats: ' + feats.join(', ') : ''].filter(Boolean).join(' | '));
+    const cr = S.crown && S.crown.holder ? (S.crown.holder === p.name ? 'YOU hold the Crown (+1/round; every blow against you pays the striker +12, costs you 6)' : `Crown: ${S.crown.holder} (strike them for +12 usurper)`) : `Crown: awarded to the leader from R${W.crownFrom}`;
+    lines.push([cr, st ? `Standing: ${st}` : '', feats.length ? 'Your feats: ' + feats.join(', ') : ''].filter(Boolean).join(' | '));
     return lines.filter(Boolean).slice(0, 2);
   },
   publicView(p, world, ctx, seen) {
-    if (seen === true) return `[INTEL] score ${p.score}`;
-    return '';
+    const S = world.ext && world.ext.scoring;
+    const crowned = S && S.crown && S.crown.holder === p.name ? 'CROWNED leader' : '';
+    if (seen === true) return [crowned, `[INTEL] score ${p.score}`].filter(Boolean).join(', ');
+    return crowned;
   },
   FEATS, W, computeLiving,
 };

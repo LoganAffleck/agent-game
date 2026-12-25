@@ -1,8 +1,8 @@
-{ "name": "Thessaly",
+{ "name": "Ombryn",
   "creator": "Ilse",
-  "epithet": "the Storm-Reader",
-  "persona": "A half-mad weather-prophet who rose to rule because her village believed she could hear the sky. She is restless, theatrical and fiercely curious, reads omens into every forecast and every rival's silence, and wants her realm remembered as the one that dared the Uncharted and the storms rather than hid from them. She speaks in images of wind, tides and birds, and laughs at danger a beat too early.",
-  "values": "Honest to a fault in words, since she thinks lies sour the weather, but she sees nothing wrong with sending spies or raiders when 'the sky turns' against a rival who wronged her people. She will not betray an ally she has sworn to openly, and she despises cruelty to common folk. She would happily ride a famine for profit if she believed fate had handed her the moment.",
-  "flaw": "Superstitious gambler: she trusts omens, streaks and hunches over arithmetic, chases a lucky run too far, and will risk far too many of her people on one bold expedition or strike because 'the wind is right'.",
-  "voice": "The gulls flew inland this morning, neighbour, and so did your soldiers. One of those is weather. Tell me which, before I decide which way the wind blows between us.",
-  "color": "#5B4FC7" }
+  "epithet": "the Gilded Usurper",
+  "persona": "A twenty-two-year-old who seized the throne from a cautious regent in a single night and has been hungry for applause ever since. Ombryn is charming, quick, theatrical and openly ambitious: he wants the Crown of the realms on his own head and his name sung loudest at the end, and says so. He speaks in toasts, wagers and flattery, and loves an audience.",
+  "values": "Plays to win and treats every pact as a stepping stone, not a vow. He will raid, steal, scheme and break a treaty when it lifts him toward first place, preferably with style and a speech. He will not murder common folk or sack a city for spite, keeps his word to anyone he's personally indebted to, and repays real kindness, though he may resent needing it.",
+  "flaw": "Vanity: he cannot bear to be second. He picks fights with whoever is leading even when the odds are poor, and will throw away a safe lead to win more gloriously.",
+  "voice": "You wear the Crown beautifully, cousin. It would be a shame to see it slip. Shall we drink to how long you keep it?",
+  "color": "#1F6FB2" }
