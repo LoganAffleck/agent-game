@@ -5,7 +5,7 @@
 // Never throws on malformed orders — drops and warns. Seeded randomness only (ctx.rng / ctx.noise).
 //
 // Order field (optional):
-//   spies: [ { mission:'intel'|'sabotage'|'unrest'|'forge'|'counter', target:Name, n:rogues,
+//   spies: [ { mission:'intel'|'sabotage'|'unrest'|'forge'|'blight'|'rumor'|'counter', target:Name, n:rogues, about?:Name (rumor),
 //              building?:'market'   (sabotage: which building; random if omitted/absent),
 //              as?:Name, text?:'...', public?:true   (forge: pretend to be ruler `as`; public = herald to all) } ]
 //   max 3 missions/round. Rogues come from workers.rogues via ctx.claimRogues (shared with crime etc.).
@@ -31,6 +31,8 @@ const MISSIONS = {
   forge:    { k: 2, gold: 10, infamy: 3 },
   unrest:   { k: 3, gold: 15, infamy: 3 },
   sabotage: { k: 4, gold: 20, infamy: 4 },
+  blight:   { k: 3, gold: 15, infamy: 4 },   // v3: burn 8% + 2%/spy of the target's food (max 25%)
+  rumor:    { k: 3, gold: 10, infamy: 3 },   // v3: {target, about}: their pact dissolves at end of next round unless reaffirmed
   counter:  { k: 0, gold: 0,  infamy: 0 },
 };
 const MAX_MISSIONS = 3, MAX_SPIES = 40, MAX_LEN = 400;
@@ -103,14 +105,15 @@ module.exports = {
   title: 'Espionage — intel, sabotage, unrest, forgery, counter-intelligence',
   author: 'Marrow',
   actionFields: {
-    spies: "[{mission:'intel'|'sabotage'|'unrest'|'forge'|'counter', target:Name, n:rogues, building?, as?:Name, text?, public?:true}] max 3/round; uses workers.rogues; gold: intel 5, forge 10, unrest 15, sabotage 20",
+    spies: "[{mission:'intel'|'sabotage'|'unrest'|'forge'|'blight'|'rumor'|'counter', target:Name, n:rogues, building?, as?:Name, text?, public?:true, about?:Name}] max 3/round; uses workers.rogues; gold: intel 5, forge 10, rumor 10, unrest 15, blight 15, sabotage 20",
   },
   rulesText:
     'Espionage: assign workers.rogues, then send spies:[...] missions (max 3/round, one per kind per target). counter = rogues guard home (each counts 1.5 ' +
     'against enemy spies; home soldiers add 0.1 each, watchhouse +2; x(1+spyResist): ciphers +0.3, espionage_lore +0.15). Offense A = spies x(1 + rogueMult [shadow_arts +0.25] + 0.25 with tech intrigue). ' +
-    'Success = 0.9*A/(A+D+k) (5-90%, small noise), k: intel 1, forge 2, unrest 3, sabotage 4, public forge 5. ' +
-    'intel: exact view of the target for 3-6 rounds + a dossier incl. secret pacts. sabotage: destroy 1 building level (wonders immune). ' +
-    'unrest: target happiness -(5+spies), max 15 per target per round from all senders. forge: a message that arrives as if sent by ruler "as" (private, or public:true). ' +
+    'Success = 0.9*A/(A+D+k) (5-90%, small noise), k: intel 1, forge 2, unrest 3, blight 3, rumor 3, sabotage 4, public forge 5. Examples vs no counter-spies and 10 home soldiers: 2 spies intel ~40%, blight ~28%; 6 spies intel ~64%, blight ~51%, sabotage ~47%. Each counter-spy is worth 1.5 points of D, so guarded realms are much harder. ' +
+    'intel: exact view of the target for 3-6 rounds + a dossier incl. secret pacts. sabotage: destroy 1 building level (wonders immune), or building:"works" to burn 20% + 3% per spy (max 50%) of the stone and wood pledged in the target\'s unfinished Great Works yard. ' +
+    'unrest: target happiness -(5+spies), max 15 per target per round from all senders. blight: burn 8% + 2% per spy of the target\'s food (max 25%); it is DESTROYED, not stolen (no spoils; steal with crime instead). ' +
+    'rumor {target, about}: the target is told "about" plots against them; if the two hold a pact at least 2 rounds old it DISSOLVES at the end of next round unless either orders reaffirm:[Name] (12 gold); no betrayal mark; if your spies are caught the rumour is discredited. forge: a message that arrives as if sent by ruler "as" (private, or public:true). ' +
     'Catch chance = 12% + 55%*D/(A+D) (+15% on failure); caught spies die (half the team), the sender is named 50% of the time ' +
     '(always to the victim if counter-spies caught them). Publicly named senders gain infamy; a catch only the victim knows becomes HIDDEN infamy, ' +
     'made public when any rival\'s intel mission succeeds against that realm (secret betrayals are hidden the same way). Undiscovered spying costs nothing.',
@@ -131,6 +134,8 @@ module.exports = {
       if (mission === 'spy' || mission === 'gather' || mission === 'scout') mission = 'intel';
       if (mission === 'forgery' || mission === 'forged') mission = 'forge';
       if (mission === 'counterintel' || mission === 'counterintelligence' || mission === 'guard') mission = 'counter';
+      if (mission === 'rumour' || mission === 'rumors' || mission === 'whisper') mission = 'rumor';
+      if (mission === 'burn' || mission === 'poison' || mission === 'arson') mission = 'blight';
       if (!MISSIONS[mission]) { w.push(`[espionage] unknown mission "${String(m.mission).slice(0, 20)}" (intel|sabotage|unrest|forge|counter)`); continue; }
       let n = Math.floor(Number(m.n !== undefined ? m.n : m.spies));
       if (!isFinite(n) || n < 1) { w.push(`[espionage] ${mission}: needs n >= 1 rogues; dropped`); continue; }
@@ -144,6 +149,11 @@ module.exports = {
       } else if (out.some((x) => x.mission === 'counter')) { w.push('[espionage] only one counter mission; merged'); const c = out.find((x) => x.mission === 'counter'); c.n = Math.min(MAX_SPIES, c.n + n); continue; }
       if (o.target && out.some((x) => x.mission === mission && x.target === o.target)) { w.push(`[espionage] only one ${mission} mission per target per round; extra dropped`); continue; }
       if (mission === 'sabotage' && typeof m.building === 'string') o.building = m.building.trim().toLowerCase().slice(0, 30);
+      if (mission === 'rumor') {
+        const ab = canon(world, m.about || m.against || m.partner);
+        if (!ab || ab === o.target || ab === player.name) { w.push('[espionage] rumor: "about" must be another ruler (the target\'s pact partner), not you or the target; dropped'); continue; }
+        o.about = ab;
+      }
       if (mission === 'forge') {
         const as = canon(world, m.as || m.from);
         if (!as || as === o.target || as === player.name) { w.push('[espionage] forge: "as" must be another living ruler (not you, not the target); dropped'); continue; }
@@ -232,7 +242,9 @@ module.exports = {
               ctx.log('infamy_uncovered', { by: src.name, target: tgt.name, infamy: hidden });
             }
           } else if (op.mission === 'sabotage') {
-            const owned = Object.entries(tgt.buildings || {}).filter(([b, c]) => c > 0 && !IMMUNE.includes(b)).map(([b]) => b);
+            let burned = 0;
+            if (op.building === 'works') { try { const X = require('./expeditions'); if (typeof X.sabotageWorks === 'function') burned = X.sabotageWorks(world, tgt.name, Math.min(0.5, 0.2 + 0.03 * n)) || 0; } catch (_) { burned = 0; } }
+            const owned = burned ? [] : Object.entries(tgt.buildings || {}).filter(([b, c]) => c > 0 && !IMMUNE.includes(b)).map(([b]) => b);
             let b = op.building && owned.includes(op.building) ? op.building : null;
             if (!b && owned.length) b = ctx.pick(owned);
             if (b) {
@@ -240,6 +252,10 @@ module.exports = {
               effect = `sabotaged ${tgt.name}'s ${b}`;
               ctx.notify(tgt.name, `SABOTAGE: saboteurs wrecked one of your ${b}s.`);
               ctx.notify(src.name, `Espionage: your agents wrecked a ${b} in ${tgt.name} (${pct}%).`);
+            } else if (burned) {
+              effect = `burned ${burned} value of ${tgt.name}'s Great Works yard`;
+              ctx.notify(tgt.name, `SABOTAGE: fire swept your Great Works yard; stone and timber worth ${burned} lost.`);
+              ctx.notify(src.name, `Espionage: your agents burned ${burned} value of stone and timber in ${tgt.name}'s works yard (${pct}%).`);
             } else { effect = `nothing to sabotage in ${tgt.name}`; ctx.notify(src.name, `Espionage: ${tgt.name} had no building your agents could reach.`); }
           } else if (op.mission === 'unrest') {
             const hit = Math.max(0, Math.min(15, 5 + n, UNREST_CAP - (unrestHit[tgt.name] || 0)));
@@ -248,6 +264,30 @@ module.exports = {
             effect = `incited unrest in ${tgt.name} (-${hit} happiness)`;
             ctx.notify(tgt.name, `UNREST: agitators stir your people against you (-${hit} happiness).`);
             ctx.notify(src.name, `Espionage: agitators in ${tgt.name} cost them ${hit} happiness (${pct}%).`);
+          } else if (op.mission === 'blight') {
+            const frac = Math.min(0.25, 0.08 + 0.02 * n);
+            const lost = Math.floor((tgt.res.food || 0) * frac);
+            tgt.res.food = Math.max(0, (tgt.res.food || 0) - lost);
+            effect = `blighted ${lost} of ${tgt.name}'s food`;
+            ctx.notify(tgt.name, `BLIGHT: fire and rot struck your granaries in the night; ${lost} food lost.`);
+            ctx.notify(src.name, `Espionage: your agents burned ${lost} of ${tgt.name}'s food (${pct}%).`);
+          } else if (op.mission === 'rumor') {
+            let pacted = false;
+            try {
+              const d = world.ext.diplomacy;
+              // a pact younger than 2 rounds is too fresh to poison
+              pacted = (d.pacts || []).some((x) => ((x.a === tgt.name && x.b === op.about) || (x.a === op.about && x.b === tgt.name)) && R - x.since >= 2);
+              if (pacted) {
+                if (!Array.isArray(d.rumors)) d.rumors = [];
+                d.rumors = d.rumors.filter((r) => !((r.a === tgt.name && r.b === op.about) || (r.a === op.about && r.b === tgt.name)));
+                d.rumors.push({ a: tgt.name, b: op.about, by: src.name, round: R, due: R + 1 });
+              }
+            } catch (_) { pacted = false; }
+            const warn = `RUMOUR: whispers in your court say ${op.about} plots against you. Unless one of you orders reaffirm:["${op.about}"] (12 gold) next round, your pact will break at the end of next round.`;
+            ctx.notify(tgt.name, pacted ? warn : `RUMOUR: whispers in your court say ${op.about} plots against you.`);
+            if (pacted) ctx.notify(op.about, `RUMOUR: ${tgt.name}'s court is full of whispers that you plot against them. Reaffirm:["${tgt.name}"] (12 gold) next round or your pact breaks at the end of next round.`);
+            effect = pacted ? `poisoned the pact between ${tgt.name} and ${op.about}` : `spread whispers about ${op.about} in ${tgt.name}`;
+            ctx.notify(src.name, `Espionage: your whisperers did their work in ${tgt.name}'s court (${pct}%)${pacted ? '; their pact with ' + op.about + ' breaks next round unless reaffirmed' : ' (they hold no pact with ' + op.about + ')'}.`);
           } else if (op.mission === 'forge') {
             if (op.public) {
               for (const p of ctx.alive()) ctx.notify(p.name, p.name === op.as ? `${op.as} (public): ${op.text}  [you never said this]` : `${op.as} (public): ${op.text}`);
@@ -274,6 +314,12 @@ module.exports = {
           if (byCounter) pst(tgt).caughtEnemies++;
           const named = ctx.rng() < 0.5;
           const infamy = (op.mission === 'forge' && op.public ? 5 : spec.infamy) + Math.floor(n / 4);
+          if (op.mission === 'rumor') {
+            // a caught rumour-monger is exposed as the source: the rumour is discredited
+            try { const d = world.ext.diplomacy; if (Array.isArray(d.rumors)) d.rumors = d.rumors.filter((r) => !(r.by === src.name && r.round === R)); } catch (_) {}
+            ctx.notify(tgt.name, `The whispers against ${op.about} this round were planted by spies and are discredited.`);
+            if (ok) ctx.notify(op.about, `The whispers about you in ${tgt.name}'s court were traced to spies and discredited; your pact is safe.`);
+          }
           const what = op.mission === 'forge' ? `a forged ${op.public ? 'public proclamation' : 'letter'} in the name of ${op.as}` : `${op.mission === 'intel' ? 'spying' : op.mission}`;
           if (named) addInfamy(src, infamy);
           else if (byCounter) src.ext.infamyHidden = (Number(src.ext.infamyHidden) || 0) + infamy;   // only the victim knows — for now

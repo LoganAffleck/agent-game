@@ -1,6 +1,9 @@
 // modules/diplomacy.js — Diplomacy v2: messages, pacts (public or SECRET), cooling-off truces, betrayal tracking.
 // Signed-off-by: Marrow
 //
+// v3 (The Lean Years): PUBLIC pacts cost upkeep each round (k-th pact x base, food+gold), unpaid twice -> lapses;
+// max 2 alliances; allies no longer share full ledgers (only an envoy line); secret pacts cost a flat 3 gold, give no
+// honor/happiness; rumours (espionage) dissolve pacts unless reaffirmed; public betrayal +6 infamy.
 // v2 (The Wild Years): secret pacts (hidden from rivals without intel, no happiness bonus, cheaper to break),
 // allies share ledgers (reveal), a 2-round cooling-off truce after any pact ends (attacking = public truce breach,
 // +3 infamy, defender braced +20% defense), betrayal record kept with infamy (+8 public / +3 secret).
@@ -29,12 +32,16 @@ const TYPES = ['alliance', 'nonaggression'];
 const PROPOSAL_TTL = 2;          // a proposal made in round r can be accepted in rounds r..r+2
 const BETRAYAL_MEMORY = 4;       // rounds the people remember their ruler's (public) broken oath
 const COOL_ROUNDS = 2;           // truce after a pact ends: attacking the old partner is a public truce breach
-const INFAMY = { betrayal: 8, secretBetrayal: 3, truceBreach: 3 };
+const INFAMY = { betrayal: 6, secretBetrayal: 3, truceBreach: 3 };
+const UPKEEP = { nonaggression: { gold: 2, food: 2 }, alliance: { gold: 4, food: 4 } };   // x rank k of the public pact
+const SECRET_UPKEEP = { gold: 3 };
+const MAX_ALLIANCES = 2;
+const REAFFIRM_COST = 12;
 
 function st(world) {
   if (!world.ext) world.ext = {};
   const d = world.ext.diplomacy || (world.ext.diplomacy = {});
-  for (const k of ['log', 'pacts', 'betrayals', 'proposals', 'ended', 'private', 'embargoes', 'truces', 'breaches']) if (!Array.isArray(d[k])) d[k] = [];
+  for (const k of ['log', 'pacts', 'betrayals', 'proposals', 'ended', 'private', 'embargoes', 'truces', 'breaches', 'rumors']) if (!Array.isArray(d[k])) d[k] = [];
   if (!d.braced || typeof d.braced !== 'object') d.braced = {};
   if (!Number.isInteger(d.nextId)) d.nextId = 1;
   return d;
@@ -42,7 +49,7 @@ function st(world) {
 function pst(p) {
   if (!p.ext) p.ext = {};
   const e = p.ext.diplomacy || (p.ext.diplomacy = {});
-  for (const k of ['pactRounds', 'kept', 'keptLong', 'renounced']) if (typeof e[k] !== 'number') e[k] = 0;
+  for (const k of ['pactRounds', 'secretPactRounds', 'kept', 'keptLong', 'renounced', 'upkeepPaid', 'defaults']) if (typeof e[k] !== 'number') e[k] = 0;
   return e;
 }
 const asArr = (v) => (v === undefined || v === null ? [] : Array.isArray(v) ? v : [v]);
@@ -178,14 +185,21 @@ function inTruce(world, a, b) {
   } catch (_) { return false; }
 }
 
-// fog of war: partners in a PUBLIC alliance share their ledgers once it has stood a full round (secret alliances don't)
-function reveal(viewerName, target, world) {
-  try {
-    const t = target && typeof target === 'object' ? target.name : target;
-    const pc = (world.ext.diplomacy.pacts || []).find((x) => pair(x, viewerName, t));
-    return !!pc && pc.type === 'alliance' && !pc.secret && world.round > pc.since;
-  } catch (_) { return false; }
+// v3: alliances no longer reveal full ledgers (betrayal must be able to surprise). Allies of 3+ rounds get only an
+// envoy line in the view (army band, food short or not). reveal() is kept for the API but always false.
+function reveal() { return false; }
+
+// pacts of `name`, oldest first, each with its upkeep rank k (public only) and per-round cost
+function upkeepOf(world, name) {
+  const mine = pactsOf(world, name).slice().sort((x, y) => (x.since - y.since) || (x.type < y.type ? -1 : 1));
+  const out = []; let k = 0;
+  for (const pc of mine) {
+    if (pc.secret) out.push({ pc, k: 0, cost: { ...SECRET_UPKEEP } });
+    else { k++; const b = UPKEEP[pc.type] || UPKEEP.nonaggression; out.push({ pc, k, cost: { gold: b.gold * k, food: b.food * k } }); }
+  }
+  return out;
 }
+function alliancesOf(world, name) { return pactsOf(world, name).filter((x) => x.type === 'alliance').length; }
 
 function honor(world, name) {
   const d = (world && world.ext && world.ext.diplomacy) || {};
@@ -193,7 +207,8 @@ function honor(world, name) {
   const e = (p && p.ext && p.ext.diplomacy) || {};
   const b = Array.isArray(d.betrayals) ? d.betrayals : [];
   return {
-    pactRounds: e.pactRounds || 0, kept: e.kept || 0, keptLong: e.keptLong || 0, renounced: e.renounced || 0,
+    pactRounds: e.pactRounds || 0, secretPactRounds: e.secretPactRounds || 0, upkeepPaid: e.upkeepPaid || 0, defaults: e.defaults || 0,
+    kept: e.kept || 0, keptLong: e.keptLong || 0, renounced: e.renounced || 0,
     betrayals: b.filter((x) => x.by === name).length, betrayed: b.filter((x) => x.against === name).length,
     publicBetrayals: b.filter((x) => x.by === name && !x.secret).length,
     secretBetrayals: b.filter((x) => x.by === name && x.secret).length,
@@ -214,22 +229,27 @@ module.exports = {
     embargo: '[Name] refuse all trade with that ruler (not allowed vs an ally)',
     liftEmbargo: '[Name] end your embargo',
     breakPact: '[Name] renounce a pact with 1 round notice (binding through next round; no betrayal mark)',
+    reaffirm: '[Name] answer a RUMOUR about that pact partner: pay 12 gold and the pact survives (either side may pay)',
   },
   rulesText:
-    'Diplomacy: send up to 3 messages/round (public to "all" or private to a ruler). Propose pacts ' +
-    '(alliance or nonaggression, 3-20 rounds); the target accepts by id within 2 rounds. Each pact gives ' +
-    'your people a little calm (+2 happiness per alliance, +1 per non-aggression, max +5). Pacts end at term ' +
-    '(counted as "kept") or by breakPact with one round notice. Attacking a pact partner is a BETRAYAL: the pact ' +
-    'dissolves, everyone is told, +8 infamy, your people lose 4 happiness for 4 rounds, and it stays on your record. ' +
-    'SECRET pacts (propose secret:true): only the two rulers are told; rivals see them only with intel; no happiness bonus; ' +
-    'breaking one is told only to the victim (+3 HIDDEN infamy that turns public if a rival\'s spies get intel on you; no unrest at home) but still counts as a betrayal in your honor. ' +
-    'Partners in a public alliance see each other\'s exact ledgers from the round after it is sworn. COOLING-OFF: for 2 rounds after a pact ends (term or renounce) attacking the old ' +
-    'partner is a public TRUCE BREACH: +3 infamy and the defender is braced (+20% defense) that round (no betrayal mark). ' +
-    'JUST CAUSE: striking a pact partner who was caught stealing from you, or whose spies you caught and identified, within 6 rounds ' +
-    'dissolves the pact (or excuses a truce breach) with no betrayal mark and no infamy.',
+    'Diplomacy: up to 3 messages/round (public to "all" or private; messages can lie). PACTS: propose {to, type:"alliance"|"nonaggression", ' +
+    'rounds 3-20, secret?:true}; the target accepts by id within 2 rounds. UPKEEP (v3): every round each side pays for each PUBLIC pact by rank, ' +
+    'oldest first: the k-th pact costs k x (2 gold + 2 food) for a non-aggression, k x (4 gold + 4 food) for an alliance. 1 NAP = 2g+2f; ' +
+    '4 NAPs = 20g+20f per round. Your k counts YOUR OWN pacts, so one pact can cost the two sides differently, and when an old pact ends every newer one moves down a rank and gets cheaper. ' +
+    'Missing food may be covered at 2 gold per food. A side that cannot pay has the pact marked UNPAID; 2 unpaid rounds in a row and it lapses, renounced by the ' +
+    'defaulter (no betrayal mark). At most 2 alliances each (secret ones count). Public pacts give calm (+2 happiness per alliance, +1 per NAP, max +5) ' +
+    'and your HONOR score grows with the upkeep you actually pay and the long (8+ round) terms you complete; secret pacts earn none. Allies of 3+ rounds see an envoy line about each other (army band, food short or not), NOT their stores. ' +
+    'Allies can lend soldiers (military support) and add 15% of home soldiers to each other\'s defense. SECRET pacts: only the two rulers are told; ' +
+    'rivals see them only with spy intel; flat 3 gold/round each, no food, no escalation; no happiness and no honor. Pacts end at term ("kept") or by ' +
+    'breakPact with one round notice. BETRAYAL = attacking a pact partner: the pact dissolves, the attacker gets a surprise bonus in battle (military), ' +
+    'everyone is told, +6 infamy, -4 happiness for 4 rounds. Breaking a SECRET pact is told only to the victim: +3 HIDDEN infamy (turns public if a ' +
+    'rival\'s spies later get intel on you), no unrest at home: the dark path. COOLING-OFF: for 2 rounds after a pact ends, attacking the old partner ' +
+    'is a public TRUCE BREACH (+3 infamy; defender +20% defense that round). JUST CAUSE: striking a partner who was caught stealing from you or whose spies ' +
+    'you caught (last 6 rounds) dissolves the pact with no mark. RUMOURS (espionage "rumor" mission) make a pact dissolve at the end of the next round ' +
+    'unless either partner orders reaffirm:[Name] (12 gold). EMBARGO [Name] stops trade between you (not vs an ally).',
   buildings: {},
 
-  relation, recordBetrayal, pactsOf, honor, isEmbargoed, inTruce, coolingOff: inTruce, onAttack, justCause, reveal,
+  relation, recordBetrayal, pactsOf, honor, isEmbargoed, inTruce, coolingOff: inTruce, onAttack, justCause, reveal, upkeepOf,
 
   init(world) { st(world); for (const p of Object.values(world.players || {})) pst(p); },
 
@@ -294,7 +314,7 @@ module.exports = {
     }
 
     // name lists: breakPact, embargo, liftEmbargo
-    for (const f of ['breakPact', 'embargo', 'liftEmbargo']) {
+    for (const f of ['breakPact', 'embargo', 'liftEmbargo', 'reaffirm']) {
       const out = [];
       for (const v of asArr(a[f])) {
         const n = canon(typeof v === 'object' && v ? v.with || v.to || v.name || v.against : v);
@@ -318,6 +338,51 @@ module.exports = {
         d.ended.push({ ...pc, endedRound: R, why: 'a ruler fell' });
         return false;
       });
+
+      // 1b. PACT UPKEEP (v3): each side pays per pact by rank; 2 unpaid rounds in a row -> lapses, renounced by the defaulter
+      for (const n of alive) {
+        const p = world.players[n];
+        for (const u of upkeepOf(world, n)) {
+          const pc = u.pc;
+          if (!pc.unpaid) pc.unpaid = {};
+          if (pc.renounced && pc.until <= R) continue; // ending this round: nothing to pay
+          let cost = u.cost;
+          // a missing food share may be covered at 2 gold per food
+          if ((cost.food || 0) > (p.res.food || 0)) {
+            const short = cost.food - Math.max(0, Math.floor(p.res.food || 0));
+            cost = { gold: (cost.gold || 0) + 2 * short, food: cost.food - short };
+          }
+          if (ctx.take(p, cost)) {
+            pc.unpaid[n] = 0;
+            pst(p).upkeepPaid += (cost.gold || 0) + 0.5 * (cost.food || 0);
+          } else {
+            pc.unpaid[n] = (pc.unpaid[n] || 0) + 1;
+            pst(p).defaults++;
+            const o = other(pc, n);
+            if (pc.unpaid[n] >= 2 && !pc.renounced) {
+              pc.renounced = { by: n, round: R, why: 'unpaid' };
+              pc.until = Math.min(pc.until, R);
+              ctx.notify(n, `Diplomacy: you could not pay upkeep on your ${pc.type} with ${o} two rounds running; it lapses this round.`);
+              ctx.notify(o, `Diplomacy: ${n} could not keep up the ${pc.type} between you; it lapses this round.`);
+              ctx.log('pact_unpaid_lapse', { by: n, against: o, pact: pc.type });
+            } else ctx.notify(n, `Diplomacy: UNPAID upkeep on your ${pc.type} with ${o} (needs ${Object.entries(cost).map(([r, v]) => v + ' ' + r).join(' + ')}). Unpaid again next round and it lapses.`);
+          }
+        }
+      }
+
+      // 1c. reaffirm pacts under rumour
+      for (const [name, a] of Object.entries(actions)) {
+        for (const t of a.reaffirm || []) {
+          const rm = d.rumors.find((r) => pair(r, name, t) && !r.cleared);
+          if (!rm) { ctx.notify(name, `Diplomacy: no rumour hangs over your pact with ${t}.`); continue; }
+          const p = world.players[name];
+          if (!ctx.take(p, { gold: REAFFIRM_COST })) { ctx.notify(name, `Diplomacy: reaffirming needs ${REAFFIRM_COST} gold.`); continue; }
+          rm.cleared = name;
+          ctx.notify(name, `You reaffirmed your pact with ${t}; the rumour is laid to rest.`);
+          ctx.notify(t, `${name} sent envoys to reaffirm your pact; the rumour is laid to rest.`);
+          ctx.log('pact_reaffirmed', { by: name, with: t });
+        }
+      }
 
       // 2. renunciations (1 round notice)
       for (const [name, a] of Object.entries(actions)) {
@@ -363,6 +428,14 @@ module.exports = {
           if (existing.type === 'alliance' && pr.type === 'nonaggression' && !existing.renounced) return false;
           d.pacts.splice(d.pacts.indexOf(existing), 1);
           d.ended.push({ ...existing, endedRound: R, why: 'superseded by new ' + pr.type });
+        }
+        if (pr.type === 'alliance' && !(existing && existing.type === 'alliance')) {
+          const full = [pr.from, pr.to].filter((n) => alliancesOf(world, n) >= MAX_ALLIANCES);
+          if (full.length) {
+            if (existing) { d.pacts.push(existing); d.ended.pop(); }
+            for (const n of [pr.from, pr.to]) ctx.notify(n, `Diplomacy: alliance ${pr.from}-${pr.to} refused: ${full.join(' and ')} already hold ${MAX_ALLIANCES} alliances (the cap).`);
+            return true;
+          }
         }
         const pc = { a: pr.from, b: pr.to, type: pr.type, since: R, until: R + pr.rounds - 1 };
         if (pr.secret) pc.secret = true;
@@ -444,10 +517,20 @@ module.exports = {
     upkeep(world, actions, ctx) {
       const d = st(world);
       const R = world.round;
-      for (const pc of d.pacts) for (const n of [pc.a, pc.b]) if (world.players[n]) pst(world.players[n]).pactRounds++;
+      for (const pc of d.pacts) for (const n of [pc.a, pc.b]) if (world.players[n]) { if (pc.secret) pst(world.players[n]).secretPactRounds++; else pst(world.players[n]).pactRounds++; }
+      // rumours planted last round dissolve their pact now unless reaffirmed
+      for (const rm of d.rumors) {
+        if (rm.cleared || rm.due !== R) continue;
+        const pc = d.pacts.find((x) => pair(x, rm.a, rm.b));
+        if (!pc) continue;
+        pc.renounced = { by: '(rumour)', round: R, why: 'rumour' };
+        pc.until = R;
+        ctx.log('pact_rumour_break', { a: rm.a, b: rm.b, pact: pc.type });
+      }
+      d.rumors = d.rumors.filter((r) => r.due > R);
       d.pacts = d.pacts.filter((pc) => {
         if (pc.until > R) return true;
-        const why = pc.renounced ? `renounced by ${pc.renounced.by}` : 'term completed';
+        const why = !pc.renounced ? 'term completed' : pc.renounced.why === 'rumour' ? 'broken by rumour and mistrust' : pc.renounced.why === 'unpaid' ? `lapsed, ${pc.renounced.by} could not pay upkeep` : `renounced by ${pc.renounced.by}`;
         d.ended.push({ ...pc, endedRound: R, why });
         if (!pc.renounced) for (const n of [pc.a, pc.b]) if (world.players[n]) { const e = pst(world.players[n]); e.kept++; if (pc.until - pc.since + 1 >= 8) e.keptLong++; }
         d.truces = d.truces.filter((t) => !pair(t, pc.a, pc.b));
@@ -480,8 +563,23 @@ module.exports = {
     const L = [];
     const mine = pactsOf(world, p.name);
     L.push('Diplomacy — pacts: ' + (mine.length
-      ? mine.map((pc) => `${pc.secret ? 'SECRET ' : ''}${pc.type} w/ ${other(pc, p.name)} (to R${pc.until}${pc.renounced ? ', renounced' : ''})`).join('; ')
+      ? mine.map((pc) => `${pc.secret ? 'SECRET ' : ''}${pc.type} w/ ${other(pc, p.name)} (to R${pc.until}${pc.renounced ? ', ending' : ''}${pc.unpaid && pc.unpaid[p.name] ? ', UNPAID' : ''})`).join('; ')
       : 'none'));
+    const up = upkeepOf(world, p.name);
+    const rumor = d.rumors.filter((r) => (r.a === p.name || r.b === p.name) && !r.cleared).map((r) => other(r, p.name));
+    if (up.length) {
+      const tg = up.reduce((t, u) => t + (u.cost.gold || 0), 0), tf = up.reduce((t, u) => t + (u.cost.food || 0), 0);
+      L.push(`  Pact upkeep: ${tg} gold + ${tf} food per round (a new public pact would be rank ${up.filter((u) => u.k).length + 1}); alliances ${alliancesOf(world, p.name)}/${MAX_ALLIANCES}` +
+        (rumor.length ? ` | RUMOUR threatens your pact with ${rumor.join(', ')}: reaffirm:[Name] (${REAFFIRM_COST}g) or it breaks at round's end` : ''));
+    }
+    const env = mine.filter((pc) => pc.type === 'alliance' && R - pc.since >= 3).map((pc) => {
+      const o = world.players[other(pc, p.name)];
+      if (!o) return null;
+      const s = (o.lastWorkers && o.lastWorkers.soldiers) || 0;
+      const band = s < 5 ? 'few' : s < 15 ? '5-15' : s < 40 ? '15-40' : '40+';
+      return `${o.name}: soldiers ${band}, food ${(o.res.food || 0) < o.pop * 0.5 ? 'SHORT' : 'ok'}`;
+    }).filter(Boolean);
+    if (env.length) L.push('  Envoys: ' + env.join('; '));
     const tr = d.truces.filter((t) => (t.a === p.name || t.b === p.name) && t.until >= R);
     if (tr.length) L[0] += ' | truce (cooling-off): ' + tr.map((t) => `${other(t, p.name)} to R${t.until}`).join(', ');
     const inc = d.proposals.filter((x) => x.to === p.name && R - x.round <= PROPOSAL_TTL);
@@ -491,7 +589,7 @@ module.exports = {
     const emb = d.embargoes.filter((x) => x.by === p.name || x.against === p.name);
     if (emb.length) L.push('  Embargoes: ' + emb.map((x) => (x.by === p.name ? `you->${x.against}` : `${x.by}->you`)).join('; '));
     const h = honor(world, p.name);
-    L.push(`  Honor: ${h.pactRounds} pact-rounds kept, ${h.kept} pacts completed, ${h.betrayals} betrayals by you (${h.secretBetrayals} secret), ${h.truceBreaches} truce breaches, ${h.betrayed} against you`);
+    L.push(`  Honor: ${h.pactRounds} public pact-rounds (${h.secretPactRounds} secret), upkeep paid ${Math.round(h.upkeepPaid)}, ${h.kept} pacts completed, ${h.betrayals} betrayals by you (${h.secretBetrayals} secret), ${h.truceBreaches} truce breaches, ${h.betrayed} against you`);
     const pub = d.log.filter((x) => x.round >= R - 1 && x.from !== '(herald)').slice(-2);
     if (pub.length) L.push('  Recent public: ' + pub.map((x) => `${x.from}: ${x.text.slice(0, 80)}`).join(' | '));
     return L.slice(0, 6);
