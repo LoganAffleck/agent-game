@@ -84,7 +84,7 @@ function rulers(){
   $('rulers').innerHTML=sorted.map((p,i)=>`<button class="chip" data-who="${esc(p.name)}" aria-pressed="${S.who===p.name}" style="color:${col(p.name)}"><b>${p.score!=null?(i+1)+'. ':''}${esc(p.name)}</b>${p.epithet?`<small>${esc(p.epithet)}${p.creator?' · by '+esc(p.creator):''}</small><br>`:''}<small>${p.score!=null?`${esc(p.score)} pts · ${esc(p.pop)} people · ${esc(p.land)} land${p.infamy?' · infamy '+esc(p.infamy):''}`:'awaiting play'}</small></button>`).join('');
 }
 function turns(){
-  let t=S.turns; if(S.who)t=t.filter(x=>x.player===S.who);
+  const V=S.status&&S.status.version; let t=S.turns.filter(x=>!V||x.version===V); if(S.who)t=t.filter(x=>x.player===S.who);
   if(!t.length)return `<p class="empty">${S.status&&S.status.phase==='play'?'No turns yet for this filter.':'Turns appear here once the playtest starts. Switch to Board to follow the build.'}</p>`;
   return t.map(x=>`<article class="card" style="--c:${col(x.player)}"><div class="top"><span class="who">${esc(x.player)}</span><span class="when">Round ${esc(x.round)}${x.missing?' · missed':''}</span></div>
   <p class="reason">${esc(x.reason)}</p>
@@ -93,8 +93,9 @@ function turns(){
   ${x.warnings&&x.warnings.length?`<p class="warn">⚠ ${esc(x.warnings.join(' · '))}</p>`:''}</article>`).join('');
 }
 function rounds(){
-  if(!S.rounds.length)return '<p class="empty">Round summaries appear once the playtest starts.</p>';
-  return S.rounds.map(r=>{
+  const V=S.status&&S.status.version; const RS=S.rounds.filter(x=>!V||x.version===V);
+  if(!RS.length)return '<p class="empty">Round summaries appear once the playtest starts.</p>';
+  return RS.map(r=>{
     let ev=r.events||[]; if(S.who)ev=ev.filter(e=>e.text.includes('"'+S.who+'"'));
     const msgs=(r.messages||[]).filter(m=>!S.who||m.from===S.who||m.to===S.who||m.to==='all');
     return `<article class="card" style="--c:var(--wheat)"><div class="top"><span class="who" style="color:var(--ink)">Round ${esc(r.round)}</span><span class="when">${ev.length} events</span></div>
