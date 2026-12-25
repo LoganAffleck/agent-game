@@ -140,7 +140,9 @@ function aggregateMods(p, world, mods) {
 }
 
 function housingOf(p, world, mods) {
-  return p.tiles.total * 6 + 15 * (p.buildings.house || 0) + aggregateMods(p, world, mods).housing;
+  // v3: houses only count up to 2 per tile of land, so growth is tied to land (Quill/Brannoch v2 notes)
+  const houses = Math.min(p.buildings.house || 0, p.tiles.total * 2);
+  return p.tiles.total * 6 + 15 * houses + aggregateMods(p, world, mods).housing;
 }
 
 // ---------- world creation ----------
@@ -311,6 +313,8 @@ const corePhases = {
         ctx.log('famine', { player: p.name, dead });
         ctx.notify(p.name, `FAMINE: ${dead} people starved.`);
       }
+      // v3: hoard upkeep — gold above 400 loses 3% a round (guards, graft, idle coin) (Brannoch v2 note)
+      if (p.res.gold > 400) { const lost = Math.ceil((p.res.gold - 400) * 0.03); p.res.gold -= lost; p.lastHoardLoss = lost; } else p.lastHoardLoss = 0;
       // spoilage
       const store = 200 + m.foodStorage;
       if (p.res.food > store) { const lost = p.res.food - store; p.res.food = store; if (lost > 20) ctx.notify(p.name, `${lost} food spoiled (storage ${store}). Build granaries.`); }
@@ -325,7 +329,9 @@ const corePhases = {
       p.happiness = Math.round(Math.max(0, Math.min(100, p.happiness + (target - p.happiness) * 0.35 + mood)));
       // growth
       if (p.pop > 0 && p.res.food > p.pop * 0.5 && p.pop < housing && p.happiness >= 30) {
-        const g = Math.max(1, Math.floor(p.pop * (0.04 + (m.growth || 0)) * (p.happiness / 60)));
+        // v3: births taper for big realms (200/(200+pop)) and small realms get a floor of 3 (Ilse/Vesper v2 notes)
+        const raw = Math.floor(p.pop * (0.05 + (m.growth || 0)) * (p.happiness / 60) * (200 / (200 + p.pop)));
+        const g = Math.max(p.pop < 120 ? 3 : 1, raw);
         const born = Math.min(g, housing - p.pop);
         p.pop += born; p.stats.born += born;
       }

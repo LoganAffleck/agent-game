@@ -114,7 +114,7 @@ function help() {
   L.push('JOB YIELDS: farmers 2.5 food on plains (6/tile), 3 on river (8/tile); loggers 2 wood (forest 6/tile); quarriers 1.5 stone (hills 5/tile); miners 1.2 ore +0.15 gold (mountains 4/tile); overflow 0.3 (not boosted by multipliers); merchants 0.8 gold; scholars feed research; builders give labor; soldiers eat 1.5 food; rogues are spent by covert modules (unused rogues do nothing).');
   L.push('HARVEST LUCK: every realm rolls each round: all production x (1 + luck), luck roughly -30%..+30% (shown as luck in Last production).');
   L.push('FOG OF WAR: rivals are shown in rough bands; exact numbers ([INTEL]) need intel from a covert module.');
-  L.push('UPKEEP: 1 food per person (soldiers 1.5). Starvation kills 1 per 2 food short. GROWTH happens only if, AFTER eating, stored food > half your pop AND pop < housing AND happiness >= 30; births = max(1, floor(pop x (0.04 + growth mods) x happiness/60)). Happiness<25 = -25% production; <20 = emigration.');
+  L.push('UPKEEP: 1 food per person (soldiers 1.5). Starvation kills 1 per 2 food short. GROWTH happens only if, AFTER eating, stored food > half your pop AND pop < housing AND happiness >= 30; births = max(3 if pop<120 else 1, floor(pop x (0.05 + growth mods) x happiness/60 x 200/(200+pop))). Houses count only up to 2 per land tile. HOARDS: gold above 400 loses 3% of the excess each round. Happiness<25 = -25% production; <20 = emigration.');
   for (const m of M) if (m.rulesText) L.push(`[${m.id}] ${m.rulesText}`);
   return L.join('\n');
 }
