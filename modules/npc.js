@@ -184,7 +184,7 @@ module.exports = {
   title: 'NPC threats — warbands, lairs & mercenaries',
   author: 'Brannoch',
   actionFields: {
-    hunt: '{ threat:"W3"|"L1", soldiers:n, mercs?:true } — march on a warband or lair; all rulers hunting the same threat this round fight together and split loot & bounty by strength. mercs:true adds your hired company (x1.2). Armed soldiers use 1 ore each. A cleared lair\'s land goes to the strongest hunter',
+    hunt: '{ threat:"W3"|"L1", soldiers:n, mercs?:true } — march on a warband or lair; all rulers hunting the same threat this round fight together and split loot & bounty by strength. mercs:true adds your hired company (x1.2), even one you hire this same round. Armed soldiers use 1 ore each. A cleared lair\'s land goes to the strongest hunter',
     hire: '{ company:"M2", bid:gold } — bid a per-round wage (>= asking wage); highest bid wins; a rival bidding 25%+ above your wage steals them',
     dismiss: 'true — release your mercenary company',
     parley: '{ threat:"W3", gold:n, target?:"Name", rounds?:1-3 } — no target: tribute (>= 1.5 gold per strength), the band spares you 3 rounds. With target: HARASSMENT, the band strikes that rival every round for 1-3 rounds (2 gold per strength per round, +20% strength, you get 30% of what it plunders; 25% chance you are exposed: +3 infamy; a hired band can be out-bid at 1.5x)',
@@ -195,7 +195,7 @@ module.exports = {
     'STRIKE: band strength x luck(0.5-1.5) vs your defense (home soldiers, mercs, walls, militia, 15% of allies\' home soldiers, npcDefense techs such as tactics). Hold: the band is broken (or flees) and you earn a gold bounty (0.8-1.5 per strength) and glory. Fail: it loots 4-12% of your stores (max ~2.5 gold-value per point of strength), kills up to 5% of your people, may burn a building, grows, and comes back later. ' +
     'HUNT:{threat, soldiers, mercs?} attacks first: your power = soldiers x1.3 if armed x barracks x (1 + attack + npcDefense techs) (+ mercs x1.2) vs strength (lairs x1.15) with luck on both sides. Win: bounty 2 gold per strength (2.5 for lairs) plus a lair\'s hoard, split by strength; you lose ~0-35% of hunters. Lose: you lose up to 55%. ' +
     'LAIRS (strength 20-45+, +1/round) breed a new warband every 8-11 rounds. Clearing one gives its LAND TILE to the hunter who brought the most strength. ' +
-    'MERCENARIES: hire:{company, bid}; the top bid wins and your wage = your bid, paid every round from gold. Mercs defend at home (x1.2 each), march with attack.mercs:true or hunt.mercs:true (one of the two per round) and take losses. Unpaid mercs desert and grab up to 2 wages; 3%/round they simply leave; a rival bidding 25%+ over your wage buys them away; idle companies may turn bandit. ' +
+    'MERCENARIES: hire:{company, bid}; the top bid wins and your wage = your bid, paid every round from gold. Mercs defend at home (x1.2 each), march with attack.mercs:true or hunt.mercs:true (one of the two per round; a company hired this round can march at once, since hiring resolves first) and take losses. Unpaid mercs desert and grab up to 2 wages; 3%/round they simply leave; a rival bidding 25%+ over your wage buys them away; idle companies may turn bandit. ' +
     'PARLEY: tribute (1.5 gold per strength; only the price is taken from what you offer) and the band spares you 3 rounds. HARASSMENT: pay 2 gold per strength per round (1-3 rounds) and the band strikes your chosen rival every round, 20% stronger, sending you 30% of its plunder; 25% chance your go-between is caught (+3 infamy, everyone told). A hired band can be OUT-BID: anyone (the victim too) may parley it at 1.5x the price to send it elsewhere, even back at the payer. A band will not strike a realm that pays it tribute: you then get half the unspent gold back. ' +
     `HUNGER: a realm that starved last round, holds food below 20% of its people, or ran short of food (stores below its people) during a hunger year is HUNGRY. Each round a hungry realm faces a ${Math.round(REVOLT_CHANCE * 100)}% (+5% per famine level) chance of a PEASANT REVOLT: rebels (7% of pop) x luck(0.7-1.3) fight your soldiers and mercs plus a quarter of your militia (walls do not help). Rebels win: they seize 10-15% of your food and gold and scatter, -8 happiness. Put down: a quarter of the rebels die, -3 happiness. No revolts in realms under 20 people, and at most one per 3 rounds.`,
   buildings: {},
@@ -231,7 +231,7 @@ module.exports = {
       const t = findThreat(world, h.threat || h.id || h.target);
       let n = int(h.soldiers);
       const wantMercs = h.mercs === true || h.mercs === 'true';
-      const hasMercs = mercStrength(world, player.name, 'any') > 0;
+      const hasMercs = mercStrength(world, player.name, 'any') > 0 || !!(action.hire && typeof action.hire === 'object'); // v4: hire + hunt in one round (hire resolves first)
       const mercsBusy = action.attack && typeof action.attack === 'object' && action.attack.mercs;
       if (wantMercs && !hasMercs) w.push('[npc] hunt mercs:true but you employ no mercenary company');
       if (wantMercs && mercsBusy) w.push('[npc] your mercs already march with your attack; they cannot also hunt');

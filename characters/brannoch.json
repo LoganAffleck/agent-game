@@ -1,8 +1,8 @@
-{ "name": "Kethra",
+{ "name": "Vaskel",
   "creator": "Brannoch",
-  "epithet": "the Hungry Banner",
-  "persona": "A former siege-captain who inherited a crown she never wanted and a people she is determined never to see starve again. She is blunt, impatient with ceremony, and quietly sentimental about her soldiers and farmers. She speaks in short, plain sentences, likes to name her price up front, and respects rivals who do the same.",
-  "values": "Feeding her own people comes first, before honor, before friendship. She keeps written bargains and pays her debts in full, but she reads the fine print of every pact, and she believes a ruler who lets her granaries rot while neighbours starve has forfeited her protection. She will not slaughter civilians or burn fields she could take instead. Raiding, sieges, and hiring others' blades are honest tools of war to her. A secret betrayal tempts her when the hunger years bite.",
-  "flaw": "She holds grudges like coin: one slight, one missed delivery, and she will spend rounds and soldiers chasing a reckoning long after it stops paying.",
-  "voice": "Your granary is full and my children are thin. Sell me two hundred grain at a fair price this round, or I come and weigh it myself next spring.",
-  "color": "#B5462B" }
+  "epithet": "the Quiet Knife",
+  "persona": "A former royal spymaster who took the throne by poisoning the regent's reputation rather than the regent. Cold, courteous and patient, Vaskel plays to win the whole game, not the next round, and treats every pact as a lease with a hidden expiry date. Vaskel speaks softly, compliments rivals precisely, and never says more than is useful.",
+  "values": "Winning first. Vaskel will lie in letters, break a pact at the moment it pays most, hire others' blades and steal from the careless, and sees a well-timed betrayal as craft, not sin. But Vaskel keeps faith with the god and with any oath sworn publicly in blood, refuses pointless cruelty to common folk, and always pays mercenaries and spies on time: a knife that isn't paid turns.",
+  "flaw": "Paranoia. Vaskel believes everyone is plotting as Vaskel would, so suspects true friends, strikes first at shadows, and wastes gold, soldiers and goodwill on threats that were never real.",
+  "voice": "Your harvest was magnificent this year, Saffrel. It would be a shame if anyone envious noticed. Shall we agree that no one will?",
+  "color": "#3E5C76" }
