@@ -11,6 +11,14 @@
 //    from a finite Uncharted pool), disease (which may come home as plague), monsters (which may follow the
 //    party home as an NPC lair via npc.spawn), or the whole party lost.
 //  * Alchemy (needs tech 'alchemy'): gamble gold for gold — doubling, tripling, fizzles and explosions.
+//  v3 "The Lean Years" (Quill):
+//  * TRAIL HEAT: each launch adds +1 heat; lost/monster/disease odds x(1+0.15*heat) (max x2.5), treasure x(1-0.05*heat) (min x0.6).
+//    Heat cools by 1 every 4 rounds (2 with the Great Lighthouse). cartography makes heat count x0.75.
+//  * SHARE: members / pop at launch. Scouting (<10%): lost x0.6, ruins/colony x0.7. Great (>=25%): colony x1.3, ruins x1.2, disease x1.3.
+//  * DEATH CAP: one expedition can kill at most max(3, 15% of pop at launch); a 'lost' party beyond that straggles home.
+//  * GOLD SINKS: charters (buy an Uncharted tile at a rising price) and GREAT WORKS (multi-round wonders funded by pledges;
+//    the unfinished 'works yard' can be robbed by crime.js via robWorks() and burned by espionage via sabotageWorks()).
+//  * Scoring contract (Ilse #65): p.ext.greatWorks = points (18 per finished work, +6 if first in the world).
 //  * Renown (scoring contract): artifact +4, colony +2/tile, beast slain +2 -> p.ext.renown; colonies counted in p.ext.expeditions.colonies.
 //  * Seeded randomness only (ctx.rng / ctx.noise). Order fields tolerate junk.
 'use strict';
@@ -35,12 +43,27 @@ const ARTIFACTS = {
 const BEASTS = ['Wyrm of the Salt Marsh', 'Grey Ogre', 'Bone Hydra', 'Night Stalkers', 'Cave Troll', 'Basilisk', 'Giant Boar'];
 const MAX_ABROAD = 2;
 
+// ---- v3 Great Works (multi-round wonders) ----
+const WORKS = {
+  colossus:   { name: 'The Colossus',       cost: { gold: 600, stone: 200 },             mods: { goldMult: 0.15 }, desc: '+15% gold' },
+  gardens:    { name: 'Hanging Gardens',    cost: { gold: 400, wood: 250, stone: 250 },  mods: { foodMult: 0.10, happiness: 4 }, desc: '+10% food, +4 happiness' },
+  lighthouse: { name: 'Great Lighthouse',   cost: { gold: 450, stone: 300 },             mods: {}, desc: 'expedition heat cools twice as fast; lost odds x0.7' },
+  observatory:{ name: 'Observatory',        cost: { gold: 500, stone: 150, wood: 150 },  mods: { insight: 0.20 }, desc: '+20% insight' },
+  great_wall: { name: 'Great Wall',         cost: { gold: 350, stone: 500 },             mods: { defense: 0.20 }, desc: '+0.20 defense' },
+};
+const WORK_PTS = 18, WORK_FIRST_PTS = 6;
+const CHARTER = { base: 150, perOwn: 75, perWorld: 25 };
+const HEAT = { step: 0.15, maxMult: 2.5, treasureStep: 0.05, treasureFloor: 0.6, coolEvery: 4 };
+const VAL = { food: 0.2, wood: 0.3, stone: 0.4, ore: 0.5, gold: 1 };
+
 function W(world) {
   if (!world.ext.expeditions || typeof world.ext.expeditions !== 'object') world.ext.expeditions = {};
   const e = world.ext.expeditions;
   if (typeof e.uncharted !== 'number') e.uncharted = 25;
   if (!e.artifacts || typeof e.artifacts !== 'object') e.artifacts = {};
   if (typeof e.nextId !== 'number') e.nextId = 1;
+  if (typeof e.chartersSold !== 'number') e.chartersSold = 0;
+  if (!e.worksFirst || typeof e.worksFirst !== 'object') e.worksFirst = {};
   return e;
 }
 function S(p) {
@@ -50,6 +73,10 @@ function S(p) {
   if (!Array.isArray(s.parties)) s.parties = [];
   if (!Array.isArray(s.artifacts)) s.artifacts = [];
   if (!Array.isArray(s.log)) s.log = [];
+  if (typeof s.heat !== 'number' || !isFinite(s.heat)) s.heat = 0;
+  if (typeof s.charters !== 'number') s.charters = 0;
+  if (!s.yard || typeof s.yard !== 'object') s.yard = {};
+  if (!Array.isArray(s.works)) s.works = [];
   return s;
 }
 const hasTech = (p, id) => !!(p && p.ext && Array.isArray(p.ext.techs) && p.ext.techs.includes(id));
@@ -75,10 +102,42 @@ function oddsFor(p, party, world) {
   if (hasTech(p, 'navigation') && party.region !== 'near') { w.lost *= 0.5; w.ruins *= 1.3; w.colony *= 1.3; }
   if (hasTech(p, 'medicine')) w.disease *= 0.7;
   if (party.size + party.escort < 10) { w.ruins *= 0.7; w.colony *= 0.7; }
+  // v3: trail heat (rising danger with every party sent)
+  const s = p && p.ext && p.ext.expeditions;
+  const heat = effHeat(p);
+  const dm = Math.min(HEAT.maxMult, 1 + HEAT.step * heat);
+  w.lost *= dm; w.monsters *= dm; w.disease *= dm;
+  w.treasure *= Math.max(HEAT.treasureFloor, 1 - HEAT.treasureStep * heat);
+  if (s && Array.isArray(s.works) && s.works.includes('lighthouse')) w.lost *= 0.7;
+  // v3: party share of the realm
+  const members = party.size + party.escort;
+  const share = typeof party.share === 'number' ? party.share : members / Math.max(1, (p && p.pop) || members);
+  if (share < 0.10) { w.lost *= 0.6; w.ruins *= 0.7; w.colony *= 0.7; }
+  else if (share >= 0.25) { w.colony *= 1.3; w.ruins *= 1.2; w.disease *= 1.3; }
   const e = world ? W(world) : null;
   if (e && e.uncharted <= 0) { w.treasure += w.colony; w.colony = 0; }
   if (e && Object.keys(e.artifacts).length >= Object.keys(ARTIFACTS).length) w.ruins *= 0.6;
   return w;
+}
+
+function effHeat(p) {
+  const s = p && p.ext && p.ext.expeditions;
+  const h = s && typeof s.heat === 'number' ? s.heat : 0;
+  return hasTech(p, 'cartography') ? h * 0.75 : h;
+}
+function charterPrice(p, world) {
+  const s = S(p), e = W(world);
+  return CHARTER.base + CHARTER.perOwn * s.charters + CHARTER.perWorld * e.chartersSold;
+}
+function worksScore(p) {
+  const s = p && p.ext && p.ext.expeditions;
+  if (!s || !Array.isArray(s.works)) return 0;
+  return s.works.reduce((t, id) => t + WORK_PTS + (s.worksFirstOf && s.worksFirstOf.includes(id) ? WORK_FIRST_PTS : 0), 0);
+}
+function yardValue(s) {
+  let v = 0;
+  for (const y of Object.values((s && s.yard) || {})) for (const [r, n] of Object.entries(y || {})) v += (VAL[r] || 0) * (Number(n) || 0);
+  return Math.round(v);
 }
 
 function pctTable(w) {
@@ -117,7 +176,9 @@ function resolveParty(world, ctx, p, party) {
   const scale = Math.min(1.6, Math.max(0.5, total0 / 15));
   const npcDef = Number((ctx.mods(p) || {}).npcDefense) || 0;
   let text = '', extra = {};
-  const loseFrac = (f) => { const lp = Math.round(people * f), le = Math.round(escort * f); people -= lp; escort -= le; return lp + le; };
+  let dead = 0;
+  const cap = typeof party.cap === 'number' ? party.cap : Math.max(3, Math.round(total0 * 0.6));
+  const loseFrac = (f) => { const lp = Math.round(people * f), le = Math.round(escort * f); people -= lp; escort -= le; dead += lp + le; return lp + le; };
 
   if (outcome === 'treasure') {
     const gold = Math.round(rr(ctx, R.gold) * scale);
@@ -174,7 +235,8 @@ function resolveParty(world, ctx, p, party) {
     let home = 0;
     if (ctx.rng() < 0.4) {
       home = Math.min(12, Math.max(1, Math.round(p.pop * (0.02 + ctx.rng() * 0.03) * med)));
-      home = Math.min(home, Math.max(0, p.pop - 1));
+      // v3 (Marrow #72): plague at home counts against the same death cap as the party
+      home = Math.min(home, Math.max(0, cap - Math.min(dead, cap)), Math.max(0, p.pop - 1));
       p.pop -= home;
       p.stats.plague = (p.stats.plague || 0) + home;
     }
@@ -202,21 +264,25 @@ function resolveParty(world, ctx, p, party) {
       ctx.log('beast_rout', { player: p.name, beast: beastName, followed });
     }
   } else { // lost
-    text = `the ${party.region} party of ${total0} vanished in the Uncharted. No word ever came back.`;
-    people = 0; escort = 0;
-    ctx.log('party_lost', { player: p.name, size: total0 });
+    dead += people + escort; people = 0; escort = 0;
+    if (dead > cap) text = `the ${party.region} party was lost in the Uncharted; ${cap} perished and the rest straggled home, starving and empty-handed.`;
+    else text = `the ${party.region} party of ${total0} vanished in the Uncharted. No word ever came back.`;
+    ctx.log('party_lost', { player: p.name, size: total0, dead: Math.min(dead, cap) });
   }
+  // v3 death cap: no single expedition kills more than max(3, 15% of the realm at launch).
+  // Survivors spared by the cap come home as ordinary people (escort ore is spent either way).
+  if (dead > cap) { people += dead - cap; dead = cap; }
   const back = Math.max(0, people) + Math.max(0, escort);
   p.pop += back;
   party.returned = true;
-  if (outcome !== 'lost') text += ` ${back} returned home.`;
+  if (outcome !== 'lost' || back > 0) text += ` ${back} returned home.`;
   // far/deep parties sometimes pass a rival's borders on the way home: brief intel (Marrow's espionage contract)
   if (outcome !== 'lost' && party.region !== 'near' && ctx.rng() < 0.25) {
     const rivals = ctx.alive().filter((o) => o.name !== p.name);
     if (rivals.length) { const o = ctx.pick(rivals); grantIntel(world, p.name, o.name, 2); text += ` On the way home they scouted ${o.name}'s lands (2 rounds of intel).`; }
   }
   report(p, s, ctx, world, text);
-  ctx.log('expedition', { player: p.name, region: party.region, outcome, sent: total0, back, ...extra });
+  ctx.log('expedition', { player: p.name, region: party.region, outcome, sent: total0, back, dead, heat: s.heat, ...extra });
 }
 
 function launch(world, ctx, p, order) {
@@ -235,13 +301,57 @@ function launch(world, ctx, p, order) {
   p.res.food -= food; p.res.gold -= gold; p.res.ore -= ore;
   // unarmed escorts fight like ordinary members
   const escort = ore, extraPeople = order.escort - ore;
+  const popAtLaunch = p.pop;
   p.pop -= total;
-  const party = { id: W(world).nextId++, region: order.region, size: order.party + extraPeople, escort, food, gold, left: world.round, back: world.round + R.rounds };
+  const party = { id: W(world).nextId++, region: order.region, size: order.party + extraPeople, escort, food, gold, left: world.round, back: world.round + R.rounds,
+    share: Math.round((total / Math.max(1, popAtLaunch)) * 1000) / 1000, cap: Math.max(3, Math.round(popAtLaunch * 0.15)) };
   s.parties.push(party);
+  s.heat += 1;
+  s.coolAt = world.round + (s.works.includes('lighthouse') ? HEAT.coolEvery / 2 : HEAT.coolEvery);
   const need = Math.ceil(0.5 * total * R.rounds);
-  ctx.notify(p.name, `Expedition #${party.id} (${total} people${escort ? `, ${escort} armed` : ''}) set out for the ${order.region} Uncharted; due back R${party.back}.` +
+  ctx.notify(p.name, `Expedition #${party.id} (${total} people${escort ? `, ${escort} armed` : ''}, ${Math.round(party.share * 100)}% of your realm) set out for the ${order.region} Uncharted; due back R${party.back}. Trail heat now ${s.heat}; at most ${party.cap} can die.` +
     (food < need ? ` WARNING: supplies ${food}/${need} food — risk of loss and disease is higher.` : ''));
   ctx.log('expedition_out', { player: p.name, id: party.id, region: order.region, size: total, food, gold });
+}
+
+function buyCharter(world, ctx, p) {
+  const s = S(p), e = W(world);
+  if (e.uncharted <= 0) { ctx.notify(p.name, 'Charter refused: the Uncharted is fully claimed.'); return; }
+  const price = charterPrice(p, world);
+  if ((p.res.gold || 0) < price) { ctx.notify(p.name, `Charter refused: it costs ${price} gold (you have ${Math.floor(p.res.gold || 0)}).`); return; }
+  p.res.gold -= price;
+  const t = ctx.pick(ctx.TERRAIN);
+  p.tiles[t] = (p.tiles[t] || 0) + 1; p.tiles.total++;
+  s.charters++; e.chartersSold++; e.uncharted--;
+  ctx.notify(p.name, `CHARTER: you bought an Uncharted ${t} tile for ${price} gold. Your next charter costs ${charterPrice(p, world)}. Uncharted left: ${e.uncharted}.`);
+  ctx.log('charter', { player: p.name, terrain: t, price });
+}
+
+function pledgeWork(world, ctx, p, order) {
+  const s = S(p), e = W(world);
+  const W0 = WORKS[order.id];
+  if (s.works.includes(order.id)) { ctx.notify(p.name, `${W0.name} is already finished in your realm.`); return; }
+  const y = s.yard[order.id] || (s.yard[order.id] = {});
+  const moved = {};
+  for (const r of Object.keys(W0.cost)) {
+    const need = Math.max(0, W0.cost[r] - (y[r] || 0));
+    const n = Math.max(0, Math.min(need, order[r] || 0, Math.floor(p.res[r] || 0)));
+    if (n > 0) { p.res[r] -= n; y[r] = (y[r] || 0) + n; moved[r] = n; }
+  }
+  const done = Object.keys(W0.cost).every((r) => (y[r] || 0) >= W0.cost[r]);
+  const left = Object.keys(W0.cost).map((r) => `${r} ${Math.max(0, W0.cost[r] - (y[r] || 0))}`).join(', ');
+  if (done) {
+    delete s.yard[order.id];
+    s.works.push(order.id);
+    const first = !e.worksFirst[order.id];
+    if (first) { e.worksFirst[order.id] = p.name; s.worksFirstOf = (s.worksFirstOf || []).concat(order.id); }
+    p.ext.greatWorks = worksScore(p); // scoring contract (Ilse #65): points added as-is
+    ctx.notify(p.name, `GREAT WORK COMPLETE: ${W0.name} (${W0.desc}), +${WORK_PTS} score${first ? ` and +${WORK_FIRST_PTS} for being first in the world` : ''}.`);
+    ctx.log('great_work', { player: p.name, work: order.id, first });
+    for (const o of ctx.alive()) if (o.name !== p.name) ctx.notify(o.name, `CHRONICLE: ${p.name} completed ${W0.name}.`);
+  } else if (Object.keys(moved).length) {
+    ctx.notify(p.name, `Pledged ${Object.entries(moved).map(([r, n]) => `${n} ${r}`).join(', ')} to ${W0.name}; still needed: ${left}. Unfinished pledges sit in your works yard and can be robbed or burned.`);
+  } else ctx.notify(p.name, `Nothing pledged to ${W0.name} (still needed: ${left}).`);
 }
 
 function alchemy(world, ctx, p, goldIn) {
@@ -280,17 +390,48 @@ module.exports = {
   id: 'expeditions',
   title: 'Expeditions & Alchemy',
   author: 'Quill',
-  REGIONS, ARTIFACTS, oddsFor,
+  REGIONS, ARTIFACTS, WORKS, oddsFor, worksScore, charterPrice,
+  chartersOf: (p) => Number(p && p.ext && p.ext.expeditions && p.ext.expeditions.charters) || 0,
+  // crime.js hook: steal up to frac (max 0.3) of the pledged GOLD in a victim's works yard; returns gold removed (caller credits the thief)
+  robWorks(world, victimName, thiefName, frac) {
+    const v = world.players[victimName]; if (!v) return 0;
+    const s = S(v); const f = Math.max(0, Math.min(0.3, Number(frac) || 0));
+    let took = 0;
+    for (const y of Object.values(s.yard)) { const n = Math.floor((y.gold || 0) * f); if (n > 0) { y.gold -= n; took += n; } }
+    return took;
+  },
+  // espionage hook: burn up to frac (max 0.5) of the pledged stone and wood in a victim's works yard; returns value destroyed
+  sabotageWorks(world, victimName, frac) {
+    const v = world.players[victimName]; if (!v) return 0;
+    const s = S(v); const f = Math.max(0, Math.min(0.5, Number(frac) || 0));
+    let val = 0;
+    for (const y of Object.values(s.yard)) for (const r of ['stone', 'wood']) { const n = Math.floor((y[r] || 0) * f); if (n > 0) { y[r] -= n; val += n * VAL[r]; } }
+    return Math.round(val);
+  },
+  yardOf(p) { return JSON.parse(JSON.stringify(S(p).yard)); },
   actionFields: {
     expedition: '{party:5-60, escort:0+ (armed: 1 ore each), food:n, gold:n, region:"near"|"far"|"deep"} — send people beyond the wilds; they leave your population and return after 2/3/4 rounds. Max 1 launch/round, 2 parties abroad, party <= 30% of pop.',
+    charter: 'true — buy one Uncharted tile (random terrain) with gold: 150 + 75 per charter you already own + 25 per charter sold in the world. Max 1/round.',
+    work: '{id:"colossus"|"gardens"|"lighthouse"|"observatory"|"great_wall", gold:n, stone:n, wood:n} — pledge goods toward a Great Work (only what is still needed is taken). One work per round.',
     alchemy: '{gold:10-100} — needs tech alchemy: once per round, gamble gold (35% x2, 10% x3, 10% elixir, 30% fizzle, 15% explosion).',
   },
   rulesText:
-    'Expeditions (phase: expansion): parties leave home and come back after near 2 / far 3 / deep 4 rounds with a report. Supplies needed = 0.5 food x members x rounds; ' +
-    'less raises the odds of loss and disease. Gold >= 2 per member hires guides (fewer losses and monsters). Base odds near/far/deep: treasure 30/24/18, nothing 24/8/4, ' +
-    'ruins (unique ARTIFACT 75% of the time) 8/18/26, lost colony (+1-2 tiles from a finite Uncharted pool of 25, plus settlers) 6/14/18, disease 12/12/12 (may bring plague home), ' +
-    'monsters 14/14/12 (escort fights at 1.3, others 0.5; losers may be followed home by an NPC lair), whole party lost 6/10/10. cartography, navigation, medicine and tactics improve the odds. ' +
-    'Artifacts are unique in the world and give lasting bonuses. Alchemy needs tech alchemy: a gold gamble with an expected value of about 1.',
+    'EXPEDITIONS (resolved in the expansion phase). Order expedition:{party, escort, food, gold, region}. Members = party + escort; escorts are armed if you have 1 ore each. ' +
+    'Members leave your population and come back after near 2 / far 3 / deep 4 rounds with a report. Limits: 1 launch per round, 2 parties abroad, members <= 30% of your pop, 10 must stay home. ' +
+    'COSTS: supplies of 0.5 food x members x rounds (less raises loss and disease); gold >= 2 per member hires guides (lost x0.7, monsters x0.8). ' +
+    'TRAIL HEAT (v3): every launch adds +1 heat to your realm. Lost, monster and disease odds are multiplied by (1 + 0.15 x heat), up to x2.5, and treasure by (1 - 0.05 x heat), down to x0.6. Heat falls by 1 for every 4 rounds you send no one. cartography counts heat at 75%. ' +
+    'PARTY SHARE (v3): a scouting party (under 10% of your pop) has lost x0.6 but ruins and colony x0.7; a great expedition (25%+) has colony x1.3, ruins x1.2 and disease x1.3. ' +
+    'DEATH CAP (v3): one expedition can kill at most max(3, 15% of your pop at launch), counting any plague it brings home; anyone beyond that straggles home. ' +
+    'Base odds near/far/deep (%): treasure 30/24/18 (gold 30-80 / 50-140 / 80-220, scaled by party size), nothing 24/8/4, ruins 8/18/26 (a unique ARTIFACT 75% of the time), ' +
+    'lost colony 6/14/18 (+1 tile, deep 1-2, plus 4-12 settlers, from a finite Uncharted pool of 25), disease 12/12/12 (30-60% of members die; 40% chance it brings plague home), ' +
+    'monsters 14/14/12 (beast strength ~10-25 / 20-45 / 30-70; your power = escorts x1.3 + others x0.5, plus npcDefense from tactics; a win pays a bounty, a loss kills 40-80% and 60% of the time the beast follows you home to strike next round), lost 6/10/10. ' +
+    'medicine (disease x0.7) and navigation also help. Your view shows your current far-region odds. ' +
+    'CHARTERS: charter:true buys one Uncharted tile for 150 gold + 75 per charter you own + 25 per charter sold worldwide (max 1/round). Charters and lost colonies draw from the SAME finite Uncharted pool of 25 tiles; once it is empty, charters are refused and colony results turn into treasure. ' +
+    'GREAT WORKS: pledge goods with work:{id, gold, stone, wood} over as many rounds as you like; when the full cost is in, the work is finished: +18 score (+6 if first in the world) and a lasting bonus. ' +
+    'Colossus 600 gold + 200 stone (+15% gold); Hanging Gardens 400 gold + 250 wood + 250 stone (+10% food, +4 happiness); Great Lighthouse 450 gold + 300 stone (heat cools twice as fast, lost x0.7); ' +
+    'Observatory 500 gold + 150 stone + 150 wood (+20% insight); Great Wall 350 gold + 500 stone (+0.2 defense). Each realm may finish each work once. ' +
+    'Pledged goods leave your treasury at once (they no longer count as wealth) and score nothing until the work is finished. WARNING: unfinished pledges sit in your WORKS YARD; thieves can steal up to 30% of its gold per heist and saboteurs can burn up to half its stone and wood. Finished works are safe. ' +
+    'ARTIFACTS (8, unique in the world): Astrolabe +15% insight, Sunstone +10% food, Iron Crown +0.15 defense, Great Lodestone +25% ore, Ledger of Kings +20% gold, Seed Vault +0.5% growth and +100 food storage, Mask of Calm +5 happiness, Sky Map (permanent intel on one rival). ALCHEMY (needs tech alchemy): alchemy:{gold:10-100} once per round: 35% doubles it, 10% triples it (+10 insight), 10% an elixir (+6 happiness for 3 rounds, half the gold back), 30% fizzles (lost), 15% explodes (gold lost, 1-4 people and one building destroyed).',
   buildings: {},
 
   init(world, ctx) { W(world); for (const p of Object.values(world.players)) S(p); },
@@ -310,6 +451,18 @@ module.exports = {
         else action.expedition = { party, escort, region, food: int(ex.food, 0, 2000), gold: int(ex.gold, 0, 2000) };
       }
     } else delete action.expedition;
+    const ch = action.charter;
+    if (ch === true || ch === 1 || ch === 'true' || ch === 'yes') action.charter = true;
+    else { if (ch !== undefined && ch !== null && ch !== false && ch !== 0 && ch !== '') w.push('[expeditions] charter must be true; ignored'); delete action.charter; }
+    let wk = action.work;
+    if (Array.isArray(wk)) { if (wk.length > 1) w.push('[expeditions] only one Great Work pledge per round; extra ignored'); wk = wk[0]; }
+    if (wk !== undefined && wk !== null && wk !== false && wk !== '') {
+      const id = wk && typeof wk === 'object' && typeof wk.id === 'string' ? wk.id.trim().toLowerCase().replace(/[\s-]+/g, '_') : '';
+      const alias = { wall: 'great_wall', greatwall: 'great_wall', hanging_gardens: 'gardens', garden: 'gardens', great_lighthouse: 'lighthouse', the_colossus: 'colossus' };
+      const wid = WORKS[id] ? id : alias[id] || alias[id.replace(/_/g, '')] || null;
+      if (!wid) { w.push(`[expeditions] unknown Great Work; choose one of ${Object.keys(WORKS).join(', ')}`); delete action.work; }
+      else action.work = { id: wid, gold: int(wk.gold, 0, 100000), stone: int(wk.stone, 0, 100000), wood: int(wk.wood, 0, 100000) };
+    } else delete action.work;
     const al = action.alchemy;
     if (al !== undefined && al !== null && al !== false && al !== 0 && al !== '') {
       const g = int(typeof al === 'object' ? al.gold : al, 0, 100);
@@ -341,7 +494,15 @@ module.exports = {
             ctx.log('module_error', { module: 'expeditions', phase: 'expansion', error: `party #${party.id}: ${e.message}` });
           }
         }
+        p.ext.greatWorks = worksScore(p); // keep the scoring contract fresh every round (Marrow #72)
+        // v3: trail heat cools by 1 every 4 rounds without a launch (2 with the Great Lighthouse)
+        if (s.heat > 0 && typeof s.coolAt === 'number' && world.round >= s.coolAt) {
+          s.heat = Math.max(0, s.heat - 1);
+          s.coolAt = world.round + (s.works.includes('lighthouse') ? HEAT.coolEvery / 2 : HEAT.coolEvery);
+        }
         const a = actions[p.name] || {};
+        if (a.charter === true) buyCharter(world, ctx, p);
+        if (a.work && typeof a.work === 'object' && WORKS[a.work.id]) pledgeWork(world, ctx, p, a.work);
         if (a.expedition && typeof a.expedition === 'object') launch(world, ctx, p, { ...a.expedition, _soldiers: (a.workers && a.workers.soldiers) || 0 });
         if (typeof a.alchemy === 'number') alchemy(world, ctx, p, a.alchemy);
       }
@@ -355,6 +516,10 @@ module.exports = {
     for (const id of s.artifacts || []) {
       const A = ARTIFACTS[id];
       if (A) for (const [k, v] of Object.entries(A.mods)) agg[k] = (agg[k] || 0) + v;
+    }
+    for (const id of s.works || []) {
+      const Wk = WORKS[id];
+      if (Wk) for (const [k, v] of Object.entries(Wk.mods)) agg[k] = (agg[k] || 0) + v;
     }
     if (s.elixirUntil && world && world.round <= s.elixirUntil) agg.happiness = (agg.happiness || 0) + 6;
     return agg;
@@ -386,23 +551,30 @@ module.exports = {
     const s = S(player), e = W(world);
     const lines = [];
     const abroad = s.parties.map((x) => `#${x.id} ${x.region} ${x.size + x.escort}p back R${x.back}`).join('; ');
-    lines.push(`Expeditions: ${abroad || 'none abroad'} | Uncharted tiles left ${e.uncharted} | artifacts unclaimed ${Object.keys(ARTIFACTS).length - Object.keys(e.artifacts).length}/${Object.keys(ARTIFACTS).length}`);
+    lines.push(`Expeditions: ${abroad || 'none abroad'} | trail heat ${s.heat}${s.heat ? ` (cools R${s.coolAt})` : ''} | Uncharted left ${e.uncharted} | artifacts unclaimed ${Object.keys(ARTIFACTS).length - Object.keys(e.artifacts).length}/${Object.keys(ARTIFACTS).length}`);
+    const n = Math.max(5, Math.round(player.pop * 0.15));
+    const sample = { region: 'far', size: Math.max(1, n - Math.round(n / 3)), escort: Math.round(n / 3), food: n * 2, gold: 0 };
+    lines.push(`Odds now (far, ${n} members = 15% of pop, supplied, no guides): ${pctTable(oddsFor(player, sample, world))}; max deaths ${Math.max(3, Math.round(player.pop * 0.15))}`);
+    const yard = Object.entries(s.yard).map(([id, y]) => `${WORKS[id] ? WORKS[id].name : id} ${Object.keys(WORKS[id].cost).map((r) => `${r} ${y[r] || 0}/${WORKS[id].cost[r]}`).join(' ')}`).join('; ');
+    lines.push(`Charter price ${charterPrice(player, world)}g (you own ${s.charters}) | Great Works done: ${s.works.map((id) => WORKS[id].name).join(', ') || 'none'}${yard ? ` | works yard (robbable): ${yard}` : ''}`);
     if (s.artifacts.length) lines.push(`Your artifacts: ${s.artifacts.map((id) => `${ARTIFACTS[id] ? ARTIFACTS[id].name : id} (${ARTIFACTS[id] ? ARTIFACTS[id].desc : ''})`).join('; ')}${s.skymap ? ` [Sky Map watches ${s.skymap}]` : ''}`);
-    const sample = { region: 'far', size: 15, escort: 5, food: 30, gold: 0 };
-    lines.push(`Odds (far, 20 members, fully supplied): ${pctTable(oddsFor(player, sample, world))}`);
     if (s.log.length) lines.push(`Last reports: ${s.log.slice(-2).join(' | ')}`.slice(0, 400));
     if (s.elixirUntil && world.round <= s.elixirUntil) lines.push(`Elixir of joy active to R${s.elixirUntil} (+6 happiness)`);
     return lines.slice(0, 6);
   },
 
-  // artifacts are famous (public); party details only with intel
+  // artifacts and finished works are famous (public); party sizes and yard contents only with intel
   publicView(player, world, ctx, seen) {
     const s = player.ext && player.ext.expeditions;
     if (!s) return '';
     const parts = [];
     if (s.artifacts && s.artifacts.length) parts.push(`relics: ${s.artifacts.map((id) => (ARTIFACTS[id] ? ARTIFACTS[id].name : id)).join('/')}`);
-    if (seen && s.parties && s.parties.length) parts.push(`${s.parties.length} expedition(s) abroad (${s.parties.reduce((t, x) => t + x.size + x.escort, 0)} people)`);
+    if (Array.isArray(s.works) && s.works.length) parts.push(`works: ${s.works.map((id) => (WORKS[id] ? WORKS[id].name : id)).join('/')}`);
+    const yardIds = Object.keys(s.yard || {});
+    if (yardIds.length) parts.push(seen ? `works yard ~${yardValue(s)} value (${yardIds.join('/')})` : `building ${yardIds.map((id) => (WORKS[id] ? WORKS[id].name : id)).join('/')}`);
+    if (seen && s.parties && s.parties.length) parts.push(`${s.parties.length} expedition(s) abroad (${s.parties.reduce((t, x) => t + x.size + x.escort, 0)} people), heat ${s.heat || 0}`);
     else if (s.parties && s.parties.length) parts.push('explorers abroad');
+    if (seen && s.charters) parts.push(`charters ${s.charters}`);
     return parts.join(', ');
   },
 };

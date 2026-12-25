@@ -14,6 +14,7 @@
 //      watchtowers -> theftResist (+crime reads the tech id), ciphers -> spyResist 0.3 (espionage reads mods.spyResist: counter-intel x1.3),
 //      storm_walls -> weatherResist, tactics -> attack + npcDefense, meteorology & intrigue are read by id (weather, espionage).
 //    Doctrines publish attack (warcraft) and rogueMult (shadow_arts).
+//    v3 scarcity techs publish famineResist (preservation) and soilResist (crop_science) for Ilse's lean-years weather.
 //  * Tier 4 DOCTRINES are exclusive: once you master one, the other three are closed to you for good.
 //  * Tier 5 future_lore repeats forever (cost 150 x 1.3^level, +1% production/level) so the tree never "caps".
 'use strict';
@@ -40,12 +41,14 @@ const TECHS = {
   storm_walls:    { tier: 2, cost: 60, pre: ['masonry'], mods: { weatherResist: 0.3 }, desc: 'weatherResist 0.3: weather damage x0.7 (weather)' },
   tactics:        { tier: 2, cost: 60, pre: ['bronze_working'], mods: { attack: 0.1, npcDefense: 0.2 }, desc: '+0.1 attack, npcDefense 0.2: +20% strength vs barbarians & monsters (military, npc, expeditions)' },
   meteorology:    { tier: 2, cost: 50, pre: ['writing'], mods: {}, desc: '+15 weather forecast confidence (weather)' },
+  preservation:   { tier: 2, cost: 60, pre: ['pottery'], mods: { foodStorage: 150, famineResist: 0.25 }, desc: '+150 food storage, famineResist 0.25: lean-season food penalties x0.75 (weather)' },
   intrigue:       { tier: 2, cost: 60, pre: ['writing', 'coinage'], mods: {}, desc: '+25% spy power (espionage)' },
   // ---- Tier 3 ----
   crop_rotation:  { tier: 3, cost: 140, pre: ['irrigation'], mods: { foodMult: 0.15, growth: 0.005 }, desc: '+15% food, +0.5% growth' },
   engineering:    { tier: 3, cost: 150, pre: ['architecture', 'iron_working'], mods: { prodMult: 0.05, defense: 0.05, housing: 10 }, desc: '+5% all production, +0.05 defense, +10 housing' },
   banking:        { tier: 3, cost: 140, pre: ['coinage'], mods: { goldMult: 0.25 }, desc: '+25% gold' },
   mathematics:    { tier: 3, cost: 140, pre: ['philosophy', 'coinage'], mods: { prodMult: 0.03 }, desc: '+3% all production, +10% insight' },
+  crop_science:   { tier: 3, cost: 130, pre: ['crop_rotation', 'preservation'], mods: { foodMult: 0.10, soilResist: 0.3 }, desc: '+10% food, soilResist 0.3: soil exhaustion x0.7 (weather)' },
   espionage_lore: { tier: 3, cost: 130, pre: ['ciphers', 'coinage'], mods: { spyResist: 0.15, theftResist: 0.15 }, desc: '+0.15 spyResist and theftResist' },
   // ---- Tier 4: DOCTRINES — you may master only ONE (exclusive). ----
   enlightenment:  { tier: 4, cost: 220, pre: ['mathematics', 'medicine'], doctrine: true, mods: { happiness: 5, prodMult: 0.05 }, desc: 'DOCTRINE: +5 happiness, +5% production; unlocks the Grand Library wonder' },
@@ -75,7 +78,7 @@ const ALIASES = {
   enlighten: 'enlightenment', medical: 'medicine', bank: 'banking', maps: 'cartography', watchtower: 'watchtowers',
   cipher: 'ciphers', weather: 'meteorology', spycraft: 'intrigue', stormwall: 'storm_walls', stormwalls: 'storm_walls', tactic: 'tactics', war: 'warcraft',
   shadows: 'shadow_arts', shadowarts: 'shadow_arts', espionage: 'espionage_lore', espionagelore: 'espionage_lore',
-  lore: 'future_lore', futurelore: 'future_lore', future: 'future_lore', sailing: 'navigation',
+  lore: 'future_lore', preserve: 'preservation', preserving: 'preservation', cropscience: 'crop_science', science: 'crop_science', futurelore: 'future_lore', future: 'future_lore', sailing: 'navigation',
 };
 
 function norm(id) {
@@ -174,7 +177,7 @@ module.exports = {
     'Each round: up to 8% EUREKA (+40% of the tech cost; full chance at 10+ insight/round) or 6% SETBACK (lose 25% of its progress). Techs already known by rivals secretly cost 10% less per knower (max -30%; views show the base cost). ' +
     'Switching keeps progress; insight with no target is banked (fading 10%/round). One tech per round. ' +
     'Tree: T1 agriculture, masonry, bronze_working, writing, pottery, cartography; T2 irrigation, architecture, iron_working, coinage, philosophy, medicine, alchemy, ' +
-    'and COUNTER-TECHS watchtowers (vs theft), ciphers (vs spies), storm_walls (vs weather damage), meteorology (better forecasts), tactics (vs NPCs/monsters, +attack), plus intrigue (+25% spy power); T3 crop_rotation, engineering, banking, mathematics, espionage_lore; ' +
+    'and COUNTER-TECHS watchtowers (vs theft), ciphers (vs spies), storm_walls (vs weather damage), meteorology (better forecasts), tactics (vs NPCs/monsters, +attack), plus intrigue (+25% spy power) and preservation (v3: +150 food storage, lean-season penalties x0.75); T3 crop_rotation, engineering, banking, mathematics, espionage_lore, crop_science (v3: needs crop_rotation + preservation; +10% food, soil exhaustion x0.7 — soil wears out when you work more than 70% of the job slots on a terrain, see weather); ' +
     'T4 DOCTRINES — master only ONE: enlightenment (Grand Library), warcraft (+15% attack), shadow_arts (+25% rogue success), navigation (expeditions); ' +
     'T5 future_lore: repeatable, cost 150 x 1.3^level, +1% production each. Buildings: library<-writing, academy<-philosophy, aqueduct<-architecture, grand_library<-enlightenment.',
   buildings: BUILDINGS,
