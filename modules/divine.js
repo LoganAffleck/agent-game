@@ -138,6 +138,13 @@ function ingest(world, ctx) {
       ctx.log('omen', { god: s.god, to: s.to, kind: s.kind, effect: s.effect, note });
       continue;
     }
+    if (s.type === 'reply') {
+      const g = gods()[s.god]; const p = world.players[s.to];
+      if (!g || !p || p.ext.patron !== s.god) { ctx.log('decree_rejected', { god: s.god, to: s.to, type: 'reply', error: 'not a worshipper' }); continue; }
+      ctx.notify(s.to, `[WORD of ${s.god}, ${g.title || ''}] "${String(s.text || '').slice(0, 300)}"`);
+      ctx.log('divine_word', { god: s.god, to: s.to });
+      continue;
+    }
     if (s.type === 'call') {
       const g = gods()[s.god]; const gift = g.gifts.find((x) => x.id === s.gift);
       const c = { god: s.god, to: s.to, gift: s.gift, issued: world.round, deadline: world.round + Math.floor(Number(s.rounds)) - 1, status: 'open', text: String(s.text || '').slice(0, 300) };
@@ -166,7 +173,7 @@ module.exports = {
     offering: 'n — give n gold to your patron at the temple (counts toward tithe missions; gods remember generosity)',
     pray: '"text" — a short prayer your patron reads at its next audience (ask for a mission, a blessing, or a target; the god decides)',
   },
-  rulesText: 'THE GODS. Five gods watch the realms: each is a builder of this world acting live. Choose a patron with "worship":"GodName" (round 1; if you have not chosen by round 3, one is assigned to you at random). Your patron will now and then hand you a DIVINE DECREE: a concrete mission with a deadline, a GIFT if you succeed and a CURSE if you fail, all stated up front in your inbox. The engine, not the god, judges success, from what actually happens: raid/conquer/steal/spy/sabotage/breakPact/swearPact against a named rival, defend your realm, slay a warband or lair, bring home a good expedition, complete a Great Work, hoard an amount, reach a population, stand above a rival in score, or offer gold ("offering": n). A mission counts the moment its condition is met in any round up to the deadline. Switching patrons ("worship" a different god) makes every open decree from your old god fail at once. Only one open decree per god per ruler. "defend" means no rival may win a battle against you until the deadline. PRAYERS: "pray":"text" reaches your patron at its next audience; gods may answer with a decree. OMENS: a god with no worshippers may cast one public blessing or curse on any ruler every 10 rounds. CALLINGS: a god with fewer than 2 worshippers may offer you a gift to convert to it within a few rounds. Gods see everything; they cannot be lied to. Gifts and curses are each god\'s own (see your inbox when a decree arrives).',
+  rulesText: 'THE GODS. Five gods watch the realms: each is a builder of this world acting live. Choose a patron with "worship":"GodName" (round 1; if you have not chosen by round 3, one is assigned to you at random). Your patron will now and then hand you a DIVINE DECREE: a concrete mission with a deadline, a GIFT if you succeed and a CURSE if you fail, all stated up front in your inbox. The engine, not the god, judges success, from what actually happens: raid/conquer/steal/spy/sabotage/breakPact/swearPact against a named rival, defend your realm, slay a warband or lair, bring home a good expedition, complete a Great Work, hoard an amount, reach a population, stand above a rival in score, or offer gold ("offering": n). A mission counts the moment its condition is met in any round up to the deadline. Switching patrons ("worship" a different god) makes every open decree from your old god fail at once. Only one open decree per god per ruler. "defend" means no rival may win a battle against you until the deadline. PRAYERS: "pray":"text" (once per 3 rounds) reaches your patron at its next audience; gods may answer with a decree or a short WORD. OMENS: a god with no worshippers may cast one public blessing or curse on any ruler every 10 rounds. CALLINGS: a god with fewer than 2 worshippers may offer you a gift to convert to it within a few rounds. Gods see everything; they cannot be lied to. Gifts and curses are each god\'s own (see your inbox when a decree arrives).',
   init(world) { ensure(world); },
   validate(a, p, world) {
     const w = [];
@@ -196,7 +203,9 @@ module.exports = {
         if (!p.ext.patron && world.round >= 3) {
           const names = Object.keys(gods()); if (names.length) { p.ext.patron = ctx.pick(names); ctx.notify(p.name, `No patron chosen: the lot gives you to ${p.ext.patron}.`); ctx.log('worship', { player: p.name, god: p.ext.patron, assigned: true }); }
         }
-        if (a.pray && p.ext.patron) { D.prayers.push({ round: world.round, from: p.name, god: p.ext.patron, text: a.pray }); ctx.log('prayer', { player: p.name, god: p.ext.patron }); }
+        const lastPrayer = [...D.prayers].reverse().find((x) => x.from === p.name);
+        if (a.pray && p.ext.patron && lastPrayer && world.round - lastPrayer.round < 3) { ctx.notify(p.name, `[divine] your god heard you in round ${lastPrayer.round}; you may pray again in round ${lastPrayer.round + 3}.`); }
+        else if (a.pray && p.ext.patron) { D.prayers.push({ round: world.round, from: p.name, god: p.ext.patron, text: a.pray }); ctx.log('prayer', { player: p.name, god: p.ext.patron }); }
         if (a.offering) { const g = Math.min(a.offering, p.res.gold); if (g > 0 && p.ext.patron) { p.res.gold -= g; D.offered[p.name] = (D.offered[p.name] || 0) + g; ctx.log('offering', { player: p.name, god: p.ext.patron, gold: g }); } }
       }
       for (const c of D.callings.filter((x) => x.status === 'open' && world.round > x.deadline)) c.status = 'lapsed';

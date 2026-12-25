@@ -7,6 +7,7 @@
 //        (extra params by mission: --res food --amount 400 for hoard; --amount N for grow/tithe)
 //   node tools/god.js missions                               the mission catalogue
 //   node tools/god.js omen --god Quill --to Szelka --kind gift|curse --effect <id> --text "..."   (only if you have NO worshippers; 1 per 10 rounds)
+//   node tools/god.js reply --god Marrow --to Vaskel --text "..."   (a short word to your own worshipper, no decree; answers prayers)
 //   node tools/god.js call --god Ilse --to Vaskel --gift <id> --rounds 2-6 --text "..."          (offer a gift for converting; gods with <2 worshippers)
 'use strict';
 const fs = require('fs');
@@ -41,7 +42,10 @@ if (cmd === 'missions') {
   console.log('Missions: ' + Object.keys(divine.CATALOGUE).join(', ') + '  (node tools/god.js missions for details)');
   const D = world.ext.divine; const nw = divine.worshippers(world, g.god).length;
   const prayers = (D.prayers || []).filter((x) => x.god === g.god).slice(-6);
-  console.log('Prayers to you: ' + (prayers.map((x) => `R${x.round} ${x.from}: "${x.text}"`).join(' | ') || 'none'));
+  console.log('Prayers to you (Marrow #163: with state and open-decree flag):');
+  if (!prayers.length) console.log('  none');
+  for (const x of prayers) { const q = world.players[x.from]; const open = D.decrees.some((d) => d.god === g.god && d.to === x.from && d.status === 'open');
+    console.log(`  R${x.round} ${x.from}: "${x.text}"  [${open ? 'HAS an open decree from you' : 'no open decree'}; now: score ${Math.round(q.score)}, pop ${q.pop}, land ${q.tiles.total}, food ${Math.round(q.res.food)}, gold ${Math.round(q.res.gold)}, soldiers ${(q.lastWorkers || {}).soldiers || 0}]`); }
   const lastOmen = (D.omens || {})[g.god];
   console.log(`Worshippers: ${nw}. ` + (nw === 0 ? `OMEN available: ${lastOmen == null || world.round - lastOmen >= 10 ? 'YES' : 'next in round ' + (lastOmen + 10)} (node tools/god.js omen ...). ` : '') + (nw < 2 ? `CALLING available: ${(D.callings || []).some((c) => c.god === g.god && c.status === 'open') ? 'no (one open)' : 'YES'} (node tools/god.js call ...).` : ''));
 } else if (cmd === 'decree') {
@@ -52,6 +56,11 @@ if (cmd === 'missions') {
   if (err) { console.log('REJECTED: ' + err); process.exit(0); }
   fs.appendFileSync(path.join(ROOT, 'state', 'decrees.jsonl'), JSON.stringify(spec) + '\n');
   console.log(`DECREE QUEUED: ${spec.to} — ${divine.describe({ ...spec, amount: spec.amount })} within ${spec.rounds} rounds. It reaches them at the start of the next round.`);
+} else if (cmd === 'reply') {
+  const p = world.players[a.to];
+  if (!p || p.ext.patron !== a.god) { console.log('REJECTED: you may only send a word to your own worshipper'); process.exit(0); }
+  fs.appendFileSync(path.join(ROOT, 'state', 'decrees.jsonl'), JSON.stringify({ seed: world.seed, type: 'reply', god: a.god, to: a.to, text: a.text === true ? '' : a.text, at: new Date().toISOString() }) + '\n');
+  console.log(`WORD QUEUED for ${a.to}; it arrives at the start of the next round.`);
 } else if (cmd === 'omen' || cmd === 'call') {
   world.round = Math.min(world.round, world.maxRounds);
   const spec = { seed: world.seed, type: cmd, god: a.god, to: a.to, kind: a.kind, effect: a.effect, gift: a.gift, rounds: a.rounds, text: a.text === true ? '' : a.text, at: new Date().toISOString() };
@@ -59,4 +68,4 @@ if (cmd === 'missions') {
   if (err) { console.log('REJECTED: ' + err); process.exit(0); }
   fs.appendFileSync(path.join(ROOT, 'state', 'decrees.jsonl'), JSON.stringify(spec) + '\n');
   console.log(`${cmd.toUpperCase()} QUEUED for ${spec.to}. It takes effect at the start of the next round.`);
-} else console.log('usage: view --god G | omen ... | call ... | decree --god G --to Ruler --mission M [--target T] [--res R --amount N] --rounds 2-8 --gift id --curse id --text "..." | missions');
+} else console.log('usage: view --god G | reply ... | omen ... | call ... | decree --god G --to Ruler --mission M [--target T] [--res R --amount N] --rounds 2-8 --gift id --curse id --text "..." | missions');

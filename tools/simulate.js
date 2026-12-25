@@ -80,7 +80,10 @@ function archBot(p, w, r) {
     const o = { ...base,
       workers: jobs(pop, { farmers: farm, loggers: 0.09, quarriers: 0.05, miners: 0.06, merchants: 0.03, scholars: 0.04, builders: 0.07, soldiers: 0.2 }),
       build: [['barracks', 'house', 'farmstead', 'granary', 'wall'][round % 5]], brace: true };
-    if (weakest && round >= 10 && round % 8 < 3) o.attack = { target: weakest.name, soldiers: Math.floor(pop * 0.17), goal: round % 8 === 2 ? 'conquer' : 'siege' };
+    // v5: the warlord also tries to subjugate small realms and retakes land it lost (exercises vassalage, elimination, garrisons)
+    const small = rivals.filter((o) => o.tiles.total <= 6 || o.pop < pop * 0.7).sort((x, y) => x.tiles.total - y.tiles.total)[0];
+    if (small && round >= 14 && round % 6 === 5) o.attack = { target: small.name, soldiers: Math.floor(pop * 0.2), goal: small.tiles.total <= 2 ? 'conquer' : 'subjugate' };
+    else if (weakest && round >= 10 && round % 8 < 3) o.attack = { target: weakest.name, soldiers: Math.floor(pop * 0.17), goal: round % 8 === 2 ? 'conquer' : 'siege' };
     else if (round >= 6 && round % 4 === 0) o.hunt = { threat: 'W1', soldiers: Math.floor(pop * 0.1) };
     return o;
   }
@@ -110,7 +113,7 @@ function run(seed, quiet) {
       }
     }
     const rec = core.resolveRound(w, acts, M);
-    for (const e of rec.events) { counts[e.type] = (counts[e.type] || 0) + 1; if (e.type === 'module_error') errors.push(e); }
+    for (const e of rec.events) { counts[e.type] = (counts[e.type] || 0) + 1; if (e.type === 'battle' && e.outcome) counts['battle:' + e.outcome] = (counts['battle:' + e.outcome] || 0) + 1; if (e.type === 'module_error') errors.push(e); }
   }
   const ctx = core.makeCtx(w, M, core.buildCatalog(M));
   const ranked = Object.values(w.players).sort((x, y) => y.score - x.score);
@@ -122,7 +125,7 @@ function run(seed, quiet) {
     if (flag('arch')) {
       console.log('RANKING: ' + ranked.map((p, i) => `${i + 1}.${p.name}[${ARCH[p.name]}] ${Math.round(p.score)}`).join('  '));
       const pickD = 0; const pick = (re) => Object.entries(counts).filter(([k]) => re.test(k)).map(([k, v]) => `${k} ${v}`).join(', ');
-      console.log('COVERT/WAR: ' + (pick(/crime|spy|espion|battle|siege|betray|revolt|pact_just/) || 'none'));
+      console.log('COVERT/WAR: ' + (pick(/crime|spy|espion|battle|siege|betray|revolt|pact_just|vassal|fall|elimin|garrison|rebel/) || 'none'));
       console.log('WORLD: ' + (pick(/weather|famine|npc_target|npc_pillage|lean|hunger/) || 'none'));
       console.log('DIVINE: ' + (pick(/decree|worship|offering/) || 'none'));
     }
