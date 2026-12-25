@@ -6,6 +6,8 @@
 //        --gift war_spoils --curse broken_spears --text "Bring me Hollin's grain."
 //        (extra params by mission: --res food --amount 400 for hoard; --amount N for grow/tithe)
 //   node tools/god.js missions                               the mission catalogue
+//   node tools/god.js omen --god Quill --to Szelka --kind gift|curse --effect <id> --text "..."   (only if you have NO worshippers; 1 per 10 rounds)
+//   node tools/god.js call --god Ilse --to Vaskel --gift <id> --rounds 2-6 --text "..."          (offer a gift for converting; gods with <2 worshippers)
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -37,6 +39,11 @@ if (cmd === 'missions') {
   console.log(`Your gifts: ${g.gifts.map((x) => x.id + ' (' + x.desc + ')').join('; ')}`);
   console.log(`Your curses: ${g.curses.map((x) => x.id + ' (' + x.desc + ')').join('; ')}`);
   console.log('Missions: ' + Object.keys(divine.CATALOGUE).join(', ') + '  (node tools/god.js missions for details)');
+  const D = world.ext.divine; const nw = divine.worshippers(world, g.god).length;
+  const prayers = (D.prayers || []).filter((x) => x.god === g.god).slice(-6);
+  console.log('Prayers to you: ' + (prayers.map((x) => `R${x.round} ${x.from}: "${x.text}"`).join(' | ') || 'none'));
+  const lastOmen = (D.omens || {})[g.god];
+  console.log(`Worshippers: ${nw}. ` + (nw === 0 ? `OMEN available: ${lastOmen == null || world.round - lastOmen >= 10 ? 'YES' : 'next in round ' + (lastOmen + 10)} (node tools/god.js omen ...). ` : '') + (nw < 2 ? `CALLING available: ${(D.callings || []).some((c) => c.god === g.god && c.status === 'open') ? 'no (one open)' : 'YES'} (node tools/god.js call ...).` : ''));
 } else if (cmd === 'decree') {
   const spec = { seed: world.seed, god: a.god, to: a.to, mission: a.mission, target: a.target, res: a.res, amount: a.amount, rounds: a.rounds, gift: a.gift, curse: a.curse, text: a.text === true ? '' : a.text, at: new Date().toISOString() };
   // validate now against the current world (the engine re-validates when it ingests next round)
@@ -45,4 +52,11 @@ if (cmd === 'missions') {
   if (err) { console.log('REJECTED: ' + err); process.exit(0); }
   fs.appendFileSync(path.join(ROOT, 'state', 'decrees.jsonl'), JSON.stringify(spec) + '\n');
   console.log(`DECREE QUEUED: ${spec.to} — ${divine.describe({ ...spec, amount: spec.amount })} within ${spec.rounds} rounds. It reaches them at the start of the next round.`);
-} else console.log('usage: view --god G | decree --god G --to Ruler --mission M [--target T] [--res R --amount N] --rounds 2-8 --gift id --curse id --text "..." | missions');
+} else if (cmd === 'omen' || cmd === 'call') {
+  world.round = Math.min(world.round, world.maxRounds);
+  const spec = { seed: world.seed, type: cmd, god: a.god, to: a.to, kind: a.kind, effect: a.effect, gift: a.gift, rounds: a.rounds, text: a.text === true ? '' : a.text, at: new Date().toISOString() };
+  const err = cmd === 'omen' ? divine.validateOmen(world, spec) : divine.validateCalling(world, spec);
+  if (err) { console.log('REJECTED: ' + err); process.exit(0); }
+  fs.appendFileSync(path.join(ROOT, 'state', 'decrees.jsonl'), JSON.stringify(spec) + '\n');
+  console.log(`${cmd.toUpperCase()} QUEUED for ${spec.to}. It takes effect at the start of the next round.`);
+} else console.log('usage: view --god G | omen ... | call ... | decree --god G --to Ruler --mission M [--target T] [--res R --amount N] --rounds 2-8 --gift id --curse id --text "..." | missions');

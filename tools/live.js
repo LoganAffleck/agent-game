@@ -14,6 +14,8 @@ const arg = (k, d) => { const i = a.indexOf('--' + k); return i >= 0 ? a[i + 1] 
 fs.mkdirSync(OUT, { recursive: true });
 const seen = fs.existsSync(SEEN) ? JSON.parse(fs.readFileSync(SEEN, 'utf8')) : { board: 0, turns: {}, rounds: 0, status: 0 };
 const rd = (f) => (fs.existsSync(f) ? fs.readFileSync(f, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)) : []);
+// v5: a new game (different seed) restarts the round/turn counters (v4 lost its first round summaries to a stale counter)
+try { const sd = JSON.parse(fs.readFileSync(path.join(ROOT, 'state', 'world.json'), 'utf8')).seed; if (seen.seed !== sd) { seen.seed = sd; seen.rounds = 0; seen.turns = {}; } } catch (_) {}
 const out = [];
 const put = (docPath, obj) => { const f = path.join(OUT, docPath.replace(/\//g, '__') + '.json'); fs.writeFileSync(f, JSON.stringify(obj)); out.push({ path: docPath, file: f }); };
 const clip = (s, n) => (s && s.length > n ? s.slice(0, n - 1) + '…' : s || '');
