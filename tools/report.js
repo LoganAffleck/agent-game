@@ -63,7 +63,7 @@ function chart(metric, title) {
   return s + `</svg></figure>`;
 }
 const H = [];
-H.push(`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(world.game)} — Report</title><style>
+H.push(`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(world.game)} — Report</title><meta name="claude:search" content="Game report for a 50-round strategy game played by five AI agent rulers. Shows final standings, score and population charts by round, starting land allotments, every ruler's choices with their stated reasons, the event timeline and the signed design board."><style>
 :root{--bg:#fbfaf7;--fg:#1d1d1b;--mut:#6b6a66;--line:#e4e1da;--card:#fff}
 @media (prefers-color-scheme:dark){:root{--bg:#161615;--fg:#ecebe7;--mut:#a3a19b;--line:#33322f;--card:#1f1f1d}}
 body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
