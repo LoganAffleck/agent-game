@@ -173,7 +173,8 @@ module.exports = {
   },
   view(p, world) {
     const D = world.ext.divine || { decrees: [], temp: [] };
-    const L = [`Patron: ${p.ext.patron || 'none — order "worship":"<god>" (' + Object.keys(gods()).join(', ') + ')'}`];
+    const L = [`Patron: ${p.ext.patron || 'none — choose with "worship":"<god>"'}`];
+    if (!p.ext.patron || world.round <= 2) for (const g of Object.values(gods())) L.push(`  ${g.god}, ${g.title}: ${g.domain}. Creed: ${g.creed || ''}`);
     for (const d of D.decrees.filter((x) => x.to === p.name && x.status === 'open')) L.push(`  DECREE #${d.id} (${d.god}): ${describe(d)} by end of R${d.deadline}`);
     const blessings = D.temp.filter((t) => t.to === p.name && t.until >= world.round).map((t) => `${t.label} (to R${t.until})`);
     if (blessings.length) L.push('  Divine effects: ' + blessings.join('; '));

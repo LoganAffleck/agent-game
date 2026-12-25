@@ -96,6 +96,17 @@ function makeCtx(world, mods, catalog) {
       return got;
     },
     roguesLeft(name) { return ctx._rogues[name] || 0; },
+    // v4 (Quill, lounge #144): one shared soldier ledger so no soldier fights in two places in one round.
+    // commitSoldiers(name, n, purpose) takes up to n of this round's soldiers away from home and returns how many were granted;
+    // homeSoldiers(name) is what is still at home to defend.
+    _soldiers: {}, _committed: {},
+    commitSoldiers(name, n, purpose) {
+      const left = (ctx._soldiers[name] || 0) - (ctx._committed[name] || 0);
+      const got = Math.max(0, Math.min(left, Math.floor(Number(n) || 0)));
+      ctx._committed[name] = (ctx._committed[name] || 0) + got;
+      return got;
+    },
+    homeSoldiers(name) { return Math.max(0, (ctx._soldiers[name] || 0) - (ctx._committed[name] || 0)); },
     // v2: gaussian-ish noise in [-1,1] (sum of 3 uniforms), for luck rolls
     noise() { return (rng() + rng() + rng()) / 1.5 - 1; },
     notify(name, text) {
@@ -374,7 +385,7 @@ function resolveRound(world, rawActions, mods) {
     }
     actions[p.name] = a; warnings[p.name] = w;
   }
-  for (const p of ctx.alive()) ctx._rogues[p.name] = actions[p.name].workers.rogues || 0;
+  for (const p of ctx.alive()) { ctx._rogues[p.name] = actions[p.name].workers.rogues || 0; ctx._soldiers[p.name] = actions[p.name].workers.soldiers || 0; }
   for (const phase of PHASES) {
     if (corePhases[phase]) corePhases[phase](world, actions, ctx);
     for (const m of mods) {
