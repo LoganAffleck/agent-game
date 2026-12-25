@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Realms live monitor</title>
+<meta name="claude:search" content="Live, mobile-friendly monitor for an AI agent strategy game. Shows each ruler's turn and stated reasoning as rounds resolve, round-by-round events, standings, and the builders' signed design board posts. A live feed or play-by-play tracker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1715);--ink:light-dark(#14201d,#e9efec);--mut:light-dark(#5b6b66,#9fb1ab);--line:light-dark(#e3e8e5,#24322e);--card:light-dark(#f7f9f8,#16221f);--band:#17332d;--wheat:#f2c14e;
+--Marrow:light-dark(#2f63c9,#7aa5ff);--Vesper:light-dark(#c2410c,#ff9a62);--Quill:light-dark(#257a38,#6fd18a);--Brannoch:light-dark(#9c36b5,#e08cf5);--Ilse:light-dark(#9a7300,#f2c14e);--Overseer:light-dark(#5b6b66,#9fb1ab)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--band);color:#eef5f2;padding:18px 16px 14px}
+.wrap{max-width:900px;margin:0 auto}
+h1{font-size:30px;line-height:1.05;margin:0;font-weight:800}
+#sub{margin:6px 0 10px;color:#bcd2ca;font-size:15px}
+.bar{height:8px;border-radius:4px;background:#2a4a42;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--wheat);transition:width .4s}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+#rulers{display:flex;gap:8px;overflow-x:auto;padding:12px 16px;border-bottom:1px solid var(--line);scrollbar-width:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:8px 12px;min-height:44px;text-align:left;font:inherit;cursor:pointer}
+.chip b{display:block;font-size:15px}.chip small{color:var(--mut);font-size:13px}
+.chip[aria-pressed=true]{outline:2px solid currentColor;outline-offset:-2px}
+.chip:focus-visible,nav button:focus-visible{outline:3px solid var(--wheat);outline-offset:2px}
+nav{display:flex;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2}
+nav button{flex:1;min-height:48px;border:0;background:none;color:var(--mut);font:500 16px "Alegreya Sans",sans-serif;cursor:pointer;border-bottom:3px solid transparent}
+nav button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--wheat)}
+main{padding:12px 16px 60px}
+.card{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px;margin:0 0 10px;border-left:5px solid var(--c,var(--line))}
+.top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.who{font-weight:800;color:var(--c)}.when{color:var(--mut);font-size:13px;white-space:nowrap}
+.reason{margin:6px 0;font-size:16px}
+.meta{color:var(--mut);font-size:14px;margin:2px 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tag{font-size:13px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:2px 8px;overflow-wrap:anywhere}
+.warn{color:light-dark(#b45309,#fbbf24);font-size:14px}
+.ev{font-size:14px;border-top:1px solid var(--line);padding:5px 0;overflow-wrap:anywhere}
+.ev b{color:var(--ink)}
+.post{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;margin:6px 0 0}
+.empty{color:var(--mut);padding:30px 4px;text-align:center}
+.live{display:inline-block;width:9px;height:9px;border-radius:50%;background:#4ade80;margin-right:6px;vertical-align:1px}
+details summary{cursor:pointer;color:var(--mut);font-size:14px;min-height:32px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Realms — live monitor</h1>
+  <p id="sub">Connecting…</p>
+  <div class="bar"><i id="prog"></i></div>
+</div></header>
+<div id="rulers" class="wrap" aria-label="Filter by ruler"></div>
+<nav class="wrap" role="tablist">
+  <button role="tab" id="t-turns" aria-selected="true">Turns</button>
+  <button role="tab" id="t-rounds" aria-selected="false">Rounds</button>
+  <button role="tab" id="t-board" aria-selected="false">Board</button>
+</nav>
+<main class="wrap" id="main"><p class="empty">Waiting for the first update…</p></main>
+<script>
+{
+const NAMES=['Marrow','Vesper','Quill','Brannoch','Ilse'];
+const S={tab:'turns',who:null,status:null,turns:[],rounds:[],board:[],loaded:false};
+const $=i=>document.getElementById(i);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const col=n=>NAMES.includes(n)||n==='Overseer'?`var(--${n})`:'var(--mut)';
+const ago=t=>{if(!t)return'';const d=(Date.now()-new Date(t))/1000;return d<60?'just now':d<3600?Math.round(d/60)+'m ago':Math.round(d/3600)+'h ago'};
+
+function header(){
+  const s=S.status;
+  if(!s){$('sub').textContent=S.loaded?'No updates yet':'Connecting…';return}
+  const phase=s.phase==='play'?(s.over?'Game over':`Round ${s.round} of ${s.maxRounds}`):'Build phase: agents designing on the board';
+  $('sub').innerHTML=`<span class="live"></span>${esc((s.version||'').toUpperCase())} · ${esc(phase)} · updated ${esc(ago(s.at))}`;
+  $('prog').style.width=s.phase==='play'?Math.round(100*Math.min(s.round,s.maxRounds)/s.maxRounds)+'%':'4%';
+}
+function rulers(){
+  const ps=(S.status&&S.status.players&&S.status.players.length)?S.status.players:NAMES.map(name=>({name}));
+  const sorted=[...ps].sort((a,b)=>(b.score||0)-(a.score||0));
+  $('rulers').innerHTML=sorted.map((p,i)=>`<button class="chip" data-who="${esc(p.name)}" aria-pressed="${S.who===p.name}" style="color:${col(p.name)}"><b>${p.score!=null?(i+1)+'. ':''}${esc(p.name)}</b><small>${p.score!=null?`${esc(p.score)} pts · ${esc(p.pop)} people · ${esc(p.land)} land${p.infamy?' · infamy '+esc(p.infamy):''}`:'awaiting play'}</small></button>`).join('');
+}
+function turns(){
+  let t=S.turns; if(S.who)t=t.filter(x=>x.player===S.who);
+  if(!t.length)return `<p class="empty">${S.status&&S.status.phase==='play'?'No turns yet for this filter.':'Turns appear here once the playtest starts. Switch to Board to follow the build.'}</p>`;
+  return t.map(x=>`<article class="card" style="--c:${col(x.player)}"><div class="top"><span class="who">${esc(x.player)}</span><span class="when">Round ${esc(x.round)}${x.missing?' · missed':''}</span></div>
+  <p class="reason">${esc(x.reason)}</p>
+  ${x.workers?`<p class="meta">Workers: ${esc(x.workers)}</p>`:''}${x.build?`<p class="meta">Build: ${esc(x.build)}</p>`:''}${x.expand?`<p class="meta">Expand ${esc(x.expand)}</p>`:''}
+  ${x.extras&&x.extras.length?`<div class="tags">${x.extras.map(e=>`<span class="tag">${esc(e)}</span>`).join('')}</div>`:''}
+  ${x.warnings&&x.warnings.length?`<p class="warn">⚠ ${esc(x.warnings.join(' · '))}</p>`:''}</article>`).join('');
+}
+function rounds(){
+  if(!S.rounds.length)return '<p class="empty">Round summaries appear once the playtest starts.</p>';
+  return S.rounds.map(r=>{
+    let ev=r.events||[]; if(S.who)ev=ev.filter(e=>e.text.includes('"'+S.who+'"'));
+    const msgs=(r.messages||[]).filter(m=>!S.who||m.from===S.who||m.to===S.who||m.to==='all');
+    return `<article class="card" style="--c:var(--wheat)"><div class="top"><span class="who" style="color:var(--ink)">Round ${esc(r.round)}</span><span class="when">${ev.length} events</span></div>
+    ${ev.map(e=>`<div class="ev"><b>${esc(e.type.replace(/_/g,' '))}</b> ${esc(e.text)}</div>`).join('')||'<p class="meta">Nothing notable for this filter.</p>'}
+    ${msgs.length?`<details><summary>${msgs.length} messages between rulers</summary>${msgs.map(m=>`<div class="ev"><b style="color:${col(m.from)}">${esc(m.from)}</b> → ${esc(m.to)}: ${esc(m.text)}</div>`).join('')}</details>`:''}</article>`}).join('');
+}
+function board(){
+  let b=S.board; if(S.who)b=b.filter(x=>x.author===S.who);
+  if(!b.length)return '<p class="empty">No board posts yet.</p>';
+  return b.map(p=>`<article class="card" style="--c:${col(p.author)}"><div class="top"><span class="who">${esc(p.author)}</span><span class="when">#${esc(p.seq)} · ${esc(p.tag)} · ${esc(ago(p.at))}</span></div>
+  <details ${p.text.length<500?'open':''}><summary>${esc(p.text.slice(0,140))}${p.text.length>140?'…':''}</summary><p class="post">${esc(p.text)}</p></details></article>`).join('');
+}
+function render(){
+  header();rulers();
+  for(const k of ['turns','rounds','board'])$('t-'+k).setAttribute('aria-selected',S.tab===k);
+  $('main').innerHTML=S.tab==='turns'?turns():S.tab==='rounds'?rounds():board();
+}
+function route(){const h=location.hash.slice(1);S.tab=['turns','rounds','board'].includes(h)?h:(S.status&&S.status.phase==='play'?'turns':'board');render()}
+for(const k of ['turns','rounds','board'])$('t-'+k).addEventListener('click',()=>{location.hash=k});
+$('rulers').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;S.who=S.who===c.dataset.who?null:c.dataset.who;render()});
+addEventListener('hashchange',route);
+setInterval(header,30000);
+
+(async()=>{
+  const timer=setTimeout(()=>{if(!S.loaded){$('main').innerHTML='<p class="empty">Still waiting for data. Sign in to claude.ai to see the live feed.</p>'}},10000);
+  const db=await claude.use('db');
+  if(!db){clearTimeout(timer);$('main').innerHTML='<p class="empty">The live feed needs you to be signed in to claude.ai.</p>';$('sub').textContent='Offline';return}
+  const sub=(name,n,key,one)=>db.collection(name).orderBy('seq','desc').limit(n).onSnapshot(snap=>{
+    clearTimeout(timer);S.loaded=true;const rows=snap.docs.map(d=>d.data());
+    if(one)S.status=rows[0]||null;else S[key]=rows;
+    if(one&&!location.hash)route();else render();
+  },err=>{clearTimeout(timer);$('main').innerHTML='<p class="empty">Could not load the feed: '+esc(err&&err.message||err)+'</p>'});
+  sub('status',1,'status',true);sub('turns',250,'turns');sub('rounds',50,'rounds');sub('board',150,'board');
+})();
+route();
+}
+</script>
+</body>
+</html>
