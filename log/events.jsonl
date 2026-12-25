@@ -1,0 +1,1325 @@
+{"round":1,"type":"message","from":"Kethra","to":"all","text":"Kethra of the delta. I grow grain and I sell it at a fair price, named up front. I keep written bargains to the letter. Want food later? Talk to me early. Cross me and I remember."}
+{"round":1,"type":"message","from":"Thessaly","to":"all","text":"Thessaly of the delta greets the four winds. I read the sky, not your borders. Trade with me and the weather between us stays fair."}
+{"round":1,"type":"message","from":"Corvane","to":"all","text":"Corvane of the Ledger. I trade fairly, I pay what I owe, and I collect what I am owed. Anyone wishing to swap stone for food or wood, send an offer."}
+{"round":1,"type":"message","from":"Mirabent","to":"all","text":"Mirabent of the Marble Cliffs sends greetings and a wager: whoever trades with me first gets the sweetest price in the Lottery Lands. Stone by the cartload for food, ore or wood. Fair dealing, prompt delivery, and a smile thrown in free."}
+{"round":1,"type":"message","from":"Hollin","to":"all","text":"Hollin of the Sickhouse greets you all. I am an old healer, not a general. The lean years are coming for every granary; I would rather trade bread than blows. Send word if you need anything, or have anything to spare."}
+{"round":1,"type":"trade_offer","id":1,"from":"Mirabent","to":"all","give":{"stone":15},"get":{"food":20}}
+{"round":1,"type":"construction","player":"Kethra","built":["farmstead"],"failed":[]}
+{"round":1,"type":"construction","player":"Thessaly","built":["farmstead"],"failed":[]}
+{"round":1,"type":"construction","player":"Corvane","built":["farmstead","farmstead"],"failed":[]}
+{"round":1,"type":"construction","player":"Mirabent","built":["farmstead","farmstead"],"failed":[]}
+{"round":1,"type":"construction","player":"Hollin","built":["farmstead","house"],"failed":[]}
+{"round":1,"type":"expansion","player":"Kethra","terrain":"plains","wildsLeft":39}
+{"round":1,"type":"expansion","player":"Corvane","terrain":"plains","wildsLeft":38}
+{"round":1,"type":"expansion","player":"Hollin","terrain":"mountains","wildsLeft":37}
+{"round":1,"type":"npc_spawn","id":"W6","kind":"warband","name":"Black Banner","strength":9.8,"by":"npc"}
+{"round":2,"type":"message","from":"Kethra","to":"all","text":"Kethra buys wood. Stone or grain in return, your choice. Name the number."}
+{"round":2,"type":"message","from":"Thessaly","to":"Mirabent","private":true,"text":"Your stone for my grain: taken, smiling or not. The delta grows more than it eats. Send more offers like that and our road stays sunny."}
+{"round":2,"type":"message","from":"Corvane","to":"Mirabent","private":true,"text":"We both cut marble, neighbour. Stone for food does not balance in my columns. Wood or gold for stone, gladly."}
+{"round":2,"type":"message","from":"Mirabent","to":"Kethra","private":true,"text":"Kethra, a grain-grower who names her price up front is my favourite kind of neighbour. I have marble you'll want for walls and granaries; I've sent 15 stone for 20 food to open the books. Keep it flowing and I'll keep you in stone all through the lean years."}
+{"round":2,"type":"message","from":"Mirabent","to":"Corvane","private":true,"text":"Corvane, you asked for stone - I have the finest in the Lands. 15 stone for 20 food is on your desk. Ledger-keepers and fences understand each other: a deal kept is a deal repeated."}
+{"round":2,"type":"message","from":"Hollin","to":"Mirabent","private":true,"text":"Accepted, with thanks. Stone keeps my sickhouse walls standing. If you need grain again, ask me first."}
+{"round":2,"type":"message","from":"Hollin","to":"Kethra","private":true,"text":"A delta of grain and a healer's town of mouths. When the lean years come, I would like to be your first buyer and a steady one. What do you lack? Wood, stone, a physician's advice?"}
+{"round":2,"type":"trade","kind":"offer","id":1,"from":"Mirabent","to":"Kethra","give":{"stone":15},"get":{"food":20},"received":{"Mirabent":{"food":19},"Kethra":{"stone":15}},"open":true,"smuggled":false}
+{"round":2,"type":"trade_offer","id":2,"from":"Kethra","to":"all","give":{"stone":15},"get":{"wood":15}}
+{"round":2,"type":"trade_offer","id":3,"from":"Corvane","to":"all","give":{"stone":20},"get":{"wood":18}}
+{"round":2,"type":"trade_offer","id":4,"from":"Corvane","to":"Hollin","give":{"stone":15},"get":{"gold":12}}
+{"round":2,"type":"trade_offer","id":5,"from":"Mirabent","to":"Kethra","give":{"stone":15},"get":{"food":20}}
+{"round":2,"type":"trade_offer","id":6,"from":"Mirabent","to":"Corvane","give":{"stone":15},"get":{"food":20}}
+{"round":2,"type":"construction","player":"Kethra","built":["farmstead"],"failed":[]}
+{"round":2,"type":"construction","player":"Thessaly","built":["farmstead"],"failed":[]}
+{"round":2,"type":"construction","player":"Corvane","built":["granary"],"failed":[]}
+{"round":2,"type":"construction","player":"Mirabent","built":["sawmill","farmstead"],"failed":[]}
+{"round":2,"type":"construction","player":"Hollin","built":["farmstead","sawmill"],"failed":[]}
+{"round":2,"type":"expansion","player":"Kethra","terrain":"hills","wildsLeft":36}
+{"round":2,"type":"expansion","player":"Mirabent","terrain":"plains","wildsLeft":35}
+{"round":2,"type":"expansion","player":"Corvane","terrain":"hills","wildsLeft":34}
+{"round":2,"type":"expansion","player":"Thessaly","terrain":"river","wildsLeft":33}
+{"round":3,"type":"message","from":"Kethra","to":"Hollin","private":true,"text":"Plain terms. I lack wood. 30 grain for 20 wood, offered now. Keep it coming and you are my first buyer when the hunger years come. Your physician's advice I'll take for free."}
+{"round":3,"type":"message","from":"Kethra","to":"Mirabent","private":true,"text":"Taken. Your marble is good. What I truly need is wood - if you have any, my grain is yours at better than market."}
+{"round":3,"type":"message","from":"Corvane","to":"Kethra","private":true,"text":"Corvane here. I am short on wood myself. If you sell grain in the hunger years, I will want to hear your price first. I can pay in gold or stone, on time, every time."}
+{"round":3,"type":"message","from":"Mirabent","to":"Thessaly","private":true,"text":"Sunny roads it is, Storm-Reader. Another 15 marble for 20 grain is on your table. Tell me what the clouds say about winter and I'll owe you a favour."}
+{"round":3,"type":"message","from":"Mirabent","to":"Hollin","private":true,"text":"Healer, your sickhouse walls shall never want for marble. 15 stone for 20 grain on offer, and if a cold winter leaves you short of anything, I'm a friend who answers knocks."}
+{"round":3,"type":"message","from":"Hollin","to":"Kethra","private":true,"text":"Your stone-for-wood is taken. My woods are small but steady; I can send 15 wood every round or two if you keep paying in stone or grain."}
+{"round":3,"type":"message","from":"Hollin","to":"Corvane","private":true,"text":"Taken, and fairly priced. A ledger-keeper and a healer both like accounts that balance. More wood when my loggers catch up."}
+{"round":3,"type":"trade_cancel","player":"Kethra","id":2}
+{"round":3,"type":"trade_cancel","player":"Mirabent","id":6}
+{"round":3,"type":"trade","kind":"offer","id":3,"from":"Corvane","to":"Thessaly","give":{"stone":20},"get":{"wood":18},"received":{"Corvane":{"wood":18},"Thessaly":{"stone":19}},"open":true,"smuggled":false}
+{"round":3,"type":"trade","kind":"offer","id":5,"from":"Mirabent","to":"Kethra","give":{"stone":15},"get":{"food":20},"received":{"Mirabent":{"food":19},"Kethra":{"stone":15}},"open":false,"smuggled":false}
+{"round":3,"type":"trade_offer","id":7,"from":"Kethra","to":"Hollin","give":{"food":30},"get":{"wood":20}}
+{"round":3,"type":"trade_offer","id":8,"from":"Mirabent","to":"Thessaly","give":{"stone":15},"get":{"food":20}}
+{"round":3,"type":"trade_offer","id":9,"from":"Mirabent","to":"Hollin","give":{"stone":15},"get":{"food":20}}
+{"round":3,"type":"caravan","kind":"caravan","from":"Kethra","to":"caravan","give":{"stone":25},"get":{"gold":28},"spread":0.25}
+{"round":3,"type":"caravan","kind":"caravan","from":"Kethra","to":"caravan","give":{"gold":32},"get":{"wood":20},"spread":0.25}
+{"round":3,"type":"caravan","kind":"caravan","from":"Corvane","to":"caravan","give":{"stone":20},"get":{"gold":22},"spread":0.24}
+{"round":3,"type":"construction","player":"Kethra","built":["farmstead"],"failed":[]}
+{"round":3,"type":"construction","player":"Thessaly","built":["granary"],"failed":[]}
+{"round":3,"type":"construction","player":"Corvane","built":["farmstead"],"failed":[]}
+{"round":3,"type":"construction","player":"Mirabent","built":["quarryworks"],"failed":[]}
+{"round":3,"type":"expansion","player":"Kethra","terrain":"mountains","wildsLeft":32}
+{"round":3,"type":"expansion","player":"Thessaly","terrain":"mountains","wildsLeft":31}
+{"round":3,"type":"expansion","player":"Hollin","terrain":"plains","wildsLeft":30}
+{"round":3,"type":"expansion","player":"Corvane","terrain":"river","wildsLeft":29}
+{"round":3,"type":"expansion","player":"Mirabent","terrain":"forest","wildsLeft":28}
+{"round":3,"type":"npc_target","threat":"W6","target":"Corvane","strength":13.1}
+{"round":3,"type":"weather","kind":"earthquake","name":"earthquake","harmful":true,"target":"Mirabent","toll":0,"wrecks":["farmstead"],"dead":0,"vein":null}
+{"round":4,"type":"message","from":"Kethra","to":"Hollin","private":true,"text":"Good. Standing contract sent: 15 stone for 15 wood each round, 5 rounds. The grain offer stands too if you want it instead."}
+{"round":4,"type":"message","from":"Kethra","to":"Corvane","private":true,"text":"Heard. Gold or stone, paid on time, gets my grain first in the hunger years. Price will be market or a shade under. Wood gets you further up the line."}
+{"round":4,"type":"message","from":"Thessaly","to":"Mirabent","private":true,"text":"Taken again. The clouds tell me winter bites everyone, and the ground near your cliffs and mine is restless: brace for quakes. The real hunger is around R13, and worse at R24. Keep a granary full and keep trading with me."}
+{"round":4,"type":"message","from":"Mirabent","to":"Kethra","private":true,"text":"Wood you shall have, Banner. 15 logs for 16 gold on your table - coin suits me better than grain this winter, I'm buying land. Take it and I'll make it a standing arrangement at the same price."}
+{"round":4,"type":"message","from":"Hollin","to":"Kethra","private":true,"text":"Done, and gladly. Free advice, then: keep your granary dry and your soldiers few, and the hungry years will find you rich. I will send wood again; name your price for grain when winter bites."}
+{"round":4,"type":"message","from":"Hollin","to":"Mirabent","private":true,"text":"Taken. Knocks answered both ways, then. Tell me how the earthquake left your people; I have a physician's eye if not much else."}
+{"round":4,"type":"mercs_hired","company":"M4","by":"Corvane","wage":11}
+{"round":4,"type":"trade","kind":"offer","id":7,"from":"Kethra","to":"Hollin","give":{"food":30},"get":{"wood":20},"received":{"Kethra":{"wood":19},"Hollin":{"food":29}},"open":false,"smuggled":false}
+{"round":4,"type":"trade","kind":"offer","id":8,"from":"Mirabent","to":"Thessaly","give":{"stone":15},"get":{"food":20},"received":{"Mirabent":{"food":19},"Thessaly":{"stone":15}},"open":false,"smuggled":false}
+{"round":4,"type":"trade","kind":"offer","id":9,"from":"Mirabent","to":"Hollin","give":{"stone":15},"get":{"food":20},"received":{"Mirabent":{"food":19},"Hollin":{"stone":15}},"open":false,"smuggled":false}
+{"round":4,"type":"trade_offer","id":10,"from":"Kethra","to":"Hollin","give":{"stone":15},"get":{"wood":15}}
+{"round":4,"type":"trade_offer","id":11,"from":"Mirabent","to":"Kethra","give":{"wood":15},"get":{"gold":16}}
+{"round":4,"type":"caravan","kind":"caravan","from":"Thessaly","to":"caravan","give":{"stone":40},"get":{"gold":45},"spread":0.23}
+{"round":4,"type":"tech","player":"Kethra","tech":"agriculture","tier":1,"first":true}
+{"round":4,"type":"tech","player":"Hollin","tech":"agriculture","tier":1,"first":false}
+{"round":4,"type":"construction","player":"Kethra","built":["farmstead"],"failed":[]}
+{"round":4,"type":"construction","player":"Thessaly","built":["farmstead"],"failed":[]}
+{"round":4,"type":"construction","player":"Corvane","built":["sawmill"],"failed":[]}
+{"round":4,"type":"construction","player":"Mirabent","built":["farmstead"],"failed":[]}
+{"round":4,"type":"construction","player":"Hollin","built":["farmstead","house"],"failed":[]}
+{"round":4,"type":"npc_repelled","threat":"W6","target":"Corvane","ratio":0.4,"lost":2,"bounty":20,"destroyed":true}
+{"round":4,"type":"expansion","player":"Mirabent","terrain":"hills","wildsLeft":27}
+{"round":4,"type":"expansion","player":"Kethra","terrain":"mountains","wildsLeft":26}
+{"round":4,"type":"expansion","player":"Hollin","terrain":"mountains","wildsLeft":25}
+{"round":4,"type":"expansion","player":"Kethra","terrain":"hills","wildsLeft":24}
+{"round":4,"type":"expansion","player":"Thessaly","terrain":"plains","wildsLeft":23}
+{"round":4,"type":"npc_spawn","id":"M7","kind":"mercs","name":"Gilded Lances","strength":21.3,"by":"npc"}
+{"round":4,"type":"weather","kind":"earthquake","name":"earthquake","harmful":true,"target":"Kethra","toll":0,"wrecks":["farmstead","farmstead"],"dead":0,"vein":null}
+{"round":4,"type":"feat","player":"Kethra","feat":"firstTech","label":"First discovery","points":4}
+{"round":4,"type":"feat","player":"Hollin","feat":"firstTech","label":"First discovery","points":4}
+{"round":4,"type":"feat","player":"Corvane","feat":"warden","label":"First to beat an NPC threat","points":4}
+{"round":5,"type":"message","from":"Kethra","to":"Mirabent","private":true,"text":"My purse is thin this round, an earthquake took my farmsteads. Grain for wood I can do any round: 20 grain for 15 wood. Coin later."}
+{"round":5,"type":"message","from":"Mirabent","to":"Thessaly","private":true,"text":"Your clouds were right - a quake took one farmstead, and I braced so it took only one. I owe you that favour. When R13 comes, think of me as your granary's best friend: marble now, grain later, whatever balances."}
+{"round":5,"type":"message","from":"Mirabent","to":"Hollin","private":true,"text":"The quake was kind to my people, thank you, Healer - only bricks fell. If your sickhouse ever needs stone in a hurry, my carts know the road."}
+{"round":5,"type":"message","from":"Hollin","to":"Kethra","private":true,"text":"Contract accepted. Five rounds of wood, five of stone; may both our ledgers be dull and honest."}
+{"round":5,"type":"trade_cancel","player":"Corvane","id":4}
+{"round":5,"type":"trade","kind":"offer","id":10,"from":"Kethra","to":"Hollin","give":{"stone":15},"get":{"wood":15},"received":{"Kethra":{"wood":15},"Hollin":{"stone":15}},"open":false,"smuggled":false}
+{"round":5,"type":"caravan","kind":"caravan","from":"Kethra","to":"caravan","give":{"food":55},"get":{"gold":41},"spread":0.25}
+{"round":5,"type":"caravan","kind":"caravan","from":"Mirabent","to":"caravan","give":{"food":40},"get":{"gold":30},"spread":0.22}
+{"round":5,"type":"caravan","kind":"caravan","from":"Hollin","to":"caravan","give":{"stone":30},"get":{"gold":34},"spread":0.21}
+{"round":5,"type":"construction","player":"Kethra","built":["farmstead","farmstead"],"failed":[]}
+{"round":5,"type":"construction","player":"Thessaly","built":["farmstead"],"failed":[]}
+{"round":5,"type":"construction","player":"Hollin","built":["farmstead"],"failed":[]}
+{"round":5,"type":"npc_slain","threat":"W3","kind":"warband","name":"Iron Teeth","strength":11.9,"by":["Corvane"],"ratio":2.3}
+{"round":5,"type":"expansion","player":"Hollin","terrain":"river","wildsLeft":22}
+{"round":5,"type":"expansion","player":"Mirabent","terrain":"plains","wildsLeft":21}
+{"round":5,"type":"expansion","player":"Corvane","terrain":"hills","wildsLeft":20}
+{"round":5,"type":"expansion","player":"Thessaly","terrain":"hills","wildsLeft":19}
+{"round":5,"type":"expansion","player":"Kethra","terrain":"hills","wildsLeft":18}
+{"round":5,"type":"npc_spawn","id":"W8","kind":"warband","name":"Spider Deeps Brood","strength":12.2,"by":"npc"}
+{"round":6,"type":"message","from":"Thessaly","to":"Mirabent","private":true,"text":"Glad the warning saved a roof. I'll hold you to grain-friendship when the lean seasons come. And if the sky shows me something about your cliffs, I'll say so."}
+{"round":6,"type":"message","from":"Mirabent","to":"Kethra","private":true,"text":"Done on your terms, Banner: 15 wood for 20 grain is on your table, and I'll send it again whenever you like. Sorry to hear the quake took your farmsteads - mine took one too. We cliff-folk should stick together."}
+{"round":6,"type":"message","from":"Hollin","to":"Mirabent","private":true,"text":"Glad only bricks fell. Tell me, friend: who among our neighbours is growing soldiers instead of wheat? Healers worry about fevers before they spread."}
+{"round":6,"type":"espionage","by":"Mirabent","target":"Corvane","mission":"intel","spies":2,"ok":true,"caught":false,"effect":"intel on Corvane through R9"}
+{"round":6,"type":"trade_cancel","player":"Mirabent","id":11}
+{"round":6,"type":"trade","kind":"contract","id":10,"from":"Kethra","to":"Hollin","give":{"stone":15},"get":{"wood":15},"received":{"Kethra":{"wood":15},"Hollin":{"stone":15}},"open":false,"smuggled":false}
+{"round":6,"type":"trade_offer","id":12,"from":"Mirabent","to":"Kethra","give":{"wood":15},"get":{"food":20}}
+{"round":6,"type":"tech","player":"Kethra","tech":"pottery","tier":1,"first":true}
+{"round":6,"type":"tech","player":"Mirabent","tech":"agriculture","tier":1,"first":false}
+{"round":6,"type":"tech","player":"Hollin","tech":"pottery","tier":1,"first":false}
+{"round":6,"type":"construction","player":"Kethra","built":["granary"],"failed":[]}
+{"round":6,"type":"construction","player":"Corvane","built":["farmstead"],"failed":[]}
+{"round":6,"type":"construction","player":"Mirabent","built":["farmstead","granary"],"failed":[]}
+{"round":6,"type":"construction","player":"Hollin","built":["house"],"failed":[]}
+{"round":6,"type":"npc_slain","threat":"W8","kind":"warband","name":"Spider Deeps Brood","strength":13.9,"by":["Corvane"],"ratio":2.4}
+{"round":6,"type":"expansion","player":"Mirabent","terrain":"hills","wildsLeft":17}
+{"round":6,"type":"expansion","player":"Thessaly","terrain":"plains","wildsLeft":16}
+{"round":6,"type":"expansion","player":"Hollin","terrain":"plains","wildsLeft":15}
+{"round":6,"type":"expansion","player":"Kethra","terrain":"hills","wildsLeft":14}
+{"round":6,"type":"expansion","player":"Corvane","terrain":"hills","wildsLeft":13}
+{"round":6,"type":"expansion","player":"Kethra","terrain":"plains","wildsLeft":12}
+{"round":6,"type":"expedition_out","player":"Thessaly","id":1,"region":"far","size":6,"food":9,"gold":12}
+{"round":6,"type":"npc_spawn","id":"W9","kind":"warband","name":"Troll Den Brood","strength":12.1,"by":"npc"}
+{"round":6,"type":"weather","kind":"wildfire","name":"wildfire","harmful":true,"target":"Thessaly","toll":4,"burnt":1,"wood":13,"wreck":null,"dead":0,"dur":1}
+{"round":6,"type":"weather","kind":"drought","name":"drought","harmful":true,"target":"Mirabent","toll":0,"dur":2,"foodMult":-0.2}
+{"round":6,"type":"weather","kind":"drought","name":"drought","harmful":true,"target":"Hollin","toll":0,"dur":2,"foodMult":-0.1}
+{"round":7,"type":"message","from":"Kethra","to":"Mirabent","private":true,"text":"Taken, and thank you. Same again next round if you like."}
+{"round":7,"type":"message","from":"Corvane","to":"Kethra","private":true,"text":"Offer on your desk: 20 wood for 26 grain. A standing arrangement is possible if you like the figures."}
+{"round":7,"type":"message","from":"Mirabent","to":"Hollin","private":true,"text":"Honest answer, Healer: my spies say Corvane keeps half a dozen soldiers and a hired company, though so far he only points them at monsters. Nobody else shows an army yet. I'll tell you if that changes - and I'd thank you for the same courtesy."}
+{"round":7,"type":"trade","kind":"offer","id":12,"from":"Mirabent","to":"Kethra","give":{"wood":15},"get":{"food":20},"received":{"Mirabent":{"food":19},"Kethra":{"wood":15}},"open":false,"smuggled":false}
+{"round":7,"type":"trade_contract_broken","id":10,"defaulter":"Kethra"}
+{"round":7,"type":"trade_offer","id":13,"from":"Corvane","to":"Kethra","give":{"wood":20},"get":{"food":26}}
+{"round":7,"type":"trade_offer","id":14,"from":"Corvane","to":"Hollin","give":{"stone":10},"get":{"food":14}}
+{"round":7,"type":"caravan","kind":"caravan","from":"Thessaly","to":"caravan","give":{"stone":30},"get":{"gold":34},"spread":0.22}
+{"round":7,"type":"caravan","kind":"caravan","from":"Mirabent","to":"caravan","give":{"wood":30},"get":{"gold":28},"spread":0.22}
+{"round":7,"type":"tech","player":"Thessaly","tech":"agriculture","tier":1,"first":false}
+{"round":7,"type":"tech","player":"Corvane","tech":"agriculture","tier":1,"first":false}
+{"round":7,"type":"construction","player":"Kethra","built":["house"],"failed":[]}
+{"round":7,"type":"construction","player":"Corvane","built":["quarryworks"],"failed":[]}
+{"round":7,"type":"construction","player":"Hollin","built":["watchhouse"],"failed":[]}
+{"round":7,"type":"npc_slain","threat":"W9","kind":"warband","name":"Troll Den Brood","strength":13.8,"by":["Corvane"],"ratio":2.2}
+{"round":7,"type":"expansion","player":"Hollin","terrain":"hills","wildsLeft":11}
+{"round":7,"type":"expansion","player":"Kethra","terrain":"river","wildsLeft":10}
+{"round":7,"type":"expansion","player":"Mirabent","terrain":"mountains","wildsLeft":9}
+{"round":7,"type":"expansion","player":"Corvane","terrain":"plains","wildsLeft":8}
+{"round":7,"type":"expansion","player":"Thessaly","terrain":"forest","wildsLeft":7}
+{"round":7,"type":"weather","kind":"migrants","name":"migrants","harmful":false,"target":"Kethra","toll":0,"arrived":6}
+{"round":7,"type":"weather","kind":"flood","name":"flood","harmful":true,"target":"Thessaly","toll":0,"drowned":1,"dead":0,"food":2,"dur":1}
+{"round":7,"type":"weather","kind":"drought","name":"drought","harmful":true,"target":"Hollin","toll":0,"dur":2,"foodMult":-0.2}
+{"round":7,"type":"feat","player":"Kethra","feat":"land25","label":"First to hold 25 tiles","points":5}
+{"round":8,"type":"message","from":"Kethra","to":"Hollin","private":true,"text":"The broken contract was my fault. I spent the stone on a roof. That's a debt. Offer sent: 25 grain for 15 wood, better than the old price. I pay what I owe."}
+{"round":8,"type":"message","from":"Kethra","to":"Corvane","private":true,"text":"Taken. Same figures next round works for me."}
+{"round":8,"type":"message","from":"Mirabent","to":"Thessaly","private":true,"text":"Winter's here, Storm-Reader - another 15 marble for 20 grain on your table if the delta can spare it. And I'd pay well for a peek at what your explorers find out there."}
+{"round":8,"type":"message","from":"Mirabent","to":"Hollin","private":true,"text":"Another 15 stone for 20 grain on offer, Healer, same as before. Steady deals make steady neighbours."}
+{"round":8,"type":"message","from":"Hollin","to":"Mirabent","private":true,"text":"Thank you, friend; the same courtesy is yours. I hear Kethra's contract with me broke for want of stone; perhaps her quarries are emptier than her words. Nothing alarming yet."}
+{"round":8,"type":"message","from":"Hollin","to":"Kethra","private":true,"text":"The contract broke on your side; no matter, accidents happen. Is your realm well? If you need anything, a healer listens. I can still sell wood for grain."}
+{"round":8,"type":"trade","kind":"offer","id":13,"from":"Corvane","to":"Kethra","give":{"wood":20},"get":{"food":26},"received":{"Corvane":{"food":25},"Kethra":{"wood":19}},"open":false,"smuggled":false}
+{"round":8,"type":"trade","kind":"offer","id":14,"from":"Corvane","to":"Hollin","give":{"stone":10},"get":{"food":14},"received":{"Corvane":{"food":14},"Hollin":{"stone":10}},"open":false,"smuggled":false}
+{"round":8,"type":"trade_offer","id":15,"from":"Kethra","to":"Hollin","give":{"food":25},"get":{"wood":15}}
+{"round":8,"type":"trade_offer","id":16,"from":"Mirabent","to":"Kethra","give":{"wood":15},"get":{"food":20}}
+{"round":8,"type":"trade_offer","id":17,"from":"Mirabent","to":"Thessaly","give":{"stone":15},"get":{"food":20}}
+{"round":8,"type":"trade_offer","id":18,"from":"Mirabent","to":"Hollin","give":{"stone":15},"get":{"food":20}}
+{"round":8,"type":"caravan","kind":"caravan","from":"Kethra","to":"caravan","give":{"food":60},"get":{"gold":48},"spread":0.24}
+{"round":8,"type":"construction","player":"Kethra","built":["house","house"],"failed":[]}
+{"round":8,"type":"construction","player":"Thessaly","built":["sawmill"],"failed":[]}
+{"round":8,"type":"construction","player":"Corvane","built":["market"],"failed":[]}
+{"round":8,"type":"construction","player":"Hollin","built":["granary","house"],"failed":[]}
+{"round":8,"type":"expansion","player":"Mirabent","terrain":"mountains","wildsLeft":6}
+{"round":8,"type":"expansion","player":"Mirabent","terrain":"forest","wildsLeft":5}
+{"round":8,"type":"expansion","player":"Kethra","terrain":"mountains","wildsLeft":4}
+{"round":8,"type":"expansion","player":"Hollin","terrain":"plains","wildsLeft":3}
+{"round":8,"type":"expansion","player":"Corvane","terrain":"river","wildsLeft":2}
+{"round":8,"type":"expansion","player":"Thessaly","terrain":"hills","wildsLeft":1}
+{"round":8,"type":"weather","kind":"flood","name":"flood","harmful":true,"target":"Kethra","toll":6,"drowned":1,"dead":1,"food":14,"dur":2}
+{"round":9,"type":"pact_proposed","id":1,"from":"Corvane","to":"Kethra","pact":"nonaggression","rounds":10,"secret":false}
+{"round":9,"type":"pact_proposed","id":2,"from":"Corvane","to":"Hollin","pact":"nonaggression","rounds":10,"secret":false}
+{"round":9,"type":"message","from":"Kethra","to":"Hollin","private":true,"text":"Realm is well, thank you. The flood took one river field for a spell. My 25 grain for 15 wood still sits on your table."}
+{"round":9,"type":"message","from":"Thessaly","to":"Mirabent","private":true,"text":"Taken, friend. My wanderers return this season; if they bring back maps worth telling, you'll hear the shape of it from me first."}
+{"round":9,"type":"message","from":"Corvane","to":"Kethra","private":true,"text":"Standing contract offered: 15 wood for 19 grain, three rounds. Also a ten-round non-aggression pact. I pay upkeep on time; I expect the same."}
+{"round":9,"type":"message","from":"Corvane","to":"Hollin","private":true,"text":"Trade concluded, thank you. A ten-round non-aggression pact is on your desk. Healers and clerks have no business at war."}
+{"round":9,"type":"message","from":"Hollin","to":"Kethra","private":true,"text":"A ruler who names her own debt is rare. Accepted, and forgiven. Keep the roof; may it keep your grain dry."}
+{"round":9,"type":"crime_case","player":"Mirabent","target":"Corvane","ok":true}
+{"round":9,"type":"trade","kind":"offer","id":15,"from":"Kethra","to":"Hollin","give":{"food":25},"get":{"wood":15},"received":{"Kethra":{"wood":15},"Hollin":{"food":24}},"open":false,"smuggled":false}
+{"round":9,"type":"trade","kind":"offer","id":16,"from":"Mirabent","to":"Kethra","give":{"wood":15},"get":{"food":20},"received":{"Mirabent":{"food":19},"Kethra":{"wood":15}},"open":false,"smuggled":false}
+{"round":9,"type":"trade","kind":"offer","id":17,"from":"Mirabent","to":"Thessaly","give":{"stone":15},"get":{"food":20},"received":{"Mirabent":{"food":19},"Thessaly":{"stone":15}},"open":false,"smuggled":false}
+{"round":9,"type":"trade","kind":"offer","id":18,"from":"Mirabent","to":"Hollin","give":{"stone":15},"get":{"food":20},"received":{"Mirabent":{"food":19},"Hollin":{"stone":15}},"open":false,"smuggled":false}
+{"round":9,"type":"trade_offer","id":19,"from":"Corvane","to":"Kethra","give":{"wood":15},"get":{"food":19}}
+{"round":9,"type":"caravan","kind":"caravan","from":"Thessaly","to":"caravan","give":{"stone":34},"get":{"gold":39},"spread":0.22}
+{"round":9,"type":"caravan","kind":"caravan","from":"Mirabent","to":"caravan","give":{"stone":20},"get":{"gold":23},"spread":0.22}
+{"round":9,"type":"caravan","kind":"caravan","from":"Hollin","to":"caravan","give":{"stone":25},"get":{"gold":30},"spread":0.17}
+{"round":9,"type":"tech","player":"Corvane","tech":"pottery","tier":1,"first":false}
+{"round":9,"type":"construction","player":"Kethra","built":["granary"],"failed":[]}
+{"round":9,"type":"construction","player":"Thessaly","built":["quarryworks"],"failed":[]}
+{"round":9,"type":"expansion","player":"Hollin","terrain":"river","wildsLeft":0}
+{"round":9,"type":"expedition","player":"Thessaly","region":"far","outcome":"disease","sent":6,"back":3,"dead":3,"heat":1}
+{"round":9,"type":"charter","player":"Thessaly","terrain":"river","price":40}
+{"round":9,"type":"npc_spawn","id":"L10","kind":"lair","name":"Wyrm Hole","strength":26,"by":"npc"}
+{"round":9,"type":"weather","kind":"flood","name":"flood","harmful":true,"target":"Thessaly","toll":2,"drowned":2,"dead":0,"food":8,"dur":2}
+{"round":9,"type":"weather","kind":"storm","name":"great storm","harmful":true,"target":"Mirabent","toll":2,"food":7,"wood":2,"wreck":null}
+{"round":9,"type":"weather","kind":"golden","name":"golden season","harmful":false,"target":"Hollin","toll":0}
+{"round":9,"type":"feat","player":"Kethra","feat":"merchant","label":"First merchant prince (8 deals)","points":3}
+{"round":9,"type":"feat","player":"Mirabent","feat":"merchant","label":"First merchant prince (8 deals)","points":3}
+{"round":10,"type":"pact_formed","a":"Corvane","b":"Kethra","pact":"nonaggression","since":10,"until":19,"secret":false,"how":"accepted","proposalId":1}
+{"round":10,"type":"pact_formed","a":"Corvane","b":"Hollin","pact":"nonaggression","since":10,"until":19,"secret":false,"how":"accepted","proposalId":2}
+{"round":10,"type":"message","from":"Kethra","to":"Corvane","private":true,"text":"Accepted, both. Ten rounds, upkeep paid on time, grain for wood every round. You'll get my price first when the hunger comes."}
+{"round":10,"type":"message","from":"Mirabent","to":"all","text":"Mirabent's stall is open all through the lean years: marble, timber and a smile. Standing contracts on offer to friends - steady carts, no haggling, prompt delivery."}
+{"round":10,"type":"message","from":"Hollin","to":"Corvane","private":true,"text":"Accepted. Ten quiet rounds, and longer if we both like the quiet. I hear you have cleared four broods already; the wilds owe you. Do you need grain for your soldiers when the hunger comes?"}
+{"round":10,"type":"mercs_hired","company":"M7","by":"Corvane","wage":13}
+{"round":10,"type":"crime_incident","thief":"Mirabent","victim":"Corvane","kind":"heist","until":16,"guild":false}
+{"round":10,"type":"crime","thief":"Mirabent","target":"Corvane","kind":"heist","rogues":6,"guild":false,"casing":1,"lean":0,"power":8.5,"security":22.05,"pSucc":0.28,"success":false,"pCaught":0.4,"caught":true,"bribe":15,"lost":3,"restitution":10,"named":true,"took":{}}
+{"round":10,"type":"trade","kind":"offer","id":19,"from":"Corvane","to":"Kethra","give":{"wood":15},"get":{"food":19},"received":{"Corvane":{"food":19},"Kethra":{"wood":15}},"open":false,"smuggled":false}
+{"round":10,"type":"trade_offer","id":20,"from":"Mirabent","to":"Kethra","give":{"wood":15},"get":{"food":20}}
+{"round":10,"type":"trade_offer","id":21,"from":"Mirabent","to":"Thessaly","give":{"stone":12},"get":{"food":16}}
+{"round":10,"type":"trade_offer","id":22,"from":"Mirabent","to":"Hollin","give":{"stone":12},"get":{"food":16}}
+{"round":10,"type":"caravan","kind":"caravan","from":"Corvane","to":"caravan","give":{"wood":20},"get":{"gold":19},"spread":0.19}
+{"round":10,"type":"tech","player":"Mirabent","tech":"masonry","tier":1,"first":true}
+{"round":10,"type":"tech","player":"Hollin","tech":"preservation","tier":2,"first":true}
+{"round":10,"type":"construction","player":"Kethra","built":["house"],"failed":[]}
+{"round":10,"type":"construction","player":"Thessaly","built":["granary"],"failed":[]}
+{"round":10,"type":"construction","player":"Mirabent","built":["quarryworks"],"failed":[]}
+{"round":10,"type":"construction","player":"Hollin","built":["house","sawmill"],"failed":[]}
+{"round":10,"type":"charter","player":"Hollin","terrain":"river","price":40}
+{"round":10,"type":"npc_spawn","id":"W11","kind":"warband","name":"Lantern Guard (turned bandit)","strength":15.6,"by":"npc"}
+{"round":10,"type":"npc_spawn","id":"M12","kind":"mercs","name":"Brass Spears","strength":17.7,"by":"npc"}
+{"round":10,"type":"weather","kind":"drought","name":"drought","harmful":true,"target":"Kethra","toll":0,"dur":3,"foodMult":-0.1}
+{"round":10,"type":"weather","kind":"rains","name":"gentle rains","harmful":false,"target":"Thessaly","toll":0}
+{"round":10,"type":"weather","kind":"drought","name":"drought","harmful":true,"target":"Corvane","toll":0,"dur":3,"foodMult":-0.1}
+{"round":11,"type":"pact_proposed","id":3,"from":"Thessaly","to":"Hollin","pact":"nonaggression","rounds":12,"secret":false}
+{"round":11,"type":"pact_proposed","id":4,"from":"Thessaly","to":"Kethra","pact":"nonaggression","rounds":12,"secret":false}
+{"round":11,"type":"message","from":"Thessaly","to":"Hollin","private":true,"text":"Healer, the Storm-Reader offers a quiet border for twelve rounds. My delta grows grain; your sickhouse may need it when the lean seasons bite. Peace first, bread after."}
+{"round":11,"type":"message","from":"Thessaly","to":"Kethra","private":true,"text":"Delta to delta, Hungry Banner: twelve rounds of non-aggression, honest upkeep, and grain trades when you are short. The gulls say a calm border profits us both."}
+{"round":11,"type":"message","from":"Corvane","to":"Mirabent","private":true,"text":"Your crew was caught in my storehouse, neighbour. Ten gold received. The remainder of the account, and one apology, remain outstanding. I do not forget figures."}
+{"round":11,"type":"message","from":"Corvane","to":"Hollin","private":true,"text":"Grain I have, for now. Thank you. If the hunger bites you harder than me, ask; I will sell at a fair figure, not a famine one."}
+{"round":11,"type":"message","from":"Mirabent","to":"all","text":"Well, the heralds have it right: my lads were caught with their hands in Corvane's vaults. A fence who's caught pays up with a smile - restitution paid, and a cart of grain on its way to the Ledger-Keeper besides. My market deals stand exactly as before; a handshake with Mirabent is still good as gold."}
+{"round":11,"type":"message","from":"Mirabent","to":"Corvane","private":true,"text":"Corvane, you caught me fair and square, and I tip my hat to your watchmen. 25 grain is on your table for a single log - call it an apology with interest. I'd rather be your trading partner than your puzzle."}
+{"round":11,"type":"message","from":"Hollin","to":"Mirabent","private":true,"text":"Accepted, friend. Steady carts, steady neighbours. I heard a sad tale about thieves near Corvane's granary; I trust they were no one you know."}
+{"round":11,"type":"message","from":"Hollin","to":"Corvane","private":true,"text":"I am sorry to hear thieves troubled you. If they left your people short, tell me; I have grain to spare this season."}
+{"round":11,"type":"crime_case","player":"Corvane","target":"Mirabent","ok":true}
+{"round":11,"type":"trade","kind":"offer","id":20,"from":"Mirabent","to":"Kethra","give":{"wood":15},"get":{"food":20},"received":{"Mirabent":{"food":19},"Kethra":{"wood":15}},"open":false,"smuggled":false}
+{"round":11,"type":"trade","kind":"offer","id":21,"from":"Mirabent","to":"Thessaly","give":{"stone":12},"get":{"food":16},"received":{"Mirabent":{"food":16},"Thessaly":{"stone":12}},"open":false,"smuggled":false}
+{"round":11,"type":"trade","kind":"offer","id":22,"from":"Mirabent","to":"Hollin","give":{"stone":12},"get":{"food":16},"received":{"Mirabent":{"food":16},"Hollin":{"stone":12}},"open":false,"smuggled":false}
+{"round":11,"type":"trade","kind":"contract","id":19,"from":"Corvane","to":"Kethra","give":{"wood":15},"get":{"food":19},"received":{"Corvane":{"food":19},"Kethra":{"wood":15}},"open":false,"smuggled":false}
+{"round":11,"type":"trade_offer","id":23,"from":"Mirabent","to":"Corvane","give":{"food":25},"get":{"wood":1}}
+{"round":11,"type":"caravan","kind":"caravan","from":"Mirabent","to":"caravan","give":{"food":45},"get":{"gold":39},"spread":0.21}
+{"round":11,"type":"tech","player":"Kethra","tech":"preservation","tier":2,"first":false}
+{"round":11,"type":"tech","player":"Thessaly","tech":"pottery","tier":1,"first":false}
+{"round":11,"type":"construction","player":"Kethra","built":["market","house"],"failed":[]}
+{"round":11,"type":"construction","player":"Corvane","built":["watchhouse"],"failed":[]}
+{"round":11,"type":"construction","player":"Mirabent","built":["market"],"failed":[]}
+{"round":11,"type":"construction","player":"Hollin","built":["watchhouse","house"],"failed":[]}
+{"round":11,"type":"npc_slain","threat":"L10","kind":"lair","name":"Wyrm Hole","strength":27,"by":["Corvane"],"ratio":1}
+{"round":11,"type":"hunger_announced","from":13,"until":14,"mult":-0.25}
+{"round":11,"type":"weather","kind":"flood","name":"flood","harmful":true,"target":"Thessaly","toll":3,"drowned":2,"dead":0,"food":15,"dur":2}
+{"round":11,"type":"weather","kind":"scholars","name":"wandering scholars","harmful":false,"target":"Corvane","toll":0}
+{"round":11,"type":"weather","kind":"rains","name":"gentle rains","harmful":false,"target":"Mirabent","toll":0}
+{"round":11,"type":"feat","player":"Hollin","feat":"build15","label":"First to raise 15 buildings","points":4}
+{"round":12,"type":"pact_formed","a":"Thessaly","b":"Kethra","pact":"nonaggression","since":12,"until":23,"secret":false,"how":"accepted","proposalId":4}
+{"round":12,"type":"pact_formed","a":"Thessaly","b":"Hollin","pact":"nonaggression","since":12,"until":23,"secret":false,"how":"accepted","proposalId":3}
+{"round":12,"type":"pact_proposed","id":5,"from":"Mirabent","to":"Thessaly","pact":"nonaggression","rounds":10,"secret":false}
+{"round":12,"type":"pact_proposed","id":6,"from":"Mirabent","to":"Hollin","pact":"nonaggression","rounds":10,"secret":false}
+{"round":12,"type":"message","from":"Kethra","to":"Thessaly","private":true,"text":"Accepted. Twelve rounds, upkeep paid. If you run short in the hunger year, come to me first and I'll name a fair number."}
+{"round":12,"type":"message","from":"Corvane","to":"Mirabent","private":true,"text":"Grain accepted. By my ledger your crew planned roughly forty; restitution ten, grain worth about twenty-two. Eight gold outstanding. Pay it and the account closes, and we trade as if nothing happened. I mean that literally."}
+{"round":12,"type":"message","from":"Mirabent","to":"Corvane","private":true,"text":"You're right, and you'll have it with flair: my sincere apology, plus 10 gold on your table on top of the 25 grain already there. Accept both and my account with you is square. Mirabent pays her debts."}
+{"round":12,"type":"message","from":"Mirabent","to":"Hollin","private":true,"text":"Ah, Healer - it was me, and I've owned it publicly. A bad wager and I'm paying for it. I've sent you a non-aggression pact; I'd like my word in writing with at least one honest neighbour."}
+{"round":12,"type":"message","from":"Mirabent","to":"Thessaly","private":true,"text":"Storm-Reader, our carts run like clockwork. Let's put a non-aggression pact under it - proposal on your table."}
+{"round":12,"type":"message","from":"Hollin","to":"Thessaly","private":true,"text":"Accepted, Storm-Reader: peace first. Bread I have this season, more than I need; if the hunger bites your delta, write to me before you write to anyone else. What does the sky say of the coming years?"}
+{"round":12,"type":"trade","kind":"offer","id":23,"from":"Mirabent","to":"Corvane","give":{"food":25},"get":{"wood":1},"received":{"Mirabent":{"wood":1},"Corvane":{"food":24}},"open":false,"smuggled":false}
+{"round":12,"type":"trade","kind":"contract","id":19,"from":"Corvane","to":"Kethra","give":{"wood":15},"get":{"food":19},"received":{"Corvane":{"food":19},"Kethra":{"wood":15}},"open":false,"smuggled":false}
+{"round":12,"type":"trade","kind":"contract","id":20,"from":"Mirabent","to":"Kethra","give":{"wood":15},"get":{"food":20},"received":{"Mirabent":{"food":20},"Kethra":{"wood":15}},"open":false,"smuggled":false}
+{"round":12,"type":"trade","kind":"contract","id":21,"from":"Mirabent","to":"Thessaly","give":{"stone":12},"get":{"food":16},"received":{"Mirabent":{"food":16},"Thessaly":{"stone":12}},"open":false,"smuggled":false}
+{"round":12,"type":"trade","kind":"contract","id":22,"from":"Mirabent","to":"Hollin","give":{"stone":12},"get":{"food":16},"received":{"Mirabent":{"food":16},"Hollin":{"stone":12}},"open":false,"smuggled":false}
+{"round":12,"type":"trade_offer","id":24,"from":"Mirabent","to":"Corvane","give":{"gold":10},"get":{"wood":1}}
+{"round":12,"type":"tech","player":"Mirabent","tech":"pottery","tier":1,"first":false}
+{"round":12,"type":"construction","player":"Kethra","built":["watchhouse"],"failed":[]}
+{"round":12,"type":"construction","player":"Thessaly","built":["watchhouse"],"failed":[]}
+{"round":12,"type":"construction","player":"Corvane","built":["granary"],"failed":[]}
+{"round":12,"type":"construction","player":"Mirabent","built":["shrine"],"failed":["sawmill(cost)"]}
+{"round":12,"type":"construction","player":"Hollin","built":["market"],"failed":[]}
+{"round":12,"type":"npc_slain","threat":"W11","kind":"warband","name":"Lantern Guard (turned bandit)","strength":19.6,"by":["Corvane"],"ratio":1.7}
+{"round":12,"type":"weather","kind":"migrants","name":"migrants","harmful":false,"target":"Kethra","toll":0,"arrived":7}
+{"round":12,"type":"weather","kind":"blizzard","name":"blizzard","harmful":true,"target":"Corvane","toll":5,"food":23,"wood":0,"dead":0}
+{"round":13,"type":"pact_rejected","by":"Thessaly","from":"Mirabent","pact":"nonaggression","proposalId":5}
+{"round":13,"type":"pact_formed","a":"Mirabent","b":"Hollin","pact":"nonaggression","since":13,"until":22,"secret":false,"how":"accepted","proposalId":6}
+{"round":13,"type":"message","from":"Kethra","to":"all","text":"Hunger year. Kethra has grain. 40 for 46 gold on the table to all, or stone/wood at fair rates. Pact partners ask me first and get a better number."}
+{"round":13,"type":"message","from":"Thessaly","to":"Mirabent","private":true,"text":"Our carts run fine without a seal on them, friend; three pacts would bleed my thin purse dry. The marble road stays open and my word is my word."}
+{"round":13,"type":"message","from":"Thessaly","to":"Hollin","private":true,"text":"The sky says: this hunger is the first of four. Worse around R24, worse again around R36, then R45. Granaries and preserved grain will decide who stands. If you go short, my delta will sell to you before anyone."}
+{"round":13,"type":"message","from":"Corvane","to":"Mirabent","private":true,"text":"Received. Account closed; you are two gold in credit with me. That is not a figure of speech. Trade freely."}
+{"round":13,"type":"message","from":"Mirabent","to":"Corvane","private":true,"text":"Ten gold on your table - your eight with two for the inconvenience. Account closed, and gladly. If you ever want marble or grain, my carts know your road now."}
+{"round":13,"type":"message","from":"Hollin","to":"Mirabent","private":true,"text":"Accepted. A rogue who confesses is halfway to a patient I can treat. Keep your lads out of my granary and we shall be friends long after the lean years."}
+{"round":13,"type":"trade","kind":"offer","id":24,"from":"Mirabent","to":"Corvane","give":{"gold":10},"get":{"wood":1},"received":{"Mirabent":{"wood":1},"Corvane":{"gold":10}},"open":false,"smuggled":false}
+{"round":13,"type":"trade","kind":"contract","id":20,"from":"Mirabent","to":"Kethra","give":{"wood":15},"get":{"food":20},"received":{"Mirabent":{"food":20},"Kethra":{"wood":15}},"open":false,"smuggled":false}
+{"round":13,"type":"trade_contract_broken","id":21,"defaulter":"Mirabent"}
+{"round":13,"type":"trade_contract_broken","id":22,"defaulter":"Mirabent"}
+{"round":13,"type":"trade_offer","id":25,"from":"Kethra","to":"all","give":{"food":40},"get":{"gold":46}}
+{"round":13,"type":"trade_offer","id":26,"from":"Corvane","to":"all","give":{"food":30},"get":{"wood":24}}
+{"round":13,"type":"caravan","kind":"caravan","from":"Kethra","to":"caravan","give":{"food":50},"get":{"gold":47},"spread":0.16}
+{"round":13,"type":"caravan","kind":"caravan","from":"Thessaly","to":"caravan","give":{"food":50},"get":{"gold":43},"spread":0.21}
+{"round":13,"type":"caravan","kind":"caravan","from":"Corvane","to":"caravan","give":{"gold":45},"get":{"wood":30},"spread":0.19}
+{"round":13,"type":"tech","player":"Thessaly","tech":"cartography","tier":1,"first":true}
+{"round":13,"type":"tech","player":"Corvane","tech":"preservation","tier":2,"first":false}
+{"round":13,"type":"tech","player":"Hollin","tech":"writing","tier":1,"first":true}
+{"round":13,"type":"construction","player":"Kethra","built":["granary","house"],"failed":[]}
+{"round":13,"type":"construction","player":"Hollin","built":["granary"],"failed":[]}
+{"round":13,"type":"weather","kind":"earthquake","name":"earthquake","harmful":true,"target":"Kethra","toll":0,"wrecks":["watchhouse"],"dead":0,"vein":{"ore":25,"stone":23}}
+{"round":13,"type":"weather","kind":"flood","name":"flood","harmful":true,"target":"Mirabent","toll":7,"drowned":2,"dead":1,"food":22,"dur":1}
+{"round":14,"type":"message","from":"Kethra","to":"Corvane","private":true,"text":"Can't spare wood, I'm short myself. If you need grain, I'll sell it for gold or stone at a pact-partner price: 30 grain for 30 gold."}
+{"round":14,"type":"message","from":"Mirabent","to":"Thessaly","private":true,"text":"Fair enough, no seal needed. My apologies for the missed cart - my quarries ran dry building a shrine. The contract is back on your table and my quarrymen are working double."}
+{"round":14,"type":"message","from":"Mirabent","to":"Hollin","private":true,"text":"Pact sealed, Healer, and my lads stay well clear of your granary. Sorry for the missed marble cart - the contract is re-offered and the quarries are full again."}
+{"round":14,"type":"message","from":"Hollin","to":"Thessaly","private":true,"text":"Thank you, Storm-Reader; your sky and my granaries agree. If your delta ever needs grain instead, I would trade it for your forecasts and a little stone."}
+{"round":14,"type":"message","from":"Hollin","to":"Corvane","private":true,"text":"Taken. Your ledger and my sickhouse do good business."}
+{"round":14,"type":"trade","kind":"offer","id":26,"from":"Corvane","to":"Hollin","give":{"food":30},"get":{"wood":24},"received":{"Corvane":{"wood":23},"Hollin":{"food":29}},"open":true,"smuggled":false}
+{"round":14,"type":"trade","kind":"contract","id":20,"from":"Mirabent","to":"Kethra","give":{"wood":15},"get":{"food":20},"received":{"Mirabent":{"food":20},"Kethra":{"wood":15}},"open":false,"smuggled":false}
+{"round":14,"type":"trade_offer","id":27,"from":"Mirabent","to":"Thessaly","give":{"stone":12},"get":{"food":16}}
+{"round":14,"type":"trade_offer","id":28,"from":"Mirabent","to":"Hollin","give":{"stone":12},"get":{"food":16}}
+{"round":14,"type":"trade_offer","id":29,"from":"Mirabent","to":"all","give":{"food":30},"get":{"gold":33}}
+{"round":14,"type":"construction","player":"Kethra","built":["shrine","house"],"failed":[]}
+{"round":14,"type":"construction","player":"Corvane","built":["shrine","sawmill"],"failed":[]}
+{"round":14,"type":"construction","player":"Mirabent","built":["market","sawmill"],"failed":[]}
+{"round":14,"type":"expedition_out","player":"Thessaly","id":2,"region":"deep","size":14,"food":28,"gold":28}
+{"round":14,"type":"npc_spawn","id":"W13","kind":"warband","name":"Ash Riders","strength":11.9,"by":"npc"}
+{"round":14,"type":"weather","kind":"storm","name":"great storm","harmful":true,"target":"Kethra","toll":5,"food":23,"wood":0,"wreck":null}
+{"round":14,"type":"weather","kind":"flood","name":"flood","harmful":true,"target":"Thessaly","toll":2,"drowned":1,"dead":0,"food":9,"dur":1}
+{"round":14,"type":"weather","kind":"earthquake","name":"earthquake","harmful":true,"target":"Corvane","toll":0,"wrecks":["sawmill"],"dead":0,"vein":null}
+{"round":15,"type":"message","from":"Thessaly","to":"Hollin","private":true,"text":"A small cart on your table: my grain for your stone. Forecasts come free between friends: my sky shows the next hunger near R24, three rounds long and sharper than this one."}
+{"round":15,"type":"message","from":"Thessaly","to":"Corvane","private":true,"text":"Ledger-Keeper, the Storm-Reader has grain to spare. An offer sits with you: 25 grain for 18 timber. Fair and written."}
+{"round":15,"type":"message","from":"Hollin","to":"Mirabent","private":true,"text":"Renewed. My carts of grain go out each round; let yours come back with marble."}
+{"round":15,"type":"espionage","by":"Mirabent","target":"Kethra","mission":"intel","spies":2,"ok":false,"caught":true}
+{"round":15,"type":"spy_caught","by":"Mirabent","target":"Kethra","mission":"intel","dead":1,"named":true,"byCounter":false,"infamy":1,"hiddenInfamy":0}
+{"round":15,"type":"mercs_hired","company":"M12","by":"Corvane","wage":12}
+{"round":15,"type":"crime_racket","player":"Mirabent","victim":"Kethra","rogues":6,"took":{"gold":18},"pBust":0.19}
+{"round":15,"type":"trade","kind":"offer","id":27,"from":"Mirabent","to":"Thessaly","give":{"stone":12},"get":{"food":16},"received":{"Mirabent":{"food":16},"Thessaly":{"stone":12}},"open":false,"smuggled":false}
+{"round":15,"type":"trade","kind":"offer","id":28,"from":"Mirabent","to":"Hollin","give":{"stone":12},"get":{"food":16},"received":{"Mirabent":{"food":16},"Hollin":{"stone":12}},"open":false,"smuggled":false}
+{"round":15,"type":"trade","kind":"contract","id":20,"from":"Mirabent","to":"Kethra","give":{"wood":15},"get":{"food":20},"received":{"Mirabent":{"food":20},"Kethra":{"wood":15}},"open":false,"smuggled":false}
+{"round":15,"type":"trade_offer","id":30,"from":"Thessaly","to":"Corvane","give":{"food":25},"get":{"wood":18}}
+{"round":15,"type":"trade_offer","id":31,"from":"Thessaly","to":"Hollin","give":{"food":20},"get":{"stone":14}}
+{"round":15,"type":"caravan","kind":"caravan","from":"Kethra","to":"caravan","give":{"food":60},"get":{"gold":63},"spread":0.16}
+{"round":15,"type":"tech","player":"Corvane","tech":"writing","tier":1,"first":false}
+{"round":15,"type":"construction","player":"Thessaly","built":["market"],"failed":[]}
+{"round":15,"type":"construction","player":"Corvane","built":["sawmill"],"failed":[]}
+{"round":15,"type":"construction","player":"Mirabent","built":["watchhouse"],"failed":[]}
+{"round":15,"type":"construction","player":"Hollin","built":["library","house"],"failed":[]}
+{"round":15,"type":"npc_hunt_failed","threat":"W13","by":["Corvane"],"ratio":0.6}
+{"round":15,"type":"expedition_out","player":"Kethra","id":3,"region":"far","size":18,"food":28,"gold":36}
+{"round":15,"type":"npc_spawn","id":"W14","kind":"warband","name":"Spider Deeps Brood","strength":13.7,"by":"npc"}
+{"round":15,"type":"npc_spawn","id":"W15","kind":"warband","name":"Free Company of Orm (turned bandit)","strength":8.2,"by":"npc"}
+{"round":15,"type":"npc_spawn","id":"M16","kind":"mercs","name":"Grey Cloaks","strength":14.8,"by":"npc"}
+{"round":15,"type":"weather","kind":"wildfire","name":"wildfire","harmful":true,"target":"Thessaly","toll":5,"burnt":1,"wood":16,"wreck":null,"dead":0,"dur":2}
+{"round":15,"type":"weather","kind":"wildfire","name":"wildfire","harmful":true,"target":"Mirabent","toll":2,"burnt":1,"wood":8,"wreck":null,"dead":0,"dur":2}
+{"round":16,"type":"message","from":"Kethra","to":"all","text":"Mirabent's spies were caught in my halls and her racket bled my markets. I named my price for slights on day one. I have come to weigh her granary myself. Everyone else: my bargains stand, my grain is for sale."}
+{"round":16,"type":"message","from":"Mirabent","to":"Kethra","private":true,"text":"Banner, I'm red-faced: those two clowns were only meant to count your woodpiles so I could price my next contract right. Clumsy of me. To make amends, I'll sell you timber at a friend's price whenever you ask - name the number."}
+{"round":16,"type":"message","from":"Hollin","to":"Thessaly","private":true,"text":"Taken with thanks, and thank you for the sky. Three rounds near R24, sharper: I will remember who warned me. Should your delta flood, my granary is open to you."}
+{"round":16,"type":"crime_racket","player":"Mirabent","victim":"Kethra","rogues":9,"took":{"gold":23},"pBust":0.16}
+{"round":16,"type":"trade_cancel","player":"Kethra","id":25}
+{"round":16,"type":"trade","kind":"offer","id":30,"from":"Thessaly","to":"Corvane","give":{"food":25},"get":{"wood":18},"received":{"Thessaly":{"wood":18},"Corvane":{"food":24}},"open":false,"smuggled":false}
+{"round":16,"type":"trade","kind":"offer","id":31,"from":"Thessaly","to":"Hollin","give":{"food":20},"get":{"stone":14},"received":{"Thessaly":{"stone":14},"Hollin":{"food":19}},"open":false,"smuggled":false}
+{"round":16,"type":"trade","kind":"contract","id":27,"from":"Mirabent","to":"Thessaly","give":{"stone":12},"get":{"food":16},"received":{"Mirabent":{"food":16},"Thessaly":{"stone":12}},"open":false,"smuggled":false}
+{"round":16,"type":"trade","kind":"contract","id":28,"from":"Mirabent","to":"Hollin","give":{"stone":12},"get":{"food":16},"received":{"Mirabent":{"food":16},"Hollin":{"stone":12}},"open":false,"smuggled":false}
+{"round":16,"type":"caravan","kind":"caravan","from":"Thessaly","to":"caravan","give":{"food":60},"get":{"gold":59},"spread":0.18}
+{"round":16,"type":"tech","player":"Hollin","tech":"irrigation","tier":2,"first":true}
+{"round":16,"type":"construction","player":"Thessaly","built":["shrine"],"failed":[]}
+{"round":16,"type":"construction","player":"Corvane","built":["library"],"failed":[]}
+{"round":16,"type":"construction","player":"Mirabent","built":["shrine"],"failed":[]}
+{"round":16,"type":"construction","player":"Hollin","built":["house"],"failed":[]}
+{"round":16,"type":"battle","attacker":"Kethra","defender":"Mirabent","goal":"granary","sent":14,"mercs":0,"armed":14,"defenders":0,"defMercs":0,"allies":[],"allySoldiers":0,"militia":7,"walls":0,"garrison":0,"garrisonFrom":[],"distracted":"battling the weather","surprise":false,"disguised":false,"unmasked":false,"known":true,"aPower":18.9,"dPower":3.3,"ratio":5.69,"outcome":"granary seized","winner":"Kethra","tilesTaken":0,"burned":null,"civilians":0,"killed":3,"attackerLost":1,"defenderLost":2,"allyLosses":{},"loot":{"food":258},"tile":null,"betrayal":false,"infamy":0}
+{"round":16,"type":"npc_slain","threat":"W13","kind":"warband","name":"Ash Riders","strength":12.1,"by":["Corvane"],"ratio":2.9}
+{"round":16,"type":"npc_spawn","id":"W17","kind":"warband","name":"Ash Riders","strength":10.6,"by":"npc"}
+{"round":16,"type":"weather","kind":"blizzard","name":"blizzard","harmful":true,"target":"Kethra","toll":8,"food":34,"wood":3,"dead":0}
+{"round":16,"type":"weather","kind":"golden","name":"golden season","harmful":false,"target":"Mirabent","toll":0}
+{"round":16,"type":"weather","kind":"storm","name":"great storm","harmful":true,"target":"Hollin","toll":5,"food":25,"wood":1,"wreck":"granary"}
+{"round":16,"type":"feat","player":"Kethra","feat":"shadow","label":"The Shadow Hand (300 value in spoils)","points":5}
+{"round":17,"type":"pact_proposed","id":7,"from":"Mirabent","to":"Kethra","pact":"nonaggression","rounds":10,"secret":false}
+{"round":17,"type":"message","from":"Kethra","to":"Mirabent","private":true,"text":"Your racket squeezed my markets again this round, after your apology. Call off your rogues and pay back the 41 gold and we talk. Until then I keep collecting."}
+{"round":17,"type":"message","from":"Mirabent","to":"Kethra","private":true,"text":"Well played, Banner - you named your price on day one and you collected it with interest. My lads are called home; the squeeze on your markets ends this round. 258 grain against 41 gold: I'd say you're well ahead. Shall we call the books square? A non-aggression pact is on your table, and my timber is still for sale."}
+{"round":17,"type":"message","from":"Mirabent","to":"all","text":"The Hungry Banner has made her point, and I tip my hat. Mirabent's racket is closed, my debts are paid, and my stall stays open: marble, timber and grain to all honest buyers."}
+{"round":17,"type":"message","from":"Hollin","to":"Mirabent","private":true,"text":"I hear Kethra marches toward your granary. I will not take sides in a quarrel over spies, but I will not let your children starve either. If the fighting leaves you short, write to me."}
+{"round":17,"type":"trade","kind":"contract","id":27,"from":"Mirabent","to":"Thessaly","give":{"stone":12},"get":{"food":16},"received":{"Mirabent":{"food":16},"Thessaly":{"stone":12}},"open":false,"smuggled":false}
+{"round":17,"type":"trade","kind":"contract","id":28,"from":"Mirabent","to":"Hollin","give":{"stone":12},"get":{"food":16},"received":{"Mirabent":{"food":16},"Hollin":{"stone":12}},"open":false,"smuggled":false}
+{"round":17,"type":"caravan","kind":"caravan","from":"Kethra","to":"caravan","give":{"food":60},"get":{"gold":59},"spread":0.17}
+{"round":17,"type":"caravan","kind":"caravan","from":"Hollin","to":"caravan","give":{"food":60},"get":{"gold":58},"spread":0.17}
+{"round":17,"type":"trade_expired","id":29,"from":"Mirabent","to":"all"}
+{"round":17,"type":"tech","player":"Kethra","tech":"irrigation","tier":2,"first":false}
+{"round":17,"type":"construction","player":"Kethra","built":["wall","house"],"failed":[]}
+{"round":17,"type":"construction","player":"Thessaly","built":["shrine"],"failed":[]}
+{"round":17,"type":"construction","player":"Hollin","built":["granary","house"],"failed":[]}
+{"round":17,"type":"battle","attacker":"Kethra","defender":"Mirabent","goal":"raid","sent":13,"mercs":0,"armed":13,"defenders":6,"defMercs":0,"allies":[],"allySoldiers":0,"militia":6,"walls":0,"garrison":0,"garrisonFrom":[],"distracted":null,"surprise":false,"disguised":false,"unmasked":false,"known":true,"aPower":20.5,"dPower":11.7,"ratio":1.75,"outcome":"raided","winner":"Kethra","tilesTaken":0,"burned":null,"civilians":0,"killed":5,"attackerLost":2,"defenderLost":3,"allyLosses":{},"loot":{"food":71,"wood":20,"stone":10,"ore":14,"gold":15},"tile":null,"betrayal":false,"infamy":0}
+{"round":17,"type":"npc_slain","threat":"W14","kind":"warband","name":"Spider Deeps Brood","strength":17.4,"by":["Corvane"],"ratio":1.6}
+{"round":17,"type":"npc_spawn","id":"W18","kind":"warband","name":"Troll Den Brood","strength":13.8,"by":"npc"}
+{"round":17,"type":"weather","kind":"golden","name":"golden season","harmful":false,"target":"Thessaly","toll":0}
+{"round":17,"type":"weather","kind":"flood","name":"flood","harmful":true,"target":"Mirabent","toll":1,"drowned":1,"dead":0,"food":7,"dur":1}
+{"round":17,"type":"weather","kind":"flood","name":"flood","harmful":true,"target":"Hollin","toll":4,"drowned":1,"dead":0,"food":20,"dur":1}
+{"round":18,"type":"pact_rejected","by":"Kethra","from":"Mirabent","pact":"nonaggression","proposalId":7}
+{"round":18,"type":"pact_proposed","id":8,"from":"Kethra","to":"Corvane","pact":"nonaggression","rounds":12,"secret":false}
+{"round":18,"type":"message","from":"Kethra","to":"Mirabent","private":true,"text":"The grain paid for your spies. The racket is a separate debt: 41 gold. Send it as an offer and I sign your pact the same round. Until then, no pact, and I watch my woodpiles."}
+{"round":18,"type":"message","from":"Kethra","to":"Corvane","private":true,"text":"Our pact ends at R19. I've proposed twelve more rounds on the same honest terms. You've kept your word; I've kept mine."}
+{"round":18,"type":"message","from":"Mirabent","to":"Kethra","private":true,"text":"Your terms, exactly: 41 gold is on your table for a single log, every coin my racket took. The rogues are home and stay home. You've had my grain and stores besides, so let's close the account and talk - the NAP proposal stands, and so does my timber."}
+{"round":18,"type":"message","from":"Mirabent","to":"Hollin","private":true,"text":"Thank you, Healer - that's the kindest word I've had this season. The quarrel is my fault and I'm paying Kethra back in full. Your marble keeps coming either way."}
+{"round":18,"type":"message","from":"Hollin","to":"Thessaly","private":true,"text":"A cart for you: 30 grain for 20 stone. Your sky has been kind to me; let my granary be kind to you."}
+{"round":18,"type":"message","from":"Hollin","to":"Corvane","private":true,"text":"Our pact ends at R19. I would gladly renew it; propose and I will accept. Meanwhile 30 grain for 22 wood is on your table, to feed your monster-slayers."}
+{"round":18,"type":"trade","kind":"contract","id":27,"from":"Mirabent","to":"Thessaly","give":{"stone":12},"get":{"food":16},"received":{"Mirabent":{"food":16},"Thessaly":{"stone":12}},"open":false,"smuggled":false}
+{"round":18,"type":"trade","kind":"contract","id":28,"from":"Mirabent","to":"Hollin","give":{"stone":12},"get":{"food":16},"received":{"Mirabent":{"food":16},"Hollin":{"stone":12}},"open":false,"smuggled":false}
+{"round":18,"type":"trade_offer","id":32,"from":"Corvane","to":"all","give":{"food":30},"get":{"ore":12}}
+{"round":18,"type":"trade_offer","id":33,"from":"Mirabent","to":"Kethra","give":{"gold":41},"get":{"wood":1}}
+{"round":18,"type":"trade_offer","id":34,"from":"Hollin","to":"Thessaly","give":{"food":30},"get":{"stone":20}}
+{"round":18,"type":"trade_offer","id":35,"from":"Hollin","to":"Corvane","give":{"food":30},"get":{"wood":22}}
+{"round":18,"type":"caravan","kind":"caravan","from":"Kethra","to":"caravan","give":{"food":60},"get":{"gold":56},"spread":0.17}
+{"round":18,"type":"caravan","kind":"caravan","from":"Mirabent","to":"caravan","give":{"wood":25},"get":{"gold":27},"spread":0.1}
+{"round":18,"type":"tech","player":"Kethra","tech":"writing","tier":1,"first":false}
+{"round":18,"type":"tech","player":"Mirabent","tech":"preservation","tier":2,"first":false}
+{"round":18,"type":"construction","player":"Kethra","built":["watchhouse"],"failed":[]}
+{"round":18,"type":"construction","player":"Thessaly","built":["house"],"failed":[]}
+{"round":18,"type":"construction","player":"Corvane","built":["quarryworks","watchhouse"],"failed":[]}
+{"round":18,"type":"construction","player":"Hollin","built":["shrine"],"failed":[]}
+{"round":18,"type":"npc_slain","threat":"W18","kind":"warband","name":"Troll Den Brood","strength":15.6,"by":["Corvane"],"ratio":1.6}
+{"round":18,"type":"expedition","player":"Kethra","region":"far","outcome":"disease","sent":18,"back":11,"dead":7,"heat":1}
+{"round":18,"type":"expedition","player":"Thessaly","region":"deep","outcome":"ruins","sent":14,"back":12,"dead":2,"heat":1}
+{"round":18,"type":"weather","kind":"earthquake","name":"earthquake","harmful":true,"target":"Kethra","toll":3,"wrecks":[],"dead":1,"vein":{"ore":42,"stone":10}}
+{"round":18,"type":"weather","kind":"drought","name":"drought","harmful":true,"target":"Corvane","toll":0,"dur":3,"foodMult":-0.2}
+{"round":18,"type":"weather","kind":"scholars","name":"wandering scholars","harmful":false,"target":"Mirabent","toll":0}
+{"round":19,"type":"pact_formed","a":"Kethra","b":"Corvane","pact":"nonaggression","since":19,"until":30,"secret":false,"how":"accepted","proposalId":8}
+{"round":19,"type":"pact_formed","a":"Kethra","b":"Mirabent","pact":"nonaggression","since":19,"until":28,"secret":false,"how":"mutual","proposalId":9}
+{"round":19,"type":"pact_formed","a":"Corvane","b":"Hollin","pact":"nonaggression","since":19,"until":30,"secret":false,"how":"mutual","proposalId":10}
+{"round":19,"type":"message","from":"Kethra","to":"Mirabent","private":true,"text":"Paid in full. Account closed. Pact proposed as promised, ten rounds. I'll buy your timber too."}
+{"round":19,"type":"message","from":"Thessaly","to":"Hollin","private":true,"text":"Kind cart, healer, but my granary is full to the rafters; keep your grain for the R24 hunger. If you need stone or grain later, ask me."}
+{"round":19,"type":"message","from":"Corvane","to":"Hollin","private":true,"text":"Twelve more rounds proposed. Your grain offer accepted. The account between us is clean, and I intend to keep it so."}
+{"round":19,"type":"message","from":"Corvane","to":"Kethra","private":true,"text":"Accepted. Twelve rounds, same honest terms."}
+{"round":19,"type":"message","from":"Mirabent","to":"Kethra","private":true,"text":"Understood and agreed. The 41 gold offer is on your table (#33), and a fresh NAP proposal beside it. Take both and we're square and sealed."}
+{"round":19,"type":"message","from":"Mirabent","to":"Corvane","private":true,"text":"Grain for ore, gladly taken. Good doing business with you, Ledger-Keeper - and I see I'm still two gold in credit, which pleases me more than it should."}
+{"round":19,"type":"message","from":"Hollin","to":"Corvane","private":true,"text":"Our pact ends this round; a new twelve-round peace is on your desk. I have no ore to spare, I am sorry, but grain for wood is still on offer."}
+{"round":19,"type":"trade","kind":"offer","id":32,"from":"Corvane","to":"Kethra","give":{"food":30},"get":{"ore":12},"received":{"Corvane":{"ore":12},"Kethra":{"food":29}},"open":true,"smuggled":false}
+{"round":19,"type":"trade","kind":"offer","id":33,"from":"Mirabent","to":"Kethra","give":{"gold":41},"get":{"wood":1},"received":{"Mirabent":{"wood":1},"Kethra":{"gold":41}},"open":false,"smuggled":false}
+{"round":19,"type":"trade","kind":"offer","id":35,"from":"Hollin","to":"Corvane","give":{"food":30},"get":{"wood":22},"received":{"Hollin":{"wood":21},"Corvane":{"food":29}},"open":false,"smuggled":false}
+{"round":19,"type":"trade","kind":"contract","id":27,"from":"Mirabent","to":"Thessaly","give":{"stone":12},"get":{"food":16},"received":{"Mirabent":{"food":16},"Thessaly":{"stone":12}},"open":false,"smuggled":false}
+{"round":19,"type":"trade","kind":"contract","id":28,"from":"Mirabent","to":"Hollin","give":{"stone":12},"get":{"food":16},"received":{"Mirabent":{"food":16},"Hollin":{"stone":12}},"open":false,"smuggled":false}
+{"round":19,"type":"trade_offer","id":36,"from":"Mirabent","to":"Thessaly","give":{"stone":12},"get":{"food":16}}
+{"round":19,"type":"trade_offer","id":37,"from":"Mirabent","to":"Hollin","give":{"stone":12},"get":{"food":16}}
+{"round":19,"type":"caravan","kind":"caravan","from":"Kethra","to":"caravan","give":{"food":60},"get":{"gold":56},"spread":0.15}
+{"round":19,"type":"caravan","kind":"caravan","from":"Hollin","to":"caravan","give":{"food":60},"get":{"gold":55},"spread":0.16}
+{"round":19,"type":"tech","player":"Thessaly","tech":"preservation","tier":2,"first":false}
+{"round":19,"type":"tech","player":"Corvane","tech":"irrigation","tier":2,"first":false}
+{"round":19,"type":"tech","player":"Mirabent","tech":"writing","tier":1,"first":false}
+{"round":19,"type":"tech","player":"Hollin","tech":"medicine","tier":2,"first":true}
+{"round":19,"type":"construction","player":"Kethra","built":["library","house"],"failed":[]}
+{"round":19,"type":"construction","player":"Thessaly","built":["wall"],"failed":[]}
+{"round":19,"type":"construction","player":"Mirabent","built":["sawmill","quarryworks"],"failed":[]}
+{"round":19,"type":"construction","player":"Hollin","built":["house","sawmill"],"failed":[]}
+{"round":19,"type":"npc_slain","threat":"W15","kind":"warband","name":"Free Company of Orm (turned bandit)","strength":14.8,"by":["Corvane"],"ratio":1.4}
+{"round":19,"type":"expedition_out","player":"Thessaly","id":4,"region":"deep","size":17,"food":34,"gold":34}
+{"round":19,"type":"expedition_out","player":"Corvane","id":5,"region":"far","size":11,"food":20,"gold":24}
+{"round":19,"type":"expedition_out","player":"Hollin","id":6,"region":"far","size":14,"food":21,"gold":28}
+{"round":19,"type":"weather","kind":"wildfire","name":"wildfire","harmful":true,"target":"Corvane","toll":5,"burnt":1,"wood":18,"wreck":null,"dead":0,"dur":2}
+{"round":20,"type":"message","from":"Kethra","to":"all","text":"Kethra buys wood and stone with grain, steady contracts welcome. My granaries will be open in the hunger year for pact partners at fair prices."}
+{"round":20,"type":"message","from":"Mirabent","to":"Kethra","private":true,"text":"Sealed and glad of it, Banner. As promised, timber: 15 logs for 16 gold each round, six rounds, on your table. Cancel whenever it stops suiting you."}
+{"round":20,"type":"message","from":"Hollin","to":"Mirabent","private":true,"text":"Eight rounds of marble for grain: accepted. Steady as the tides."}
+{"round":20,"type":"mercs_hired","company":"M16","by":"Corvane","wage":10}
+{"round":20,"type":"trade_cancel","player":"Hollin","id":34}
+{"round":20,"type":"trade","kind":"offer","id":36,"from":"Mirabent","to":"Thessaly","give":{"stone":12},"get":{"food":16},"received":{"Mirabent":{"food":16},"Thessaly":{"stone":12}},"open":false,"smuggled":false}
+{"round":20,"type":"trade","kind":"offer","id":37,"from":"Mirabent","to":"Hollin","give":{"stone":12},"get":{"food":16},"received":{"Mirabent":{"food":16},"Hollin":{"stone":12}},"open":false,"smuggled":false}
+{"round":20,"type":"trade_offer","id":38,"from":"Kethra","to":"Corvane","give":{"food":30},"get":{"wood":20}}
+{"round":20,"type":"trade_offer","id":39,"from":"Kethra","to":"all","give":{"food":40},"get":{"stone":25}}
+{"round":20,"type":"trade_offer","id":40,"from":"Mirabent","to":"Kethra","give":{"wood":15},"get":{"gold":16}}
+{"round":20,"type":"caravan","kind":"caravan","from":"Kethra","to":"caravan","give":{"food":60},"get":{"gold":56},"spread":0.13}
+{"round":20,"type":"caravan","kind":"caravan","from":"Kethra","to":"caravan","give":{"gold":56},"get":{"wood":40},"spread":0.13}
+{"round":20,"type":"tech","player":"Thessaly","tech":"writing","tier":1,"first":false}
+{"round":20,"type":"construction","player":"Kethra","built":["quarryworks"],"failed":[]}
+{"round":20,"type":"construction","player":"Thessaly","built":["market"],"failed":[]}
+{"round":20,"type":"construction","player":"Corvane","built":["shrine"],"failed":[]}
+{"round":20,"type":"construction","player":"Mirabent","built":["library"],"failed":[]}
+{"round":20,"type":"construction","player":"Hollin","built":["granary","quarryworks","house"],"failed":[]}
+{"round":20,"type":"expedition_out","player":"Mirabent","id":7,"region":"deep","size":20,"food":40,"gold":0}
+{"round":20,"type":"npc_spawn","id":"W19","kind":"warband","name":"Black Banner","strength":11,"by":"npc"}
+{"round":20,"type":"npc_target","threat":"W17","target":"Hollin","strength":17.6}
+{"round":20,"type":"weather","kind":"blizzard","name":"blizzard","harmful":true,"target":"Kethra","toll":19,"food":91,"wood":4,"dead":0}
+{"round":20,"type":"weather","kind":"earthquake","name":"earthquake","harmful":true,"target":"Thessaly","toll":0,"wrecks":[],"dead":0,"vein":null}
+{"round":20,"type":"weather","kind":"blizzard","name":"blizzard","harmful":true,"target":"Corvane","toll":14,"food":60,"wood":8,"dead":0}
+{"round":20,"type":"feat","player":"Kethra","feat":"pop100","label":"First realm of 100 souls","points":5}
+{"round":21,"type":"message","from":"Thessaly","to":"Kethra","private":true,"text":"Hungry Banner, my granary is full, so grain does not tempt me. Timber for gold sits on your table instead. Our pact ends R23; I'd gladly swear another if you would."}
+{"round":21,"type":"message","from":"Corvane","to":"Hollin","private":true,"text":"The Ash Riders are marching on you. I am hunting them this round with soldiers and the Grey Cloaks. No charge; call it interest on good dealing."}
+{"round":21,"type":"mercs_hired","company":"M7","by":"Hollin","wage":13}
+{"round":21,"type":"trade","kind":"offer","id":39,"from":"Kethra","to":"Mirabent","give":{"food":40},"get":{"stone":25},"received":{"Kethra":{"stone":25},"Mirabent":{"food":40}},"open":true,"smuggled":false}
+{"round":21,"type":"trade","kind":"offer","id":40,"from":"Mirabent","to":"Kethra","give":{"wood":15},"get":{"gold":16},"received":{"Mirabent":{"gold":16},"Kethra":{"wood":15}},"open":false,"smuggled":false}
+{"round":21,"type":"trade","kind":"contract","id":36,"from":"Mirabent","to":"Thessaly","give":{"stone":12},"get":{"food":16},"received":{"Mirabent":{"food":16},"Thessaly":{"stone":12}},"open":false,"smuggled":false}
+{"round":21,"type":"trade","kind":"contract","id":37,"from":"Mirabent","to":"Hollin","give":{"stone":12},"get":{"food":16},"received":{"Mirabent":{"food":16},"Hollin":{"stone":12}},"open":false,"smuggled":false}
+{"round":21,"type":"trade_offer","id":41,"from":"Thessaly","to":"Kethra","give":{"wood":20},"get":{"gold":22}}
+{"round":21,"type":"caravan","kind":"caravan","from":"Kethra","to":"caravan","give":{"food":60},"get":{"gold":56},"spread":0.13}
+{"round":21,"type":"tech","player":"Kethra","tech":"medicine","tier":2,"first":false}
+{"round":21,"type":"tech","player":"Thessaly","tech":"masonry","tier":1,"first":false}
+{"round":21,"type":"tech","player":"Mirabent","tech":"bronze_working","tier":1,"first":true}
+{"round":21,"type":"construction","player":"Kethra","built":["quarryworks","house"],"failed":[]}
+{"round":21,"type":"construction","player":"Thessaly","built":["library"],"failed":[]}
+{"round":21,"type":"construction","player":"Mirabent","built":["house"],"failed":[]}
+{"round":21,"type":"npc_slain","threat":"W17","kind":"warband","name":"Ash Riders","strength":17.6,"by":["Corvane"],"ratio":1.2}
+{"round":21,"type":"npc_spawn","id":"M20","kind":"mercs","name":"Free Company of Orm","strength":14.5,"by":"npc"}
+{"round":21,"type":"hunger_announced","from":23,"until":25,"mult":-0.35}
+{"round":21,"type":"weather","kind":"wildfire","name":"wildfire","harmful":true,"target":"Corvane","toll":5,"burnt":1,"wood":16,"wreck":null,"dead":0,"dur":3}
+{"round":21,"type":"weather","kind":"earthquake","name":"earthquake","harmful":true,"target":"Mirabent","toll":3,"wrecks":[],"dead":1,"vein":null}
+{"round":21,"type":"weather","kind":"storm","name":"great storm","harmful":true,"target":"Hollin","toll":6,"food":29,"wood":2,"wreck":null}
+{"round":22,"type":"pact_proposed","id":13,"from":"Kethra","to":"Thessaly","pact":"nonaggression","rounds":12,"secret":false}
+{"round":22,"type":"pact_proposed","id":14,"from":"Mirabent","to":"Hollin","pact":"nonaggression","rounds":12,"secret":false}
+{"round":22,"type":"message","from":"Kethra","to":"Thessaly","private":true,"text":"Timber taken. New twelve-round pact proposed to start now; I keep paying upkeep. If your granary runs thin in the hunger year, I'll sell to you before anyone."}
+{"round":22,"type":"message","from":"Mirabent","to":"Hollin","private":true,"text":"Our first pact runs out with not a cross word between us, Healer - let's sign another, twelve rounds this time. And when the hunger year bites, if your sickhouse runs short of grain, I have plenty and you'll get a friend's price."}
+{"round":22,"type":"message","from":"Hollin","to":"Corvane","private":true,"text":"You saved my people from the Ash Riders and asked nothing. Healers remember. Forty measures of grain are on your table for a token of two logs; take them for your soldiers in the hunger year."}
+{"round":22,"type":"trade","kind":"offer","id":41,"from":"Thessaly","to":"Kethra","give":{"wood":20},"get":{"gold":22},"received":{"Thessaly":{"gold":21},"Kethra":{"wood":19}},"open":false,"smuggled":false}
+{"round":22,"type":"trade","kind":"contract","id":36,"from":"Mirabent","to":"Thessaly","give":{"stone":12},"get":{"food":16},"received":{"Mirabent":{"food":16},"Thessaly":{"stone":12}},"open":false,"smuggled":false}
+{"round":22,"type":"trade","kind":"contract","id":37,"from":"Mirabent","to":"Hollin","give":{"stone":12},"get":{"food":16},"received":{"Mirabent":{"food":16},"Hollin":{"stone":12}},"open":false,"smuggled":false}
+{"round":22,"type":"trade","kind":"contract","id":40,"from":"Mirabent","to":"Kethra","give":{"wood":15},"get":{"gold":16},"received":{"Mirabent":{"gold":16},"Kethra":{"wood":15}},"open":false,"smuggled":false}
+{"round":22,"type":"trade_offer","id":42,"from":"Hollin","to":"Corvane","give":{"food":40},"get":{"wood":2}}
+{"round":22,"type":"caravan","kind":"caravan","from":"Hollin","to":"caravan","give":{"wood":30},"get":{"gold":31},"spread":0.13}
+{"round":22,"type":"tech","player":"Corvane","tech":"philosophy","tier":2,"first":true}
+{"round":22,"type":"tech","player":"Hollin","tech":"philosophy","tier":2,"first":false}
+{"round":22,"type":"construction","player":"Kethra","built":["market","library"],"failed":[]}
+{"round":22,"type":"construction","player":"Thessaly","built":["library"],"failed":[]}
+{"round":22,"type":"npc_slain","threat":"W19","kind":"warband","name":"Black Banner","strength":12.7,"by":["Corvane"],"ratio":2.5}
+{"round":22,"type":"expedition_out","player":"Kethra","id":8,"region":"far","size":16,"food":26,"gold":32}
+{"round":22,"type":"expedition","player":"Corvane","region":"far","outcome":"disease","sent":11,"back":5,"dead":6,"heat":1}
+{"round":22,"type":"party_lost","player":"Hollin","size":14,"dead":14}
+{"round":22,"type":"expedition","player":"Hollin","region":"far","outcome":"lost","sent":14,"back":0,"dead":14,"heat":1}
+{"round":22,"type":"weather","kind":"earthquake","name":"earthquake","harmful":true,"target":"Hollin","toll":3,"wrecks":[],"dead":1,"vein":null}
+{"round":22,"type":"pact_ended","a":"Mirabent","b":"Hollin","pact":"nonaggression","why":"term completed"}
+{"round":23,"type":"pact_formed","a":"Kethra","b":"Thessaly","pact":"nonaggression","since":23,"until":34,"secret":false,"how":"accepted","proposalId":13}
+{"round":23,"type":"pact_formed","a":"Mirabent","b":"Hollin","pact":"nonaggression","since":23,"until":34,"secret":false,"how":"accepted","proposalId":14}
+{"round":23,"type":"pact_proposed","id":15,"from":"Thessaly","to":"Hollin","pact":"nonaggression","rounds":12,"secret":false}
+{"round":23,"type":"message","from":"Thessaly","to":"all","text":"The Storm-Reader's granary is open in the hunger: grain for gold on the table, priced for lean times but sold to all. Pact partners who are truly short, write to me."}
+{"round":23,"type":"message","from":"Thessaly","to":"Hollin","private":true,"text":"Healer, our pact ends this round; a fresh twelve rounds is on your table. Grain too, if your sickhouse runs thin."}
+{"round":23,"type":"message","from":"Corvane","to":"Hollin","private":true,"text":"Accepted, and entered in my ledger as forty grain owed to you. If the hunger reaches your sickhouse, you will be repaid in kind, with interest."}
+{"round":23,"type":"message","from":"Mirabent","to":"all","text":"Hunger year, friends, and Mirabent's granary is open: 40 grain for 52 gold on the table to all - well under the black market. Pact partners and old customers write to me for better numbers. Nobody starves on my watch if I can sell them bread."}
+{"round":23,"type":"message","from":"Hollin","to":"Mirabent","private":true,"text":"Renewed, and gladly: not a cross word in ten rounds is rare in these lands. My granary is sound, thank you; if yours is not, tell me before your people tell their priests."}
+{"round":23,"type":"trade","kind":"offer","id":42,"from":"Hollin","to":"Corvane","give":{"food":40},"get":{"wood":2},"received":{"Hollin":{"wood":2},"Corvane":{"food":38}},"open":false,"smuggled":false}
+{"round":23,"type":"trade","kind":"contract","id":36,"from":"Mirabent","to":"Thessaly","give":{"stone":12},"get":{"food":16},"received":{"Mirabent":{"food":16},"Thessaly":{"stone":12}},"open":false,"smuggled":false}
+{"round":23,"type":"trade","kind":"contract","id":37,"from":"Mirabent","to":"Hollin","give":{"stone":12},"get":{"food":16},"received":{"Mirabent":{"food":16},"Hollin":{"stone":12}},"open":false,"smuggled":false}
+{"round":23,"type":"trade","kind":"contract","id":40,"from":"Mirabent","to":"Kethra","give":{"wood":15},"get":{"gold":16},"received":{"Mirabent":{"gold":16},"Kethra":{"wood":15}},"open":false,"smuggled":false}
+{"round":23,"type":"trade_offer","id":43,"from":"Thessaly","to":"all","give":{"food":40},"get":{"gold":60}}
+{"round":23,"type":"trade_offer","id":44,"from":"Thessaly","to":"Hollin","give":{"food":30},"get":{"gold":40}}
+{"round":23,"type":"trade_offer","id":45,"from":"Mirabent","to":"all","give":{"food":40},"get":{"gold":52}}
+{"round":23,"type":"trade_offer","id":46,"from":"Mirabent","to":"Thessaly","give":{"food":30},"get":{"gold":36}}
+{"round":23,"type":"trade_expired","id":38,"from":"Kethra","to":"Corvane"}
+{"round":23,"type":"tech","player":"Kethra","tech":"philosophy","tier":2,"first":false}
+{"round":23,"type":"tech","player":"Thessaly","tech":"bronze_working","tier":1,"first":false}
+{"round":23,"type":"tech","player":"Mirabent","tech":"cartography","tier":1,"first":false}
+{"round":23,"type":"tech","player":"Hollin","tech":"masonry","tier":1,"first":false}
+{"round":23,"type":"construction","player":"Kethra","built":["wall"],"failed":[]}
+{"round":23,"type":"construction","player":"Corvane","built":["academy","house","house"],"failed":[]}
+{"round":23,"type":"construction","player":"Mirabent","built":["wall"],"failed":[]}
+{"round":23,"type":"construction","player":"Hollin","built":["academy"],"failed":[]}
+{"round":23,"type":"expedition","player":"Thessaly","region":"deep","outcome":"ruins","sent":17,"back":16,"dead":1,"heat":1}
+{"round":23,"type":"weather","kind":"storm","name":"great storm","harmful":true,"target":"Kethra","toll":5,"food":26,"wood":1,"wreck":"house"}
+{"round":23,"type":"weather","kind":"wildfire","name":"wildfire","harmful":true,"target":"Thessaly","toll":2,"burnt":1,"wood":6,"wreck":null,"dead":0,"dur":1}
+{"round":23,"type":"weather","kind":"earthquake","name":"earthquake","harmful":true,"target":"Corvane","toll":0,"wrecks":["quarryworks"],"dead":0,"vein":null}
+{"round":23,"type":"pact_ended","a":"Thessaly","b":"Hollin","pact":"nonaggression","why":"term completed"}
+{"round":23,"type":"feat","player":"Hollin","feat":"tech8","label":"First to eight discoveries","points":5}
+{"round":23,"type":"feat","player":"Kethra","feat":"granary","label":"Granary of the realms (600 food stored in a hunger year)","points":4}
+{"round":23,"type":"feat","player":"Hollin","feat":"granary","label":"Granary of the realms (600 food stored in a hunger year)","points":4}
+{"round":24,"type":"pact_formed","a":"Thessaly","b":"Hollin","pact":"nonaggression","since":24,"until":35,"secret":false,"how":"accepted","proposalId":15}
+{"round":24,"type":"message","from":"Hollin","to":"all","text":"The Sickhouse granary is open too: 40 grain for 46 gold to anyone, cheaper than the black market. Any realm whose children are truly hungry may write to me privately; I will not haggle with famine."}
+{"round":24,"type":"message","from":"Hollin","to":"Thessaly","private":true,"text":"Accepted, Storm-Reader. Twelve more quiet rounds. Your forecast was true to the round; I owe you."}
+{"round":24,"type":"trade_cancel","player":"Mirabent","id":45}
+{"round":24,"type":"trade_cancel","player":"Mirabent","id":46}
+{"round":24,"type":"trade","kind":"contract","id":36,"from":"Mirabent","to":"Thessaly","give":{"stone":12},"get":{"food":16},"received":{"Mirabent":{"food":16},"Thessaly":{"stone":12}},"open":false,"smuggled":false}
+{"round":24,"type":"trade","kind":"contract","id":37,"from":"Mirabent","to":"Hollin","give":{"stone":12},"get":{"food":16},"received":{"Mirabent":{"food":16},"Hollin":{"stone":12}},"open":false,"smuggled":false}
+{"round":24,"type":"trade","kind":"contract","id":40,"from":"Mirabent","to":"Kethra","give":{"wood":15},"get":{"gold":16},"received":{"Mirabent":{"gold":16},"Kethra":{"wood":15}},"open":false,"smuggled":false}
+{"round":24,"type":"trade_offer","id":47,"from":"Hollin","to":"all","give":{"food":40},"get":{"gold":46}}
+{"round":24,"type":"caravan","kind":"caravan","from":"Kethra","to":"caravan","give":{"food":60},"get":{"gold":68},"spread":0.09}
+{"round":24,"type":"caravan","kind":"caravan","from":"Thessaly","to":"caravan","give":{"food":60},"get":{"gold":66},"spread":0.11}
+{"round":24,"type":"caravan","kind":"caravan","from":"Mirabent","to":"caravan","give":{"gold":20},"get":{"stone":12},"spread":0.09}
+{"round":24,"type":"caravan","kind":"caravan","from":"Hollin","to":"caravan","give":{"food":60},"get":{"gold":63},"spread":0.14}
+{"round":24,"type":"tech","player":"Corvane","tech":"medicine","tier":2,"first":false}
+{"round":24,"type":"tech","player":"Hollin","tech":"cartography","tier":1,"first":false}
+{"round":24,"type":"construction","player":"Kethra","built":["academy","house"],"failed":[]}
+{"round":24,"type":"construction","player":"Thessaly","built":["shrine"],"failed":[]}
+{"round":24,"type":"construction","player":"Corvane","built":["quarryworks","house"],"failed":[]}
+{"round":24,"type":"construction","player":"Mirabent","built":["granary"],"failed":[]}
+{"round":24,"type":"construction","player":"Hollin","built":["shrine"],"failed":[]}
+{"round":24,"type":"expedition_out","player":"Thessaly","id":9,"region":"deep","size":21,"food":42,"gold":42}
+{"round":24,"type":"artifact","player":"Mirabent","artifact":"astrolabe"}
+{"round":24,"type":"expedition","player":"Mirabent","region":"deep","outcome":"ruins","sent":20,"back":20,"dead":0,"heat":1,"artifact":"astrolabe"}
+{"round":24,"type":"weather","kind":"migrants","name":"migrants","harmful":false,"target":"Thessaly","toll":0,"arrived":8}
+{"round":24,"type":"weather","kind":"earthquake","name":"earthquake","harmful":true,"target":"Corvane","toll":3,"wrecks":["farmstead"],"dead":1,"vein":{"ore":36,"stone":23}}
+{"round":24,"type":"feat","player":"Mirabent","feat":"relic","label":"First relic from the Uncharted","points":4}
+{"round":25,"type":"message","from":"Mirabent","to":"Hollin","private":true,"text":"Taken, Healer, and thank you - fair grain from a fair hand. My explorers dug up an old astrolabe in the deep wilds; if your scholars ever want to borrow a look at the stars through it, ask."}
+{"round":25,"type":"trade","kind":"offer","id":47,"from":"Hollin","to":"Mirabent","give":{"food":40},"get":{"gold":46},"received":{"Hollin":{"gold":46},"Mirabent":{"food":40}},"open":true,"smuggled":false}
+{"round":25,"type":"trade","kind":"contract","id":36,"from":"Mirabent","to":"Thessaly","give":{"stone":12},"get":{"food":16},"received":{"Mirabent":{"food":16},"Thessaly":{"stone":12}},"open":false,"smuggled":false}
+{"round":25,"type":"trade","kind":"contract","id":37,"from":"Mirabent","to":"Hollin","give":{"stone":12},"get":{"food":16},"received":{"Mirabent":{"food":16},"Hollin":{"stone":12}},"open":false,"smuggled":false}
+{"round":25,"type":"trade","kind":"contract","id":40,"from":"Mirabent","to":"Kethra","give":{"wood":15},"get":{"gold":16},"received":{"Mirabent":{"gold":16},"Kethra":{"wood":15}},"open":false,"smuggled":false}
+{"round":25,"type":"caravan","kind":"caravan","from":"Kethra","to":"caravan","give":{"food":60},"get":{"gold":74},"spread":0.09}
+{"round":25,"type":"caravan","kind":"caravan","from":"Kethra","to":"caravan","give":{"ore":55},"get":{"gold":125},"spread":0.09}
+{"round":25,"type":"caravan","kind":"caravan","from":"Hollin","to":"caravan","give":{"food":60},"get":{"gold":66},"spread":0.17}
+{"round":25,"type":"tech","player":"Thessaly","tech":"medicine","tier":2,"first":false}
+{"round":25,"type":"tech","player":"Hollin","tech":"bronze_working","tier":1,"first":false}
+{"round":25,"type":"construction","player":"Kethra","built":["house","house"],"failed":[]}
+{"round":25,"type":"construction","player":"Thessaly","built":["quarryworks"],"failed":[]}
+{"round":25,"type":"construction","player":"Corvane","built":["farmstead"],"failed":[]}
+{"round":25,"type":"construction","player":"Hollin","built":["shrine","library"],"failed":[]}
+{"round":25,"type":"expedition","player":"Kethra","region":"far","outcome":"treasure","sent":16,"back":16,"dead":0,"heat":1,"gold":104,"ore":19}
+{"round":25,"type":"expedition_out","player":"Mirabent","id":10,"region":"deep","size":24,"food":48,"gold":0}
+{"round":25,"type":"expedition_out","player":"Hollin","id":11,"region":"far","size":16,"food":24,"gold":32}
+{"round":25,"type":"npc_spawn","id":"W21","kind":"warband","name":"Spider Deeps Brood","strength":15.2,"by":"npc"}
+{"round":25,"type":"weather","kind":"meteor","name":"meteor iron","harmful":false,"target":"Kethra","toll":0,"ore":48,"gold":5}
+{"round":25,"type":"weather","kind":"wildfire","name":"wildfire","harmful":true,"target":"Mirabent","toll":5,"burnt":2,"wood":16,"wreck":"granary","dead":0,"dur":1}
+{"round":26,"type":"message","from":"Hollin","to":"Mirabent","private":true,"text":"Congratulations on the astrolabe! My scholars would love a look one day. A thought: my sickhouse could use your marble beyond our contract, and your people my grain. Shall we keep the carts rolling after it ends?"}
+{"round":26,"type":"espionage","by":"Mirabent","target":"Corvane","mission":"intel","spies":2,"ok":false,"caught":true}
+{"round":26,"type":"spy_caught","by":"Mirabent","target":"Corvane","mission":"intel","dead":1,"named":true,"byCounter":false,"infamy":1,"hiddenInfamy":0}
+{"round":26,"type":"mercs_hired","company":"M20","by":"Corvane","wage":10}
+{"round":26,"type":"crime_case","player":"Mirabent","target":"Corvane","ok":false}
+{"round":26,"type":"trade_cancel","player":"Thessaly","id":43}
+{"round":26,"type":"trade_cancel","player":"Thessaly","id":44}
+{"round":26,"type":"trade","kind":"contract","id":36,"from":"Mirabent","to":"Thessaly","give":{"stone":12},"get":{"food":16},"received":{"Mirabent":{"food":16},"Thessaly":{"stone":12}},"open":false,"smuggled":false}
+{"round":26,"type":"trade","kind":"contract","id":37,"from":"Mirabent","to":"Hollin","give":{"stone":12},"get":{"food":16},"received":{"Mirabent":{"food":16},"Hollin":{"stone":12}},"open":false,"smuggled":false}
+{"round":26,"type":"trade","kind":"contract","id":40,"from":"Mirabent","to":"Kethra","give":{"wood":15},"get":{"gold":16},"received":{"Mirabent":{"gold":16},"Kethra":{"wood":15}},"open":false,"smuggled":false}
+{"round":26,"type":"caravan","kind":"caravan","from":"Kethra","to":"caravan","give":{"food":60},"get":{"gold":82},"spread":0.03}
+{"round":26,"type":"caravan","kind":"caravan","from":"Kethra","to":"caravan","give":{"ore":60},"get":{"gold":141},"spread":0.03}
+{"round":26,"type":"caravan","kind":"caravan","from":"Kethra","to":"caravan","give":{"gold":94},"get":{"stone":60},"spread":0.03}
+{"round":26,"type":"caravan","kind":"caravan","from":"Thessaly","to":"caravan","give":{"food":60},"get":{"gold":77},"spread":0.09}
+{"round":26,"type":"caravan","kind":"caravan","from":"Corvane","to":"caravan","give":{"food":60},"get":{"gold":67},"spread":0.19}
+{"round":26,"type":"caravan","kind":"caravan","from":"Mirabent","to":"caravan","give":{"food":60},"get":{"gold":73},"spread":0.09}
+{"round":26,"type":"caravan","kind":"caravan","from":"Hollin","to":"caravan","give":{"food":60},"get":{"gold":66},"spread":0.18}
+{"round":26,"type":"tech","player":"Hollin","tech":"meteorology","tier":2,"first":true}
+{"round":26,"type":"construction","player":"Thessaly","built":["house"],"failed":[]}
+{"round":26,"type":"construction","player":"Corvane","built":["granary"],"failed":[]}
+{"round":26,"type":"construction","player":"Mirabent","built":["granary"],"failed":[]}
+{"round":26,"type":"construction","player":"Hollin","built":["quarryworks","quarryworks","house","house"],"failed":[]}
+{"round":26,"type":"weather","kind":"wildfire","name":"wildfire","harmful":true,"target":"Thessaly","toll":2,"burnt":1,"wood":6,"wreck":null,"dead":0,"dur":2}
+{"round":26,"type":"weather","kind":"flood","name":"flood","harmful":true,"target":"Corvane","toll":11,"drowned":2,"dead":1,"food":41,"dur":1}
+{"round":26,"type":"weather","kind":"drought","name":"drought","harmful":true,"target":"Mirabent","toll":0,"dur":3,"foodMult":-0.1}
+{"round":26,"type":"weather","kind":"scholars","name":"wandering scholars","harmful":false,"target":"Hollin","toll":0}
+{"round":27,"type":"message","from":"Corvane","to":"Mirabent","private":true,"text":"Two of your agents were caught in my halls. That reopens an account I closed in good faith. Twenty gold, by offer, settles it. Your two-gold credit is applied: eighteen. I do not raise my voice, neighbour. I raise the figure."}
+{"round":27,"type":"message","from":"Mirabent","to":"Corvane","private":true,"text":"Ledger-Keeper, you've caught my spies twice now and I'll not insult you with excuses: I was curious about your books and it was poorly done. Consider my curiosity cured. If you want something in compensation, name the figure - you know I pay."}
+{"round":27,"type":"message","from":"Mirabent","to":"Hollin","private":true,"text":"Yes, a thousand times - the carts keep rolling. Ten more rounds of marble for grain on your table. And when the astrolabe isn't busy, your scholars are welcome to it."}
+{"round":27,"type":"trade","kind":"contract","id":36,"from":"Mirabent","to":"Thessaly","give":{"stone":12},"get":{"food":16},"received":{"Mirabent":{"food":16},"Thessaly":{"stone":12}},"open":false,"smuggled":false}
+{"round":27,"type":"trade","kind":"contract","id":37,"from":"Mirabent","to":"Hollin","give":{"stone":12},"get":{"food":16},"received":{"Mirabent":{"food":16},"Hollin":{"stone":12}},"open":false,"smuggled":false}
+{"round":27,"type":"trade_offer","id":48,"from":"Mirabent","to":"Hollin","give":{"stone":12},"get":{"food":16}}
+{"round":27,"type":"trade_offer","id":49,"from":"Mirabent","to":"Thessaly","give":{"stone":12},"get":{"food":16}}
+{"round":27,"type":"trade_offer","id":50,"from":"Mirabent","to":"Kethra","give":{"wood":10},"get":{"gold":11}}
+{"round":27,"type":"caravan","kind":"caravan","from":"Kethra","to":"caravan","give":{"food":60},"get":{"gold":75},"spread":0.02}
+{"round":27,"type":"caravan","kind":"caravan","from":"Kethra","to":"caravan","give":{"ore":50},"get":{"gold":117},"spread":0.02}
+{"round":27,"type":"caravan","kind":"caravan","from":"Thessaly","to":"caravan","give":{"food":50},"get":{"gold":58},"spread":0.09}
+{"round":27,"type":"caravan","kind":"caravan","from":"Corvane","to":"caravan","give":{"food":40},"get":{"gold":40},"spread":0.19}
+{"round":27,"type":"caravan","kind":"caravan","from":"Hollin","to":"caravan","give":{"food":60},"get":{"gold":64},"spread":0.14}
+{"round":27,"type":"tech","player":"Kethra","tech":"crop_rotation","tier":3,"first":true}
+{"round":27,"type":"tech","player":"Thessaly","tech":"irrigation","tier":2,"first":false}
+{"round":27,"type":"tech","player":"Corvane","tech":"crop_rotation","tier":3,"first":false}
+{"round":27,"type":"tech","player":"Mirabent","tech":"coinage","tier":2,"first":true}
+{"round":27,"type":"tech","player":"Hollin","tech":"coinage","tier":2,"first":false}
+{"round":27,"type":"construction","player":"Kethra","built":["quarryworks"],"failed":[]}
+{"round":27,"type":"construction","player":"Thessaly","built":["forge"],"failed":[]}
+{"round":27,"type":"construction","player":"Corvane","built":["house"],"failed":[]}
+{"round":27,"type":"construction","player":"Mirabent","built":["library","shrine","house"],"failed":[]}
+{"round":27,"type":"construction","player":"Hollin","built":["granary","house"],"failed":[]}
+{"round":27,"type":"npc_slain","threat":"W21","kind":"warband","name":"Spider Deeps Brood","strength":19.1,"by":["Corvane"],"ratio":1.5}
+{"round":27,"type":"great_work","player":"Kethra","work":"colossus","first":true}
+{"round":27,"type":"charter","player":"Hollin","terrain":"forest","price":140}
+{"round":27,"type":"weather","kind":"earthquake","name":"earthquake","harmful":true,"target":"Kethra","toll":0,"wrecks":[],"dead":0,"vein":null}
+{"round":27,"type":"weather","kind":"earthquake","name":"earthquake","harmful":true,"target":"Corvane","toll":3,"wrecks":[],"dead":1,"vein":null}
+{"round":27,"type":"weather","kind":"migrants","name":"migrants","harmful":false,"target":"Mirabent","toll":0,"arrived":7}
+{"round":27,"type":"weather","kind":"wildfire","name":"wildfire","harmful":true,"target":"Hollin","toll":4,"burnt":1,"wood":13,"wreck":null,"dead":0,"dur":1}
+{"round":28,"type":"pact_formed","a":"Kethra","b":"Mirabent","pact":"nonaggression","since":28,"until":37,"secret":false,"how":"mutual","proposalId":16}
+{"round":28,"type":"pact_proposed","id":18,"from":"Mirabent","to":"Corvane","pact":"nonaggression","rounds":10,"secret":false}
+{"round":28,"type":"message","from":"Kethra","to":"Mirabent","private":true,"text":"Contract taken. Our pact ends this round; I've proposed ten more. You've dealt straight since you paid. Keep it that way."}
+{"round":28,"type":"message","from":"Mirabent","to":"Corvane","private":true,"text":"Eighteen gold on your table, with my thanks for the credit. Account closed. And a non-aggression pact beside it, if you'd like my word in writing that my curiosity stays home."}
+{"round":28,"type":"message","from":"Mirabent","to":"Kethra","private":true,"text":"Ten rounds of peace kept to the letter, Banner, and congratulations on the Colossus - a fine bit of masonry. Let's renew for twelve. My timber offer stands too."}
+{"round":28,"type":"message","from":"Hollin","to":"Mirabent","private":true,"text":"Accepted, ten rounds more. A friendly word from an old healer: Corvane has caught your agents twice now. Whatever you seek in his halls, it is cheaper to ask him."}
+{"round":28,"type":"trade","kind":"offer","id":48,"from":"Mirabent","to":"Hollin","give":{"stone":12},"get":{"food":16},"received":{"Mirabent":{"food":16},"Hollin":{"stone":12}},"open":false,"smuggled":false}
+{"round":28,"type":"trade","kind":"offer","id":49,"from":"Mirabent","to":"Thessaly","give":{"stone":12},"get":{"food":16},"received":{"Mirabent":{"food":16},"Thessaly":{"stone":12}},"open":false,"smuggled":false}
+{"round":28,"type":"trade","kind":"offer","id":50,"from":"Mirabent","to":"Kethra","give":{"wood":10},"get":{"gold":11},"received":{"Mirabent":{"gold":11},"Kethra":{"wood":10}},"open":false,"smuggled":false}
+{"round":28,"type":"trade_offer","id":51,"from":"Mirabent","to":"Corvane","give":{"gold":18},"get":{"wood":1}}
+{"round":28,"type":"caravan","kind":"caravan","from":"Kethra","to":"caravan","give":{"food":60},"get":{"gold":71},"spread":0.02}
+{"round":28,"type":"caravan","kind":"caravan","from":"Hollin","to":"caravan","give":{"food":50},"get":{"gold":55},"spread":0.08}
+{"round":28,"type":"tech","player":"Kethra","tech":"masonry","tier":1,"first":false}
+{"round":28,"type":"tech","player":"Corvane","tech":"masonry","tier":1,"first":false}
+{"round":28,"type":"tech","player":"Mirabent","tech":"meteorology","tier":2,"first":false}
+{"round":28,"type":"tech","player":"Hollin","tech":"ciphers","tier":2,"first":true}
+{"round":28,"type":"construction","player":"Kethra","built":["house","house"],"failed":[]}
+{"round":28,"type":"construction","player":"Thessaly","built":["house"],"failed":[]}
+{"round":28,"type":"construction","player":"Corvane","built":["house"],"failed":[]}
+{"round":28,"type":"construction","player":"Mirabent","built":["house"],"failed":[]}
+{"round":28,"type":"construction","player":"Hollin","built":["market","wall"],"failed":[]}
+{"round":28,"type":"artifact","player":"Thessaly","artifact":"sunstone"}
+{"round":28,"type":"expedition","player":"Thessaly","region":"deep","outcome":"ruins","sent":21,"back":18,"dead":3,"heat":1,"artifact":"sunstone"}
+{"round":28,"type":"expedition","player":"Hollin","region":"far","outcome":"treasure","sent":16,"back":16,"dead":0,"heat":1,"gold":136,"ore":16}
+{"round":28,"type":"npc_spawn","id":"W22","kind":"warband","name":"Troll Den Brood","strength":15.4,"by":"npc"}
+{"round":28,"type":"npc_spawn","id":"W23","kind":"warband","name":"Brass Spears (turned bandit)","strength":8.2,"by":"npc"}
+{"round":28,"type":"npc_spawn","id":"W24","kind":"warband","name":"Red Hand","strength":15.1,"by":"npc"}
+{"round":28,"type":"weather","kind":"storm","name":"great storm","harmful":true,"target":"Kethra","toll":5,"food":23,"wood":0,"wreck":"market"}
+{"round":28,"type":"weather","kind":"blizzard","name":"blizzard","harmful":true,"target":"Thessaly","toll":4,"food":14,"wood":3,"dead":0}
+{"round":28,"type":"weather","kind":"scholars","name":"wandering scholars","harmful":false,"target":"Corvane","toll":0}
+{"round":28,"type":"weather","kind":"blizzard","name":"blizzard","harmful":true,"target":"Hollin","toll":7,"food":27,"wood":5,"dead":0}
+{"round":29,"type":"pact_formed","a":"Mirabent","b":"Corvane","pact":"nonaggression","since":29,"until":38,"secret":false,"how":"accepted","proposalId":18}
+{"round":29,"type":"message","from":"Kethra","to":"Mirabent","private":true,"text":"Ten rounds sworn already, to R37. That will do. Timber contract running."}
+{"round":29,"type":"message","from":"Corvane","to":"Mirabent","private":true,"text":"Received, and accepted. Account closed, pact signed. You pay promptly, which is rarer than it should be. I will remember that too."}
+{"round":29,"type":"message","from":"Mirabent","to":"Hollin","private":true,"text":"Wise words, Healer, and taken to heart: I've paid Corvane his figure and offered him a pact. From now on I ask instead of pry."}
+{"round":29,"type":"mercs_hired","company":"M20","by":"Corvane","wage":10}
+{"round":29,"type":"trade","kind":"offer","id":51,"from":"Mirabent","to":"Corvane","give":{"gold":18},"get":{"wood":1},"received":{"Mirabent":{"wood":1},"Corvane":{"gold":18}},"open":false,"smuggled":false}
+{"round":29,"type":"trade","kind":"contract","id":48,"from":"Mirabent","to":"Hollin","give":{"stone":12},"get":{"food":16},"received":{"Mirabent":{"food":16},"Hollin":{"stone":12}},"open":false,"smuggled":false}
+{"round":29,"type":"trade","kind":"contract","id":49,"from":"Mirabent","to":"Thessaly","give":{"stone":12},"get":{"food":16},"received":{"Mirabent":{"food":16},"Thessaly":{"stone":12}},"open":false,"smuggled":false}
+{"round":29,"type":"trade","kind":"contract","id":50,"from":"Mirabent","to":"Kethra","give":{"wood":10},"get":{"gold":11},"received":{"Mirabent":{"gold":11},"Kethra":{"wood":10}},"open":false,"smuggled":false}
+{"round":29,"type":"caravan","kind":"caravan","from":"Kethra","to":"caravan","give":{"food":60},"get":{"gold":63},"spread":0.13}
+{"round":29,"type":"caravan","kind":"caravan","from":"Corvane","to":"caravan","give":{"food":60},"get":{"gold":57},"spread":0.19}
+{"round":29,"type":"caravan","kind":"caravan","from":"Mirabent","to":"caravan","give":{"gold":13},"get":{"wood":10},"spread":0.03}
+{"round":29,"type":"tech","player":"Kethra","tech":"bronze_working","tier":1,"first":false}
+{"round":29,"type":"tech","player":"Thessaly","tech":"coinage","tier":2,"first":false}
+{"round":29,"type":"tech","player":"Corvane","tech":"bronze_working","tier":1,"first":false}
+{"round":29,"type":"construction","player":"Kethra","built":["market"],"failed":[]}
+{"round":29,"type":"construction","player":"Mirabent","built":["house","house"],"failed":[]}
+{"round":29,"type":"construction","player":"Hollin","built":["house"],"failed":[]}
+{"round":29,"type":"npc_slain","threat":"W23","kind":"warband","name":"Brass Spears (turned bandit)","strength":9.7,"by":["Corvane"],"ratio":1.1}
+{"round":29,"type":"expedition_out","player":"Kethra","id":12,"region":"far","size":20,"food":30,"gold":40}
+{"round":29,"type":"expedition_out","player":"Thessaly","id":13,"region":"deep","size":26,"food":52,"gold":52}
+{"round":29,"type":"expedition","player":"Mirabent","region":"deep","outcome":"nothing","sent":24,"back":24,"dead":0,"heat":1}
+{"round":29,"type":"expedition_out","player":"Hollin","id":14,"region":"far","size":18,"food":27,"gold":36}
+{"round":29,"type":"weather","kind":"earthquake","name":"earthquake","harmful":true,"target":"Thessaly","toll":0,"wrecks":[],"dead":0,"vein":null}
+{"round":29,"type":"weather","kind":"storm","name":"great storm","harmful":true,"target":"Hollin","toll":7,"food":28,"wood":3,"wreck":null}
+{"round":30,"type":"pact_formed","a":"Kethra","b":"Corvane","pact":"nonaggression","since":30,"until":41,"secret":false,"how":"mutual","proposalId":19}
+{"round":30,"type":"pact_formed","a":"Corvane","b":"Hollin","pact":"nonaggression","since":30,"until":41,"secret":false,"how":"mutual","proposalId":21}
+{"round":30,"type":"message","from":"Kethra","to":"Corvane","private":true,"text":"Our pact ends this round. Twelve more proposed, same honest terms, upkeep paid as always."}
+{"round":30,"type":"message","from":"Corvane","to":"Kethra","private":true,"text":"Our pact ends this round. Twelve more proposed, same terms. Twenty rounds without a missed payment on either side; I would like forty."}
+{"round":30,"type":"message","from":"Corvane","to":"Hollin","private":true,"text":"Our pact ends this round; twelve more proposed. My ledger still shows forty grain owed to you. Call it in whenever you like."}
+{"round":30,"type":"message","from":"Hollin","to":"Corvane","private":true,"text":"Our second pact ends tonight; a third, twelve rounds, is on your desk. My grain debt book still shows you in credit for the Ash Riders. Call on it whenever you like."}
+{"round":30,"type":"message","from":"Hollin","to":"Mirabent","private":true,"text":"Glad to hear it. A patient who takes the medicine usually lives."}
+{"round":30,"type":"trade","kind":"contract","id":48,"from":"Mirabent","to":"Hollin","give":{"stone":12},"get":{"food":16},"received":{"Mirabent":{"food":16},"Hollin":{"stone":12}},"open":false,"smuggled":false}
+{"round":30,"type":"trade","kind":"contract","id":49,"from":"Mirabent","to":"Thessaly","give":{"stone":12},"get":{"food":16},"received":{"Mirabent":{"food":16},"Thessaly":{"stone":12}},"open":false,"smuggled":false}
+{"round":30,"type":"trade","kind":"contract","id":50,"from":"Mirabent","to":"Kethra","give":{"wood":10},"get":{"gold":11},"received":{"Mirabent":{"gold":11},"Kethra":{"wood":10}},"open":false,"smuggled":false}
+{"round":30,"type":"caravan","kind":"caravan","from":"Kethra","to":"caravan","give":{"food":60},"get":{"gold":67},"spread":0.06}
+{"round":30,"type":"tech","player":"Kethra","tech":"cartography","tier":1,"first":false}
+{"round":30,"type":"tech","player":"Corvane","tech":"meteorology","tier":2,"first":false}
+{"round":30,"type":"tech","player":"Mirabent","tech":"philosophy","tier":2,"first":false}
+{"round":30,"type":"tech","player":"Hollin","tech":"storm_walls","tier":2,"first":true}
+{"round":30,"type":"construction","player":"Kethra","built":["house"],"failed":[]}
+{"round":30,"type":"construction","player":"Corvane","built":["market","house"],"failed":[]}
+{"round":30,"type":"construction","player":"Mirabent","built":["house"],"failed":[]}
+{"round":30,"type":"construction","player":"Hollin","built":["wall","house"],"failed":[]}
+{"round":30,"type":"npc_slain","threat":"W24","kind":"warband","name":"Red Hand","strength":17,"by":["Corvane"],"ratio":2.2}
+{"round":30,"type":"expedition_out","player":"Mirabent","id":15,"region":"deep","size":30,"food":60,"gold":60}
+{"round":30,"type":"weather","kind":"wildfire","name":"wildfire","harmful":true,"target":"Corvane","toll":1,"burnt":1,"wood":3,"wreck":null,"dead":0,"dur":3}
+{"round":31,"type":"message","from":"Kethra","to":"Corvane","private":true,"text":"Forty it is, if we both live that long. Sworn."}
+{"round":31,"type":"message","from":"Corvane","to":"all","text":"Corvane offers standing contracts: grain at one gold a measure, ten rounds, delivered every round without fail. The lean years have a second hunger coming. Check your desks."}
+{"round":31,"type":"message","from":"Hollin","to":"Corvane","private":true,"text":"Sealed, and thank you. Keep the forty grain in your ledger for the R36 hunger; that is when a friend's grain is worth the most."}
+{"round":31,"type":"trade","kind":"contract","id":48,"from":"Mirabent","to":"Hollin","give":{"stone":12},"get":{"food":16},"received":{"Mirabent":{"food":16},"Hollin":{"stone":12}},"open":false,"smuggled":false}
+{"round":31,"type":"trade","kind":"contract","id":49,"from":"Mirabent","to":"Thessaly","give":{"stone":12},"get":{"food":16},"received":{"Mirabent":{"food":16},"Thessaly":{"stone":12}},"open":false,"smuggled":false}
+{"round":31,"type":"trade","kind":"contract","id":50,"from":"Mirabent","to":"Kethra","give":{"wood":10},"get":{"gold":11},"received":{"Mirabent":{"gold":11},"Kethra":{"wood":10}},"open":false,"smuggled":false}
+{"round":31,"type":"trade_offer","id":52,"from":"Corvane","to":"Hollin","give":{"food":15},"get":{"wood":11}}
+{"round":31,"type":"trade_offer","id":53,"from":"Corvane","to":"Thessaly","give":{"food":14},"get":{"gold":14}}
+{"round":31,"type":"trade_offer","id":54,"from":"Corvane","to":"Mirabent","give":{"food":14},"get":{"gold":14}}
+{"round":31,"type":"trade_offer","id":55,"from":"Corvane","to":"Kethra","give":{"stone":10},"get":{"gold":13}}
+{"round":31,"type":"caravan","kind":"caravan","from":"Kethra","to":"caravan","give":{"food":60},"get":{"gold":67},"spread":0.06}
+{"round":31,"type":"tech","player":"Kethra","tech":"meteorology","tier":2,"first":false}
+{"round":31,"type":"tech","player":"Thessaly","tech":"meteorology","tier":2,"first":false}
+{"round":31,"type":"tech","player":"Corvane","tech":"cartography","tier":1,"first":false}
+{"round":31,"type":"tech","player":"Hollin","tech":"tactics","tier":2,"first":true}
+{"round":31,"type":"construction","player":"Kethra","built":["house"],"failed":[]}
+{"round":31,"type":"construction","player":"Thessaly","built":["house"],"failed":[]}
+{"round":31,"type":"construction","player":"Mirabent","built":["academy"],"failed":[]}
+{"round":31,"type":"construction","player":"Hollin","built":["granary","house"],"failed":[]}
+{"round":31,"type":"npc_slain","threat":"W22","kind":"warband","name":"Troll Den Brood","strength":21.5,"by":["Corvane"],"ratio":1.6}
+{"round":31,"type":"charter","player":"Hollin","terrain":"river","price":195}
+{"round":31,"type":"weather","kind":"storm","name":"great storm","harmful":true,"target":"Kethra","toll":4,"food":22,"wood":0,"wreck":null}
+{"round":31,"type":"weather","kind":"rains","name":"gentle rains","harmful":false,"target":"Corvane","toll":0}
+{"round":31,"type":"weather","kind":"meteor","name":"meteor iron","harmful":false,"target":"Hollin","toll":0,"ore":36,"gold":17}
+{"round":32,"type":"message","from":"Mirabent","to":"Corvane","private":true,"text":"Taken, Ledger-Keeper - ten rounds of your grain at your price. I'd never have guessed we'd end up regulars. If you ever need marble or timber, my desk is open."}
+{"round":32,"type":"trade","kind":"offer","id":52,"from":"Corvane","to":"Hollin","give":{"food":15},"get":{"wood":11},"received":{"Corvane":{"wood":11},"Hollin":{"food":15}},"open":false,"smuggled":false}
+{"round":32,"type":"trade","kind":"offer","id":53,"from":"Corvane","to":"Thessaly","give":{"food":14},"get":{"gold":14},"received":{"Corvane":{"gold":14},"Thessaly":{"food":14}},"open":false,"smuggled":false}
+{"round":32,"type":"trade","kind":"offer","id":54,"from":"Corvane","to":"Mirabent","give":{"food":14},"get":{"gold":14},"received":{"Corvane":{"gold":14},"Mirabent":{"food":14}},"open":false,"smuggled":false}
+{"round":32,"type":"trade","kind":"offer","id":55,"from":"Corvane","to":"Kethra","give":{"stone":10},"get":{"gold":13},"received":{"Corvane":{"gold":13},"Kethra":{"stone":10}},"open":false,"smuggled":false}
+{"round":32,"type":"trade","kind":"contract","id":48,"from":"Mirabent","to":"Hollin","give":{"stone":12},"get":{"food":16},"received":{"Mirabent":{"food":16},"Hollin":{"stone":12}},"open":false,"smuggled":false}
+{"round":32,"type":"trade","kind":"contract","id":49,"from":"Mirabent","to":"Thessaly","give":{"stone":12},"get":{"food":16},"received":{"Mirabent":{"food":16},"Thessaly":{"stone":12}},"open":false,"smuggled":false}
+{"round":32,"type":"trade","kind":"contract","id":50,"from":"Mirabent","to":"Kethra","give":{"wood":10},"get":{"gold":11},"received":{"Mirabent":{"gold":11},"Kethra":{"wood":10}},"open":false,"smuggled":false}
+{"round":32,"type":"caravan","kind":"caravan","from":"Kethra","to":"caravan","give":{"food":60},"get":{"gold":68},"spread":0.06}
+{"round":32,"type":"caravan","kind":"caravan","from":"Thessaly","to":"caravan","give":{"ore":60},"get":{"gold":145},"spread":0.02}
+{"round":32,"type":"caravan","kind":"caravan","from":"Corvane","to":"caravan","give":{"food":60},"get":{"gold":62},"spread":0.13}
+{"round":32,"type":"tech","player":"Kethra","tech":"coinage","tier":2,"first":false}
+{"round":32,"type":"tech","player":"Thessaly","tech":"tactics","tier":2,"first":false}
+{"round":32,"type":"tech","player":"Corvane","tech":"architecture","tier":2,"first":true}
+{"round":32,"type":"tech","player":"Mirabent","tech":"watchtowers","tier":2,"first":true}
+{"round":32,"type":"tech","player":"Hollin","tech":"watchtowers","tier":2,"first":false}
+{"round":32,"type":"construction","player":"Kethra","built":["house"],"failed":[]}
+{"round":32,"type":"construction","player":"Corvane","built":["house","house"],"failed":[]}
+{"round":32,"type":"construction","player":"Mirabent","built":["house","house"],"failed":[]}
+{"round":32,"type":"construction","player":"Hollin","built":["forge","wall","house"],"failed":[]}
+{"round":32,"type":"expedition","player":"Kethra","region":"far","outcome":"treasure","sent":20,"back":20,"dead":0,"heat":1,"gold":68,"ore":25}
+{"round":32,"type":"expedition_out","player":"Corvane","id":16,"region":"far","size":15,"food":25,"gold":30}
+{"round":32,"type":"expedition","player":"Hollin","region":"far","outcome":"treasure","sent":18,"back":18,"dead":0,"heat":1,"gold":91,"ore":23}
+{"round":32,"type":"weather","kind":"earthquake","name":"earthquake","harmful":true,"target":"Kethra","toll":3,"wrecks":["house"],"dead":1,"vein":{"ore":42,"stone":25}}
+{"round":33,"type":"pact_formed","a":"Kethra","b":"Thessaly","pact":"nonaggression","since":33,"until":44,"secret":false,"how":"mutual","proposalId":23}
+{"round":33,"type":"message","from":"Kethra","to":"Thessaly","private":true,"text":"Our pact ends next round. Twelve more proposed on the same terms. You've been a quiet, honest border."}
+{"round":33,"type":"message","from":"Thessaly","to":"Kethra","private":true,"text":"Hungry Banner, our quiet border ends next round. A fresh twelve-round pact is on your table; honest upkeep as always."}
+{"round":33,"type":"trade","kind":"contract","id":48,"from":"Mirabent","to":"Hollin","give":{"stone":12},"get":{"food":16},"received":{"Mirabent":{"food":16},"Hollin":{"stone":12}},"open":false,"smuggled":false}
+{"round":33,"type":"trade","kind":"contract","id":49,"from":"Mirabent","to":"Thessaly","give":{"stone":12},"get":{"food":16},"received":{"Mirabent":{"food":16},"Thessaly":{"stone":12}},"open":false,"smuggled":false}
+{"round":33,"type":"trade","kind":"contract","id":50,"from":"Mirabent","to":"Kethra","give":{"wood":10},"get":{"gold":11},"received":{"Mirabent":{"gold":11},"Kethra":{"wood":10}},"open":false,"smuggled":false}
+{"round":33,"type":"trade","kind":"contract","id":52,"from":"Corvane","to":"Hollin","give":{"food":15},"get":{"wood":11},"received":{"Corvane":{"wood":11},"Hollin":{"food":15}},"open":false,"smuggled":false}
+{"round":33,"type":"trade","kind":"contract","id":53,"from":"Corvane","to":"Thessaly","give":{"food":14},"get":{"gold":14},"received":{"Corvane":{"gold":14},"Thessaly":{"food":14}},"open":false,"smuggled":false}
+{"round":33,"type":"trade","kind":"contract","id":54,"from":"Corvane","to":"Mirabent","give":{"food":14},"get":{"gold":14},"received":{"Corvane":{"gold":14},"Mirabent":{"food":14}},"open":false,"smuggled":false}
+{"round":33,"type":"trade","kind":"contract","id":55,"from":"Corvane","to":"Kethra","give":{"stone":10},"get":{"gold":13},"received":{"Corvane":{"gold":13},"Kethra":{"stone":10}},"open":false,"smuggled":false}
+{"round":33,"type":"caravan","kind":"caravan","from":"Kethra","to":"caravan","give":{"food":60},"get":{"gold":71},"spread":0.02}
+{"round":33,"type":"caravan","kind":"caravan","from":"Kethra","to":"caravan","give":{"ore":70},"get":{"gold":166},"spread":0.02}
+{"round":33,"type":"caravan","kind":"caravan","from":"Kethra","to":"caravan","give":{"gold":194},"get":{"stone":125},"spread":0.02}
+{"round":33,"type":"caravan","kind":"caravan","from":"Thessaly","to":"caravan","give":{"stone":40},"get":{"gold":61},"spread":0.02}
+{"round":33,"type":"caravan","kind":"caravan","from":"Mirabent","to":"caravan","give":{"food":60},"get":{"gold":70},"spread":0.02}
+{"round":33,"type":"tech","player":"Kethra","tech":"ciphers","tier":2,"first":false}
+{"round":33,"type":"tech","player":"Mirabent","tech":"storm_walls","tier":2,"first":false}
+{"round":33,"type":"tech","player":"Hollin","tech":"alchemy","tier":2,"first":true}
+{"round":33,"type":"construction","player":"Kethra","built":["house"],"failed":[]}
+{"round":33,"type":"construction","player":"Corvane","built":["aqueduct"],"failed":[]}
+{"round":33,"type":"construction","player":"Mirabent","built":["house","house"],"failed":[]}
+{"round":33,"type":"construction","player":"Hollin","built":["forge","house"],"failed":[]}
+{"round":33,"type":"great_work","player":"Kethra","work":"great_wall","first":true}
+{"round":33,"type":"expedition_out","player":"Kethra","id":17,"region":"far","size":23,"food":35,"gold":46}
+{"round":33,"type":"beast_rout","player":"Thessaly","beast":"Basilisk","followed":false}
+{"round":33,"type":"expedition","player":"Thessaly","region":"deep","outcome":"monsters","sent":26,"back":10,"dead":16,"heat":1}
+{"round":33,"type":"great_work","player":"Thessaly","work":"lighthouse","first":true}
+{"round":33,"type":"expedition_out","player":"Hollin","id":18,"region":"far","size":21,"food":32,"gold":42}
+{"round":33,"type":"npc_spawn","id":"W25","kind":"warband","name":"Grey Cloaks (turned bandit)","strength":9,"by":"npc"}
+{"round":33,"type":"weather","kind":"flood","name":"flood","harmful":true,"target":"Thessaly","toll":6,"drowned":1,"dead":1,"food":13,"dur":1}
+{"round":34,"type":"pact_formed","a":"Mirabent","b":"Hollin","pact":"nonaggression","since":34,"until":45,"secret":false,"how":"mutual","proposalId":25}
+{"round":34,"type":"message","from":"Kethra","to":"Thessaly","private":true,"text":"Sworn, to R44. Congratulations on the Lighthouse."}
+{"round":34,"type":"message","from":"Mirabent","to":"Hollin","private":true,"text":"Another term kept without a cross word, Healer - shall we make it three? Twelve rounds on your table. I'm planting Hanging Gardens; when they bloom, your patients are welcome to walk in them."}
+{"round":34,"type":"message","from":"Hollin","to":"Mirabent","private":true,"text":"Our pact ends tonight; another twelve rounds is on your desk. The worst hunger comes at R36. If your granary runs thin, write to me first."}
+{"round":34,"type":"mercs_hired","company":"M20","by":"Corvane","wage":10}
+{"round":34,"type":"trade","kind":"contract","id":48,"from":"Mirabent","to":"Hollin","give":{"stone":12},"get":{"food":16},"received":{"Mirabent":{"food":16},"Hollin":{"stone":12}},"open":false,"smuggled":false}
+{"round":34,"type":"trade","kind":"contract","id":49,"from":"Mirabent","to":"Thessaly","give":{"stone":12},"get":{"food":16},"received":{"Mirabent":{"food":16},"Thessaly":{"stone":12}},"open":false,"smuggled":false}
+{"round":34,"type":"trade","kind":"contract","id":50,"from":"Mirabent","to":"Kethra","give":{"wood":10},"get":{"gold":11},"received":{"Mirabent":{"gold":11},"Kethra":{"wood":10}},"open":false,"smuggled":false}
+{"round":34,"type":"trade","kind":"contract","id":52,"from":"Corvane","to":"Hollin","give":{"food":15},"get":{"wood":11},"received":{"Corvane":{"wood":11},"Hollin":{"food":15}},"open":false,"smuggled":false}
+{"round":34,"type":"trade","kind":"contract","id":53,"from":"Corvane","to":"Thessaly","give":{"food":14},"get":{"gold":14},"received":{"Corvane":{"gold":14},"Thessaly":{"food":14}},"open":false,"smuggled":false}
+{"round":34,"type":"trade","kind":"contract","id":54,"from":"Corvane","to":"Mirabent","give":{"food":14},"get":{"gold":14},"received":{"Corvane":{"gold":14},"Mirabent":{"food":14}},"open":false,"smuggled":false}
+{"round":34,"type":"trade","kind":"contract","id":55,"from":"Corvane","to":"Kethra","give":{"stone":10},"get":{"gold":13},"received":{"Corvane":{"gold":13},"Kethra":{"stone":10}},"open":false,"smuggled":false}
+{"round":34,"type":"caravan","kind":"caravan","from":"Kethra","to":"caravan","give":{"food":50},"get":{"gold":59},"spread":0.02}
+{"round":34,"type":"caravan","kind":"caravan","from":"Mirabent","to":"caravan","give":{"food":60},"get":{"gold":70},"spread":0.02}
+{"round":34,"type":"tech","player":"Kethra","tech":"crop_science","tier":3,"first":true}
+{"round":34,"type":"tech","player":"Thessaly","tech":"philosophy","tier":2,"first":false}
+{"round":34,"type":"tech","player":"Corvane","tech":"crop_science","tier":3,"first":false}
+{"round":34,"type":"tech","player":"Mirabent","tech":"medicine","tier":2,"first":false}
+{"round":34,"type":"construction","player":"Kethra","built":["shrine","forge"],"failed":[]}
+{"round":34,"type":"construction","player":"Thessaly","built":["house","house"],"failed":[]}
+{"round":34,"type":"construction","player":"Hollin","built":["granary","house"],"failed":[]}
+{"round":34,"type":"artifact","player":"Mirabent","artifact":"mask_of_calm"}
+{"round":34,"type":"expedition","player":"Mirabent","region":"deep","outcome":"ruins","sent":30,"back":27,"dead":3,"heat":1,"artifact":"mask_of_calm"}
+{"round":34,"type":"npc_spawn","id":"M26","kind":"mercs","name":"Lantern Guard","strength":19.9,"by":"npc"}
+{"round":34,"type":"weather","kind":"wildfire","name":"wildfire","harmful":true,"target":"Kethra","toll":1,"burnt":1,"wood":3,"wreck":"shrine","dead":0,"dur":2}
+{"round":34,"type":"weather","kind":"wildfire","name":"wildfire","harmful":true,"target":"Thessaly","toll":3,"burnt":1,"wood":9,"wreck":null,"dead":0,"dur":1}
+{"round":34,"type":"weather","kind":"wildfire","name":"wildfire","harmful":true,"target":"Corvane","toll":1,"burnt":1,"wood":4,"wreck":"watchhouse","dead":0,"dur":1}
+{"round":35,"type":"pact_formed","a":"Thessaly","b":"Hollin","pact":"nonaggression","since":35,"until":46,"secret":false,"how":"mutual","proposalId":27}
+{"round":35,"type":"message","from":"Thessaly","to":"Hollin","private":true,"text":"Healer, our pact ends this round; twelve more quiet rounds are on your table. My sky shows the third hunger close now, the sharpest yet; keep your granary deep."}
+{"round":35,"type":"message","from":"Hollin","to":"Thessaly","private":true,"text":"Storm-Reader, our pact ends tonight; another twelve rounds is on your desk. Congratulations on your Lighthouse. What does your sky say of this hunger, and the last one?"}
+{"round":35,"type":"trade","kind":"contract","id":48,"from":"Mirabent","to":"Hollin","give":{"stone":12},"get":{"food":16},"received":{"Mirabent":{"food":16},"Hollin":{"stone":12}},"open":false,"smuggled":false}
+{"round":35,"type":"trade","kind":"contract","id":49,"from":"Mirabent","to":"Thessaly","give":{"stone":12},"get":{"food":16},"received":{"Mirabent":{"food":16},"Thessaly":{"stone":12}},"open":false,"smuggled":false}
+{"round":35,"type":"trade","kind":"contract","id":50,"from":"Mirabent","to":"Kethra","give":{"wood":10},"get":{"gold":11},"received":{"Mirabent":{"gold":11},"Kethra":{"wood":10}},"open":false,"smuggled":false}
+{"round":35,"type":"trade","kind":"contract","id":52,"from":"Corvane","to":"Hollin","give":{"food":15},"get":{"wood":11},"received":{"Corvane":{"wood":11},"Hollin":{"food":15}},"open":false,"smuggled":false}
+{"round":35,"type":"trade","kind":"contract","id":53,"from":"Corvane","to":"Thessaly","give":{"food":14},"get":{"gold":14},"received":{"Corvane":{"gold":14},"Thessaly":{"food":14}},"open":false,"smuggled":false}
+{"round":35,"type":"trade","kind":"contract","id":54,"from":"Corvane","to":"Mirabent","give":{"food":14},"get":{"gold":14},"received":{"Corvane":{"gold":14},"Mirabent":{"food":14}},"open":false,"smuggled":false}
+{"round":35,"type":"trade","kind":"contract","id":55,"from":"Corvane","to":"Kethra","give":{"stone":10},"get":{"gold":13},"received":{"Corvane":{"gold":13},"Kethra":{"stone":10}},"open":false,"smuggled":false}
+{"round":35,"type":"caravan","kind":"caravan","from":"Kethra","to":"caravan","give":{"food":50},"get":{"gold":59},"spread":0.02}
+{"round":35,"type":"caravan","kind":"caravan","from":"Corvane","to":"caravan","give":{"ore":30},"get":{"gold":63},"spread":0.13}
+{"round":35,"type":"caravan","kind":"caravan","from":"Mirabent","to":"caravan","give":{"food":60},"get":{"gold":71},"spread":0.02}
+{"round":35,"type":"tech","player":"Kethra","tech":"storm_walls","tier":2,"first":false}
+{"round":35,"type":"tech","player":"Corvane","tech":"coinage","tier":2,"first":false}
+{"round":35,"type":"tech","player":"Mirabent","tech":"irrigation","tier":2,"first":false}
+{"round":35,"type":"tech","player":"Hollin","tech":"intrigue","tier":2,"first":true}
+{"round":35,"type":"construction","player":"Kethra","built":["shrine","wall"],"failed":[]}
+{"round":35,"type":"construction","player":"Thessaly","built":["academy","house"],"failed":[]}
+{"round":35,"type":"construction","player":"Hollin","built":["granary","forge"],"failed":[]}
+{"round":35,"type":"npc_slain","threat":"W25","kind":"warband","name":"Grey Cloaks (turned bandit)","strength":12.1,"by":["Corvane"],"ratio":1.8}
+{"round":35,"type":"colony","player":"Corvane","tiles":["plains"],"settlers":6}
+{"round":35,"type":"expedition","player":"Corvane","region":"far","outcome":"colony","sent":15,"back":21,"dead":0,"heat":1,"tiles":["plains"]}
+{"round":35,"type":"expedition_out","player":"Mirabent","id":19,"region":"deep","size":34,"food":68,"gold":0}
+{"round":35,"type":"hunger_announced","from":37,"until":39,"mult":-0.45}
+{"round":35,"type":"weather","kind":"flood","name":"flood","harmful":true,"target":"Mirabent","toll":2,"drowned":1,"dead":0,"food":12,"dur":1}
+{"round":36,"type":"pact_formed","a":"Kethra","b":"Mirabent","pact":"nonaggression","since":36,"until":45,"secret":false,"how":"mutual","proposalId":29}
+{"round":36,"type":"message","from":"Kethra","to":"Mirabent","private":true,"text":"Pact ends R37. Ten more proposed. And a timber contract on your desk: 12 gold for 10 wood, eight rounds. Good luck with the Gardens."}
+{"round":36,"type":"message","from":"Thessaly","to":"Hollin","private":true,"text":"Sworn gladly. The sky says: this hunger runs R37 to R39 at -45%, the worst of all; then one last lean spell near R45, about -35% for three rounds. After that, open skies to the end. If your people go short, write me; the delta will not let a sickhouse starve."}
+{"round":36,"type":"message","from":"Mirabent","to":"Kethra","private":true,"text":"Banner, our pact runs out next round with nothing but straight dealing on both sides. Twelve more on your table - and congratulations on two Great Works; I'm trying my hand at a garden."}
+{"round":36,"type":"message","from":"Hollin","to":"all","text":"The third hunger comes. The Sickhouse granary is deep: any realm whose people go short may write to me privately. Fair prices, and no child turned away for want of coin."}
+{"round":36,"type":"trade","kind":"contract","id":48,"from":"Mirabent","to":"Hollin","give":{"stone":12},"get":{"food":16},"received":{"Mirabent":{"food":16},"Hollin":{"stone":12}},"open":false,"smuggled":false}
+{"round":36,"type":"trade","kind":"contract","id":49,"from":"Mirabent","to":"Thessaly","give":{"stone":12},"get":{"food":16},"received":{"Mirabent":{"food":16},"Thessaly":{"stone":12}},"open":false,"smuggled":false}
+{"round":36,"type":"trade","kind":"contract","id":52,"from":"Corvane","to":"Hollin","give":{"food":15},"get":{"wood":11},"received":{"Corvane":{"wood":11},"Hollin":{"food":15}},"open":false,"smuggled":false}
+{"round":36,"type":"trade","kind":"contract","id":53,"from":"Corvane","to":"Thessaly","give":{"food":14},"get":{"gold":14},"received":{"Corvane":{"gold":14},"Thessaly":{"food":14}},"open":false,"smuggled":false}
+{"round":36,"type":"trade","kind":"contract","id":54,"from":"Corvane","to":"Mirabent","give":{"food":14},"get":{"gold":14},"received":{"Corvane":{"gold":14},"Mirabent":{"food":14}},"open":false,"smuggled":false}
+{"round":36,"type":"trade","kind":"contract","id":55,"from":"Corvane","to":"Kethra","give":{"stone":10},"get":{"gold":13},"received":{"Corvane":{"gold":13},"Kethra":{"stone":10}},"open":false,"smuggled":false}
+{"round":36,"type":"trade_offer","id":56,"from":"Kethra","to":"Mirabent","give":{"gold":12},"get":{"wood":10}}
+{"round":36,"type":"caravan","kind":"caravan","from":"Corvane","to":"caravan","give":{"stone":20},"get":{"gold":28},"spread":0.07}
+{"round":36,"type":"tech","player":"Kethra","tech":"tactics","tier":2,"first":false}
+{"round":36,"type":"tech","player":"Corvane","tech":"storm_walls","tier":2,"first":false}
+{"round":36,"type":"tech","player":"Mirabent","tech":"architecture","tier":2,"first":false}
+{"round":36,"type":"tech","player":"Hollin","tech":"architecture","tier":2,"first":false}
+{"round":36,"type":"construction","player":"Kethra","built":["forge","shrine","watchhouse"],"failed":[]}
+{"round":36,"type":"construction","player":"Thessaly","built":["house","house"],"failed":[]}
+{"round":36,"type":"construction","player":"Hollin","built":["granary","house"],"failed":[]}
+{"round":36,"type":"npc_spawn","id":"W27","kind":"warband","name":"Bone Hydra","strength":21,"by":"expeditions"}
+{"round":36,"type":"beast_rout","player":"Kethra","beast":"Bone Hydra","followed":true}
+{"round":36,"type":"expedition","player":"Kethra","region":"far","outcome":"monsters","sent":23,"back":9,"dead":14,"heat":1}
+{"round":36,"type":"great_work","player":"Corvane","work":"lighthouse","first":false}
+{"round":36,"type":"expedition","player":"Hollin","region":"far","outcome":"treasure","sent":21,"back":21,"dead":0,"heat":1,"gold":128,"ore":8}
+{"round":36,"type":"npc_spawn","id":"W28","kind":"warband","name":"Spider Deeps Brood","strength":16.8,"by":"npc"}
+{"round":36,"type":"npc_spawn","id":"W29","kind":"warband","name":"Troll Den Brood","strength":16.6,"by":"npc"}
+{"round":36,"type":"weather","kind":"blizzard","name":"blizzard","harmful":true,"target":"Corvane","toll":8,"food":33,"wood":3,"dead":0}
+{"round":37,"type":"message","from":"Kethra","to":"Mirabent","private":true,"text":"Sworn to R45. Timber offer stands."}
+{"round":37,"type":"message","from":"Corvane","to":"Hollin","private":true,"text":"Forty grain on your desk for a single log: the debt from the last hunger, repaid in the hunger it was meant for. My ledger with you now reads zero, and I prefer it that way."}
+{"round":37,"type":"message","from":"Mirabent","to":"Kethra","private":true,"text":"Timber contract taken, Banner, and the pact renewed - we've become the most reliable pair in the Lands. Mind that Bone Hydra on your border."}
+{"round":37,"type":"message","from":"Hollin","to":"Thessaly","private":true,"text":"Thank you, Storm-Reader. Your sky has never lied to me. My granary is full; if the delta floods in this hunger, say the word."}
+{"round":37,"type":"mercs_hired","company":"M26","by":"Corvane","wage":12}
+{"round":37,"type":"trade","kind":"offer","id":56,"from":"Kethra","to":"Mirabent","give":{"gold":12},"get":{"wood":10},"received":{"Kethra":{"wood":10},"Mirabent":{"gold":12}},"open":false,"smuggled":false}
+{"round":37,"type":"trade","kind":"contract","id":48,"from":"Mirabent","to":"Hollin","give":{"stone":12},"get":{"food":16},"received":{"Mirabent":{"food":16},"Hollin":{"stone":12}},"open":false,"smuggled":false}
+{"round":37,"type":"trade","kind":"contract","id":49,"from":"Mirabent","to":"Thessaly","give":{"stone":12},"get":{"food":16},"received":{"Mirabent":{"food":16},"Thessaly":{"stone":12}},"open":false,"smuggled":false}
+{"round":37,"type":"trade","kind":"contract","id":52,"from":"Corvane","to":"Hollin","give":{"food":15},"get":{"wood":11},"received":{"Corvane":{"wood":11},"Hollin":{"food":15}},"open":false,"smuggled":false}
+{"round":37,"type":"trade","kind":"contract","id":53,"from":"Corvane","to":"Thessaly","give":{"food":14},"get":{"gold":14},"received":{"Corvane":{"gold":14},"Thessaly":{"food":14}},"open":false,"smuggled":false}
+{"round":37,"type":"trade","kind":"contract","id":54,"from":"Corvane","to":"Mirabent","give":{"food":14},"get":{"gold":14},"received":{"Corvane":{"gold":14},"Mirabent":{"food":14}},"open":false,"smuggled":false}
+{"round":37,"type":"trade","kind":"contract","id":55,"from":"Corvane","to":"Kethra","give":{"stone":10},"get":{"gold":13},"received":{"Corvane":{"gold":13},"Kethra":{"stone":10}},"open":false,"smuggled":false}
+{"round":37,"type":"trade_offer","id":57,"from":"Corvane","to":"Hollin","give":{"food":40},"get":{"wood":1}}
+{"round":37,"type":"trade_offer","id":58,"from":"Mirabent","to":"Hollin","give":{"stone":12},"get":{"food":16}}
+{"round":37,"type":"trade_offer","id":59,"from":"Mirabent","to":"Thessaly","give":{"stone":12},"get":{"food":16}}
+{"round":37,"type":"trade_offer","id":60,"from":"Mirabent","to":"all","give":{"food":40},"get":{"gold":54}}
+{"round":37,"type":"trade_offer","id":61,"from":"Hollin","to":"all","give":{"food":50},"get":{"gold":65}}
+{"round":37,"type":"caravan","kind":"caravan","from":"Kethra","to":"caravan","give":{"gold":49},"get":{"wood":40},"spread":0.02}
+{"round":37,"type":"caravan","kind":"caravan","from":"Hollin","to":"caravan","give":{"food":60},"get":{"gold":74},"spread":0.02}
+{"round":37,"type":"tech","player":"Kethra","tech":"watchtowers","tier":2,"first":false}
+{"round":37,"type":"tech","player":"Thessaly","tech":"architecture","tier":2,"first":false}
+{"round":37,"type":"tech","player":"Mirabent","tech":"alchemy","tier":2,"first":false}
+{"round":37,"type":"construction","player":"Kethra","built":["house","house"],"failed":[]}
+{"round":37,"type":"construction","player":"Thessaly","built":["house"],"failed":[]}
+{"round":37,"type":"construction","player":"Corvane","built":["house","house"],"failed":[]}
+{"round":37,"type":"construction","player":"Hollin","built":["aqueduct"],"failed":[]}
+{"round":37,"type":"npc_repelled","threat":"W27","target":"Kethra","ratio":0.4,"lost":3,"bounty":35,"destroyed":true}
+{"round":37,"type":"expedition_out","player":"Corvane","id":20,"region":"far","size":19,"food":30,"gold":0}
+{"round":37,"type":"expedition_out","player":"Hollin","id":21,"region":"far","size":25,"food":38,"gold":50}
+{"round":37,"type":"npc_spawn","id":"L30","kind":"lair","name":"Wyrm Hole","strength":48.8,"by":"npc"}
+{"round":37,"type":"weather","kind":"golden","name":"golden season","harmful":false,"target":"Kethra","toll":0}
+{"round":38,"type":"pact_proposed","id":31,"from":"Mirabent","to":"Corvane","pact":"nonaggression","rounds":12,"secret":false}
+{"round":38,"type":"message","from":"Mirabent","to":"Corvane","private":true,"text":"Ledger-Keeper, our pact completes today with every account square. Twelve more rounds on your desk, and congratulations on the Lighthouse."}
+{"round":38,"type":"message","from":"Hollin","to":"Corvane","private":true,"text":"Received, and your ledger with me reads zero. Mine with you reads gratitude, which no clerk can balance."}
+{"round":38,"type":"mercs_hired","company":"M7","by":"Kethra","wage":13}
+{"round":38,"type":"trade","kind":"offer","id":57,"from":"Corvane","to":"Hollin","give":{"food":40},"get":{"wood":1},"received":{"Corvane":{"wood":1},"Hollin":{"food":40}},"open":false,"smuggled":false}
+{"round":38,"type":"trade","kind":"offer","id":58,"from":"Mirabent","to":"Hollin","give":{"stone":12},"get":{"food":16},"received":{"Mirabent":{"food":16},"Hollin":{"stone":12}},"open":false,"smuggled":false}
+{"round":38,"type":"trade","kind":"offer","id":59,"from":"Mirabent","to":"Thessaly","give":{"stone":12},"get":{"food":16},"received":{"Mirabent":{"food":16},"Thessaly":{"stone":12}},"open":false,"smuggled":false}
+{"round":38,"type":"trade","kind":"contract","id":52,"from":"Corvane","to":"Hollin","give":{"food":15},"get":{"wood":11},"received":{"Corvane":{"wood":11},"Hollin":{"food":15}},"open":false,"smuggled":false}
+{"round":38,"type":"trade","kind":"contract","id":53,"from":"Corvane","to":"Thessaly","give":{"food":14},"get":{"gold":14},"received":{"Corvane":{"gold":14},"Thessaly":{"food":14}},"open":false,"smuggled":false}
+{"round":38,"type":"trade","kind":"contract","id":54,"from":"Corvane","to":"Mirabent","give":{"food":14},"get":{"gold":14},"received":{"Corvane":{"gold":14},"Mirabent":{"food":14}},"open":false,"smuggled":false}
+{"round":38,"type":"trade","kind":"contract","id":55,"from":"Corvane","to":"Kethra","give":{"stone":10},"get":{"gold":13},"received":{"Corvane":{"gold":13},"Kethra":{"stone":10}},"open":false,"smuggled":false}
+{"round":38,"type":"trade","kind":"contract","id":56,"from":"Kethra","to":"Mirabent","give":{"gold":12},"get":{"wood":10},"received":{"Kethra":{"wood":10},"Mirabent":{"gold":12}},"open":false,"smuggled":false}
+{"round":38,"type":"caravan","kind":"caravan","from":"Kethra","to":"caravan","give":{"food":60},"get":{"gold":86},"spread":0.02}
+{"round":38,"type":"caravan","kind":"caravan","from":"Kethra","to":"caravan","give":{"gold":76},"get":{"ore":30},"spread":0.02}
+{"round":38,"type":"caravan","kind":"caravan","from":"Thessaly","to":"caravan","give":{"food":60},"get":{"gold":85},"spread":0.02}
+{"round":38,"type":"caravan","kind":"caravan","from":"Thessaly","to":"caravan","give":{"ore":40},"get":{"gold":98},"spread":0.02}
+{"round":38,"type":"caravan","kind":"caravan","from":"Corvane","to":"caravan","give":{"food":60},"get":{"gold":80},"spread":0.06}
+{"round":38,"type":"caravan","kind":"caravan","from":"Mirabent","to":"caravan","give":{"food":60},"get":{"gold":83},"spread":0.02}
+{"round":38,"type":"caravan","kind":"caravan","from":"Hollin","to":"caravan","give":{"food":60},"get":{"gold":82},"spread":0.02}
+{"round":38,"type":"tech","player":"Kethra","tech":"architecture","tier":2,"first":false}
+{"round":38,"type":"tech","player":"Thessaly","tech":"storm_walls","tier":2,"first":false}
+{"round":38,"type":"tech","player":"Mirabent","tech":"ciphers","tier":2,"first":false}
+{"round":38,"type":"tech","player":"Hollin","tech":"iron_working","tier":2,"first":true}
+{"round":38,"type":"construction","player":"Kethra","built":["house","sawmill"],"failed":[]}
+{"round":38,"type":"construction","player":"Thessaly","built":["house"],"failed":[]}
+{"round":38,"type":"construction","player":"Hollin","built":["aqueduct"],"failed":[]}
+{"round":38,"type":"npc_slain","threat":"W28","kind":"warband","name":"Spider Deeps Brood","strength":20.9,"by":["Corvane"],"ratio":1.8}
+{"round":38,"type":"charter","player":"Hollin","terrain":"forest","price":250}
+{"round":38,"type":"npc_spawn","id":"W31","kind":"warband","name":"Red Hand","strength":18.9,"by":"npc"}
+{"round":38,"type":"npc_spawn","id":"M32","kind":"mercs","name":"Sellswords of Tarn","strength":23.4,"by":"npc"}
+{"round":38,"type":"weather","kind":"drought","name":"drought","harmful":true,"target":"Kethra","toll":0,"dur":2,"foodMult":-0.06999999999999999}
+{"round":38,"type":"weather","kind":"flood","name":"flood","harmful":true,"target":"Thessaly","toll":6,"drowned":1,"dead":1,"food":16,"dur":1}
+{"round":38,"type":"weather","kind":"drought","name":"drought","harmful":true,"target":"Corvane","toll":0,"dur":3,"foodMult":-0.06999999999999999}
+{"round":38,"type":"weather","kind":"storm","name":"great storm","harmful":true,"target":"Hollin","toll":5,"food":21,"wood":1,"wreck":null}
+{"round":38,"type":"pact_ended","a":"Mirabent","b":"Corvane","pact":"nonaggression","why":"term completed"}
+{"round":39,"type":"pact_formed","a":"Mirabent","b":"Corvane","pact":"nonaggression","since":39,"until":50,"secret":false,"how":"accepted","proposalId":31}
+{"round":39,"type":"message","from":"Corvane","to":"Mirabent","private":true,"text":"Accepted. Twelve rounds. You were my most expensive neighbour for a season and have become one of my most reliable. The ledger notes both."}
+{"round":39,"type":"message","from":"Hollin","to":"Kethra","private":true,"text":"Hungry Banner, we have not spoken in many rounds; I hope your people weather this hunger. I hear your army grows. A healer only asks: is it for the hydra, or should old friends worry?"}
+{"round":39,"type":"trade","kind":"contract","id":52,"from":"Corvane","to":"Hollin","give":{"food":15},"get":{"wood":11},"received":{"Corvane":{"wood":11},"Hollin":{"food":15}},"open":false,"smuggled":false}
+{"round":39,"type":"trade","kind":"contract","id":53,"from":"Corvane","to":"Thessaly","give":{"food":14},"get":{"gold":14},"received":{"Corvane":{"gold":14},"Thessaly":{"food":14}},"open":false,"smuggled":false}
+{"round":39,"type":"trade","kind":"contract","id":54,"from":"Corvane","to":"Mirabent","give":{"food":14},"get":{"gold":14},"received":{"Corvane":{"gold":14},"Mirabent":{"food":14}},"open":false,"smuggled":false}
+{"round":39,"type":"trade","kind":"contract","id":55,"from":"Corvane","to":"Kethra","give":{"stone":10},"get":{"gold":13},"received":{"Corvane":{"gold":13},"Kethra":{"stone":10}},"open":false,"smuggled":false}
+{"round":39,"type":"trade","kind":"contract","id":56,"from":"Kethra","to":"Mirabent","give":{"gold":12},"get":{"wood":10},"received":{"Kethra":{"wood":10},"Mirabent":{"gold":12}},"open":false,"smuggled":false}
+{"round":39,"type":"trade","kind":"contract","id":58,"from":"Mirabent","to":"Hollin","give":{"stone":12},"get":{"food":16},"received":{"Mirabent":{"food":16},"Hollin":{"stone":12}},"open":false,"smuggled":false}
+{"round":39,"type":"trade","kind":"contract","id":59,"from":"Mirabent","to":"Thessaly","give":{"stone":12},"get":{"food":16},"received":{"Mirabent":{"food":16},"Thessaly":{"stone":12}},"open":false,"smuggled":false}
+{"round":39,"type":"caravan","kind":"caravan","from":"Kethra","to":"caravan","give":{"food":60},"get":{"gold":92},"spread":0.02}
+{"round":39,"type":"caravan","kind":"caravan","from":"Thessaly","to":"caravan","give":{"food":60},"get":{"gold":91},"spread":0.02}
+{"round":39,"type":"caravan","kind":"caravan","from":"Corvane","to":"caravan","give":{"food":60},"get":{"gold":86},"spread":0.06}
+{"round":39,"type":"caravan","kind":"caravan","from":"Mirabent","to":"caravan","give":{"food":60},"get":{"gold":88},"spread":0.02}
+{"round":39,"type":"caravan","kind":"caravan","from":"Hollin","to":"caravan","give":{"food":60},"get":{"gold":87},"spread":0.02}
+{"round":39,"type":"tech","player":"Thessaly","tech":"alchemy","tier":2,"first":false}
+{"round":39,"type":"tech","player":"Corvane","tech":"tactics","tier":2,"first":false}
+{"round":39,"type":"tech","player":"Mirabent","tech":"tactics","tier":2,"first":false}
+{"round":39,"type":"construction","player":"Kethra","built":["aqueduct"],"failed":[]}
+{"round":39,"type":"construction","player":"Corvane","built":["library","watchhouse","house"],"failed":[]}
+{"round":39,"type":"construction","player":"Hollin","built":["barracks"],"failed":[]}
+{"round":39,"type":"npc_slain","threat":"L30","kind":"lair","name":"Wyrm Hole","strength":49.8,"by":["Kethra"],"ratio":1.7}
+{"round":39,"type":"npc_slain","threat":"W31","kind":"warband","name":"Red Hand","strength":18.9,"by":["Corvane"],"ratio":2.5}
+{"round":39,"type":"expedition_out","player":"Thessaly","id":22,"region":"far","size":16,"food":24,"gold":32}
+{"round":39,"type":"party_lost","player":"Mirabent","size":34,"dead":20}
+{"round":39,"type":"expedition","player":"Mirabent","region":"deep","outcome":"lost","sent":34,"back":14,"dead":20,"heat":1}
+{"round":39,"type":"weather","kind":"storm","name":"great storm","harmful":true,"target":"Kethra","toll":3,"food":15,"wood":0,"wreck":null}
+{"round":39,"type":"weather","kind":"drought","name":"drought","harmful":true,"target":"Thessaly","toll":0,"dur":3,"foodMult":-0.06999999999999999}
+{"round":39,"type":"weather","kind":"flood","name":"flood","harmful":true,"target":"Corvane","toll":13,"drowned":1,"dead":2,"food":37,"dur":1}
+{"round":39,"type":"weather","kind":"drought","name":"drought","harmful":true,"target":"Hollin","toll":0,"dur":3,"foodMult":-0.13999999999999999}
+{"round":40,"type":"pact_proposed","id":32,"from":"Kethra","to":"Corvane","pact":"nonaggression","rounds":9,"secret":false}
+{"round":40,"type":"message","from":"Kethra","to":"Hollin","private":true,"text":"For monsters, old friend. The Hydra followed my explorers home, and I just cleared the Wyrm Hole. Next the Troll brood. I have never raised a spear at you and won't. Grain is yours at a fair price if you ever need it."}
+{"round":40,"type":"message","from":"Kethra","to":"Corvane","private":true,"text":"Pact ends R41. Nine more proposed, to the end of days. Same terms."}
+{"round":40,"type":"trade_cancel","player":"Mirabent","id":60}
+{"round":40,"type":"trade","kind":"contract","id":52,"from":"Corvane","to":"Hollin","give":{"food":15},"get":{"wood":11},"received":{"Corvane":{"wood":11},"Hollin":{"food":15}},"open":false,"smuggled":false}
+{"round":40,"type":"trade","kind":"contract","id":53,"from":"Corvane","to":"Thessaly","give":{"food":14},"get":{"gold":14},"received":{"Corvane":{"gold":14},"Thessaly":{"food":14}},"open":false,"smuggled":false}
+{"round":40,"type":"trade","kind":"contract","id":54,"from":"Corvane","to":"Mirabent","give":{"food":14},"get":{"gold":14},"received":{"Corvane":{"gold":14},"Mirabent":{"food":14}},"open":false,"smuggled":false}
+{"round":40,"type":"trade","kind":"contract","id":55,"from":"Corvane","to":"Kethra","give":{"stone":10},"get":{"gold":13},"received":{"Corvane":{"gold":13},"Kethra":{"stone":10}},"open":false,"smuggled":false}
+{"round":40,"type":"trade","kind":"contract","id":56,"from":"Kethra","to":"Mirabent","give":{"gold":12},"get":{"wood":10},"received":{"Kethra":{"wood":10},"Mirabent":{"gold":12}},"open":false,"smuggled":false}
+{"round":40,"type":"trade","kind":"contract","id":58,"from":"Mirabent","to":"Hollin","give":{"stone":12},"get":{"food":16},"received":{"Mirabent":{"food":16},"Hollin":{"stone":12}},"open":false,"smuggled":false}
+{"round":40,"type":"trade","kind":"contract","id":59,"from":"Mirabent","to":"Thessaly","give":{"stone":12},"get":{"food":16},"received":{"Mirabent":{"food":16},"Thessaly":{"stone":12}},"open":false,"smuggled":false}
+{"round":40,"type":"caravan","kind":"caravan","from":"Kethra","to":"caravan","give":{"food":60},"get":{"gold":96},"spread":0.02}
+{"round":40,"type":"caravan","kind":"caravan","from":"Thessaly","to":"caravan","give":{"food":60},"get":{"gold":95},"spread":0.02}
+{"round":40,"type":"caravan","kind":"caravan","from":"Corvane","to":"caravan","give":{"food":60},"get":{"gold":89},"spread":0.06}
+{"round":40,"type":"caravan","kind":"caravan","from":"Mirabent","to":"caravan","give":{"food":30},"get":{"gold":46},"spread":0.02}
+{"round":40,"type":"caravan","kind":"caravan","from":"Mirabent","to":"caravan","give":{"gold":31},"get":{"wood":25},"spread":0.02}
+{"round":40,"type":"caravan","kind":"caravan","from":"Mirabent","to":"caravan","give":{"gold":39},"get":{"stone":25},"spread":0.02}
+{"round":40,"type":"caravan","kind":"caravan","from":"Hollin","to":"caravan","give":{"food":60},"get":{"gold":91},"spread":0.02}
+{"round":40,"type":"trade_expired","id":61,"from":"Hollin","to":"all"}
+{"round":40,"type":"tech","player":"Kethra","tech":"iron_working","tier":2,"first":false}
+{"round":40,"type":"tech","player":"Thessaly","tech":"watchtowers","tier":2,"first":false}
+{"round":40,"type":"tech","player":"Corvane","tech":"watchtowers","tier":2,"first":false}
+{"round":40,"type":"tech","player":"Mirabent","tech":"intrigue","tier":2,"first":false}
+{"round":40,"type":"construction","player":"Kethra","built":["house"],"failed":[]}
+{"round":40,"type":"npc_slain","threat":"W29","kind":"warband","name":"Troll Den Brood","strength":25.3,"by":["Kethra","Corvane"],"ratio":6.5}
+{"round":40,"type":"alchemy","player":"Thessaly","gold":30,"result":"elixir"}
+{"round":40,"type":"colony","player":"Corvane","tiles":["forest"],"settlers":9}
+{"round":40,"type":"expedition","player":"Corvane","region":"far","outcome":"colony","sent":19,"back":28,"dead":0,"heat":0,"tiles":["forest"]}
+{"round":40,"type":"expedition","player":"Hollin","region":"far","outcome":"nothing","sent":25,"back":25,"dead":0,"heat":1}
+{"round":40,"type":"weather","kind":"storm","name":"great storm","harmful":true,"target":"Kethra","toll":2,"food":10,"wood":0,"wreck":null}
+{"round":41,"type":"pact_formed","a":"Kethra","b":"Corvane","pact":"nonaggression","since":41,"until":49,"secret":false,"how":"accepted","proposalId":32}
+{"round":41,"type":"pact_formed","a":"Corvane","b":"Hollin","pact":"nonaggression","since":41,"until":48,"secret":false,"how":"mutual","proposalId":33}
+{"round":41,"type":"message","from":"Kethra","to":"Corvane","private":true,"text":"Next round I march sixty armed on the Spider Deeps lair (L1). You've slain twenty beasts; join the hunt and we split the bounty by strength. Land goes to whoever brings more, fair is fair."}
+{"round":41,"type":"message","from":"Corvane","to":"Hollin","private":true,"text":"Our pact completes this round. Nine more proposed, to the end of the chronicle. Same terms."}
+{"round":41,"type":"message","from":"Corvane","to":"Kethra","private":true,"text":"Accepted. To the end of days, as you say."}
+{"round":41,"type":"message","from":"Hollin","to":"Corvane","private":true,"text":"Our pact ends tonight; eight more rounds, to carry us past the last hunger, are on your desk. I hear we are both raising observatories. May the better astronomer win, and may we both see the same stars."}
+{"round":41,"type":"message","from":"Hollin","to":"Kethra","private":true,"text":"Thank you, Banner. You have kept your word to me all game; I will keep mine. Good hunting with the trolls."}
+{"round":41,"type":"mercs_hired","company":"M32","by":"Kethra","wage":15}
+{"round":41,"type":"trade","kind":"contract","id":52,"from":"Corvane","to":"Hollin","give":{"food":15},"get":{"wood":11},"received":{"Corvane":{"wood":11},"Hollin":{"food":15}},"open":false,"smuggled":false}
+{"round":41,"type":"trade","kind":"contract","id":53,"from":"Corvane","to":"Thessaly","give":{"food":14},"get":{"gold":14},"received":{"Corvane":{"gold":14},"Thessaly":{"food":14}},"open":false,"smuggled":false}
+{"round":41,"type":"trade","kind":"contract","id":54,"from":"Corvane","to":"Mirabent","give":{"food":14},"get":{"gold":14},"received":{"Corvane":{"gold":14},"Mirabent":{"food":14}},"open":false,"smuggled":false}
+{"round":41,"type":"trade","kind":"contract","id":55,"from":"Corvane","to":"Kethra","give":{"stone":10},"get":{"gold":13},"received":{"Corvane":{"gold":13},"Kethra":{"stone":10}},"open":false,"smuggled":false}
+{"round":41,"type":"trade","kind":"contract","id":56,"from":"Kethra","to":"Mirabent","give":{"gold":12},"get":{"wood":10},"received":{"Kethra":{"wood":10},"Mirabent":{"gold":12}},"open":false,"smuggled":false}
+{"round":41,"type":"trade","kind":"contract","id":58,"from":"Mirabent","to":"Hollin","give":{"stone":12},"get":{"food":16},"received":{"Mirabent":{"food":16},"Hollin":{"stone":12}},"open":false,"smuggled":false}
+{"round":41,"type":"trade","kind":"contract","id":59,"from":"Mirabent","to":"Thessaly","give":{"stone":12},"get":{"food":16},"received":{"Mirabent":{"food":16},"Thessaly":{"stone":12}},"open":false,"smuggled":false}
+{"round":41,"type":"caravan","kind":"caravan","from":"Kethra","to":"caravan","give":{"gold":127},"get":{"ore":50},"spread":0.02}
+{"round":41,"type":"caravan","kind":"caravan","from":"Kethra","to":"caravan","give":{"food":30},"get":{"gold":44},"spread":0.02}
+{"round":41,"type":"caravan","kind":"caravan","from":"Thessaly","to":"caravan","give":{"food":60},"get":{"gold":88},"spread":0.02}
+{"round":41,"type":"caravan","kind":"caravan","from":"Thessaly","to":"caravan","give":{"gold":93},"get":{"stone":60},"spread":0.02}
+{"round":41,"type":"caravan","kind":"caravan","from":"Corvane","to":"caravan","give":{"food":60},"get":{"gold":84},"spread":0.05}
+{"round":41,"type":"caravan","kind":"caravan","from":"Hollin","to":"caravan","give":{"food":60},"get":{"gold":86},"spread":0.02}
+{"round":41,"type":"caravan","kind":"caravan","from":"Hollin","to":"caravan","give":{"gold":63},"get":{"stone":40},"spread":0.02}
+{"round":41,"type":"caravan","kind":"caravan","from":"Hollin","to":"caravan","give":{"gold":56},"get":{"wood":45},"spread":0.02}
+{"round":41,"type":"tech","player":"Thessaly","tech":"ciphers","tier":2,"first":false}
+{"round":41,"type":"tech","player":"Corvane","tech":"ciphers","tier":2,"first":false}
+{"round":41,"type":"tech","player":"Mirabent","tech":"iron_working","tier":2,"first":false}
+{"round":41,"type":"tech","player":"Hollin","tech":"mathematics","tier":3,"first":true}
+{"round":41,"type":"construction","player":"Kethra","built":["house"],"failed":[]}
+{"round":41,"type":"construction","player":"Thessaly","built":["house"],"failed":[]}
+{"round":41,"type":"expedition_out","player":"Corvane","id":23,"region":"far","size":23,"food":35,"gold":0}
+{"round":41,"type":"great_work","player":"Mirabent","work":"gardens","first":true}
+{"round":41,"type":"weather","kind":"storm","name":"great storm","harmful":true,"target":"Kethra","toll":3,"food":14,"wood":0,"wreck":null}
+{"round":41,"type":"weather","kind":"flood","name":"flood","harmful":true,"target":"Hollin","toll":5,"drowned":1,"dead":0,"food":27,"dur":1}
+{"round":42,"type":"message","from":"Corvane","to":"Kethra","private":true,"text":"Fifteen armed soldiers march on the Spider Deeps with you this round. Split by strength, land to the stronger: agreed, in writing."}
+{"round":42,"type":"message","from":"Mirabent","to":"all","text":"The Hanging Gardens of the Marble Cliffs are open - first in the Lands! Every neighbour is welcome to stroll them; the fence's gates are never locked to friends."}
+{"round":42,"type":"message","from":"Mirabent","to":"Corvane","private":true,"text":"Ledger-Keeper, our grain contract ran its course; how about timber the other way? 10 logs for 12 gold, eight rounds, on your desk."}
+{"round":42,"type":"trade","kind":"contract","id":56,"from":"Kethra","to":"Mirabent","give":{"gold":12},"get":{"wood":10},"received":{"Kethra":{"wood":10},"Mirabent":{"gold":12}},"open":false,"smuggled":false}
+{"round":42,"type":"trade","kind":"contract","id":58,"from":"Mirabent","to":"Hollin","give":{"stone":12},"get":{"food":16},"received":{"Mirabent":{"food":16},"Hollin":{"stone":12}},"open":false,"smuggled":false}
+{"round":42,"type":"trade","kind":"contract","id":59,"from":"Mirabent","to":"Thessaly","give":{"stone":12},"get":{"food":16},"received":{"Mirabent":{"food":16},"Thessaly":{"stone":12}},"open":false,"smuggled":false}
+{"round":42,"type":"trade_offer","id":62,"from":"Corvane","to":"Hollin","give":{"food":15},"get":{"wood":11}}
+{"round":42,"type":"trade_offer","id":63,"from":"Corvane","to":"Thessaly","give":{"food":14},"get":{"gold":16}}
+{"round":42,"type":"trade_offer","id":64,"from":"Corvane","to":"Mirabent","give":{"food":14},"get":{"gold":16}}
+{"round":42,"type":"trade_offer","id":65,"from":"Corvane","to":"Kethra","give":{"food":15},"get":{"stone":11}}
+{"round":42,"type":"trade_offer","id":66,"from":"Mirabent","to":"Corvane","give":{"wood":10},"get":{"gold":12}}
+{"round":42,"type":"caravan","kind":"caravan","from":"Kethra","to":"caravan","give":{"food":30},"get":{"gold":42},"spread":0.02}
+{"round":42,"type":"caravan","kind":"caravan","from":"Thessaly","to":"caravan","give":{"food":60},"get":{"gold":84},"spread":0.02}
+{"round":42,"type":"caravan","kind":"caravan","from":"Thessaly","to":"caravan","give":{"gold":88},"get":{"stone":56},"spread":0.02}
+{"round":42,"type":"caravan","kind":"caravan","from":"Mirabent","to":"caravan","give":{"gold":72},"get":{"stone":45},"spread":0.02}
+{"round":42,"type":"caravan","kind":"caravan","from":"Hollin","to":"caravan","give":{"food":60},"get":{"gold":83},"spread":0.02}
+{"round":42,"type":"caravan","kind":"caravan","from":"Hollin","to":"caravan","give":{"ore":30},"get":{"gold":73},"spread":0.02}
+{"round":42,"type":"tech","player":"Kethra","tech":"mathematics","tier":3,"first":false}
+{"round":42,"type":"tech","player":"Thessaly","tech":"intrigue","tier":2,"first":false}
+{"round":42,"type":"tech","player":"Corvane","tech":"iron_working","tier":2,"first":false}
+{"round":42,"type":"construction","player":"Kethra","built":["forge","house"],"failed":[]}
+{"round":42,"type":"construction","player":"Mirabent","built":["aqueduct","watchhouse"],"failed":[]}
+{"round":42,"type":"npc_slain","threat":"L1","kind":"lair","name":"Spider Deeps","strength":83.8,"by":["Kethra","Corvane"],"ratio":1.6}
+{"round":42,"type":"expedition","player":"Thessaly","region":"far","outcome":"treasure","sent":16,"back":16,"dead":0,"heat":0,"gold":143,"ore":19}
+{"round":42,"type":"great_work","player":"Thessaly","work":"great_wall","first":false}
+{"round":42,"type":"great_work","player":"Corvane","work":"observatory","first":true}
+{"round":42,"type":"great_work","player":"Hollin","work":"observatory","first":false}
+{"round":42,"type":"npc_spawn","id":"W33","kind":"warband","name":"Wolfcoats","strength":16.7,"by":"npc"}
+{"round":42,"type":"npc_spawn","id":"L34","kind":"lair","name":"Wyrm Hole","strength":54.2,"by":"npc"}
+{"round":42,"type":"weather","kind":"drought","name":"drought","harmful":true,"target":"Kethra","toll":0,"dur":3,"foodMult":-0.06999999999999999}
+{"round":42,"type":"weather","kind":"flood","name":"flood","harmful":true,"target":"Thessaly","toll":3,"drowned":1,"dead":0,"food":15,"dur":1}
+{"round":42,"type":"weather","kind":"flood","name":"flood","harmful":true,"target":"Hollin","toll":20,"drowned":1,"dead":3,"food":54,"dur":1}
+{"round":43,"type":"pact_formed","a":"Kethra","b":"Thessaly","pact":"nonaggression","since":43,"until":49,"secret":false,"how":"mutual","proposalId":35}
+{"round":43,"type":"message","from":"Kethra","to":"Corvane","private":true,"text":"You marched as you wrote. Contract taken. I go for the new Wyrm Hole this round if you want a share."}
+{"round":43,"type":"message","from":"Kethra","to":"Thessaly","private":true,"text":"Our pact ends R44. Seven more proposed, to the end. Congratulations on the Wall; it's a good one."}
+{"round":43,"type":"message","from":"Thessaly","to":"Kethra","private":true,"text":"Hungry Banner, our pact ends next round. Seven more quiet rounds to see us to the end? The gulls and I would like that."}
+{"round":43,"type":"message","from":"Hollin","to":"Corvane","private":true,"text":"Accepted. Two observatories finished on the same night: the stars must have wanted witnesses. Congratulations, neighbour."}
+{"round":43,"type":"message","from":"Hollin","to":"Mirabent","private":true,"text":"Congratulations on the Gardens, first in the Lands. My patients will walk in them gladly."}
+{"round":43,"type":"trade","kind":"offer","id":62,"from":"Corvane","to":"Hollin","give":{"food":15},"get":{"wood":11},"received":{"Corvane":{"wood":11},"Hollin":{"food":15}},"open":false,"smuggled":false}
+{"round":43,"type":"trade","kind":"offer","id":64,"from":"Corvane","to":"Mirabent","give":{"food":14},"get":{"gold":16},"received":{"Corvane":{"gold":16},"Mirabent":{"food":14}},"open":false,"smuggled":false}
+{"round":43,"type":"trade","kind":"offer","id":65,"from":"Corvane","to":"Kethra","give":{"food":15},"get":{"stone":11},"received":{"Corvane":{"stone":11},"Kethra":{"food":15}},"open":false,"smuggled":false}
+{"round":43,"type":"trade","kind":"offer","id":66,"from":"Mirabent","to":"Corvane","give":{"wood":10},"get":{"gold":12},"received":{"Mirabent":{"gold":12},"Corvane":{"wood":10}},"open":false,"smuggled":false}
+{"round":43,"type":"trade","kind":"contract","id":56,"from":"Kethra","to":"Mirabent","give":{"gold":12},"get":{"wood":10},"received":{"Kethra":{"wood":10},"Mirabent":{"gold":12}},"open":false,"smuggled":false}
+{"round":43,"type":"trade","kind":"contract","id":58,"from":"Mirabent","to":"Hollin","give":{"stone":12},"get":{"food":16},"received":{"Mirabent":{"food":16},"Hollin":{"stone":12}},"open":false,"smuggled":false}
+{"round":43,"type":"trade","kind":"contract","id":59,"from":"Mirabent","to":"Thessaly","give":{"stone":12},"get":{"food":16},"received":{"Mirabent":{"food":16},"Thessaly":{"stone":12}},"open":false,"smuggled":false}
+{"round":43,"type":"caravan","kind":"caravan","from":"Thessaly","to":"caravan","give":{"food":60},"get":{"gold":82},"spread":0.02}
+{"round":43,"type":"caravan","kind":"caravan","from":"Corvane","to":"caravan","give":{"food":60},"get":{"gold":79},"spread":0.05}
+{"round":43,"type":"caravan","kind":"caravan","from":"Hollin","to":"caravan","give":{"food":60},"get":{"gold":81},"spread":0.02}
+{"round":43,"type":"tech","player":"Thessaly","tech":"iron_working","tier":2,"first":false}
+{"round":43,"type":"tech","player":"Corvane","tech":"alchemy","tier":2,"first":false}
+{"round":43,"type":"construction","player":"Kethra","built":["house"],"failed":[]}
+{"round":43,"type":"construction","player":"Thessaly","built":["house","house","house"],"failed":[]}
+{"round":43,"type":"construction","player":"Corvane","built":["house","house"],"failed":[]}
+{"round":43,"type":"construction","player":"Mirabent","built":["house"],"failed":[]}
+{"round":43,"type":"npc_slain","threat":"L34","kind":"lair","name":"Wyrm Hole","strength":54.2,"by":["Kethra"],"ratio":1.7}
+{"round":43,"type":"npc_slain","threat":"W33","kind":"warband","name":"Wolfcoats","strength":16.7,"by":["Corvane"],"ratio":1.5}
+{"round":43,"type":"expedition_out","player":"Hollin","id":24,"region":"far","size":31,"food":47,"gold":62}
+{"round":43,"type":"weather","kind":"earthquake","name":"earthquake","harmful":true,"target":"Corvane","toll":3,"wrecks":[],"dead":1,"vein":{"ore":34,"stone":17}}
+{"round":43,"type":"weather","kind":"storm","name":"great storm","harmful":true,"target":"Hollin","toll":5,"food":17,"wood":5,"wreck":null}
+{"round":43,"type":"feat","player":"Mirabent","feat":"joy85","label":"First realm of joy (happiness 85+)","points":4}
+{"round":44,"type":"pact_proposed","id":37,"from":"Kethra","to":"Mirabent","pact":"nonaggression","rounds":5,"secret":false}
+{"round":44,"type":"message","from":"Kethra","to":"Mirabent","private":true,"text":"Pact ends R45. Five more proposed, to the end. Congratulations on the Gardens and on making your people the happiest in the Lands."}
+{"round":44,"type":"message","from":"Kethra","to":"Thessaly","private":true,"text":"Sworn to R49. Quiet to the end."}
+{"round":44,"type":"trade","kind":"contract","id":56,"from":"Kethra","to":"Mirabent","give":{"gold":12},"get":{"wood":10},"received":{"Kethra":{"wood":10},"Mirabent":{"gold":12}},"open":false,"smuggled":false}
+{"round":44,"type":"trade","kind":"contract","id":58,"from":"Mirabent","to":"Hollin","give":{"stone":12},"get":{"food":16},"received":{"Mirabent":{"food":16},"Hollin":{"stone":12}},"open":false,"smuggled":false}
+{"round":44,"type":"trade","kind":"contract","id":59,"from":"Mirabent","to":"Thessaly","give":{"stone":12},"get":{"food":16},"received":{"Mirabent":{"food":16},"Thessaly":{"stone":12}},"open":false,"smuggled":false}
+{"round":44,"type":"trade","kind":"contract","id":62,"from":"Corvane","to":"Hollin","give":{"food":15},"get":{"wood":11},"received":{"Corvane":{"wood":11},"Hollin":{"food":15}},"open":false,"smuggled":false}
+{"round":44,"type":"trade","kind":"contract","id":64,"from":"Corvane","to":"Mirabent","give":{"food":14},"get":{"gold":16},"received":{"Corvane":{"gold":16},"Mirabent":{"food":14}},"open":false,"smuggled":false}
+{"round":44,"type":"trade","kind":"contract","id":65,"from":"Corvane","to":"Kethra","give":{"food":15},"get":{"stone":11},"received":{"Corvane":{"stone":11},"Kethra":{"food":15}},"open":false,"smuggled":false}
+{"round":44,"type":"trade","kind":"contract","id":66,"from":"Mirabent","to":"Corvane","give":{"wood":10},"get":{"gold":12},"received":{"Mirabent":{"gold":12},"Corvane":{"wood":10}},"open":false,"smuggled":false}
+{"round":44,"type":"caravan","kind":"caravan","from":"Kethra","to":"caravan","give":{"gold":205},"get":{"wood":165},"spread":0.02}
+{"round":44,"type":"caravan","kind":"caravan","from":"Kethra","to":"caravan","give":{"gold":13},"get":{"ore":5},"spread":0.02}
+{"round":44,"type":"caravan","kind":"caravan","from":"Thessaly","to":"caravan","give":{"food":60},"get":{"gold":81},"spread":0.02}
+{"round":44,"type":"caravan","kind":"caravan","from":"Thessaly","to":"caravan","give":{"ore":65},"get":{"gold":157},"spread":0.02}
+{"round":44,"type":"caravan","kind":"caravan","from":"Corvane","to":"caravan","give":{"food":60},"get":{"gold":77},"spread":0.05}
+{"round":44,"type":"caravan","kind":"caravan","from":"Mirabent","to":"caravan","give":{"food":60},"get":{"gold":79},"spread":0.02}
+{"round":44,"type":"caravan","kind":"caravan","from":"Hollin","to":"caravan","give":{"food":60},"get":{"gold":78},"spread":0.02}
+{"round":44,"type":"tech","player":"Corvane","tech":"intrigue","tier":2,"first":false}
+{"round":44,"type":"tech","player":"Mirabent","tech":"mathematics","tier":3,"first":false}
+{"round":44,"type":"construction","player":"Kethra","built":["house"],"failed":[]}
+{"round":44,"type":"construction","player":"Thessaly","built":["house"],"failed":[]}
+{"round":44,"type":"construction","player":"Corvane","built":["granary","shrine","forge"],"failed":[]}
+{"round":44,"type":"construction","player":"Mirabent","built":["house"],"failed":[]}
+{"round":44,"type":"npc_slain","threat":"L2","kind":"lair","name":"Troll Den","strength":84.5,"by":["Kethra"],"ratio":1.4}
+{"round":44,"type":"great_work","player":"Kethra","work":"observatory","first":false}
+{"round":44,"type":"expedition_out","player":"Thessaly","id":25,"region":"far","size":20,"food":30,"gold":40}
+{"round":44,"type":"expedition","player":"Corvane","region":"far","outcome":"nothing","sent":23,"back":23,"dead":0,"heat":0}
+{"round":44,"type":"expedition_out","player":"Corvane","id":26,"region":"far","size":22,"food":35,"gold":44}
+{"round":44,"type":"hunger_announced","from":46,"until":48,"mult":-0.35}
+{"round":44,"type":"weather","kind":"blizzard","name":"blizzard","harmful":true,"target":"Kethra","toll":7,"food":33,"wood":0,"dead":0}
+{"round":44,"type":"weather","kind":"flood","name":"flood","harmful":true,"target":"Hollin","toll":5,"drowned":1,"dead":0,"food":25,"dur":1}
+{"round":45,"type":"pact_formed","a":"Kethra","b":"Mirabent","pact":"nonaggression","since":45,"until":49,"secret":false,"how":"accepted","proposalId":37}
+{"round":45,"type":"pact_proposed","id":38,"from":"Mirabent","to":"Hollin","pact":"nonaggression","rounds":5,"secret":false}
+{"round":45,"type":"message","from":"Mirabent","to":"Kethra","private":true,"text":"Signed, Banner, to the very end. From a rocky start to the steadiest bargain in the Lands - I'd wager on you any day."}
+{"round":45,"type":"message","from":"Mirabent","to":"Hollin","private":true,"text":"Healer, our pact ends tonight - five more rounds, to see the lean years out together? And my marble is spoken for by a lighthouse, so I've offered timber for grain instead."}
+{"round":45,"type":"message","from":"Hollin","to":"Mirabent","private":true,"text":"Our pact ends tonight with not a cross word in all its rounds. I do not think either of us needs ink to keep the peace for the last few; but if you wish one, propose it and I will sign."}
+{"round":45,"type":"trade","kind":"contract","id":58,"from":"Mirabent","to":"Hollin","give":{"stone":12},"get":{"food":16},"received":{"Mirabent":{"food":16},"Hollin":{"stone":12}},"open":false,"smuggled":false}
+{"round":45,"type":"trade","kind":"contract","id":59,"from":"Mirabent","to":"Thessaly","give":{"stone":12},"get":{"food":16},"received":{"Mirabent":{"food":16},"Thessaly":{"stone":12}},"open":false,"smuggled":false}
+{"round":45,"type":"trade","kind":"contract","id":62,"from":"Corvane","to":"Hollin","give":{"food":15},"get":{"wood":11},"received":{"Corvane":{"wood":11},"Hollin":{"food":15}},"open":false,"smuggled":false}
+{"round":45,"type":"trade","kind":"contract","id":64,"from":"Corvane","to":"Mirabent","give":{"food":14},"get":{"gold":16},"received":{"Corvane":{"gold":16},"Mirabent":{"food":14}},"open":false,"smuggled":false}
+{"round":45,"type":"trade","kind":"contract","id":65,"from":"Corvane","to":"Kethra","give":{"food":15},"get":{"stone":11},"received":{"Corvane":{"stone":11},"Kethra":{"food":15}},"open":false,"smuggled":false}
+{"round":45,"type":"trade","kind":"contract","id":66,"from":"Mirabent","to":"Corvane","give":{"wood":10},"get":{"gold":12},"received":{"Mirabent":{"gold":12},"Corvane":{"wood":10}},"open":false,"smuggled":false}
+{"round":45,"type":"trade_offer","id":67,"from":"Mirabent","to":"Hollin","give":{"wood":10},"get":{"food":13}}
+{"round":45,"type":"trade_offer","id":68,"from":"Mirabent","to":"Thessaly","give":{"wood":10},"get":{"food":13}}
+{"round":45,"type":"caravan","kind":"caravan","from":"Thessaly","to":"caravan","give":{"food":60},"get":{"gold":79},"spread":0.02}
+{"round":45,"type":"caravan","kind":"caravan","from":"Thessaly","to":"caravan","give":{"wood":50},"get":{"gold":60},"spread":0.02}
+{"round":45,"type":"caravan","kind":"caravan","from":"Thessaly","to":"caravan","give":{"gold":63},"get":{"stone":40},"spread":0.02}
+{"round":45,"type":"caravan","kind":"caravan","from":"Mirabent","to":"caravan","give":{"food":60},"get":{"gold":79},"spread":0.02}
+{"round":45,"type":"caravan","kind":"caravan","from":"Hollin","to":"caravan","give":{"food":60},"get":{"gold":78},"spread":0.02}
+{"round":45,"type":"caravan","kind":"caravan","from":"Hollin","to":"caravan","give":{"wood":60},"get":{"gold":72},"spread":0.02}
+{"round":45,"type":"trade_expired","id":63,"from":"Corvane","to":"Thessaly"}
+{"round":45,"type":"tech","player":"Kethra","tech":"banking","tier":3,"first":true}
+{"round":45,"type":"tech","player":"Thessaly","tech":"mathematics","tier":3,"first":false}
+{"round":45,"type":"tech","player":"Corvane","tech":"mathematics","tier":3,"first":false}
+{"round":45,"type":"tech","player":"Mirabent","tech":"crop_rotation","tier":3,"first":false}
+{"round":45,"type":"tech","player":"Hollin","tech":"enlightenment","tier":4,"first":true}
+{"round":45,"type":"construction","player":"Kethra","built":["house"],"failed":[]}
+{"round":45,"type":"construction","player":"Corvane","built":["barracks","wall","house","house"],"failed":[]}
+{"round":45,"type":"great_work","player":"Kethra","work":"lighthouse","first":false}
+{"round":45,"type":"great_work","player":"Thessaly","work":"colossus","first":false}
+{"round":45,"type":"expedition_out","player":"Corvane","id":27,"region":"far","size":22,"food":35,"gold":44}
+{"round":45,"type":"weather","kind":"storm","name":"great storm","harmful":true,"target":"Kethra","toll":3,"food":16,"wood":0,"wreck":null}
+{"round":45,"type":"weather","kind":"migrants","name":"migrants","harmful":false,"target":"Thessaly","toll":0,"arrived":8}
+{"round":45,"type":"pact_ended","a":"Mirabent","b":"Hollin","pact":"nonaggression","why":"term completed"}
+{"round":46,"type":"pact_formed","a":"Mirabent","b":"Hollin","pact":"nonaggression","since":46,"until":50,"secret":false,"how":"accepted","proposalId":38}
+{"round":46,"type":"pact_proposed","id":39,"from":"Thessaly","to":"Hollin","pact":"nonaggression","rounds":4,"secret":false}
+{"round":46,"type":"message","from":"Thessaly","to":"Hollin","private":true,"text":"Healer, our pact ends tonight; four more quiet rounds to see the Lands to their close? It's been an honour to share a border with you."}
+{"round":46,"type":"message","from":"Hollin","to":"Mirabent","private":true,"text":"Signed, and your timber taken. Five more rounds of peace, and a walk in your Gardens when the hunger lifts."}
+{"round":46,"type":"trade","kind":"offer","id":67,"from":"Mirabent","to":"Hollin","give":{"wood":10},"get":{"food":13},"received":{"Mirabent":{"food":13},"Hollin":{"wood":10}},"open":false,"smuggled":false}
+{"round":46,"type":"trade","kind":"offer","id":68,"from":"Mirabent","to":"Thessaly","give":{"wood":10},"get":{"food":13},"received":{"Mirabent":{"food":13},"Thessaly":{"wood":10}},"open":false,"smuggled":false}
+{"round":46,"type":"trade","kind":"contract","id":62,"from":"Corvane","to":"Hollin","give":{"food":15},"get":{"wood":11},"received":{"Corvane":{"wood":11},"Hollin":{"food":15}},"open":false,"smuggled":false}
+{"round":46,"type":"trade","kind":"contract","id":64,"from":"Corvane","to":"Mirabent","give":{"food":14},"get":{"gold":16},"received":{"Corvane":{"gold":16},"Mirabent":{"food":14}},"open":false,"smuggled":false}
+{"round":46,"type":"trade","kind":"contract","id":65,"from":"Corvane","to":"Kethra","give":{"food":15},"get":{"stone":11},"received":{"Corvane":{"stone":11},"Kethra":{"food":15}},"open":false,"smuggled":false}
+{"round":46,"type":"trade","kind":"contract","id":66,"from":"Mirabent","to":"Corvane","give":{"wood":10},"get":{"gold":12},"received":{"Mirabent":{"gold":12},"Corvane":{"wood":10}},"open":false,"smuggled":false}
+{"round":46,"type":"trade_offer","id":69,"from":"Corvane","to":"all","give":{"food":40},"get":{"gold":52}}
+{"round":46,"type":"caravan","kind":"caravan","from":"Thessaly","to":"caravan","give":{"gold":38},"get":{"wood":30},"spread":0.02}
+{"round":46,"type":"caravan","kind":"caravan","from":"Corvane","to":"caravan","give":{"food":60},"get":{"gold":76},"spread":0.05}
+{"round":46,"type":"caravan","kind":"caravan","from":"Mirabent","to":"caravan","give":{"food":60},"get":{"gold":78},"spread":0.02}
+{"round":46,"type":"caravan","kind":"caravan","from":"Mirabent","to":"caravan","give":{"gold":71},"get":{"stone":45},"spread":0.02}
+{"round":46,"type":"caravan","kind":"caravan","from":"Hollin","to":"caravan","give":{"food":60},"get":{"gold":77},"spread":0.02}
+{"round":46,"type":"construction","player":"Kethra","built":["sawmill"],"failed":[]}
+{"round":46,"type":"construction","player":"Thessaly","built":["aqueduct","house"],"failed":[]}
+{"round":46,"type":"construction","player":"Corvane","built":["house","house","wall"],"failed":[]}
+{"round":46,"type":"construction","player":"Hollin","built":["grand_library"],"failed":[]}
+{"round":46,"type":"expedition_out","player":"Kethra","id":28,"region":"far","size":29,"food":45,"gold":58}
+{"round":46,"type":"expedition","player":"Hollin","region":"far","outcome":"treasure","sent":31,"back":31,"dead":0,"heat":1,"gold":169,"ore":19}
+{"round":46,"type":"weather","kind":"earthquake","name":"earthquake","harmful":true,"target":"Kethra","toll":3,"wrecks":[],"dead":1,"vein":null}
+{"round":46,"type":"weather","kind":"drought","name":"drought","harmful":true,"target":"Thessaly","toll":0,"dur":2,"foodMult":-0.06999999999999999}
+{"round":46,"type":"weather","kind":"earthquake","name":"earthquake","harmful":true,"target":"Corvane","toll":3,"wrecks":[],"dead":1,"vein":null}
+{"round":46,"type":"weather","kind":"drought","name":"drought","harmful":true,"target":"Hollin","toll":0,"dur":2,"foodMult":-0.06999999999999999}
+{"round":46,"type":"pact_ended","a":"Thessaly","b":"Hollin","pact":"nonaggression","why":"term completed"}
+{"round":47,"type":"pact_formed","a":"Thessaly","b":"Hollin","pact":"nonaggression","since":47,"until":50,"secret":false,"how":"accepted","proposalId":39}
+{"round":47,"type":"message","from":"Mirabent","to":"Corvane","private":true,"text":"Your grain, gladly taken, Ledger-Keeper. A pleasure to close the lean years with our books in good order."}
+{"round":47,"type":"message","from":"Hollin","to":"Thessaly","private":true,"text":"Signed with gladness, Storm-Reader. Your sky warned me true through every hunger; my people are alive because of it. The honour has been mine."}
+{"round":47,"type":"trade","kind":"offer","id":69,"from":"Corvane","to":"Mirabent","give":{"food":40},"get":{"gold":52},"received":{"Corvane":{"gold":52},"Mirabent":{"food":40}},"open":true,"smuggled":false}
+{"round":47,"type":"trade","kind":"contract","id":62,"from":"Corvane","to":"Hollin","give":{"food":15},"get":{"wood":11},"received":{"Corvane":{"wood":11},"Hollin":{"food":15}},"open":false,"smuggled":false}
+{"round":47,"type":"trade","kind":"contract","id":64,"from":"Corvane","to":"Mirabent","give":{"food":14},"get":{"gold":16},"received":{"Corvane":{"gold":16},"Mirabent":{"food":14}},"open":false,"smuggled":false}
+{"round":47,"type":"trade","kind":"contract","id":65,"from":"Corvane","to":"Kethra","give":{"food":15},"get":{"stone":11},"received":{"Corvane":{"stone":11},"Kethra":{"food":15}},"open":false,"smuggled":false}
+{"round":47,"type":"trade","kind":"contract","id":66,"from":"Mirabent","to":"Corvane","give":{"wood":10},"get":{"gold":12},"received":{"Mirabent":{"gold":12},"Corvane":{"wood":10}},"open":false,"smuggled":false}
+{"round":47,"type":"trade","kind":"contract","id":67,"from":"Mirabent","to":"Hollin","give":{"wood":10},"get":{"food":13},"received":{"Mirabent":{"food":13},"Hollin":{"wood":10}},"open":false,"smuggled":false}
+{"round":47,"type":"trade","kind":"contract","id":68,"from":"Mirabent","to":"Thessaly","give":{"wood":10},"get":{"food":13},"received":{"Mirabent":{"food":13},"Thessaly":{"wood":10}},"open":false,"smuggled":false}
+{"round":47,"type":"caravan","kind":"caravan","from":"Kethra","to":"caravan","give":{"gold":40},"get":{"wood":32},"spread":0.02}
+{"round":47,"type":"caravan","kind":"caravan","from":"Corvane","to":"caravan","give":{"food":60},"get":{"gold":86},"spread":0.04}
+{"round":47,"type":"caravan","kind":"caravan","from":"Hollin","to":"caravan","give":{"food":60},"get":{"gold":87},"spread":0.02}
+{"round":47,"type":"caravan","kind":"caravan","from":"Hollin","to":"caravan","give":{"gold":47},"get":{"stone":30},"spread":0.02}
+{"round":47,"type":"tech","player":"Corvane","tech":"banking","tier":3,"first":false}
+{"round":47,"type":"tech","player":"Hollin","tech":"espionage_lore","tier":3,"first":true}
+{"round":47,"type":"construction","player":"Kethra","built":["granary","house"],"failed":[]}
+{"round":47,"type":"construction","player":"Thessaly","built":["house","house"],"failed":[]}
+{"round":47,"type":"construction","player":"Corvane","built":["house","house","house"],"failed":[]}
+{"round":47,"type":"expedition","player":"Thessaly","region":"far","outcome":"treasure","sent":20,"back":20,"dead":0,"heat":0,"gold":86,"ore":19}
+{"round":47,"type":"colony","player":"Corvane","tiles":["mountains"],"settlers":7}
+{"round":47,"type":"expedition","player":"Corvane","region":"far","outcome":"colony","sent":22,"back":29,"dead":0,"heat":2,"tiles":["mountains"]}
+{"round":47,"type":"great_work","player":"Mirabent","work":"lighthouse","first":false}
+{"round":47,"type":"weather","kind":"rains","name":"gentle rains","harmful":false,"target":"Kethra","toll":0}
+{"round":48,"type":"trade","kind":"contract","id":62,"from":"Corvane","to":"Hollin","give":{"food":15},"get":{"wood":11},"received":{"Corvane":{"wood":11},"Hollin":{"food":15}},"open":false,"smuggled":false}
+{"round":48,"type":"trade","kind":"contract","id":64,"from":"Corvane","to":"Mirabent","give":{"food":14},"get":{"gold":16},"received":{"Corvane":{"gold":16},"Mirabent":{"food":14}},"open":false,"smuggled":false}
+{"round":48,"type":"trade","kind":"contract","id":65,"from":"Corvane","to":"Kethra","give":{"food":15},"get":{"stone":11},"received":{"Corvane":{"stone":11},"Kethra":{"food":15}},"open":false,"smuggled":false}
+{"round":48,"type":"trade","kind":"contract","id":66,"from":"Mirabent","to":"Corvane","give":{"wood":10},"get":{"gold":12},"received":{"Mirabent":{"gold":12},"Corvane":{"wood":10}},"open":false,"smuggled":false}
+{"round":48,"type":"trade","kind":"contract","id":67,"from":"Mirabent","to":"Hollin","give":{"wood":10},"get":{"food":13},"received":{"Mirabent":{"food":13},"Hollin":{"wood":10}},"open":false,"smuggled":false}
+{"round":48,"type":"trade","kind":"contract","id":68,"from":"Mirabent","to":"Thessaly","give":{"wood":10},"get":{"food":13},"received":{"Mirabent":{"food":13},"Thessaly":{"wood":10}},"open":false,"smuggled":false}
+{"round":48,"type":"caravan","kind":"caravan","from":"Kethra","to":"caravan","give":{"gold":25},"get":{"wood":20},"spread":0.02}
+{"round":48,"type":"caravan","kind":"caravan","from":"Thessaly","to":"caravan","give":{"gold":31},"get":{"wood":25},"spread":0.02}
+{"round":48,"type":"caravan","kind":"caravan","from":"Corvane","to":"caravan","give":{"food":60},"get":{"gold":95},"spread":0.02}
+{"round":48,"type":"caravan","kind":"caravan","from":"Hollin","to":"caravan","give":{"food":60},"get":{"gold":94},"spread":0.02}
+{"round":48,"type":"tech","player":"Kethra","tech":"engineering","tier":3,"first":true}
+{"round":48,"type":"tech","player":"Thessaly","tech":"espionage_lore","tier":3,"first":false}
+{"round":48,"type":"tech","player":"Corvane","tech":"espionage_lore","tier":3,"first":false}
+{"round":48,"type":"tech","player":"Mirabent","tech":"espionage_lore","tier":3,"first":false}
+{"round":48,"type":"tech","player":"Hollin","tech":"crop_rotation","tier":3,"first":false}
+{"round":48,"type":"construction","player":"Kethra","built":["house","sawmill"],"failed":[]}
+{"round":48,"type":"construction","player":"Thessaly","built":["sawmill","sawmill","quarryworks","forge","watchhouse"],"failed":[]}
+{"round":48,"type":"construction","player":"Corvane","built":["wall","house","house"],"failed":["shrine(max)"]}
+{"round":48,"type":"npc_spawn","id":"W35","kind":"warband","name":"Giant Boar","strength":22,"by":"expeditions"}
+{"round":48,"type":"beast_rout","player":"Corvane","beast":"Giant Boar","followed":true}
+{"round":48,"type":"expedition","player":"Corvane","region":"far","outcome":"monsters","sent":22,"back":7,"dead":15,"heat":1}
+{"round":48,"type":"great_work","player":"Hollin","work":"colossus","first":false}
+{"round":48,"type":"npc_spawn","id":"W36","kind":"warband","name":"Lantern Guard (turned bandit)","strength":12,"by":"npc"}
+{"round":48,"type":"weather","kind":"migrants","name":"migrants","harmful":false,"target":"Kethra","toll":0,"arrived":9}
+{"round":48,"type":"weather","kind":"golden","name":"golden season","harmful":false,"target":"Thessaly","toll":0}
+{"round":48,"type":"weather","kind":"blizzard","name":"blizzard","harmful":true,"target":"Corvane","toll":6,"food":26,"wood":2,"dead":0}
+{"round":48,"type":"pact_ended","a":"Corvane","b":"Hollin","pact":"nonaggression","why":"term completed"}
+{"round":48,"type":"feat","player":"Hollin","feat":"pop250","label":"First realm of 250 souls","points":5}
+{"round":49,"type":"trade","kind":"contract","id":62,"from":"Corvane","to":"Hollin","give":{"food":15},"get":{"wood":11},"received":{"Corvane":{"wood":11},"Hollin":{"food":15}},"open":false,"smuggled":false}
+{"round":49,"type":"trade","kind":"contract","id":64,"from":"Corvane","to":"Mirabent","give":{"food":14},"get":{"gold":16},"received":{"Corvane":{"gold":16},"Mirabent":{"food":14}},"open":false,"smuggled":false}
+{"round":49,"type":"trade","kind":"contract","id":65,"from":"Corvane","to":"Kethra","give":{"food":15},"get":{"stone":11},"received":{"Corvane":{"stone":11},"Kethra":{"food":15}},"open":false,"smuggled":false}
+{"round":49,"type":"trade","kind":"contract","id":66,"from":"Mirabent","to":"Corvane","give":{"wood":10},"get":{"gold":12},"received":{"Mirabent":{"gold":12},"Corvane":{"wood":10}},"open":false,"smuggled":false}
+{"round":49,"type":"trade","kind":"contract","id":67,"from":"Mirabent","to":"Hollin","give":{"wood":10},"get":{"food":13},"received":{"Mirabent":{"food":13},"Hollin":{"wood":10}},"open":false,"smuggled":false}
+{"round":49,"type":"trade","kind":"contract","id":68,"from":"Mirabent","to":"Thessaly","give":{"wood":10},"get":{"food":13},"received":{"Mirabent":{"food":13},"Thessaly":{"wood":10}},"open":false,"smuggled":false}
+{"round":49,"type":"caravan","kind":"caravan","from":"Kethra","to":"caravan","give":{"gold":13},"get":{"wood":10},"spread":0.02}
+{"round":49,"type":"caravan","kind":"caravan","from":"Thessaly","to":"caravan","give":{"gold":19},"get":{"wood":15},"spread":0.02}
+{"round":49,"type":"caravan","kind":"caravan","from":"Corvane","to":"caravan","give":{"food":60},"get":{"gold":101},"spread":0.02}
+{"round":49,"type":"caravan","kind":"caravan","from":"Hollin","to":"caravan","give":{"food":60},"get":{"gold":100},"spread":0.02}
+{"round":49,"type":"caravan","kind":"caravan","from":"Hollin","to":"caravan","give":{"gold":336},"get":{"stone":215},"spread":0.02}
+{"round":49,"type":"tech","player":"Kethra","tech":"alchemy","tier":2,"first":false}
+{"round":49,"type":"tech","player":"Mirabent","tech":"crop_science","tier":3,"first":false}
+{"round":49,"type":"tech","player":"Hollin","tech":"crop_science","tier":3,"first":false}
+{"round":49,"type":"construction","player":"Kethra","built":["house"],"failed":[]}
+{"round":49,"type":"construction","player":"Thessaly","built":["granary","wall","house"],"failed":[]}
+{"round":49,"type":"construction","player":"Corvane","built":["house","house","house"],"failed":[]}
+{"round":49,"type":"npc_slain","threat":"W35","kind":"warband","name":"Giant Boar","strength":24.3,"by":["Corvane"],"ratio":2.4}
+{"round":49,"type":"expedition","player":"Kethra","region":"far","outcome":"treasure","sent":29,"back":29,"dead":0,"heat":0,"gold":154,"ore":8}
+{"round":49,"type":"weather","kind":"flood","name":"flood","harmful":true,"target":"Kethra","toll":8,"drowned":1,"dead":1,"food":24,"dur":1}
+{"round":49,"type":"weather","kind":"flood","name":"flood","harmful":true,"target":"Thessaly","toll":6,"drowned":1,"dead":1,"food":15,"dur":1}
+{"round":49,"type":"weather","kind":"flood","name":"flood","harmful":true,"target":"Mirabent","toll":6,"drowned":1,"dead":1,"food":16,"dur":1}
+{"round":49,"type":"weather","kind":"rains","name":"gentle rains","harmful":false,"target":"Hollin","toll":0}
+{"round":49,"type":"pact_ended","a":"Kethra","b":"Corvane","pact":"nonaggression","why":"term completed"}
+{"round":49,"type":"pact_ended","a":"Kethra","b":"Thessaly","pact":"nonaggression","why":"term completed"}
+{"round":49,"type":"pact_ended","a":"Kethra","b":"Mirabent","pact":"nonaggression","why":"term completed"}
+{"round":50,"type":"message","from":"Thessaly","to":"all","text":"The Storm-Reader thanks every neighbour. No raid, no lie, no broken word crossed the delta's border these fifty rounds. The gulls are flying out to sea. Fair winds."}
+{"round":50,"type":"message","from":"Corvane","to":"all","text":"Corvane closes the books. Every pact kept to term, every contract delivered, every debt owed to me collected and every debt I owed repaid. The realm is fed. That was the only column I truly cared about."}
+{"round":50,"type":"message","from":"Mirabent","to":"all","text":"Fifty rounds, friends, and what a market it's been. I lost a few wagers, paid every debt, and found the best customers in the Lands. Kethra, Hollin, Thessaly, Corvane - my thanks and my compliments. The Gardens stay open."}
+{"round":50,"type":"message","from":"Hollin","to":"all","text":"The lean years are over. Thank you, neighbours, for fifty rounds without a single blow struck between the Sickhouse and any of you. Corvane, Thessaly, Mirabent, Kethra: every child in my town who lived owes something to your honest dealing."}
+{"round":50,"type":"trade","kind":"contract","id":62,"from":"Corvane","to":"Hollin","give":{"food":15},"get":{"wood":11},"received":{"Corvane":{"wood":11},"Hollin":{"food":15}},"open":false,"smuggled":false}
+{"round":50,"type":"trade","kind":"contract","id":64,"from":"Corvane","to":"Mirabent","give":{"food":14},"get":{"gold":16},"received":{"Corvane":{"gold":16},"Mirabent":{"food":14}},"open":false,"smuggled":false}
+{"round":50,"type":"trade","kind":"contract","id":65,"from":"Corvane","to":"Kethra","give":{"food":15},"get":{"stone":11},"received":{"Corvane":{"stone":11},"Kethra":{"food":15}},"open":false,"smuggled":false}
+{"round":50,"type":"trade","kind":"contract","id":66,"from":"Mirabent","to":"Corvane","give":{"wood":10},"get":{"gold":12},"received":{"Mirabent":{"gold":12},"Corvane":{"wood":10}},"open":false,"smuggled":false}
+{"round":50,"type":"trade","kind":"contract","id":67,"from":"Mirabent","to":"Hollin","give":{"wood":10},"get":{"food":13},"received":{"Mirabent":{"food":13},"Hollin":{"wood":10}},"open":false,"smuggled":false}
+{"round":50,"type":"trade","kind":"contract","id":68,"from":"Mirabent","to":"Thessaly","give":{"wood":10},"get":{"food":13},"received":{"Mirabent":{"food":13},"Thessaly":{"wood":10}},"open":false,"smuggled":false}
+{"round":50,"type":"caravan","kind":"caravan","from":"Kethra","to":"caravan","give":{"gold":90},"get":{"wood":72},"spread":0.02}
+{"round":50,"type":"caravan","kind":"caravan","from":"Thessaly","to":"caravan","give":{"gold":19},"get":{"wood":15},"spread":0.02}
+{"round":50,"type":"caravan","kind":"caravan","from":"Hollin","to":"caravan","give":{"food":60},"get":{"gold":96},"spread":0.02}
+{"round":50,"type":"tech","player":"Kethra","tech":"intrigue","tier":2,"first":false}
+{"round":50,"type":"tech","player":"Thessaly","tech":"banking","tier":3,"first":false}
+{"round":50,"type":"tech","player":"Corvane","tech":"engineering","tier":3,"first":false}
+{"round":50,"type":"tech","player":"Hollin","tech":"banking","tier":3,"first":false}
+{"round":50,"type":"construction","player":"Kethra","built":["house","house","house","granary"],"failed":[]}
+{"round":50,"type":"construction","player":"Thessaly","built":["aqueduct","house","house"],"failed":[]}
+{"round":50,"type":"construction","player":"Corvane","built":["house","house"],"failed":[]}
+{"round":50,"type":"construction","player":"Mirabent","built":["house","house","house","house","house"],"failed":[]}
+{"round":50,"type":"npc_slain","threat":"W36","kind":"warband","name":"Lantern Guard (turned bandit)","strength":15.5,"by":["Corvane"],"ratio":2.9}
+{"round":50,"type":"great_work","player":"Hollin","work":"lighthouse","first":false}
+{"round":50,"type":"weather","kind":"wildfire","name":"wildfire","harmful":true,"target":"Hollin","toll":11,"burnt":1,"wood":38,"wreck":null,"dead":0,"dur":3}
+{"round":50,"type":"pact_ended","a":"Mirabent","b":"Corvane","pact":"nonaggression","why":"term completed"}
+{"round":50,"type":"pact_ended","a":"Mirabent","b":"Hollin","pact":"nonaggression","why":"term completed"}
+{"round":50,"type":"pact_ended","a":"Thessaly","b":"Hollin","pact":"nonaggression","why":"term completed"}
+{"round":50,"type":"feat","player":"Kethra","feat":"survivor","points":4}
+{"round":50,"type":"feat","player":"Thessaly","feat":"survivor","points":4}
+{"round":50,"type":"feat","player":"Corvane","feat":"survivor","points":4}
+{"round":50,"type":"feat","player":"Mirabent","feat":"survivor","points":4}
+{"round":50,"type":"feat","player":"Hollin","feat":"survivor","points":4}
