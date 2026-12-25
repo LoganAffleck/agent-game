@@ -331,6 +331,8 @@ function resolveRound(world, rawActions, mods) {
   const catalog = buildCatalog(mods);
   const ctx = makeCtx(world, mods, catalog);
   world.pendingEvents = [];
+  // lazy init for modules added after world creation (suggested by Ilse, board #6)
+  for (const m of mods) if (typeof m.init === 'function' && world.ext[m.id] === undefined) { try { m.init(world, ctx); } catch (e) { ctx.log('module_error', { module: m.id, phase: 'init', error: e.message }); } }
   const actions = {}, warnings = {};
   for (const p of ctx.alive()) {
     const a = JSON.parse(JSON.stringify(rawActions[p.name] || { reason: '(no orders submitted — idle turn)', workers: p.lastWorkers || {}, __missing: true }));

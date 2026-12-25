@@ -1,8 +1,0 @@
-{"round":1,"type":"construction","player":"Marrow","built":["house"],"failed":[]}
-{"round":1,"type":"construction","player":"Vesper","built":["house"],"failed":[]}
-{"round":1,"type":"construction","player":"Quill","built":["house"],"failed":[]}
-{"round":1,"type":"construction","player":"Brannoch","built":["house"],"failed":[]}
-{"round":1,"type":"expansion","player":"Vesper","terrain":"river","wildsLeft":39}
-{"round":1,"type":"expansion","player":"Quill","terrain":"hills","wildsLeft":38}
-{"round":1,"type":"expansion","player":"Brannoch","terrain":"forest","wildsLeft":37}
-{"round":1,"type":"expansion","player":"Marrow","terrain":"mountains","wildsLeft":36}

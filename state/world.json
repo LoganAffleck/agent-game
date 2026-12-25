@@ -1,8 +1,8 @@
 {
  "game": "Realms of the Lottery Lands",
- "seed": 4242,
- "rngState": 4087995347,
- "round": 2,
+ "seed": 9001,
+ "rngState": 1056704150,
+ "round": 1,
  "maxRounds": 50,
  "over": false,
  "players": {
@@ -10,431 +10,421 @@
    "name": "Marrow",
    "persona": "",
    "alive": true,
-   "pop": 34,
+   "pop": 50,
    "res": {
-    "food": 147,
-    "wood": 96,
-    "stone": 21,
-    "ore": 32,
-    "gold": 0
+    "food": 102,
+    "wood": 32,
+    "stone": 37,
+    "ore": 7,
+    "gold": 26
    },
    "tiles": {
-    "total": 13,
-    "plains": 0,
-    "river": 4,
-    "forest": 3,
-    "hills": 4,
+    "total": 15,
+    "plains": 4,
+    "river": 3,
+    "forest": 5,
+    "hills": 1,
     "mountains": 2
    },
-   "special": "none",
-   "specialDesc": "No special feature",
-   "buildings": {
-    "house": 1
-   },
-   "happiness": 53,
-   "lastWorkers": {
-    "farmers": 15,
-    "loggers": 5,
-    "quarriers": 0,
-    "miners": 0,
-    "merchants": 0,
-    "scholars": 0,
-    "builders": 5,
-    "soldiers": 0
-   },
+   "special": "ancient_grove",
+   "specialDesc": "Ancient grove: +30% wood",
+   "buildings": {},
+   "happiness": 65,
+   "lastWorkers": {},
    "inbox": [],
-   "score": 99,
-   "scoreBreakdown": {
-    "people": 34,
-    "land": 65
+   "score": 0,
+   "scoreBreakdown": {},
+   "ext": {
+    "diplomacy": {
+     "pactRounds": 0,
+     "kept": 0,
+     "renounced": 0
+    },
+    "military": {
+     "wins": 0,
+     "losses": 0,
+     "defended": 0,
+     "fallen": 0,
+     "raidsWon": 0,
+     "tilesTaken": 0,
+     "tilesLost": 0,
+     "soldiersLost": 0,
+     "kills": 0,
+     "lootTaken": 0,
+     "lootLost": 0,
+     "weariness": 0,
+     "betrayals": 0
+    },
+    "techs": [],
+    "research": {
+     "target": null,
+     "queue": [],
+     "progress": {},
+     "bank": 0,
+     "done": {},
+     "lastInsight": 0
+    }
    },
-   "ext": {},
    "stats": {
-    "born": 1,
+    "born": 0,
     "starved": 0,
     "emigrated": 0,
     "immigrated": 0,
     "killed": 0
-   },
-   "lastProduction": {
-    "food": 45,
-    "wood": 10,
-    "stone": 0,
-    "ore": 0,
-    "gold": 0
-   },
-   "lastBuild": {
-    "built": [
-     "house"
-    ],
-    "failed": []
    }
   },
   "Vesper": {
    "name": "Vesper",
    "persona": "",
    "alive": true,
-   "pop": 56,
+   "pop": 37,
    "res": {
-    "food": 42,
-    "wood": 76,
-    "stone": 60,
-    "ore": 15,
-    "gold": 42
+    "food": 149,
+    "wood": 23,
+    "stone": 31,
+    "ore": 23,
+    "gold": 10
    },
    "tiles": {
-    "total": 11,
-    "plains": 3,
+    "total": 14,
+    "plains": 0,
     "river": 3,
-    "forest": 4,
-    "hills": 0,
+    "forest": 3,
+    "hills": 7,
     "mountains": 1
    },
-   "special": "fertile_delta",
-   "specialDesc": "Fertile delta: +25% food",
-   "buildings": {
-    "house": 1
-   },
-   "happiness": 47,
-   "lastWorkers": {
-    "farmers": 15,
-    "loggers": 5,
-    "quarriers": 0,
-    "miners": 0,
-    "merchants": 0,
-    "scholars": 0,
-    "builders": 5,
-    "soldiers": 0
-   },
+   "special": "marble_cliffs",
+   "specialDesc": "Marble cliffs: +30% stone",
+   "buildings": {},
+   "happiness": 66,
+   "lastWorkers": {},
    "inbox": [],
-   "score": 111,
-   "scoreBreakdown": {
-    "people": 56,
-    "land": 55
+   "score": 0,
+   "scoreBreakdown": {},
+   "ext": {
+    "diplomacy": {
+     "pactRounds": 0,
+     "kept": 0,
+     "renounced": 0
+    },
+    "military": {
+     "wins": 0,
+     "losses": 0,
+     "defended": 0,
+     "fallen": 0,
+     "raidsWon": 0,
+     "tilesTaken": 0,
+     "tilesLost": 0,
+     "soldiersLost": 0,
+     "kills": 0,
+     "lootTaken": 0,
+     "lootLost": 0,
+     "weariness": 0,
+     "betrayals": 0
+    },
+    "techs": [],
+    "research": {
+     "target": null,
+     "queue": [],
+     "progress": {},
+     "bank": 0,
+     "done": {},
+     "lastInsight": 0
+    }
    },
-   "ext": {},
    "stats": {
-    "born": 1,
+    "born": 0,
     "starved": 0,
     "emigrated": 0,
     "immigrated": 0,
     "killed": 0
-   },
-   "lastProduction": {
-    "food": 56,
-    "wood": 10,
-    "stone": 0,
-    "ore": 0,
-    "gold": 0
-   },
-   "lastBuild": {
-    "built": [
-     "house"
-    ],
-    "failed": []
    }
   },
   "Quill": {
    "name": "Quill",
    "persona": "",
    "alive": true,
-   "pop": 47,
+   "pop": 56,
    "res": {
-    "food": 57,
-    "wood": 91,
-    "stone": 74,
-    "ore": 38,
-    "gold": 34
+    "food": 179,
+    "wood": 116,
+    "stone": 34,
+    "ore": 4,
+    "gold": 18
    },
    "tiles": {
-    "total": 17,
-    "plains": 3,
+    "total": 12,
+    "plains": 5,
     "river": 2,
     "forest": 2,
-    "hills": 6,
-    "mountains": 4
+    "hills": 1,
+    "mountains": 2
    },
-   "special": "hearty_folk",
-   "specialDesc": "Hearty folk: +10 happiness baseline",
-   "buildings": {
-    "house": 1
-   },
-   "happiness": 55,
-   "lastWorkers": {
-    "farmers": 15,
-    "loggers": 5,
-    "quarriers": 0,
-    "miners": 0,
-    "merchants": 0,
-    "scholars": 0,
-    "builders": 5,
-    "soldiers": 0
-   },
+   "special": "ancient_grove",
+   "specialDesc": "Ancient grove: +30% wood",
+   "buildings": {},
+   "happiness": 45,
+   "lastWorkers": {},
    "inbox": [],
-   "score": 132,
-   "scoreBreakdown": {
-    "people": 47,
-    "land": 85
+   "score": 0,
+   "scoreBreakdown": {},
+   "ext": {
+    "diplomacy": {
+     "pactRounds": 0,
+     "kept": 0,
+     "renounced": 0
+    },
+    "military": {
+     "wins": 0,
+     "losses": 0,
+     "defended": 0,
+     "fallen": 0,
+     "raidsWon": 0,
+     "tilesTaken": 0,
+     "tilesLost": 0,
+     "soldiersLost": 0,
+     "kills": 0,
+     "lootTaken": 0,
+     "lootLost": 0,
+     "weariness": 0,
+     "betrayals": 0
+    },
+    "techs": [],
+    "research": {
+     "target": null,
+     "queue": [],
+     "progress": {},
+     "bank": 0,
+     "done": {},
+     "lastInsight": 0
+    }
    },
-   "ext": {},
    "stats": {
-    "born": 1,
+    "born": 0,
     "starved": 0,
     "emigrated": 0,
     "immigrated": 0,
     "killed": 0
-   },
-   "lastProduction": {
-    "food": 45,
-    "wood": 10,
-    "stone": 0,
-    "ore": 0,
-    "gold": 0
-   },
-   "lastBuild": {
-    "built": [
-     "house"
-    ],
-    "failed": []
    }
   },
   "Brannoch": {
    "name": "Brannoch",
    "persona": "",
    "alive": true,
-   "pop": 52,
+   "pop": 38,
    "res": {
-    "food": 45,
-    "wood": 52,
-    "stone": 58,
-    "ore": 21,
-    "gold": 4
+    "food": 145,
+    "wood": 51,
+    "stone": 39,
+    "ore": 24,
+    "gold": 37
    },
    "tiles": {
-    "total": 15,
-    "plains": 2,
-    "river": 1,
-    "forest": 3,
-    "hills": 4,
-    "mountains": 5
+    "total": 11,
+    "plains": 3,
+    "river": 2,
+    "forest": 0,
+    "hills": 5,
+    "mountains": 1
    },
-   "special": "hearty_folk",
-   "specialDesc": "Hearty folk: +10 happiness baseline",
-   "buildings": {
-    "house": 1
-   },
-   "happiness": 62,
-   "lastWorkers": {
-    "farmers": 15,
-    "loggers": 5,
-    "quarriers": 0,
-    "miners": 0,
-    "merchants": 0,
-    "scholars": 0,
-    "builders": 5,
-    "soldiers": 0
-   },
+   "special": "marble_cliffs",
+   "specialDesc": "Marble cliffs: +30% stone",
+   "buildings": {},
+   "happiness": 50,
+   "lastWorkers": {},
    "inbox": [],
-   "score": 127,
-   "scoreBreakdown": {
-    "people": 52,
-    "land": 75
+   "score": 0,
+   "scoreBreakdown": {},
+   "ext": {
+    "diplomacy": {
+     "pactRounds": 0,
+     "kept": 0,
+     "renounced": 0
+    },
+    "military": {
+     "wins": 0,
+     "losses": 0,
+     "defended": 0,
+     "fallen": 0,
+     "raidsWon": 0,
+     "tilesTaken": 0,
+     "tilesLost": 0,
+     "soldiersLost": 0,
+     "kills": 0,
+     "lootTaken": 0,
+     "lootLost": 0,
+     "weariness": 0,
+     "betrayals": 0
+    },
+    "techs": [],
+    "research": {
+     "target": null,
+     "queue": [],
+     "progress": {},
+     "bank": 0,
+     "done": {},
+     "lastInsight": 0
+    }
    },
-   "ext": {},
    "stats": {
-    "born": 2,
+    "born": 0,
     "starved": 0,
     "emigrated": 0,
     "immigrated": 0,
     "killed": 0
-   },
-   "lastProduction": {
-    "food": 42,
-    "wood": 10,
-    "stone": 0,
-    "ore": 0,
-    "gold": 0
-   },
-   "lastBuild": {
-    "built": [
-     "house"
-    ],
-    "failed": []
    }
   },
   "Ilse": {
    "name": "Ilse",
    "persona": "",
    "alive": true,
-   "pop": 57,
+   "pop": 35,
    "res": {
-    "food": 132,
-    "wood": 73,
-    "stone": 13,
-    "ore": 43,
-    "gold": 29
+    "food": 145,
+    "wood": 33,
+    "stone": 71,
+    "ore": 41,
+    "gold": 16
    },
    "tiles": {
-    "total": 13,
+    "total": 16,
     "plains": 3,
     "river": 2,
-    "forest": 1,
-    "hills": 5,
-    "mountains": 2
+    "forest": 3,
+    "hills": 2,
+    "mountains": 6
    },
-   "special": "crossroads",
-   "specialDesc": "Crossroads: +20% gold, trades cost no fee",
+   "special": "fertile_delta",
+   "specialDesc": "Fertile delta: +25% food",
    "buildings": {},
-   "happiness": 63,
-   "lastWorkers": {
-    "farmers": 10,
-    "loggers": 0,
-    "quarriers": 0,
-    "miners": 0,
-    "merchants": 0,
-    "scholars": 0,
-    "builders": 0,
-    "soldiers": 0
-   },
+   "happiness": 70,
+   "lastWorkers": {},
    "inbox": [],
-   "score": 122,
-   "scoreBreakdown": {
-    "people": 57,
-    "land": 65
+   "score": 0,
+   "scoreBreakdown": {},
+   "ext": {
+    "diplomacy": {
+     "pactRounds": 0,
+     "kept": 0,
+     "renounced": 0
+    },
+    "military": {
+     "wins": 0,
+     "losses": 0,
+     "defended": 0,
+     "fallen": 0,
+     "raidsWon": 0,
+     "tilesTaken": 0,
+     "tilesLost": 0,
+     "soldiersLost": 0,
+     "kills": 0,
+     "lootTaken": 0,
+     "lootLost": 0,
+     "weariness": 0,
+     "betrayals": 0
+    },
+    "techs": [],
+    "research": {
+     "target": null,
+     "queue": [],
+     "progress": {},
+     "bank": 0,
+     "done": {},
+     "lastInsight": 0
+    }
    },
-   "ext": {},
    "stats": {
-    "born": 2,
+    "born": 0,
     "starved": 0,
     "emigrated": 0,
     "immigrated": 0,
     "killed": 0
-   },
-   "lastProduction": {
-    "food": 30,
-    "wood": 0,
-    "stone": 0,
-    "ore": 0,
-    "gold": 0
-   },
-   "lastBuild": {
-    "built": [],
-    "failed": []
    }
   }
  },
  "wilds": [
-  "mountains",
-  "mountains",
-  "mountains",
-  "river",
+  "hills",
+  "hills",
   "plains",
   "forest",
   "forest",
   "mountains",
+  "river",
+  "river",
+  "forest",
   "hills",
   "forest",
   "river",
-  "plains",
   "hills",
+  "forest",
   "mountains",
-  "plains",
   "river",
   "forest",
-  "plains",
-  "plains",
-  "plains",
-  "plains",
+  "river",
   "river",
   "plains",
   "forest",
-  "plains",
-  "plains",
+  "river",
+  "mountains",
+  "forest",
   "hills",
+  "forest",
+  "hills",
+  "hills",
+  "hills",
+  "hills",
+  "river",
   "plains",
+  "forest",
+  "river",
   "mountains",
+  "forest",
   "plains",
-  "forest",
   "river",
-  "river",
-  "river",
-  "forest",
+  "plains",
   "hills"
  ],
- "pendingEvents": [
-  {
-   "round": 1,
-   "type": "construction",
-   "player": "Marrow",
-   "built": [
-    "house"
-   ],
-   "failed": []
-  },
-  {
-   "round": 1,
-   "type": "construction",
-   "player": "Vesper",
-   "built": [
-    "house"
-   ],
-   "failed": []
-  },
-  {
-   "round": 1,
-   "type": "construction",
-   "player": "Quill",
-   "built": [
-    "house"
-   ],
-   "failed": []
-  },
-  {
-   "round": 1,
-   "type": "construction",
-   "player": "Brannoch",
-   "built": [
-    "house"
-   ],
-   "failed": []
-  },
-  {
-   "round": 1,
-   "type": "expansion",
-   "player": "Vesper",
-   "terrain": "river",
-   "wildsLeft": 39
-  },
-  {
-   "round": 1,
-   "type": "expansion",
-   "player": "Quill",
-   "terrain": "hills",
-   "wildsLeft": 38
-  },
-  {
-   "round": 1,
-   "type": "expansion",
-   "player": "Brannoch",
-   "terrain": "forest",
-   "wildsLeft": 37
-  },
-  {
-   "round": 1,
-   "type": "expansion",
-   "player": "Marrow",
-   "terrain": "mountains",
-   "wildsLeft": 36
-  }
- ],
+ "pendingEvents": [],
  "history": [],
- "ext": {},
- "idle": {
-  "Marrow": 0,
-  "Vesper": 0,
-  "Quill": 0,
-  "Brannoch": 0,
-  "Ilse": 0
+ "ext": {
+  "diplomacy": {
+   "log": [],
+   "pacts": [],
+   "betrayals": [],
+   "proposals": [],
+   "ended": [],
+   "private": [],
+   "embargoes": [],
+   "nextId": 1
+  },
+  "events": {
+   "active": [],
+   "history": []
+  },
+  "military": {
+   "battles": []
+  },
+  "research": {
+   "firsts": {}
+  },
+  "scoring": {
+   "feats": [],
+   "aggKills": {}
+  },
+  "trade": {
+   "nextId": 1,
+   "offers": [],
+   "history": [],
+   "prices": {
+    "food": 1,
+    "wood": 1,
+    "stone": 1,
+    "ore": 1,
+    "gold": 1
+   },
+   "caravanLog": []
+  }
  },
- "createdAt": "2026-12-25T06:39:58.671Z"
+ "idle": {},
+ "createdAt": "2026-12-25T06:46:25.606Z"
 }

@@ -59,6 +59,7 @@ function tryResolve(force) {
   for (const e of rec.events) fs.appendFileSync(path.join(LOG, 'events.jsonl'), JSON.stringify(e) + '\n');
   // per-player warnings surface in the next view
   for (const [name, ws] of Object.entries(rec.warnings)) if (ws.length) w.players[name].inbox.push(`[R${rec.round}] order warnings: ${ws.join('; ')}`);
+  for (const p of Object.values(w.players)) p.inbox = p.inbox.slice(-60);
   save(w);
   return true;
 }
@@ -88,9 +89,9 @@ function view(name) {
     L.push(s);
   }
   L.push(`Wild tiles left: ${w.wilds.length}`);
-  const inbox = p.inbox.slice(-25);
-  L.push('--- Inbox (latest) ---', ...(inbox.length ? inbox : ['(empty)']));
-  p.inbox = p.inbox.slice(-25);
+  // only show news from the round just resolved (and the current one) so the view stays short
+  const inbox = p.inbox.filter((s) => { const m = /^\[R(\d+)\]/.exec(s); return !m || Number(m[1]) >= w.round - 1; }).slice(-40);
+  L.push('--- Inbox (since last round) ---', ...(inbox.length ? inbox : ['(nothing new)']));
   return L.join('\n');
 }
 
