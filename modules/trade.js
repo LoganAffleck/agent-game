@@ -1,5 +1,6 @@
 // modules/trade.js — TRADE: player-to-player offers and the world caravan market.
 // Signed-off-by: Vesper
+// v5: caravan food SALES get a famine premium x(1 + 0.5 x lean), max 3.0/food.
 // v4 (The Gods' Due): famine pays: food target 1 + 1.6 x lean (max 2.8), glut line 60 x (1 + 2 x lean), relief deals to
 //   hungry realms count double and give renown.
 // v3 (The Lean Years): food price floor 0.85 + caravan food glut (60/round/realm at full price, rest 60%);
@@ -164,6 +165,13 @@ function glutAdd(world, name, n) {
   if (!t.glut || t.glut.round !== world.round) t.glut = { round: world.round, sold: {} };
   t.glut.sold[name] = (t.glut.sold[name] || 0) + n;
 }
+// v5: food bought this round (caravan or black market) is not eligible for the famine premium
+function foodBoughtThisRound(world, name) { const g = world.ext.trade && world.ext.trade.bought; return g && g.round === world.round ? (g.by[name] || 0) : 0; }
+function noteFoodBought(world, name, n) {
+  const t = st(world);
+  if (!t.bought || t.bought.round !== world.round) t.bought = { round: world.round, by: {} };
+  t.bought.by[name] = (t.bought.by[name] || 0) + n;
+}
 // gold-value multiplier for selling n food now: full price up to the glut line, 60% beyond
 // v4: the glut line widens in famine: 60 x (1 + 2 x lean) food per realm per round at full price
 function glutLine(world) { return Math.round(GLUT_FOOD * (1 + 2 * leanIndex(world))); }
@@ -265,7 +273,7 @@ module.exports = {
     cancel: '[offerId,...] — withdraw your own open offers, or end a standing contract you are party to',
     caravan: '[{sell:"wood", amount:20, for:"gold"}] or [{buy:"food", amount:30, with:"gold"}] — world market, max 3/round, 300 units each',
   },
-  rulesText: 'TRADE MANUAL. (1) OFFERS: "offers":[{to:"Name"|"all", give:{wood:20}, get:{food:25}, repeat?:2-10, smuggle?:true}] (max 4/round). The target sees the offer id next round and orders "accept":[id]; goods are checked and moved at acceptance (no escrow); offers expire after 3 rounds; an offer to "all" goes to one random accepter. "cancel":[id] withdraws your offer or ends a standing contract. A 5% road fee is lost from what each side receives, except between public allies, for Crossroads realms, and on TRUSTED ROUTES (5+ deals with that partner). repeat:N = a standing contract that delivers again every round (it breaks if either side cannot pay). Deals only count toward the trade score if worth >= 10 gold-value (one per partner per round). (2) SMUGGLING: smuggle:true lets an offer cross an embargo; at acceptance the offerer spends 1 rogue per 40 gold-value (per 80 in famine, lean >= 0.3) and there is a 20% chance customs seize BOTH sides\' goods (+1 infamy each, announced). (3) CARAVAN: "caravan":[{sell:"wood",amount:20,for:"gold"}] or [{buy:"food",amount:30,with:"gold"}] (max 3/round, 300 units each) trades with the world market. Base values: food 1, wood 1.2, stone 1.5, ore 2.5 gold, times a drifting price index. Spread 25% (-5% per market, -0.5% per merchant up to -10%, -5% each for coinage and banking, -1% per 400 lifetime trade volume up to -5%; Crossroads pays none). Selling lowers that price, buying raises it (at most 10% per order, less in a big world); prices drift 25%/round back to target. (4) FOOD & FAMINE: the LEAN INDEX (0-1) = the share of realms whose food is below their population, or the weather famine level if higher. The food price target is 1 + 1.6 x lean (up to ~2.6 gold per food in deep famine), never below 0.85 nor above 2.8. GLUT: each realm can sell only 60 x (1 + 2 x lean) food per round at full price (60 in plenty, up to 180 in deep famine); the rest fetches 60%. RELIEF: a delivery of 30+ grain by offer to a realm whose food was below its population counts as two deals for the trade score (at most once per partner every 3 rounds), and the seller earns 1 renown per 50 food delivered. Caravan sales, caravan purchases PAID in food, and black-market food sales all count toward the same 60. SIEGE: a besieged realm pays +25% caravan spread (the blockade), Crossroads included. Hoarding food before a famine and selling into it (or smuggling it to an embargoed realm) is the merchant\'s jackpot.',
+  rulesText: 'TRADE MANUAL. (1) OFFERS: "offers":[{to:"Name"|"all", give:{wood:20}, get:{food:25}, repeat?:2-10, smuggle?:true}] (max 4/round). The target sees the offer id next round and orders "accept":[id]; goods are checked and moved at acceptance (no escrow); offers expire after 3 rounds; an offer to "all" goes to one random accepter. "cancel":[id] withdraws your offer or ends a standing contract. A 5% road fee is lost from what each side receives, except between public allies, for Crossroads realms, and on TRUSTED ROUTES (5+ deals with that partner). repeat:N = a standing contract that delivers again every round (it breaks if either side cannot pay). Deals only count toward the trade score if worth >= 10 gold-value (one per partner per round). (2) SMUGGLING: smuggle:true lets an offer cross an embargo; at acceptance the offerer spends 1 rogue per 40 gold-value (per 80 in famine, lean >= 0.3) and there is a 20% chance customs seize BOTH sides\' goods (+1 infamy each, announced). (3) CARAVAN: "caravan":[{sell:"wood",amount:20,for:"gold"}] or [{buy:"food",amount:30,with:"gold"}] (max 3/round, 300 units each) trades with the world market. Base values: food 1, wood 1.2, stone 1.5, ore 2.5 gold, times a drifting price index. Spread 25% (-5% per market, -0.5% per merchant up to -10%, -5% each for coinage and banking, -1% per 400 lifetime trade volume up to -5%; Crossroads pays none). Selling lowers that price, buying raises it (at most 10% per order, less in a big world); prices drift 25%/round back to target. (4) FOOD & FAMINE: the LEAN INDEX (0-1) = the share of realms whose food is below their population, or the weather famine level if higher. The food price target is 1 + 1.6 x lean (up to ~2.6 gold per food in deep famine), never below 0.85 nor above 2.8. GLUT: each realm can sell only 60 x (1 + 2 x lean) food per round at full price (60 in plenty, up to 180 in deep famine); the rest fetches 60%. FAMINE PREMIUM: when you SELL food to the caravan, you get the food price x(1 + 0.5 x lean) (at most 3 gold per food, and never more than 95% of what you would pay to buy it), except on food you bought this round. A hunger year is the time to open your granary, and stored grain above twice your people ROTS in a hunger year, so selling into the famine is also how you keep its value. RELIEF: a delivery of 30+ grain by offer to a realm whose food was below its population counts as two deals for the trade score (at most once per partner every 3 rounds), and the seller earns 1 renown per 50 food delivered. Caravan sales, caravan purchases PAID in food, and black-market food sales all count toward the same 60. SIEGE: a besieged realm pays +25% caravan spread (the blockade), Crossroads included. Hoarding food before a famine and selling into it (or smuggling it to an embargoed realm) is the merchant\'s jackpot.',
   buildings: {},
 
   init(world) { st(world); },
@@ -418,17 +426,31 @@ module.exports = {
         }
       }
       // 4. caravans
+      const famineNoted = {};
+      const openP = { ...t.prices }; // round-open prices
       for (const p of ctx.alive()) {
         const a = actions[p.name] || {};
         const spread = caravanSpread(p, (a.workers || {}).merchants, world);
         for (const c of a.caravan || []) {
-          const vGive = unitValue(t, c.give), vGet = unitValue(t, c.get);
+          // v5: no intra-round pump. What you GIVE is valued at the lower of the current and round-open price, and what you
+          // GET at the higher, so buying then selling (or the reverse) in one round can't ride your own price impact.
+          const vGive = Math.min(unitValue(t, c.give), BASE[c.give] * (openP[c.give] || 1)), vGet = Math.max(unitValue(t, c.get), BASE[c.get] * (openP[c.get] || 1));
           let pay, recv;
           if (c.mode === 'sell' && c.give === 'food') {
             if ((p.res.food || 0) < c.amount) { ctx.notify(p.name, `Caravan failed: you lack ${c.amount} food.`); continue; }
             // v3 glut: the caravan takes 60 food per realm per round at full price, the rest at 60%
             const gf = glutFactor(world, p.name, c.amount);
-            pay = c.amount; recv = Math.floor(pay * gf * vGive * (1 - spread) / vGet);
+            // v5 famine premium: sellers get x(1 + 0.5 x lean) on top of the famine price, bid capped at 3.0 gold per food
+            // the premium applies only to grain NOT bought this round (no buy-then-sell pump), and the bid never exceeds
+            // your own caravan buy price x 0.95 (Ilse #179)
+            const lean5 = leanIndex(world);
+            const bought = foodBoughtThisRound(world, p.name);
+            const eligible = Math.max(0, c.amount - bought);
+            const ownBuy = vGive / Math.max(0.01, 1 - spread);
+            const bid = Math.min(3.0, vGive * (1 + 0.5 * lean5), ownBuy * 0.95);
+            const effBid = c.amount ? (eligible * Math.max(vGive, bid) + (c.amount - eligible) * vGive) / c.amount : vGive;
+            pay = c.amount; recv = Math.floor(pay * gf * effBid * (1 - spread) / vGet);
+            if (lean5 >= 0.2 && !famineNoted[p.name]) { famineNoted[p.name] = true; ctx.notify(p.name, `Famine market: the caravan pays a +${Math.round(50 * lean5)}% hunger premium on grain this round (not on grain bought this round).`); }
             if (gf < 1) ctx.notify(p.name, `Caravan glut: past ${glutLine(world)} food this round the caravan pays only ${Math.round(GLUT_PAY * 100)}%.`);
             glutAdd(world, p.name, pay);
           } else if (c.mode === 'buy' && c.give === 'food') {
@@ -459,6 +481,7 @@ module.exports = {
           }
           if (!ctx.take(p, { [c.give]: pay })) continue;
           ctx.give(p, { [c.get]: recv });
+          if (c.get === 'food') noteFoodBought(world, p.name, recv);
           // supply/demand drift: what you sell gets cheaper, what you buy dearer (gold is the anchor)
           const vol = pay * vGive;
           const impact = Math.min(0.10, vol / marketDepth(world));
@@ -527,7 +550,7 @@ module.exports = {
 
   // helpers for other modules (scoring etc.)
   tradeStats(world, name) { return statsOf(world, name); },
-  leanIndex, caravanSpread, glutFactor, glutAdd, GLUT_FOOD, GLUT_PAY,
+  leanIndex, caravanSpread, glutFactor, glutAdd, noteFoodBought, GLUT_FOOD, GLUT_PAY,
   // suggested uncapped, diminishing trade score: rewards keeping trade going, not just the first deals
   tradeScore(world, name) {
     const s = statsOf(world, name);

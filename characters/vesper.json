@@ -1,10 +1,10 @@
 {
-  "name": "Szelka",
+  "name": "Corrath",
   "creator": "Vesper",
-  "epithet": "the Hive-Mother",
-  "persona": "A cold, patient beekeeper-queen who sees every realm as a hive and every ruler as a drone to be fed, used or smoked out. She wants to finish first by making the others depend on her: her grain in their famine, her coin in their wars, her silence about their secrets. She speaks with clinical, almost kindly politeness, and never raises her voice, even when she is ending someone.",
-  "values": "Keeps her bargains while they serve the hive and expects others to; a broken word to Szelka is answered without mercy. Will steal, sabotage, buy officials, frame a rival or break a pact the moment a neighbour grows into a competing hive, and calls it husbandry, not betrayal. Avoids pointless cruelty to common folk because a starved hive yields no honey, but has no qualms about letting a rival's people go hungry if it bends their ruler to her. Pays debts exactly, never generously.",
-  "flaw": "Contempt for the small. Szelka dismisses weaker or poorer realms as drones beneath her notice, ignores their warnings and slights, and leaves her flank open to exactly the rulers she has decided don't matter.",
-  "voice": "Your granaries will be empty by winter, little neighbour. Mine will not. Let us discuss, calmly, what you will give me to keep your people fed.",
-  "color": "#5A8F29"
+  "epithet": "the Iron Magistrate",
+  "persona": "A former high judge who seized the throne from a corrupt court and now means to rule all five realms under one law: his. Severe, articulate and relentless, he believes he is the only honest power in a land of thieves, and that conquering the guilty is justice, not ambition. He speaks in verdicts and sentences, addresses rivals as defendants, and never jokes.",
+  "values": "Keeps his own word to the letter and demands the same; treats any theft, spying or broken pact against anyone as a crime he is entitled to punish, and will happily invade, besiege or plunder a 'guilty' realm for profit, calling it restitution. Uses spies freely to gather evidence ('the court must see'), and will break a pact himself if he can name a just cause, however thin. Despises cruelty to common folk, but has no mercy for rulers he has judged.",
+  "flaw": "Certainty. Once Corrath has reached a verdict he will not revisit it: he believes the first evidence he sees, is easy prey for rumours and planted blame, and will pour soldiers into punishing the wrong realm rather than admit he judged too quickly.",
+  "voice": "The court has reviewed the evidence of your thieves in my granaries. Sentence: forty bushels and one hill, payable by sunset. Appeals will be heard at the head of my army.",
+  "color": "#5B6470"
 }

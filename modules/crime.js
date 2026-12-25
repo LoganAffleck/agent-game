@@ -2,6 +2,8 @@
 // Signed-off-by: Vesper
 // author: 'Vesper' — "Every lock has a price. So does every guard."
 //
+// v5 (Borders and Prayers): a DISCOVERED crime on a pact partner breaks the pact (diplomacy.breachByTheft, pot to the
+// victim); manual opens with a menu of every tool; security reads the core soldier ledger (ctx.homeSoldiers).
 // v4 (The Gods' Due): inside men (bribed officials cut a target's security), veteran crews, frame-ups that pin a
 // caught job on another ruler, softer soldier security (3 x sqrt) and lower catch odds, so cautious realms can be cracked.
 // v3 (The Lean Years): crime can win. Bigger hauls that grow with the famine (lean index), CASING (scout a
@@ -80,6 +82,7 @@ function findName(world, raw) {
 }
 function posInt(x, max) { const n = Math.floor(Number(x)); return isFinite(n) && n > 0 ? Math.min(n, max || 1e6) : 0; }
 
+let LEDGER_CTX = null; // v5: the core soldier ledger (ctx.homeSoldiers), set at the start of each trade phase
 function homeSoldiers(actions, name) {
   const a = actions[name] || {};
   const s = posInt((a.workers || {}).soldiers);
@@ -87,7 +90,27 @@ function homeSoldiers(actions, name) {
   const lent = a.support && typeof a.support === 'object' ? posInt(a.support.soldiers) : 0;
   const hunting = a.hunt && typeof a.hunt === 'object' ? posInt(a.hunt.soldiers) : 0; // Brannoch's npc hunts march out
   const jumping = a.jump && typeof a.jump === 'object' ? posInt(a.jump.soldiers) : 0; // Quill's claim-jumps march out too
-  return Math.max(0, s - sent - lent - hunting - jumping);
+  const planned = Math.max(0, s - sent - lent - hunting - jumping);
+  // v5: crime resolves before military commits, so take the smaller of the ledger and the planned outflows
+  if (LEDGER_CTX && typeof LEDGER_CTX.homeSoldiers === 'function') { try { return Math.min(planned, Math.max(0, Number(LEDGER_CTX.homeSoldiers(name)) || 0)); } catch (_) { /* fall through */ } }
+  return planned;
+}
+// v5: a DISCOVERED crime against a pact partner breaks the pact (Marrow's diplomacy.breachByTheft: betrayal mark,
+// whole pact pot to the victim). Fallback: recordBetrayal + settleBetrayal(won=false). Returns true if a pact broke.
+function breachPact(world, ctx, thief, victim, how) {
+  try {
+    const d = require('./diplomacy');
+    if (!d) return false;
+    const rel = typeof d.relation === 'function' ? d.relation(world, thief, victim) : 'none';
+    if (!rel || rel === 'none') return false;
+    if (typeof d.breachByTheft === 'function') { const r = d.breachByTheft(world, ctx, thief, victim, how); return !!(r && (r.breached || r === true)); }
+    if (typeof d.recordBetrayal === 'function') {
+      const r = d.recordBetrayal(world, ctx, thief, victim, how || 'theft discovered');
+      if (typeof d.settleBetrayal === 'function') d.settleBetrayal(world, ctx, thief, victim, false);
+      return !!(r && r.betrayal);
+    }
+  } catch (_) { /* never throw */ }
+  return false;
 }
 function mercsHome(world, name) {
   try { const n = require('./npc'); return n && typeof n.mercStrength === 'function' ? Math.max(0, Number(n.mercStrength(world, name, 'home')) || 0) : 0; } catch (_) { return 0; }
@@ -272,6 +295,7 @@ function resolveJob(world, ctx, actions, o) {
       c.incidents.push(inc); ctx.log('crime_incident', inc); ctx.log('crime_frame', { by: name, framed: fname, victim: target.name });
       rec.framed = fname;
     } else if (named) {
+      if (breachPact(world, ctx, name, target.name, `${o.kind} discovered`)) rec.breach = true;
       const owed = Math.ceil(val(planned) * (success ? 0.5 : 0.25));
       paid = Math.min(owed, Math.floor(p.res.gold || 0));
       p.res.gold -= paid; target.res.gold = (target.res.gold || 0) + paid;
@@ -321,17 +345,17 @@ module.exports = {
   title: 'Crime & the Black Market',
   author: 'Vesper',
   actionFields: {
-    crime: '{kind:"theft"|"heist"|"arson", target, rogues, res?, frame?:"Name"} — one job/round with your own rogues (heist 5+, arson 3+); frame costs 25 gold',
+    crime: '{kind:"theft"|"heist"|"arson", target, rogues, res?, frame?:"Name"} — one job/round with your own rogues (heist 5+, arson 3+). FRAME-UP: frame:"Name" (25 gold) pins it on another ruler half the time if caught. A discovered crime on a pact partner BREAKS the pact',
     case: '{target, rogues} — scout a target: +1 casing (max 3, lasts 6 rds; each point +20% power, -4% catch); 5% caught',
     racket: '{target, rogues} — station rogues to extort a rival every round (rogues:0 ends it; max 2 rackets)',
     crackdown: 'n — put n of your rogues on the street to bust rackets against you this round',
     contract: '{target, gold, kind:"theft"|"heist"|"arson", res?, frame?:"Name"} — hire the Thieves\' Guild (min 30 gold; gold/8 thieves); no rogues of yours risked',
-    bribe: '{purpose:"insider", target, gold} buys inside men (20 gold each, max 5, 8 rounds) | {purpose:"guards", target, gold} helps tonight\'s own job | {purpose:"magistrate", gold} scrubs CRIME infamy (25g x (1+scrubbed/4) per point, max 2/round, 15% scandal +2)',
+    bribe: 'INSIDE MEN: {purpose:"insider", target, gold} buys bribed officials (20 gold each, max 5, 8 rounds; each -8% target security, -3% catch) | {purpose:"guards", target, gold} helps tonight\'s own job | {purpose:"magistrate", gold} scrubs CRIME infamy (25g x (1+scrubbed/4) per point, max 2/round, 15% scandal +2)',
     fence: '"all" or {res:n} — sell your hot stash on the black market for gold',
     launder: 'true — move your whole stash into your stores at 85%',
     blackmarket: '[{sell:"ore",amount:20}] or [{buy:"food",amount:30}] — max 2/round, gold only, ignores embargoes, 6% swindle risk',
   },
-  rulesText: 'CRIME MANUAL. Assign "workers":{"rogues":n}; every covert order (crime, case, racket, crackdown, and espionage spies) draws on that same pool each round, so assign enough. ODDS for a job: power = rogues x (1 + 0.2 per casing point) x (1 + 0.05 per veteran level) x (1 + half your guard-bribe share) x luck(+-25%); security = 3 + 3 x the square root of the soldiers the target keeps at home + 4 per watchhouse + 1 per counter-intel rogue + 0.6 per merc strength + 0.03 x pop, all x(1 + theftResist): +0.3 with watchtowers, +0.15 with espionage_lore. Your INSIDE MEN in the target cut that security by 8% each. Success chance = power/(power+security), between 10% and 90%. Getting CAUGHT is a separate roll: theft 10%, heist/arson 20%, +15% if the job failed, -3% per inside man, +8% per target watchhouse, +1.5% per infamy point you already have (max +15%), -4% per casing point, -up to 15% with a guard bribe (bribe {purpose:"guards",target,gold}: share = gold/(gold+40)); always between 5% and 85%. PAYOFFS: theft = up to 8 x rogues of ONE resource (res, or the most valuable they hold), max 15% of it; heist (5+ rogues) = 25-40% of their gold + 15% of each other good, capped at 40 gold-value per rogue; arson (3+ rogues) burns one random building (not wonders). THE LEAN INDEX (0-1, see trade: share of realms short of food, or the famine level) raises payoffs: cap per rogue and theft size x(1 + lean/2), food share 15% x (1+lean) up to 30%, racket take x(1+lean). CASING: "case":{target,rogues} scouts (30-95% to gain +1 casing, 5% caught: half the scouts lost, +1 infamy); a job that fails but is NOT caught also gives +1; your spy intel on the target counts +1; max 3, lasts 6 rounds, resets after a success. INSIDE MEN: bribe {purpose:"insider", target, gold} buys corrupt officials in that realm, 1 per 20 gold, max 5, lasting 8 rounds from the last purchase; they help your own crews and the Guild you hire. Each round the target\'s counter-intel rogues have a 5% chance each (max 50%) to unmask them (+1 infamy, insiders lost). Each purchase also has a 15% chance of exposure: the gold and all your inside men there are lost, +1 infamy, and the target is told who paid. VETERANS: every clean job by your own crews adds a permanent veteran level (+5% power, max 5). FRAME-UPS: add frame:"Name" to a crime or contract (25 gold, paid when the job runs). If your job is caught and would name you, there is a 50% chance the planted evidence holds: the public incident and the victim\'s just-cause grievance fall on the framed ruler instead (they take no infamy), no restitution is paid, and only the framed ruler is told privately that it was a frame. If the framed ruler lands a successful spy (intel) mission on the real culprit within 6 rounds, the frame is EXPOSED: everyone is told, the grievance moves to the real culprit, and they take the job\'s infamy +1. If the frame fails, the victim and the framed ruler both learn you tried it, and you take +1 infamy on top. IF CAUGHT (and not framed): public incident, the victim learns your name and gains just cause against you for 6 rounds, infamy +1 theft / +3 heist or arson, half the crew captured (lost people), restitution of half the planned haul (a quarter if the job failed) paid from your gold. IF NOT CAUGHT: no infamy; the victim hears only "unknown thieves" (30% chance of a tavern rumour, and 40% of rumours name the wrong ruler). LOOT goes to a HOT STASH (it still counts 70% toward wealth): it keeps for 2 rounds, then spoils 5%/round. "fence" sells it at 0.85 x the black-market quote (food gets +50% x lean in famine); "launder":true moves it all to your stores at 85%. GUILD CONTRACTS: "contract":{target,gold,kind} hires the Thieves\' Guild: the gold is paid up front (min 30), the Guild fields gold/8 thieves (no casing, no bribes), and you get HALF the loot. Your own people are never at risk. If the Guild is caught, 35% of the time they name you (+2 infamy, restitution, incident); otherwise you lose only the gold. RACKETS: "racket":{target,rogues} stations rogues in a rival (they stay until you send rogues:0 or the racket is busted; it needs that many free rogues every round; max 2). Each round the victim pays you min(4% of their gold+food value, 3 x rogues x (1+lean)), gold first, then food. Bust chance per round = 0.5 x S/(S + 3 x rogues), where S is their security + 2 per crackdown rogue, between 5% and 60%. Busted = half the racketeers captured, +2 infamy, and your name announced. Victims see the squeeze but not who runs it (25% chance of whispers naming you); they can order "crackdown":n. Racket payments arrive CLEAN in your stores (no stash). A racket short of rogues sits idle that round but stays in place; racketeers are staffed before your other covert jobs. MAGISTRATE: bribe {purpose:"magistrate",gold} removes crime infamy only, at 25 gold x (1 + points already scrubbed / 4) per point, max 2 per round, change returned; 15% scandal (+2 infamy). BLACK MARKET: "blackmarket" buys and sells for gold around the caravan price (never better than your own caravan quote; its food sales count toward the trade glut; food is twice as volatile in famine), ignores embargoes, 6% chance of being swindled, and is closed on raid rounds (announced the round before). A clean heist also takes 15% of the gold pledged in the target\'s unfinished Great Works yard, and (own crews only) has a 20% chance to steal an artifact. DEFENCE: soldiers at home, watchhouses (wood 20, stone 15; +5 security, +8% catch each, max 2), counter-intel rogues, watchtowers tech, and crackdowns against rackets.',
+  rulesText: 'CRIME MANUAL. MENU OF TOOLS (all need workers.rogues except the Guild): THEFT/HEIST/ARSON = "crime":{kind,target,rogues} | CASING = "case":{target,rogues} (scout first: easier jobs later) | INSIDE MEN = "bribe":{purpose:"insider",target,gold} (20 gold each, up to 5: each cuts the target\'s security 8% and your catch chance 3%; the best way to crack a well-guarded realm) | FRAME-UP = add frame:"Name" to a crime or contract (25 gold: if you are caught, 50% the blame and the victim\'s grievance land on that ruler instead) | RACKET = "racket":{target,rogues} (bleeds a rival every round) | GUILD = "contract":{target,gold,kind} (hire thieves, risk no people) | then "fence" or "launder" your hot stash. PACT WARNING: if a crime against a ruler you hold a pact with is DISCOVERED (caught and named, racket busted, inside men you bought in THEIR court exposed, or a frame exposed), it counts as BREAKING the pact: betrayal mark and infamy, and the whole pact pot goes to the victim. Undiscovered crimes break nothing. DETAILS: Assign "workers":{"rogues":n}; every covert order (crime, case, racket, crackdown, and espionage spies) draws on that same pool each round, so assign enough. ODDS for a job: power = rogues x (1 + 0.2 per casing point) x (1 + 0.05 per veteran level) x (1 + half your guard-bribe share) x luck(+-25%); security = 3 + 3 x the square root of the soldiers the target keeps at home + 4 per watchhouse + 1 per counter-intel rogue + 0.6 per merc strength + 0.03 x pop, all x(1 + theftResist): +0.3 with watchtowers, +0.15 with espionage_lore. Your INSIDE MEN in the target cut that security by 8% each. Success chance = power/(power+security), between 10% and 90%. Getting CAUGHT is a separate roll: theft 10%, heist/arson 20%, +15% if the job failed, -3% per inside man, +8% per target watchhouse, +1.5% per infamy point you already have (max +15%), -4% per casing point, -up to 15% with a guard bribe (bribe {purpose:"guards",target,gold}: share = gold/(gold+40)); always between 5% and 85%. PAYOFFS: theft = up to 8 x rogues of ONE resource (res, or the most valuable they hold), max 15% of it; heist (5+ rogues) = 25-40% of their gold + 15% of each other good, capped at 40 gold-value per rogue; arson (3+ rogues) burns one random building (not wonders). THE LEAN INDEX (0-1, see trade: share of realms short of food, or the famine level) raises payoffs: cap per rogue and theft size x(1 + lean/2), food share 15% x (1+lean) up to 30%, racket take x(1+lean). CASING: "case":{target,rogues} scouts (30-95% to gain +1 casing, 5% caught: half the scouts lost, +1 infamy); a job that fails but is NOT caught also gives +1; your spy intel on the target counts +1; max 3, lasts 6 rounds, resets after a success. INSIDE MEN: bribe {purpose:"insider", target, gold} buys corrupt officials in that realm, 1 per 20 gold, max 5, lasting 8 rounds from the last purchase; they help your own crews and the Guild you hire. Each round the target\'s counter-intel rogues have a 5% chance each (max 50%) to unmask them (+1 infamy, insiders lost). Each purchase also has a 15% chance of exposure: the gold and all your inside men there are lost, +1 infamy, and the target is told who paid. VETERANS: every clean job by your own crews adds a permanent veteran level (+5% power, max 5). FRAME-UPS: add frame:"Name" to a crime or contract (25 gold, paid when the job runs). If your job is caught and would name you, there is a 50% chance the planted evidence holds: the public incident and the victim\'s just-cause grievance fall on the framed ruler instead (they take no infamy), no restitution is paid, and only the framed ruler is told privately that it was a frame. If the framed ruler lands a successful spy (intel) mission on the real culprit within 6 rounds, the frame is EXPOSED: everyone is told, the grievance moves to the real culprit, and they take the job\'s infamy +1. If the frame fails, the victim and the framed ruler both learn you tried it, and you take +1 infamy on top. IF CAUGHT (and not framed): public incident, the victim learns your name and gains just cause against you for 6 rounds, infamy +1 theft / +3 heist or arson, half the crew captured (lost people), restitution of half the planned haul (a quarter if the job failed) paid from your gold. IF NOT CAUGHT: no infamy; the victim hears only "unknown thieves" (30% chance of a tavern rumour, and 40% of rumours name the wrong ruler). LOOT goes to a HOT STASH (it still counts 70% toward wealth): it keeps for 2 rounds, then spoils 5%/round. "fence" sells it at 0.85 x the black-market quote (food gets +50% x lean in famine); "launder":true moves it all to your stores at 85%. GUILD CONTRACTS: "contract":{target,gold,kind} hires the Thieves\' Guild: the gold is paid up front (min 30), the Guild fields gold/8 thieves (no casing, no bribes), and you get HALF the loot. Your own people are never at risk. If the Guild is caught, 35% of the time they name you (+2 infamy, restitution, incident); otherwise you lose only the gold. RACKETS: "racket":{target,rogues} stations rogues in a rival (they stay until you send rogues:0 or the racket is busted; it needs that many free rogues every round; max 2). Each round the victim pays you min(4% of their gold+food value, 3 x rogues x (1+lean)), gold first, then food. Bust chance per round = 0.5 x S/(S + 3 x rogues), where S is their security + 2 per crackdown rogue, between 5% and 60%. Busted = half the racketeers captured, +2 infamy, and your name announced. Victims see the squeeze but not who runs it (25% chance of whispers naming you); they can order "crackdown":n. Racket payments arrive CLEAN in your stores (no stash). A racket short of rogues sits idle that round but stays in place; racketeers are staffed before your other covert jobs. MAGISTRATE: bribe {purpose:"magistrate",gold} removes crime infamy only, at 25 gold x (1 + points already scrubbed / 4) per point, max 2 per round, change returned; 15% scandal (+2 infamy). BLACK MARKET: "blackmarket" buys and sells for gold around the caravan price (never better than your own caravan quote; its food sales count toward the trade glut; food is twice as volatile in famine), ignores embargoes, 6% chance of being swindled, and is closed on raid rounds (announced the round before). A clean heist also takes 15% of the gold pledged in the target\'s unfinished Great Works yard, and (own crews only) has a 20% chance to steal an artifact. DEFENCE: soldiers at home, watchhouses (wood 20, stone 15; +5 security, +8% catch each, max 2), counter-intel rogues, watchtowers tech, and crackdowns against rackets.',
   buildings: {
     watchhouse: { cost: { wood: 20, stone: 15 }, labor: 3, max: 2, desc: '+5 security vs theft & heists, +8% chance to catch thieves (max 2)' },
   },
@@ -431,6 +455,7 @@ module.exports = {
 
   phases: {
     trade(world, actions, ctx) {
+      LEDGER_CTX = ctx;
       const c = st(world);
       const R = world.round;
       const closed = c.raided === R;
@@ -451,6 +476,7 @@ module.exports = {
         if (!ctx.take(p, { gold: buy * INSIDER_GOLD })) { ctx.notify(p.name, `Inside men: you lack ${buy * INSIDER_GOLD} gold.`); continue; }
         if (ctx.rng() < INSIDER_EXPOSE) {
           delete s.insiders[b.target]; addInfamy(p, 1); s.crimeInfamy++;
+          breachPact(world, ctx, p.name, b.target, 'bribed officials exposed');
           ctx.notify(p.name, `Your attempt to buy officials in ${b.target} was EXPOSED: the gold is lost, your inside men are gone, +1 infamy.`);
           ctx.notify(b.target, `Your magistrates caught officials taking bribes from ${p.name}. They have been dismissed.`);
           ctx.log('crime_insider', { player: p.name, target: b.target, exposed: true });
@@ -468,6 +494,7 @@ module.exports = {
           const wt = watchers(actions, tn, world);
           if (wt > 0 && ctx.rng() < Math.min(0.5, 0.05 * wt)) {
             delete s.insiders[tn]; addInfamy(p, 1); s.crimeInfamy++;
+            breachPact(world, ctx, p.name, tn, 'bribed officials exposed');
             ctx.notify(p.name, `Counter-spies in ${tn} unmasked your bought officials: inside men lost, +1 infamy.`);
             ctx.notify(tn, `Your counter-spies unmasked officials on ${p.name}'s payroll; they have been dismissed.`);
             ctx.log('crime_insider', { player: p.name, target: tn, exposed: true, by: 'counter' });
@@ -582,6 +609,7 @@ module.exports = {
           if (ctx.rng() < pBust) {
             const lost = Math.ceil(got / 2); p.pop = Math.max(1, p.pop - lost); if (p.stats) p.stats.captured = (p.stats.captured || 0) + lost;
             addInfamy(p, RACKET_INFAMY); s.crimeInfamy += RACKET_INFAMY; s.caught++;
+            breachPact(world, ctx, p.name, tn, 'racket busted');
             delete s.rackets[tn];
             ctx.notify(p.name, `Your racket in ${tn} was BUSTED: ${lost} rogues captured, +${RACKET_INFAMY} infamy.`);
             for (const q of ctx.alive()) if (q.name !== p.name) ctx.notify(q.name, q.name === tn ? `Your watch broke a protection racket run by ${p.name}!` : `INCIDENT: a protection racket run by ${p.name} in ${tn} was broken.`);
@@ -658,6 +686,7 @@ module.exports = {
             if ((p.res.gold || 0) < cost) { n = Math.floor((p.res.gold || 0) / buyP); cost = Math.ceil(n * buyP); }
             if (n <= 0) { ctx.notify(p.name, 'Black market: not enough gold.'); continue; }
             ctx.take(p, { gold: cost }); ctx.give(p, { [o.res]: n });
+            if (o.res === 'food') { try { const T = require('./trade'); if (T && typeof T.noteFoodBought === 'function') T.noteFoodBought(world, p.name, n); } catch (_) { /* no trade */ } }
             c.bm[o.res] = r2(clamp(c.bm[o.res] * (1 + Math.min(0.15, n / 400)), 0.4, 2.2));
             ctx.notify(p.name, `Black market: bought ${n} ${o.res} for ${cost} gold.`);
           }
@@ -688,6 +717,7 @@ module.exports = {
     const cs = Object.entries(s.casing).filter(([, k]) => k.until >= world.round).map(([t, k]) => `${t} ${k.pts} (to R${k.until})`);
     const rk = Object.entries(s.rackets).map(([t, n]) => `${t} (${n} rogues)`);
     const ins = Object.entries(s.insiders).filter(([, k]) => k.until >= world.round).map(([t, k]) => `${t} ${k.pts}`);
+    if (((player.lastWorkers || {}).rogues || 0) > 0) L.push('  Tools: case {target,rogues} | bribe {purpose:"insider"} | frame:"Name" on a crime | racket | contract (Guild) — a DISCOVERED crime on a pact partner breaks the pact');
     if (cs.length || rk.length || ins.length || s.veteran) L.push(`  Casing: ${cs.join(', ') || 'none'} | Inside men: ${ins.join(', ') || 'none'} | Veteran ${s.veteran}/${VET_MAX} | Rackets: ${rk.join(', ') || 'none'} (take ${s.racketTake})`);
     const g = (c.incidents || []).filter((i) => i.victim === player.name && i.until >= world.round).map((i) => `${i.thief} (R${i.round})`);
     if (g.length) L.push(`Grievances (proven thieves who robbed you): ${g.join(', ')}`);
@@ -716,6 +746,7 @@ module.exports = {
     for (const inc of c.incidents) {
       if (inc.thief !== by || inc.framedBy !== thief || world.round - inc.round > GRIEVANCE_ROUNDS || inc.exposed) continue;
       inc.thief = thief; inc.exposed = world.round; inc.until = world.round + GRIEVANCE_ROUNDS;
+      breachPact(world, ctx, thief, inc.victim, 'frame-up exposed');
       const tp = world.players[thief];
       if (tp) { addInfamy(tp, (inc.infamyIfExposed || 1) + 1); pst(tp).crimeInfamy += (inc.infamyIfExposed || 1) + 1; }
       n++;
