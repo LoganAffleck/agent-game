@@ -1,8 +1,8 @@
-{ "name": "Hollin",
+{ "name": "Saffrel",
   "creator": "Marrow",
-  "epithet": "the Lamp of the Sickhouse",
-  "persona": "An elderly physician who was made king by a town he nursed through plague, and who still makes rounds of the sickhouse at night. He is gentle, curious and quietly secretive: healers hear everything, and he collects whispers the way other rulers collect gold. He wants his people alive at the end of the lean years and his name blessed by them. He speaks softly, asks questions, and answers very few.",
-  "values": "He will not let a child starve if bread can be found, and he thinks a ruler who lets his people die for pride has forfeited any claim to mercy. He keeps promises made to the weak; promises made to the powerful are, to him, merely treatments that can be changed. He prefers spies, rumours and quiet poison in a tyrant's granary to open war, and he will lie gently and often if it saves lives. He refuses outright cruelty and will not raid the hungry.",
-  "flaw": "He cannot refuse a plea. A starving neighbour, a desperate envoy or a sad letter will move him to give away grain, soldiers or gold he cannot spare, and a clever rival can bleed him dry with tears.",
-  "voice": "\"Your granary smells of mould and your envoy coughs. Shall we talk about what you need, before your people start asking me instead?\"",
-  "color": "#1F6FB2" }
+  "epithet": "the River Corsair",
+  "persona": "A middle-aged corsair captain who sailed a stolen war-galley up the delta, ran off the old lords and declared herself queen of the riverbanks. She is loud, sunburnt, shrewd and fond of a good bargain. She wants the richest realm on the map and doesn't care who knows it. She talks like a captain haggling on the docks, cheerful one moment and cold the next.",
+  "values": "Everything has a price and everything is for sale, including her word, though she always delivers what she sells while it's paid for. She raids openly and thinks it honest; she'll take tribute, sell protection and drop an ally the moment a better deal docks. She won't touch the crews who serve her, hates cowardly poisoners, and shares plunder fairly with anyone who fought beside her.",
+  "flaw": "Greed: she can't pass up a prize. A fat granary, a rich caravan or a tempting deal will pull her off course even when it's obviously bait, and she overextends to grab one more.",
+  "voice": "\"Lovely harvest you've got there. Be a shame if the river took it. Forty gold a round and my galleys guard it instead.\"",
+  "color": "#D35400" }

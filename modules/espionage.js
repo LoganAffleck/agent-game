@@ -32,7 +32,8 @@ const MISSIONS = {
   unrest:   { k: 3, gold: 15, infamy: 3 },
   sabotage: { k: 4, gold: 20, infamy: 4 },
   blight:   { k: 3, gold: 15, infamy: 4 },   // v3: burn 8% + 2%/spy of the target's food (max 25%)
-  rumor:    { k: 3, gold: 10, infamy: 3 },   // v3: {target, about}: their pact dissolves at end of next round unless reaffirmed
+  rumor:    { k: 3, gold: 10, infamy: 3 },
+  gates:    { k: 4, gold: 20, infamy: 4 },   // v4: traitors open a postern: target defense -25% THIS round   // v3: {target, about}: their pact dissolves at end of next round unless reaffirmed
   counter:  { k: 0, gold: 0,  infamy: 0 },
 };
 const MAX_MISSIONS = 3, MAX_SPIES = 40, MAX_LEN = 400;
@@ -105,14 +106,16 @@ module.exports = {
   title: 'Espionage — intel, sabotage, unrest, forgery, counter-intelligence',
   author: 'Marrow',
   actionFields: {
-    spies: "[{mission:'intel'|'sabotage'|'unrest'|'forge'|'blight'|'rumor'|'counter', target:Name, n:rogues, building?, as?:Name, text?, public?:true, about?:Name}] max 3/round; uses workers.rogues; gold: intel 5, forge 10, rumor 10, unrest 15, blight 15, sabotage 20",
+    spies: "[{mission:'intel'|'sabotage'|'unrest'|'forge'|'blight'|'rumor'|'gates'|'counter', target:Name, n:rogues, building?, as?:Name, text?, public?:true, about?:Name}] max 3/round; uses workers.rogues; gold: intel 5, forge 10, rumor 10, unrest 15, blight 15, sabotage 20, gates 20",
   },
   rulesText:
     'Espionage: assign workers.rogues, then send spies:[...] missions (max 3/round, one per kind per target). counter = rogues guard home (each counts 1.5 ' +
     'against enemy spies; home soldiers add 0.1 each, watchhouse +2; x(1+spyResist): ciphers +0.3, espionage_lore +0.15). Offense A = spies x(1 + rogueMult [shadow_arts +0.25] + 0.25 with tech intrigue). ' +
-    'Success = 0.9*A/(A+D+k) (5-90%, small noise), k: intel 1, forge 2, unrest 3, blight 3, rumor 3, sabotage 4, public forge 5. Examples vs no counter-spies and 10 home soldiers: 2 spies intel ~40%, blight ~28%; 6 spies intel ~64%, blight ~51%, sabotage ~47%. Each counter-spy is worth 1.5 points of D, so guarded realms are much harder. ' +
+    'Success = 0.9*A/(A+D+k) (5-90%, small noise), k: intel 1, forge 2, unrest 3, blight 3, rumor 3, sabotage 4, gates 4, public forge 5. Examples vs no counter-spies and 10 home soldiers: 2 spies intel ~40%, blight ~28%; 6 spies intel ~64%, blight ~51%, sabotage ~47%. Each counter-spy is worth 1.5 points of D, so guarded realms are much harder. ' +
     'intel: exact view of the target for 3-6 rounds + a dossier incl. secret pacts. sabotage: destroy 1 building level (wonders immune), or building:"works" to burn 20% + 3% per spy (max 50%) of the stone and wood pledged in the target\'s unfinished Great Works yard. ' +
     'unrest: target happiness -(5+spies), max 15 per target per round from all senders. blight: burn 8% + 2% per spy of the target\'s food (max 25%); it is DESTROYED, not stolen (no spoils; steal with crime instead). ' +
+    'FRAMED? If you were framed for a crime in the last 6 rounds, any successful spy mission of yours on the real thief exposes the frame: the incident, grievance and infamy move to them. ' +
+    'gates (v4): traitors leave a postern open; on success the target defends at -25% THIS round (spies act before battles, so pair it with an attack the same round; the target is not warned unless your spies are caught). It stacks with siege hunger and distraction, and also weakens a besieged realm\'s sortie. ' +
     'rumor {target, about}: the target is told "about" plots against them; if the two hold a pact at least 2 rounds old it DISSOLVES at the end of next round unless either orders reaffirm:[Name] (12 gold); no betrayal mark; if your spies are caught the rumour is discredited. forge: a message that arrives as if sent by ruler "as" (private, or public:true). ' +
     'Catch chance = 12% + 55%*D/(A+D) (+15% on failure); caught spies die (half the team), the sender is named 50% of the time ' +
     '(always to the victim if counter-spies caught them). Publicly named senders gain infamy; a catch only the victim knows becomes HIDDEN infamy, ' +
@@ -136,6 +139,7 @@ module.exports = {
       if (mission === 'counterintel' || mission === 'counterintelligence' || mission === 'guard') mission = 'counter';
       if (mission === 'rumour' || mission === 'rumors' || mission === 'whisper') mission = 'rumor';
       if (mission === 'burn' || mission === 'poison' || mission === 'arson') mission = 'blight';
+      if (mission === 'gate' || mission === 'postern' || mission === 'opengates' || mission === 'traitor') mission = 'gates';
       if (!MISSIONS[mission]) { w.push(`[espionage] unknown mission "${String(m.mission).slice(0, 20)}" (intel|sabotage|unrest|forge|counter)`); continue; }
       let n = Math.floor(Number(m.n !== undefined ? m.n : m.spies));
       if (!isFinite(n) || n < 1) { w.push(`[espionage] ${mission}: needs n >= 1 rogues; dropped`); continue; }
@@ -211,7 +215,7 @@ module.exports = {
 
         const sm = safeMods(ctx, src), tm = safeMods(ctx, tgt);
         const intrigue = Array.isArray(src.ext && src.ext.techs) && src.ext.techs.includes('intrigue') ? 0.25 : 0;
-        const A = n * (1 + clamp((Number(sm.rogueMult) || 0) + intrigue, 0, 1.5));
+        const A = n * (1 + clamp((Number(sm.rogueMult) || 0) + intrigue, -0.5, 1.5));
         const ta = actions[tgt.name] || {};
         const homeSoldiers = Math.max(0, Math.floor(((ta.workers || {}).soldiers || 0) - (Number((ta.attack || {}).soldiers) || 0) - (Number((ta.support || {}).soldiers) || 0)));
         const cs = counter[tgt.name] || 0;
@@ -264,6 +268,11 @@ module.exports = {
             effect = `incited unrest in ${tgt.name} (-${hit} happiness)`;
             ctx.notify(tgt.name, `UNREST: agitators stir your people against you (-${hit} happiness).`);
             ctx.notify(src.name, `Espionage: agitators in ${tgt.name} cost them ${hit} happiness (${pct}%).`);
+          } else if (op.mission === 'gates') {
+            if (!E.gates || typeof E.gates !== 'object') E.gates = {};
+            E.gates[tgt.name] = R;
+            effect = `bribed traitors inside ${tgt.name}: their defense -25% this round`;
+            ctx.notify(src.name, `Espionage: traitors in ${tgt.name} will leave a postern open this round (defense -25%) (${pct}%). Strike now.`);
           } else if (op.mission === 'blight') {
             const frac = Math.min(0.25, 0.08 + 0.02 * n);
             const lost = Math.floor((tgt.res.food || 0) * frac);
@@ -297,6 +306,8 @@ module.exports = {
             effect = `forged a ${op.public ? 'public' : 'private'} message as ${op.as}`;
             ctx.notify(src.name, `Espionage: your forged letter "from ${op.as}" was delivered (${pct}%).`);
           }
+          // v4: any successful mission on the real thief exposes a frame-up pinned on the sender (crime.js exposeFrame)
+          try { const c = require('./crime'); if (c && typeof c.exposeFrame === 'function') c.exposeFrame(world, src.name, tgt.name, ctx); } catch (_) { /* crime absent */ }
           ctx.log('espionage', { by: src.name, target: tgt.name, mission: op.mission, spies: n, ok: true, caught, effect });
         } else {
           effect = `${op.mission} vs ${tgt.name} failed`;
@@ -344,6 +355,11 @@ module.exports = {
       if (E.forged.length > 200) E.forged = E.forged.slice(-200);
       if (E.incidents.length > 200) E.incidents = E.incidents.slice(-200);
     },
+  },
+
+  // v4: an opened postern weakens the target's defense for the round it was bought
+  modifiers(p, world) {
+    try { const g = world.ext.espionage.gates; return g && g[p.name] === world.round ? { defense: -0.25 } : {}; } catch (_) { return {}; }
   },
 
   view(p, world) {

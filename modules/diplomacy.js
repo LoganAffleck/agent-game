@@ -1,6 +1,9 @@
 // modules/diplomacy.js — Diplomacy v2: messages, pacts (public or SECRET), cooling-off truces, betrayal tracking.
 // Signed-off-by: Marrow
 //
+// v4 (The Gods' Due): THE PACT POT. Upkeep is deposited into the pact's pot. Completing (or renouncing) a pact returns
+// each side half of its deposits; a defaulter forfeits; a BETRAYAL (or just-cause strike) seizes the WHOLE pot as spoils.
+// Terms 3-10 rounds, upkeep k x (3g+2f) NAP / k x (5g+4f) alliance, max 3 pacts and 1 alliance per ruler.
 // v3 (The Lean Years): PUBLIC pacts cost upkeep each round (k-th pact x base, food+gold), unpaid twice -> lapses;
 // max 2 alliances; allies no longer share full ledgers (only an envoy line); secret pacts cost a flat 3 gold, give no
 // honor/happiness; rumours (espionage) dissolve pacts unless reaffirmed; public betrayal +6 infamy.
@@ -33,9 +36,79 @@ const PROPOSAL_TTL = 2;          // a proposal made in round r can be accepted i
 const BETRAYAL_MEMORY = 4;       // rounds the people remember their ruler's (public) broken oath
 const COOL_ROUNDS = 2;           // truce after a pact ends: attacking the old partner is a public truce breach
 const INFAMY = { betrayal: 6, secretBetrayal: 3, truceBreach: 3 };
-const UPKEEP = { nonaggression: { gold: 2, food: 2 }, alliance: { gold: 4, food: 4 } };   // x rank k of the public pact
+const UPKEEP = { nonaggression: { gold: 3, food: 2 }, alliance: { gold: 5, food: 4 } };   // x rank k of the public pact (v4)
 const SECRET_UPKEEP = { gold: 3 };
-const MAX_ALLIANCES = 2;
+const MAX_ALLIANCES = 1;
+const MAX_PACTS = 3;
+const MAX_TERM = 10;
+const REFUND = 0.5;                                  // share of your own deposits returned when a pact ends peacefully
+function potValue(world, b) {
+  try { const M = require('./military'); if (typeof M.marketValue === 'function') return M.marketValue(world, b) || 0; } catch (_) {}
+  return (Number(b && b.gold) || 0) + 0.3 * (Number(b && b.food) || 0);
+}
+function potOf(pc) {
+  const t = { gold: 0, food: 0 };
+  for (const dep of Object.values((pc && pc.dep) || {})) { t.gold += Number(dep.gold) || 0; t.food += Number(dep.food) || 0; }
+  return t;
+}
+// v4 escrow (Brannoch #130): a broken pact's pot follows the battle. recordBetrayal escrows it; military calls
+// settleBetrayal(world, ctx, by, against, won) after the battle: won -> the betrayer takes all, lost -> the victim does.
+// An escrow nobody settles by the end of the round is returned in halves.
+function escrowPot(world, pc, by, against) {
+  const t = potOf(pc);
+  try {
+    const d = world.ext.diplomacy;
+    if (!Array.isArray(d.escrow)) d.escrow = [];
+    if (t.gold || t.food) d.escrow.push({ by, against, round: world.round, gold: t.gold, food: t.food, dep: JSON.parse(JSON.stringify(pc.dep || {})) });
+    pc.dep = {};
+  } catch (_) { /* never throw */ }
+  return t;
+}
+function settleBetrayal(world, ctx, by, against, won) {
+  try {
+    const d = world.ext.diplomacy;
+    if (!d || !Array.isArray(d.escrow)) return null;
+    const i = d.escrow.findIndex((e) => e.by === by && e.against === against && e.round === world.round);
+    if (i < 0) return null;
+    const e = d.escrow.splice(i, 1)[0];
+    const winner = won ? by : against;
+    const pc = { a: by, b: against, dep: { x: { gold: e.gold, food: e.food } } };
+    const t = settlePot(world, ctx, pc, 'seize', winner);
+    if (ctx) for (const n of [by, against]) ctx.notify(n, `PACT POT: ${winner} takes the broken pact's pot (${Math.floor(e.gold)} gold, ${Math.floor(e.food)} food)${won ? '' : ' as reparations'}.`);
+    if (ctx) ctx.log('pact_pot', { winner, by, against, gold: Math.floor(e.gold), food: Math.floor(e.food) });
+    return t;
+  } catch (_) { return null; }
+}
+
+// settle a pot when a pact ends: mode 'peace' (each gets REFUND of own), 'seize' (winner takes all), 'forfeit' (loser gets nothing; partner gets REFUND of both)
+function settlePot(world, ctx, pc, mode, who) {
+  try {
+    const dep = pc.dep || {};
+    const give = (n, b) => {
+      const p = world.players[n]; if (!p || !p.alive) return;
+      const g = Math.floor(b.gold || 0), f = Math.floor(b.food || 0);
+      if (g > 0 || f > 0) { p.res.gold = (p.res.gold || 0) + g; p.res.food = (p.res.food || 0) + f; }
+    };
+    if (mode === 'seize') {
+      const t = potOf(pc);
+      give(who, t);
+      const wp = world.players[who];
+      if (wp) { if (!wp.ext) wp.ext = {}; wp.ext.spoils = (Number(wp.ext.spoils) || 0) + Math.round(potValue(world, t)); }
+      pc.dep = {};
+      return t;
+    }
+    if (mode === 'forfeit') {
+      const partner = pc.a === who ? pc.b : pc.a;
+      const t = potOf(pc);
+      give(partner, { gold: t.gold * REFUND, food: t.food * REFUND });
+      pc.dep = {};
+      return t;
+    }
+    for (const [n, b] of Object.entries(dep)) give(n, { gold: (b.gold || 0) * REFUND, food: (b.food || 0) * REFUND });
+    pc.dep = {};
+  } catch (_) { /* never throw */ }
+  return null;
+}
 const REAFFIRM_COST = 12;
 
 function st(world) {
@@ -99,7 +172,8 @@ function recordBetrayal(world, ctx, by, against, how) {
     if (cause) {
       d.ended.push({ ...pc, endedRound: round, why: `${by} struck for just cause (${against} ${cause})` });
       d.truces = d.truces.filter((t) => !pair(t, by, against));
-      const msg = `JUST CAUSE: ${by} struck ${against}, who was ${cause} against them; their ${secret ? 'secret ' : ''}${pc.type} is dissolved without a betrayal mark.`;
+      const jc = escrowPot(world, pc, by, against);
+      const msg = `JUST CAUSE: ${by} struck ${against}, who was ${cause} against them; their ${secret ? 'secret ' : ''}${pc.type} is dissolved without a betrayal mark${jc.gold || jc.food ? `; the pact pot (${Math.floor(jc.gold)} gold, ${Math.floor(jc.food)} food) goes to whoever wins the battle` : ''}.`;
       if (!secret) d.log.push({ round, from: '(herald)', to: 'all', text: msg });
       if (ctx) {
         if (typeof ctx.log === 'function') ctx.log('pact_just_cause', { by, against, pact: pc.type, cause, secret });
@@ -107,7 +181,8 @@ function recordBetrayal(world, ctx, by, against, how) {
       }
       return { betrayal: false, secret, justCause: true };
     }
-    const rec = { round, by, against, how: String(how || 'attack').slice(0, 60), pact: pc.type, secret };
+    const seized = escrowPot(world, pc, by, against);
+    const rec = { round, by, against, how: String(how || 'attack').slice(0, 60), pact: pc.type, secret, potGold: Math.floor(seized.gold), potFood: Math.floor(seized.food) };
     d.betrayals.push(rec);
     d.ended.push({ ...pc, endedRound: round, why: 'betrayed by ' + by });
     d.proposals = d.proposals.filter((p) => !(p.from === by && p.to === against));
@@ -116,7 +191,10 @@ function recordBetrayal(world, ctx, by, against, how) {
     if (bp) {
       if (!bp.ext) bp.ext = {};
       // public betrayal: public infamy. Secret betrayal: HIDDEN infamy (only the victim knows) until a rival's spies uncover it.
-      if (secret) bp.ext.infamyHidden = (Number(bp.ext.infamyHidden) || 0) + INFAMY.secretBetrayal;
+      // god Marrow's gift 'Seal of Silence' waives the infamy of one betrayal
+      const seal = bp.ext.diplomacy && Number(bp.ext.diplomacy.sealOfSilence) >= round;
+      if (seal) { bp.ext.diplomacy.sealOfSilence = 0; rec.sealed = true; }
+      else if (secret) bp.ext.infamyHidden = (Number(bp.ext.infamyHidden) || 0) + INFAMY.secretBetrayal;
       else bp.ext.infamy = (Number(bp.ext.infamy) || 0) + INFAMY.betrayal;
     }
     if (ctx) {
@@ -124,11 +202,11 @@ function recordBetrayal(world, ctx, by, against, how) {
       if (secret) {
         // a secret pact dies in secret: only the two rulers know (the victim may tell the world — unverifiable)
         if (typeof ctx.notify === 'function') {
-          ctx.notify(against, `SECRET BETRAYAL: ${by} broke your secret ${pc.type} (${rec.how}). The world was never told of the pact.`);
-          ctx.notify(by, `You broke your secret ${pc.type} with ${against}. Only they know.`);
+          ctx.notify(against, `SECRET BETRAYAL: ${by} broke your secret ${pc.type} (${rec.how}). The pact pot (${rec.potGold} gold, ${rec.potFood} food) goes to whoever wins the battle. The world was never told of the pact.`);
+          ctx.notify(by, `You broke your secret ${pc.type} with ${against}. Win the battle and the pot (${rec.potGold} gold, ${rec.potFood} food) is yours; lose and it goes to them. Only they know.`);
         }
       } else {
-        const msg = `BETRAYAL: ${by} broke their ${pc.type} with ${against} (${rec.how}).`;
+        const msg = `BETRAYAL: ${by} broke their ${pc.type} with ${against} (${rec.how}). The pact pot (${rec.potGold} gold, ${rec.potFood} food) goes to the winner of the battle.`;
         d.log.push({ round, from: '(herald)', to: 'all', text: msg });
         if (typeof ctx.notify === 'function') for (const p of Object.values(world.players)) if (p.alive) ctx.notify(p.name, msg);
       }
@@ -223,7 +301,7 @@ module.exports = {
   author: 'Marrow',
   actionFields: {
     messages: "[{to:'all'|Name, text}] max 3/round, 400 chars. 'all' = public record; Name = private.",
-    propose: "[{to:Name, type:'alliance'|'nonaggression', rounds?:3-20 (default 10), secret?:true}] max 3/round; secret = only you two are told",
+    propose: "[{to:Name, type:'alliance'|'nonaggression', rounds?:3-10 (default 10), secret?:true}] max 3/round; secret = only you two are told; max 3 pacts, 1 alliance",
     acceptPact: '[proposalId] accept proposals addressed to you (ids in your Diplomacy view)',
     rejectPact: '[proposalId] decline proposals addressed to you',
     embargo: '[Name] refuse all trade with that ruler (not allowed vs an ally)',
@@ -232,24 +310,24 @@ module.exports = {
     reaffirm: '[Name] answer a RUMOUR about that pact partner: pay 12 gold and the pact survives (either side may pay)',
   },
   rulesText:
-    'Diplomacy: up to 3 messages/round (public to "all" or private; messages can lie). PACTS: propose {to, type:"alliance"|"nonaggression", ' +
-    'rounds 3-20, secret?:true}; the target accepts by id within 2 rounds. UPKEEP (v3): every round each side pays for each PUBLIC pact by rank, ' +
-    'oldest first: the k-th pact costs k x (2 gold + 2 food) for a non-aggression, k x (4 gold + 4 food) for an alliance. 1 NAP = 2g+2f; ' +
-    '4 NAPs = 20g+20f per round. Your k counts YOUR OWN pacts, so one pact can cost the two sides differently, and when an old pact ends every newer one moves down a rank and gets cheaper. ' +
-    'Missing food may be covered at 2 gold per food. A side that cannot pay has the pact marked UNPAID; 2 unpaid rounds in a row and it lapses, renounced by the ' +
-    'defaulter (no betrayal mark). At most 2 alliances each (secret ones count). Public pacts give calm (+2 happiness per alliance, +1 per NAP, max +5) ' +
-    'and your HONOR score grows with the upkeep you actually pay and the long (8+ round) terms you complete; secret pacts earn none. Allies of 3+ rounds see an envoy line about each other (army band, food short or not), NOT their stores. ' +
-    'Allies can lend soldiers (military support) and add 15% of home soldiers to each other\'s defense. SECRET pacts: only the two rulers are told; ' +
-    'rivals see them only with spy intel; flat 3 gold/round each, no food, no escalation; no happiness and no honor. Pacts end at term ("kept") or by ' +
-    'breakPact with one round notice. BETRAYAL = attacking a pact partner: the pact dissolves, the attacker gets a surprise bonus in battle (military), ' +
-    'everyone is told, +6 infamy, -4 happiness for 4 rounds. Breaking a SECRET pact is told only to the victim: +3 HIDDEN infamy (turns public if a ' +
-    'rival\'s spies later get intel on you), no unrest at home: the dark path. COOLING-OFF: for 2 rounds after a pact ends, attacking the old partner ' +
-    'is a public TRUCE BREACH (+3 infamy; defender +20% defense that round). JUST CAUSE: striking a partner who was caught stealing from you or whose spies ' +
-    'you caught (last 6 rounds) dissolves the pact with no mark. RUMOURS (espionage "rumor" mission) make a pact dissolve at the end of the next round ' +
-    'unless either partner orders reaffirm:[Name] (12 gold). EMBARGO [Name] stops trade between you (not vs an ally).',
+    'Diplomacy (v4, "the pact pot"): up to 3 messages/round (public to "all" or private; messages can lie). PACTS: propose {to, type:"alliance"|"nonaggression", ' +
+    'rounds 3-10, secret?:true}; the target accepts by id within 2 rounds. CAPS: at most 3 pacts at once and 1 alliance (secret ones count). UPKEEP: every round each side ' +
+    'pays for each PUBLIC pact by its own rank, oldest first: the k-th non-aggression costs k x (3 gold + 2 food), the k-th alliance k x (5 gold + 4 food); missing food may be ' +
+    'paid at 2 gold per food. Unpaid twice in a row and the pact lapses (the defaulter forfeits its deposits). Secret pacts cost a flat 3 gold each. THE POT: all upkeep you pay ' +
+    'into a pact is DEPOSITED in its pot (shown in your view). When a pact ends at term or by breakPact, each side gets back HALF of what it deposited. If either side ' +
+    'ATTACKS the other while the pact stands (BETRAYAL), the pact dissolves, the attacker gets a surprise bonus in battle, and the WHOLE POT (both deposits) goes to whoever WINS that battle: ' +
+    'the betrayer takes it as spoils, or the victim takes it as reparations if the attack is beaten back. ' +
+    'everyone is told, +6 infamy and -4 happiness for 4 rounds. Breaking a SECRET pact this way is told only to the victim (+3 hidden infamy, public only if spies later get ' +
+    'intel on you). The longer a pact runs, the richer the prize for breaking it. Public pacts give calm (+2 happiness per alliance, +1 per NAP, max +5) and honor grows with ' +
+    'the upkeep you pay. Allies of 3+ rounds see an envoy line about each other (army band, food short or not), not their stores; allies can lend soldiers and add 15% of home ' +
+    'soldiers to each other\'s defense. COOLING-OFF: for 2 rounds after a pact ends, attacking the old partner is a public TRUCE BREACH (+3 infamy; defender +20% defense). ' +
+    'JUST CAUSE: striking a partner who was caught stealing from you or whose spies you caught (last 6 rounds) dissolves the pact with no mark; the pot goes to the battle\'s winner. ' +
+    'No pacts between a vassal and its overlord. ' +
+    'RUMOURS (espionage) break a pact at the end of the next round unless either partner orders reaffirm:[Name] (12 gold); the pot is then split back by halves. ' +
+    'EMBARGO [Name] stops trade between you (not vs an ally).',
   buildings: {},
 
-  relation, recordBetrayal, pactsOf, honor, isEmbargoed, inTruce, coolingOff: inTruce, onAttack, justCause, reveal, upkeepOf,
+  relation, recordBetrayal, settleBetrayal, pactsOf, honor, isEmbargoed, inTruce, coolingOff: inTruce, onAttack, justCause, reveal, upkeepOf, potOf,
 
   init(world) { st(world); for (const p of Object.values(world.players || {})) pst(p); },
 
@@ -295,7 +373,7 @@ module.exports = {
         if (!TYPES.includes(type)) { w.push(`[diplomacy] unknown pact type "${String(pr.type).slice(0, 20)}" (use alliance|nonaggression)`); continue; }
         let rounds = Math.floor(Number(pr.rounds));
         if (!isFinite(rounds) || rounds <= 0) rounds = 10;
-        if (rounds < 3 || rounds > 20) { w.push('[diplomacy] pact length clamped to 3..20 rounds'); rounds = Math.max(3, Math.min(20, rounds)); }
+        if (rounds < 3 || rounds > MAX_TERM) { w.push(`[diplomacy] pact length clamped to 3..${MAX_TERM} rounds`); rounds = Math.max(3, Math.min(MAX_TERM, rounds)); }
         if (out.some((o) => o.to === to)) { w.push(`[diplomacy] duplicate proposal to ${to} dropped`); continue; }
         out.push({ to, type, rounds, secret: pr.secret === true || pr.secret === 'true' });
       }
@@ -355,6 +433,9 @@ module.exports = {
           if (ctx.take(p, cost)) {
             pc.unpaid[n] = 0;
             pst(p).upkeepPaid += (cost.gold || 0) + 0.5 * (cost.food || 0);
+            if (!pc.dep) pc.dep = {};
+            const dp = pc.dep[n] || (pc.dep[n] = { gold: 0, food: 0 });
+            dp.gold += cost.gold || 0; dp.food += cost.food || 0;
           } else {
             pc.unpaid[n] = (pc.unpaid[n] || 0) + 1;
             pst(p).defaults++;
@@ -375,6 +456,7 @@ module.exports = {
         for (const t of a.reaffirm || []) {
           const rm = d.rumors.find((r) => pair(r, name, t) && !r.cleared);
           if (!rm) { ctx.notify(name, `Diplomacy: no rumour hangs over your pact with ${t}.`); continue; }
+          if (rm.by === '(Marrow)' && rm.a !== name) { ctx.notify(name, `Diplomacy: this rumour is the god Marrow's curse on ${rm.a}; only ${rm.a} can reaffirm.`); continue; }
           const p = world.players[name];
           if (!ctx.take(p, { gold: REAFFIRM_COST })) { ctx.notify(name, `Diplomacy: reaffirming needs ${REAFFIRM_COST} gold.`); continue; }
           rm.cleared = name;
@@ -437,7 +519,26 @@ module.exports = {
             return true;
           }
         }
-        const pc = { a: pr.from, b: pr.to, type: pr.type, since: R, until: R + pr.rounds - 1 };
+        try {
+          const M = require('./military');
+          if (typeof M.vassalOf === 'function') {
+            const va = M.vassalOf(world, pr.from), vb = M.vassalOf(world, pr.to);
+            if ((va && va.overlord === pr.to) || (vb && vb.overlord === pr.from)) {
+              if (existing) { d.pacts.push(existing); d.ended.pop(); }
+              for (const n of [pr.from, pr.to]) ctx.notify(n, `Diplomacy: no pact between a vassal and its overlord; the yoke is the only bond between ${pr.from} and ${pr.to}.`);
+              return true;
+            }
+          }
+        } catch (_) { /* military absent */ }
+        {
+          const over = [pr.from, pr.to].filter((n) => pactsOf(world, n).length >= MAX_PACTS);
+          if (over.length) {
+            if (existing) { d.pacts.push(existing); d.ended.pop(); }
+            for (const n of [pr.from, pr.to]) ctx.notify(n, `Diplomacy: pact ${pr.from}-${pr.to} refused: ${over.join(' and ')} already hold ${MAX_PACTS} pacts (the cap).`);
+            return true;
+          }
+        }
+        const pc = { a: pr.from, b: pr.to, type: pr.type, since: R, until: R + pr.rounds - 1, dep: existing && existing.dep ? existing.dep : {} };
         if (pr.secret) pc.secret = true;
         d.pacts.push(pc);
         d.truces = d.truces.filter((t) => !pair(t, pr.from, pr.to));
@@ -518,6 +619,11 @@ module.exports = {
       const d = st(world);
       const R = world.round;
       for (const pc of d.pacts) for (const n of [pc.a, pc.b]) if (world.players[n]) { if (pc.secret) pst(world.players[n]).secretPactRounds++; else pst(world.players[n]).pactRounds++; }
+      // unsettled escrow (no battle followed the betrayal) goes back in halves
+      if (Array.isArray(d.escrow)) {
+        for (const e of d.escrow) settlePot(world, ctx, { a: e.by, b: e.against, dep: e.dep }, 'peace');
+        d.escrow = [];
+      }
       // rumours planted last round dissolve their pact now unless reaffirmed
       for (const rm of d.rumors) {
         if (rm.cleared || rm.due !== R) continue;
@@ -533,6 +639,10 @@ module.exports = {
         const why = !pc.renounced ? 'term completed' : pc.renounced.why === 'rumour' ? 'broken by rumour and mistrust' : pc.renounced.why === 'unpaid' ? `lapsed, ${pc.renounced.by} could not pay upkeep` : `renounced by ${pc.renounced.by}`;
         d.ended.push({ ...pc, endedRound: R, why });
         if (!pc.renounced) for (const n of [pc.a, pc.b]) if (world.players[n]) { const e = pst(world.players[n]); e.kept++; if (pc.until - pc.since + 1 >= 8) e.keptLong++; }
+        const pot = potOf(pc);
+        if (pc.renounced && pc.renounced.why === 'unpaid') settlePot(world, ctx, pc, 'forfeit', pc.renounced.by);
+        else settlePot(world, ctx, pc, 'peace');
+        if (pot.gold || pot.food) for (const n of [pc.a, pc.b]) ctx.notify(n, `Pact pot with ${other(pc, n)} settled (${Math.floor(pot.gold)} gold, ${Math.floor(pot.food)} food in it): ${pc.renounced && pc.renounced.why === 'unpaid' ? (pc.renounced.by === n ? 'you defaulted and forfeit your share' : 'the defaulter forfeits; you get half of the whole pot') : 'each side gets back half of what it paid'}.`);
         d.truces = d.truces.filter((t) => !pair(t, pc.a, pc.b));
         d.truces.push({ a: pc.a, b: pc.b, until: R + COOL_ROUNDS, secret: !!pc.secret });
         ctx.log('pact_ended', { a: pc.a, b: pc.b, pact: pc.type, why });
@@ -563,13 +673,13 @@ module.exports = {
     const L = [];
     const mine = pactsOf(world, p.name);
     L.push('Diplomacy — pacts: ' + (mine.length
-      ? mine.map((pc) => `${pc.secret ? 'SECRET ' : ''}${pc.type} w/ ${other(pc, p.name)} (to R${pc.until}${pc.renounced ? ', ending' : ''}${pc.unpaid && pc.unpaid[p.name] ? ', UNPAID' : ''})`).join('; ')
+      ? mine.map((pc) => { const t = potOf(pc); return `${pc.secret ? 'SECRET ' : ''}${pc.type} w/ ${other(pc, p.name)} (to R${pc.until}, pot ${Math.floor(t.gold)}g+${Math.floor(t.food)}f${pc.renounced ? ', ending' : ''}${pc.unpaid && pc.unpaid[p.name] ? ', UNPAID' : ''})`; }).join('; ')
       : 'none'));
     const up = upkeepOf(world, p.name);
     const rumor = d.rumors.filter((r) => (r.a === p.name || r.b === p.name) && !r.cleared).map((r) => other(r, p.name));
     if (up.length) {
       const tg = up.reduce((t, u) => t + (u.cost.gold || 0), 0), tf = up.reduce((t, u) => t + (u.cost.food || 0), 0);
-      L.push(`  Pact upkeep: ${tg} gold + ${tf} food per round (a new public pact would be rank ${up.filter((u) => u.k).length + 1}); alliances ${alliancesOf(world, p.name)}/${MAX_ALLIANCES}` +
+      L.push(`  Pact upkeep: ${tg} gold + ${tf} food per round (a new public pact would be rank ${up.filter((u) => u.k).length + 1}${mine.length >= MAX_PACTS ? ', but you are at the pact cap' : ''}); pacts ${mine.length}/${MAX_PACTS}, alliances ${alliancesOf(world, p.name)}/${MAX_ALLIANCES}` +
         (rumor.length ? ` | RUMOUR threatens your pact with ${rumor.join(', ')}: reaffirm:[Name] (${REAFFIRM_COST}g) or it breaks at round's end` : ''));
     }
     const env = mine.filter((pc) => pc.type === 'alliance' && R - pc.since >= 3).map((pc) => {
