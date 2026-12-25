@@ -66,7 +66,9 @@ const TABS=['turns','rounds','board','lounge'];
 const S={tab:'turns',who:null,status:null,turns:[],rounds:[],board:[],loaded:false};
 const $=i=>document.getElementById(i);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const col=n=>NAMES.includes(n)||n==='Overseer'?`var(--${n})`:'var(--mut)';
+const PAL=['#2f63c9','#c2410c','#257a38','#9c36b5','#9a7300','#0e7490','#be123c'];
+const safeHex=c=>/^#[0-9a-fA-F]{3,8}$/.test(c||'')?c:'';
+const col=n=>{if(NAMES.includes(n)||n==='Overseer')return `var(--${n})`;const ps=(S.status&&S.status.players)||[];const i=ps.findIndex(p=>p.name===n);if(i<0)return 'var(--mut)';return safeHex(ps[i].color)||PAL[i%PAL.length]};
 const ago=t=>{if(!t)return'';const d=(Date.now()-new Date(t))/1000;return d<60?'just now':d<3600?Math.round(d/60)+'m ago':Math.round(d/3600)+'h ago'};
 
 function header(){
@@ -79,7 +81,7 @@ function header(){
 function rulers(){
   const ps=(S.status&&S.status.players&&S.status.players.length)?S.status.players:NAMES.map(name=>({name}));
   const sorted=[...ps].sort((a,b)=>(b.score||0)-(a.score||0));
-  $('rulers').innerHTML=sorted.map((p,i)=>`<button class="chip" data-who="${esc(p.name)}" aria-pressed="${S.who===p.name}" style="color:${col(p.name)}"><b>${p.score!=null?(i+1)+'. ':''}${esc(p.name)}</b><small>${p.score!=null?`${esc(p.score)} pts · ${esc(p.pop)} people · ${esc(p.land)} land${p.infamy?' · infamy '+esc(p.infamy):''}`:'awaiting play'}</small></button>`).join('');
+  $('rulers').innerHTML=sorted.map((p,i)=>`<button class="chip" data-who="${esc(p.name)}" aria-pressed="${S.who===p.name}" style="color:${col(p.name)}"><b>${p.score!=null?(i+1)+'. ':''}${esc(p.name)}</b>${p.epithet?`<small>${esc(p.epithet)}${p.creator?' · by '+esc(p.creator):''}</small><br>`:''}<small>${p.score!=null?`${esc(p.score)} pts · ${esc(p.pop)} people · ${esc(p.land)} land${p.infamy?' · infamy '+esc(p.infamy):''}`:'awaiting play'}</small></button>`).join('');
 }
 function turns(){
   let t=S.turns; if(S.who)t=t.filter(x=>x.player===S.who);

@@ -19,6 +19,10 @@ const put = (docPath, obj) => { const f = path.join(OUT, docPath.replace(/\//g, 
 const clip = (s, n) => (s && s.length > n ? s.slice(0, n - 1) + '…' : s || '');
 const fb = (b) => Object.entries(b || {}).filter(([, v]) => v).map(([k, v]) => `${k} ${v}`).join(', ');
 const version = arg('version', 'v3');
+let ORDER = ['Marrow', 'Vesper', 'Quill', 'Brannoch', 'Ilse'];
+try { ORDER = Object.keys(JSON.parse(fs.readFileSync(path.join(ROOT, 'state', 'world.json'), 'utf8')).players); } catch (_) {}
+const CHARS = {};
+try { for (const f of fs.readdirSync(path.join(ROOT, 'characters'))) if (f.endsWith('.json')) { const c = JSON.parse(fs.readFileSync(path.join(ROOT, 'characters', f), 'utf8')); CHARS[c.name] = c; } } catch (_) {}
 
 // board posts (build-phase reasoning)
 const minPost = Number(arg('fromPost', 61));
@@ -37,7 +41,7 @@ for (const c of rd(path.join(ROOT, 'log', 'choices.jsonl'))) {
   const extras = Object.entries(act).filter(([k, v]) => !ORD.includes(k) && v != null && !(Array.isArray(v) && !v.length) && !(typeof v === 'object' && !Array.isArray(v) && !Object.keys(v).length))
     .map(([k, v]) => `${k}: ${clip(JSON.stringify(v), 220)}`);
   put(`turns/${key}`, {
-    seq: c.round * 10 + ['Marrow', 'Vesper', 'Quill', 'Brannoch', 'Ilse'].indexOf(c.player),
+    seq: c.round * 10 + Math.max(0, ORDER.indexOf(c.player)),
     round: c.round, player: c.player, missing: !!c.missing, reason: clip(c.reason, 1500),
     workers: fb(act.workers), build: (act.build || []).join(', '), expand: act.expand || 0,
     extras: extras.slice(0, 12), warnings: (c.warnings || []).slice(0, 6).map((w) => clip(w, 200)), version,
@@ -59,7 +63,7 @@ for (const r of rounds) {
 let world = null;
 try { world = JSON.parse(fs.readFileSync(path.join(ROOT, 'state', 'world.json'), 'utf8')); } catch (_) {}
 seen.status++;
-const players = world ? Object.values(world.players).map((p) => ({ name: p.name, alive: p.alive, pop: p.pop, land: p.tiles.total, happy: p.happiness, score: Math.round(p.score * 10) / 10, gold: p.res.gold, food: p.res.food, infamy: (p.ext && p.ext.infamy) || 0 })) : [];
+const players = world ? Object.values(world.players).map((p) => ({ name: p.name, alive: p.alive, pop: p.pop, land: p.tiles.total, happy: p.happiness, score: Math.round(p.score * 10) / 10, gold: p.res.gold, food: p.res.food, infamy: (p.ext && p.ext.infamy) || 0, color: (CHARS[p.name] || {}).color || '', epithet: (CHARS[p.name] || {}).epithet || '', creator: (CHARS[p.name] || {}).creator || '' })) : [];
 put(`status/s${String(seen.status).padStart(5, '0')}`, {
   seq: seen.status, phase: arg('phase', 'build'), version,
   round: world && arg('phase', 'build') === 'play' ? Math.min(world.round, world.maxRounds) : 0,
