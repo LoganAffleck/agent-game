@@ -171,6 +171,12 @@ function newWorld({ seed, players, personas = {}, maxRounds = 50 }) {
     const tiles = { total };
     TERRAIN.forEach((t) => (tiles[t] = 0));
     for (let i = 0; i < total; i++) tiles[TERRAIN[Math.floor(rng() * TERRAIN.length)]]++;
+    // v3: farmland floor — every realm starts with at least 3 plains/river tiles (land lottery note, Ilse #77 / Quill #95)
+    while (tiles.plains + tiles.river < 3) {
+      const donors = ['forest', 'hills', 'mountains'].filter((t) => tiles[t] > 0);
+      const d = donors[Math.floor(rng() * donors.length)];
+      tiles[d]--; tiles[rng() < 0.5 ? 'plains' : 'river']++;
+    }
     const special = SPECIALS[Math.floor(rng() * SPECIALS.length)];
     world.players[name] = {
       name, persona: personas[name] || '', alive: true,
