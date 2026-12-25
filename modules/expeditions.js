@@ -53,6 +53,10 @@ const WORKS = {
 };
 const WORK_PTS = 18, WORK_FIRST_PTS = 6;
 const CHARTER = { base: 150, perOwn: 75, perWorld: 25 };
+// v3 lottery relief (Overseer's 20-seed sim: starting farmland correlated 0.51 with final score):
+// realms BELOW the median land pay less, and realms below the median farmland get farm-weighted charter tiles.
+const CHARTER_SMALL = { first: 40, base: 70, perOwn: 40, perWorld: 15 };
+const FARM_WEIGHT = 0.85; // chance a small-farmland realm's charter tile is plains/river
 const HEAT = { step: 0.15, maxMult: 2.5, treasureStep: 0.05, treasureFloor: 0.6, coolEvery: 4 };
 const VAL = { food: 0.2, wood: 0.3, stone: 0.4, ore: 0.5, gold: 1 };
 
@@ -125,8 +129,14 @@ function effHeat(p) {
   const h = s && typeof s.heat === 'number' ? s.heat : 0;
   return hasTech(p, 'cartography') ? h * 0.75 : h;
 }
+function median(xs) { const a = xs.slice().sort((x, y) => x - y); const n = a.length; return n ? (n % 2 ? a[(n - 1) / 2] : (a[n / 2 - 1] + a[n / 2]) / 2) : 0; }
+const farmOf = (q) => ((q.tiles && q.tiles.plains) || 0) + ((q.tiles && q.tiles.river) || 0);
+function living(world) { return Object.values(world.players || {}).filter((q) => q && q.alive); }
+function isSmall(p, world) { return (p.tiles.total || 0) < median(living(world).map((q) => q.tiles.total || 0)); }
+function isFarmPoor(p, world) { return farmOf(p) < median(living(world).map(farmOf)); }
 function charterPrice(p, world) {
   const s = S(p), e = W(world);
+  if (isSmall(p, world)) return s.charters === 0 ? CHARTER_SMALL.first : CHARTER_SMALL.base + CHARTER_SMALL.perOwn * s.charters + CHARTER_SMALL.perWorld * e.chartersSold;
   return CHARTER.base + CHARTER.perOwn * s.charters + CHARTER.perWorld * e.chartersSold;
 }
 function worksScore(p) {
@@ -320,7 +330,7 @@ function buyCharter(world, ctx, p) {
   const price = charterPrice(p, world);
   if ((p.res.gold || 0) < price) { ctx.notify(p.name, `Charter refused: it costs ${price} gold (you have ${Math.floor(p.res.gold || 0)}).`); return; }
   p.res.gold -= price;
-  const t = ctx.pick(ctx.TERRAIN);
+  const t = isFarmPoor(p, world) && ctx.rng() < FARM_WEIGHT ? (ctx.rng() < 0.5 ? 'plains' : 'river') : ctx.pick(ctx.TERRAIN);
   p.tiles[t] = (p.tiles[t] || 0) + 1; p.tiles.total++;
   s.charters++; e.chartersSold++; e.uncharted--;
   ctx.notify(p.name, `CHARTER: you bought an Uncharted ${t} tile for ${price} gold. Your next charter costs ${charterPrice(p, world)}. Uncharted left: ${e.uncharted}.`);
@@ -411,7 +421,7 @@ module.exports = {
   yardOf(p) { return JSON.parse(JSON.stringify(S(p).yard)); },
   actionFields: {
     expedition: '{party:5-60, escort:0+ (armed: 1 ore each), food:n, gold:n, region:"near"|"far"|"deep"} — send people beyond the wilds; they leave your population and return after 2/3/4 rounds. Max 1 launch/round, 2 parties abroad, party <= 30% of pop.',
-    charter: 'true — buy one Uncharted tile (random terrain) with gold: 150 + 75 per charter you already own + 25 per charter sold in the world. Max 1/round.',
+    charter: 'true — buy one Uncharted tile with gold: 150 + 75 per charter you own + 25 per charter sold worldwide (realms below median land: first 40, then 70 + 40/own + 15/world; below-median farmland gets plains/river 85%). Max 1/round.',
     work: '{id:"colossus"|"gardens"|"lighthouse"|"observatory"|"great_wall", gold:n, stone:n, wood:n} — pledge goods toward a Great Work (only what is still needed is taken). One work per round.',
     alchemy: '{gold:10-100} — needs tech alchemy: once per round, gamble gold (35% x2, 10% x3, 10% elixir, 30% fizzle, 15% explosion).',
   },
@@ -426,7 +436,7 @@ module.exports = {
     'lost colony 6/14/18 (+1 tile, deep 1-2, plus 4-12 settlers, from a finite Uncharted pool of 25), disease 12/12/12 (30-60% of members die; 40% chance it brings plague home), ' +
     'monsters 14/14/12 (beast strength ~10-25 / 20-45 / 30-70; your power = escorts x1.3 + others x0.5, plus npcDefense from tactics; a win pays a bounty, a loss kills 40-80% and 60% of the time the beast follows you home to strike next round), lost 6/10/10. ' +
     'medicine (disease x0.7) and navigation also help. Your view shows your current far-region odds. ' +
-    'CHARTERS: charter:true buys one Uncharted tile for 150 gold + 75 per charter you own + 25 per charter sold worldwide (max 1/round). Charters and lost colonies draw from the SAME finite Uncharted pool of 25 tiles; once it is empty, charters are refused and colony results turn into treasure. ' +
+    'CHARTERS: charter:true buys one Uncharted tile for 150 gold + 75 per charter you own + 25 per charter sold worldwide (max 1/round). LOTTERY RELIEF: if your land is below the median of living realms, your first charter costs 40 and later ones 70 + 40 per charter you own + 15 per charter sold worldwide; if your farmland (plains + river) is below the median, each charter tile is plains or river 85% of the time (otherwise a random terrain). The price shown in your view is always your current price. Charters and lost colonies draw from the SAME finite Uncharted pool of 25 tiles; once it is empty, charters are refused and colony results turn into treasure. ' +
     'GREAT WORKS: pledge goods with work:{id, gold, stone, wood} over as many rounds as you like; when the full cost is in, the work is finished: +18 score (+6 if first in the world) and a lasting bonus. ' +
     'Colossus 600 gold + 200 stone (+15% gold); Hanging Gardens 400 gold + 250 wood + 250 stone (+10% food, +4 happiness); Great Lighthouse 450 gold + 300 stone (heat cools twice as fast, lost x0.7); ' +
     'Observatory 500 gold + 150 stone + 150 wood (+20% insight); Great Wall 350 gold + 500 stone (+0.2 defense). Each realm may finish each work once. ' +
