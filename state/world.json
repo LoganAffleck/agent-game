@@ -1,0 +1,440 @@
+{
+ "game": "Realms of the Lottery Lands",
+ "seed": 4242,
+ "rngState": 4087995347,
+ "round": 2,
+ "maxRounds": 50,
+ "over": false,
+ "players": {
+  "Marrow": {
+   "name": "Marrow",
+   "persona": "",
+   "alive": true,
+   "pop": 34,
+   "res": {
+    "food": 147,
+    "wood": 96,
+    "stone": 21,
+    "ore": 32,
+    "gold": 0
+   },
+   "tiles": {
+    "total": 13,
+    "plains": 0,
+    "river": 4,
+    "forest": 3,
+    "hills": 4,
+    "mountains": 2
+   },
+   "special": "none",
+   "specialDesc": "No special feature",
+   "buildings": {
+    "house": 1
+   },
+   "happiness": 53,
+   "lastWorkers": {
+    "farmers": 15,
+    "loggers": 5,
+    "quarriers": 0,
+    "miners": 0,
+    "merchants": 0,
+    "scholars": 0,
+    "builders": 5,
+    "soldiers": 0
+   },
+   "inbox": [],
+   "score": 99,
+   "scoreBreakdown": {
+    "people": 34,
+    "land": 65
+   },
+   "ext": {},
+   "stats": {
+    "born": 1,
+    "starved": 0,
+    "emigrated": 0,
+    "immigrated": 0,
+    "killed": 0
+   },
+   "lastProduction": {
+    "food": 45,
+    "wood": 10,
+    "stone": 0,
+    "ore": 0,
+    "gold": 0
+   },
+   "lastBuild": {
+    "built": [
+     "house"
+    ],
+    "failed": []
+   }
+  },
+  "Vesper": {
+   "name": "Vesper",
+   "persona": "",
+   "alive": true,
+   "pop": 56,
+   "res": {
+    "food": 42,
+    "wood": 76,
+    "stone": 60,
+    "ore": 15,
+    "gold": 42
+   },
+   "tiles": {
+    "total": 11,
+    "plains": 3,
+    "river": 3,
+    "forest": 4,
+    "hills": 0,
+    "mountains": 1
+   },
+   "special": "fertile_delta",
+   "specialDesc": "Fertile delta: +25% food",
+   "buildings": {
+    "house": 1
+   },
+   "happiness": 47,
+   "lastWorkers": {
+    "farmers": 15,
+    "loggers": 5,
+    "quarriers": 0,
+    "miners": 0,
+    "merchants": 0,
+    "scholars": 0,
+    "builders": 5,
+    "soldiers": 0
+   },
+   "inbox": [],
+   "score": 111,
+   "scoreBreakdown": {
+    "people": 56,
+    "land": 55
+   },
+   "ext": {},
+   "stats": {
+    "born": 1,
+    "starved": 0,
+    "emigrated": 0,
+    "immigrated": 0,
+    "killed": 0
+   },
+   "lastProduction": {
+    "food": 56,
+    "wood": 10,
+    "stone": 0,
+    "ore": 0,
+    "gold": 0
+   },
+   "lastBuild": {
+    "built": [
+     "house"
+    ],
+    "failed": []
+   }
+  },
+  "Quill": {
+   "name": "Quill",
+   "persona": "",
+   "alive": true,
+   "pop": 47,
+   "res": {
+    "food": 57,
+    "wood": 91,
+    "stone": 74,
+    "ore": 38,
+    "gold": 34
+   },
+   "tiles": {
+    "total": 17,
+    "plains": 3,
+    "river": 2,
+    "forest": 2,
+    "hills": 6,
+    "mountains": 4
+   },
+   "special": "hearty_folk",
+   "specialDesc": "Hearty folk: +10 happiness baseline",
+   "buildings": {
+    "house": 1
+   },
+   "happiness": 55,
+   "lastWorkers": {
+    "farmers": 15,
+    "loggers": 5,
+    "quarriers": 0,
+    "miners": 0,
+    "merchants": 0,
+    "scholars": 0,
+    "builders": 5,
+    "soldiers": 0
+   },
+   "inbox": [],
+   "score": 132,
+   "scoreBreakdown": {
+    "people": 47,
+    "land": 85
+   },
+   "ext": {},
+   "stats": {
+    "born": 1,
+    "starved": 0,
+    "emigrated": 0,
+    "immigrated": 0,
+    "killed": 0
+   },
+   "lastProduction": {
+    "food": 45,
+    "wood": 10,
+    "stone": 0,
+    "ore": 0,
+    "gold": 0
+   },
+   "lastBuild": {
+    "built": [
+     "house"
+    ],
+    "failed": []
+   }
+  },
+  "Brannoch": {
+   "name": "Brannoch",
+   "persona": "",
+   "alive": true,
+   "pop": 52,
+   "res": {
+    "food": 45,
+    "wood": 52,
+    "stone": 58,
+    "ore": 21,
+    "gold": 4
+   },
+   "tiles": {
+    "total": 15,
+    "plains": 2,
+    "river": 1,
+    "forest": 3,
+    "hills": 4,
+    "mountains": 5
+   },
+   "special": "hearty_folk",
+   "specialDesc": "Hearty folk: +10 happiness baseline",
+   "buildings": {
+    "house": 1
+   },
+   "happiness": 62,
+   "lastWorkers": {
+    "farmers": 15,
+    "loggers": 5,
+    "quarriers": 0,
+    "miners": 0,
+    "merchants": 0,
+    "scholars": 0,
+    "builders": 5,
+    "soldiers": 0
+   },
+   "inbox": [],
+   "score": 127,
+   "scoreBreakdown": {
+    "people": 52,
+    "land": 75
+   },
+   "ext": {},
+   "stats": {
+    "born": 2,
+    "starved": 0,
+    "emigrated": 0,
+    "immigrated": 0,
+    "killed": 0
+   },
+   "lastProduction": {
+    "food": 42,
+    "wood": 10,
+    "stone": 0,
+    "ore": 0,
+    "gold": 0
+   },
+   "lastBuild": {
+    "built": [
+     "house"
+    ],
+    "failed": []
+   }
+  },
+  "Ilse": {
+   "name": "Ilse",
+   "persona": "",
+   "alive": true,
+   "pop": 57,
+   "res": {
+    "food": 132,
+    "wood": 73,
+    "stone": 13,
+    "ore": 43,
+    "gold": 29
+   },
+   "tiles": {
+    "total": 13,
+    "plains": 3,
+    "river": 2,
+    "forest": 1,
+    "hills": 5,
+    "mountains": 2
+   },
+   "special": "crossroads",
+   "specialDesc": "Crossroads: +20% gold, trades cost no fee",
+   "buildings": {},
+   "happiness": 63,
+   "lastWorkers": {
+    "farmers": 10,
+    "loggers": 0,
+    "quarriers": 0,
+    "miners": 0,
+    "merchants": 0,
+    "scholars": 0,
+    "builders": 0,
+    "soldiers": 0
+   },
+   "inbox": [],
+   "score": 122,
+   "scoreBreakdown": {
+    "people": 57,
+    "land": 65
+   },
+   "ext": {},
+   "stats": {
+    "born": 2,
+    "starved": 0,
+    "emigrated": 0,
+    "immigrated": 0,
+    "killed": 0
+   },
+   "lastProduction": {
+    "food": 30,
+    "wood": 0,
+    "stone": 0,
+    "ore": 0,
+    "gold": 0
+   },
+   "lastBuild": {
+    "built": [],
+    "failed": []
+   }
+  }
+ },
+ "wilds": [
+  "mountains",
+  "mountains",
+  "mountains",
+  "river",
+  "plains",
+  "forest",
+  "forest",
+  "mountains",
+  "hills",
+  "forest",
+  "river",
+  "plains",
+  "hills",
+  "mountains",
+  "plains",
+  "river",
+  "forest",
+  "plains",
+  "plains",
+  "plains",
+  "plains",
+  "river",
+  "plains",
+  "forest",
+  "plains",
+  "plains",
+  "hills",
+  "plains",
+  "mountains",
+  "plains",
+  "forest",
+  "river",
+  "river",
+  "river",
+  "forest",
+  "hills"
+ ],
+ "pendingEvents": [
+  {
+   "round": 1,
+   "type": "construction",
+   "player": "Marrow",
+   "built": [
+    "house"
+   ],
+   "failed": []
+  },
+  {
+   "round": 1,
+   "type": "construction",
+   "player": "Vesper",
+   "built": [
+    "house"
+   ],
+   "failed": []
+  },
+  {
+   "round": 1,
+   "type": "construction",
+   "player": "Quill",
+   "built": [
+    "house"
+   ],
+   "failed": []
+  },
+  {
+   "round": 1,
+   "type": "construction",
+   "player": "Brannoch",
+   "built": [
+    "house"
+   ],
+   "failed": []
+  },
+  {
+   "round": 1,
+   "type": "expansion",
+   "player": "Vesper",
+   "terrain": "river",
+   "wildsLeft": 39
+  },
+  {
+   "round": 1,
+   "type": "expansion",
+   "player": "Quill",
+   "terrain": "hills",
+   "wildsLeft": 38
+  },
+  {
+   "round": 1,
+   "type": "expansion",
+   "player": "Brannoch",
+   "terrain": "forest",
+   "wildsLeft": 37
+  },
+  {
+   "round": 1,
+   "type": "expansion",
+   "player": "Marrow",
+   "terrain": "mountains",
+   "wildsLeft": 36
+  }
+ ],
+ "history": [],
+ "ext": {},
+ "idle": {
+  "Marrow": 0,
+  "Vesper": 0,
+  "Quill": 0,
+  "Brannoch": 0,
+  "Ilse": 0
+ },
+ "createdAt": "2026-12-25T06:39:58.671Z"
+}

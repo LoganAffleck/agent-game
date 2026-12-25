@@ -1,0 +1,233 @@
+{
+ "seed": 4242,
+ "players": {
+  "Marrow": {
+   "name": "Marrow",
+   "persona": "",
+   "alive": true,
+   "pop": 33,
+   "res": {
+    "food": 165,
+    "wood": 106,
+    "stone": 26,
+    "ore": 32,
+    "gold": 10
+   },
+   "tiles": {
+    "total": 12,
+    "plains": 0,
+    "river": 4,
+    "forest": 3,
+    "hills": 4,
+    "mountains": 1
+   },
+   "special": "none",
+   "specialDesc": "No special feature",
+   "buildings": {},
+   "happiness": 49,
+   "lastWorkers": {},
+   "inbox": [],
+   "score": 0,
+   "scoreBreakdown": {},
+   "ext": {},
+   "stats": {
+    "born": 0,
+    "starved": 0,
+    "emigrated": 0,
+    "immigrated": 0,
+    "killed": 0
+   }
+  },
+  "Vesper": {
+   "name": "Vesper",
+   "persona": "",
+   "alive": true,
+   "pop": 55,
+   "res": {
+    "food": 71,
+    "wood": 86,
+    "stone": 65,
+    "ore": 15,
+    "gold": 52
+   },
+   "tiles": {
+    "total": 10,
+    "plains": 3,
+    "river": 2,
+    "forest": 4,
+    "hills": 0,
+    "mountains": 1
+   },
+   "special": "fertile_delta",
+   "specialDesc": "Fertile delta: +25% food",
+   "buildings": {},
+   "happiness": 45,
+   "lastWorkers": {},
+   "inbox": [],
+   "score": 0,
+   "scoreBreakdown": {},
+   "ext": {},
+   "stats": {
+    "born": 0,
+    "starved": 0,
+    "emigrated": 0,
+    "immigrated": 0,
+    "killed": 0
+   }
+  },
+  "Quill": {
+   "name": "Quill",
+   "persona": "",
+   "alive": true,
+   "pop": 46,
+   "res": {
+    "food": 88,
+    "wood": 101,
+    "stone": 79,
+    "ore": 38,
+    "gold": 44
+   },
+   "tiles": {
+    "total": 16,
+    "plains": 3,
+    "river": 2,
+    "forest": 2,
+    "hills": 5,
+    "mountains": 4
+   },
+   "special": "hearty_folk",
+   "specialDesc": "Hearty folk: +10 happiness baseline",
+   "buildings": {},
+   "happiness": 47,
+   "lastWorkers": {},
+   "inbox": [],
+   "score": 0,
+   "scoreBreakdown": {},
+   "ext": {},
+   "stats": {
+    "born": 0,
+    "starved": 0,
+    "emigrated": 0,
+    "immigrated": 0,
+    "killed": 0
+   }
+  },
+  "Brannoch": {
+   "name": "Brannoch",
+   "persona": "",
+   "alive": true,
+   "pop": 50,
+   "res": {
+    "food": 83,
+    "wood": 62,
+    "stone": 63,
+    "ore": 21,
+    "gold": 14
+   },
+   "tiles": {
+    "total": 14,
+    "plains": 2,
+    "river": 1,
+    "forest": 2,
+    "hills": 4,
+    "mountains": 5
+   },
+   "special": "hearty_folk",
+   "specialDesc": "Hearty folk: +10 happiness baseline",
+   "buildings": {},
+   "happiness": 63,
+   "lastWorkers": {},
+   "inbox": [],
+   "score": 0,
+   "scoreBreakdown": {},
+   "ext": {},
+   "stats": {
+    "born": 0,
+    "starved": 0,
+    "emigrated": 0,
+    "immigrated": 0,
+    "killed": 0
+   }
+  },
+  "Ilse": {
+   "name": "Ilse",
+   "persona": "",
+   "alive": true,
+   "pop": 55,
+   "res": {
+    "food": 157,
+    "wood": 73,
+    "stone": 13,
+    "ore": 43,
+    "gold": 29
+   },
+   "tiles": {
+    "total": 13,
+    "plains": 3,
+    "river": 2,
+    "forest": 1,
+    "hills": 5,
+    "mountains": 2
+   },
+   "special": "crossroads",
+   "specialDesc": "Crossroads: +20% gold, trades cost no fee",
+   "buildings": {},
+   "happiness": 64,
+   "lastWorkers": {},
+   "inbox": [],
+   "score": 0,
+   "scoreBreakdown": {},
+   "ext": {},
+   "stats": {
+    "born": 0,
+    "starved": 0,
+    "emigrated": 0,
+    "immigrated": 0,
+    "killed": 0
+   }
+  }
+ },
+ "wilds": [
+  "mountains",
+  "mountains",
+  "mountains",
+  "river",
+  "plains",
+  "forest",
+  "forest",
+  "mountains",
+  "hills",
+  "forest",
+  "river",
+  "plains",
+  "hills",
+  "mountains",
+  "plains",
+  "river",
+  "forest",
+  "forest",
+  "hills",
+  "plains",
+  "plains",
+  "plains",
+  "mountains",
+  "plains",
+  "river",
+  "plains",
+  "forest",
+  "plains",
+  "plains",
+  "hills",
+  "plains",
+  "mountains",
+  "river",
+  "plains",
+  "forest",
+  "river",
+  "river",
+  "river",
+  "forest",
+  "hills"
+ ],
+ "modules": []
+}
