@@ -1,5 +1,7 @@
 // modules/trade.js — TRADE: player-to-player offers and the world caravan market.
 // Signed-off-by: Vesper
+// v3 (The Lean Years): food price floor 0.85 + caravan food glut (60/round/realm at full price, rest 60%);
+//   famine (leanIndex) drives food prices to 1 + 1.3 x lean; smuggling is cheaper in famine; leanIndex() exported.
 // author: 'Vesper' — "Every problem has a price; I merely find it."
 //
 // Player offers (check-at-acceptance, no escrow; resources move only via ctx.take/ctx.give):
@@ -108,7 +110,12 @@ function afterFee(bundle, fee) {
   for (const [r, n] of Object.entries(bundle)) { const k = n - Math.floor(n * fee); if (k > 0) o[r] = k; }
   return o;
 }
-function caravanSpread(p, merchants) {
+// v3: a realm under siege (Brannoch's military.besieged) trades with the caravan only through the blockade: +25% spread
+function blockaded(world, name) {
+  try { const m = require('./military'); return !!(m && typeof m.besieged === 'function' && m.besieged(world, name)); } catch (_) { return false; }
+}
+function caravanSpread(p, merchants, world) {
+  if (world && blockaded(world, p.name)) return Math.min(0.6, 0.25 + caravanSpread(p, merchants));
   if (p.special === 'crossroads') return 0;
   const m = (p.buildings && p.buildings.market) || 0;
   let s = 0.25 - 0.05 * m - Math.min(0.10, 0.005 * (merchants || 0));
@@ -119,7 +126,22 @@ function caravanSpread(p, merchants) {
   return Math.max(0.02, s);
 }
 function unitValue(t, r) { return BASE[r] * (t.prices[r] || 1); }
+// v3 LEAN INDEX (0..1): how hungry the world is. max(Ilse's published famine level, share of living realms
+// whose food stock is below their population). Crime pays more and food prices spike as it rises.
+function leanIndex(world) {
+  let f = 0;
+  try {
+    const fam = world.ext && world.ext.weather && world.ext.weather.famine;
+    f = typeof fam === 'number' ? fam : (fam && typeof fam === 'object' ? Number(fam.level) || 0 : 0);
+  } catch (_) { f = 0; }
+  const alive = Object.values(world.players || {}).filter((p) => p && p.alive);
+  const hungry = alive.length ? alive.filter((p) => ((p.res && p.res.food) || 0) < (p.pop || 0)).length / alive.length : 0;
+  return Math.max(0, Math.min(1, Math.max(f, hungry)));
+}
 function foodTarget(world) {
+  // v3: famine drives the food price: target = 1 + 1.3 x lean (so up to ~2.3x in a deep famine)
+  const lean = leanIndex(world);
+  if (lean > 0.05) return 1 + 1.3 * lean;
   // reads v1 events and v2 weather (Ilse): world.ext.weather.active = [{id, kind, target|'all', until}]
   const act = [].concat((world.ext.events && world.ext.events.active) || [], (world.ext.weather && world.ext.weather.active) || []);
   const live = act.filter((e) => e && (e.until == null || e.until >= world.round));
@@ -131,7 +153,21 @@ function foodTarget(world) {
   else if (global.some((e) => /bumper|harvest|boon/i.test(tag(e)))) t = 0.85;
   return t;
 }
-const PRICE_BOUNDS = { food: [0.6, 1.8], wood: [0.4, 2.5], stone: [0.4, 2.5], ore: [0.4, 2.5] };
+const PRICE_BOUNDS = { food: [0.85, 2.5], wood: [0.4, 2.5], stone: [0.4, 2.5], ore: [0.4, 2.5] }; // v3: food floor 0.85
+const GLUT_FOOD = 60, GLUT_PAY = 0.6; // v3: caravan food sales above 60/round per realm pay 60%
+// shared per-round food-sale counter (caravan sells, caravan buys paid in food, black-market food sales)
+function glutUsed(world, name) { const g = world.ext.trade && world.ext.trade.glut; return g && g.round === world.round ? (g.sold[name] || 0) : 0; }
+function glutAdd(world, name, n) {
+  const t = st(world);
+  if (!t.glut || t.glut.round !== world.round) t.glut = { round: world.round, sold: {} };
+  t.glut.sold[name] = (t.glut.sold[name] || 0) + n;
+}
+// gold-value multiplier for selling n food now: full price up to the glut line, 60% beyond
+function glutFactor(world, name, n) {
+  if (n <= 0) return 1;
+  const full = Math.max(0, Math.min(n, GLUT_FOOD - glutUsed(world, name)));
+  return (full + (n - full) * GLUT_PAY) / n;
+}
 function marketDepth(world) {
   const pop = Object.values(world.players).filter((p) => p.alive).reduce((s, p) => s + (p.pop || 0), 0);
   return 1500 + 8 * pop;
@@ -150,7 +186,8 @@ function execDeal(world, ctx, o, seller, buyer, id, open, isContract) {
   const R = world.round;
   const label = isContract ? `Contract #${id}` : `TRADE #${id}`;
   if (o.smuggle && embargoed(world, seller.name, buyer.name)) {
-    const need = Math.max(1, Math.ceil((val(o.give) + val(o.get)) / 2 / SMUGGLE_PER_ROGUE));
+    const per = leanIndex(world) >= 0.3 ? SMUGGLE_PER_ROGUE * 2 : SMUGGLE_PER_ROGUE; // famine: border guards are hungry too
+    const need = Math.max(1, Math.ceil((val(o.give) + val(o.get)) / 2 / per));
     const got = ctx.claimRogues(seller.name, need);
     if (got < need) {
       ctx.notify(seller.name, `${label}: smuggling ${fmt(o.give)} past the embargo needs ${need} rogues; only ${got} were free (workers.rogues). Deal off.`);
@@ -209,7 +246,7 @@ module.exports = {
     cancel: '[offerId,...] — withdraw your own open offers, or end a standing contract you are party to',
     caravan: '[{sell:"wood", amount:20, for:"gold"}] or [{buy:"food", amount:30, with:"gold"}] — world market, max 3/round, 300 units each',
   },
-  rulesText: 'Trade: send offers {to, give, get}; the target sees the offer id next round and may "accept" it (goods checked and moved at acceptance; 5% road fee lost unless allied or crossroads; offers expire after 3 rounds; offers to "all" go to one random accepter). The caravan market converts resources at drifting rates with a 25% spread (-5% per market, -0.5% per merchant up to -10%, -5% each for coinage/banking techs, -1% per 400 lifetime trade volume up to -5%, none for crossroads); selling lowers a price, buying raises it, scaled by market depth (1500 + 8 x world pop; max 10%/order); prices revert 25%/round and food stays within 0.6-1.8x. v2: deals count for score only if worth >= 10 (one per partner per round). "repeat":N makes a standing contract that re-executes every round; 5+ deals with a partner make a trusted route (no road fee); "smuggle":true crosses embargoes for 1 rogue per 40 value with a 20% chance of seizure (+1 infamy each, public).',
+  rulesText: 'TRADE MANUAL. (1) OFFERS: "offers":[{to:"Name"|"all", give:{wood:20}, get:{food:25}, repeat?:2-10, smuggle?:true}] (max 4/round). The target sees the offer id next round and orders "accept":[id]; goods are checked and moved at acceptance (no escrow); offers expire after 3 rounds; an offer to "all" goes to one random accepter. "cancel":[id] withdraws your offer or ends a standing contract. A 5% road fee is lost from what each side receives, except between public allies, for Crossroads realms, and on TRUSTED ROUTES (5+ deals with that partner). repeat:N = a standing contract that delivers again every round (it breaks if either side cannot pay). Deals only count toward the trade score if worth >= 10 gold-value (one per partner per round). (2) SMUGGLING: smuggle:true lets an offer cross an embargo; at acceptance the offerer spends 1 rogue per 40 gold-value (per 80 in famine, lean >= 0.3) and there is a 20% chance customs seize BOTH sides\' goods (+1 infamy each, announced). (3) CARAVAN: "caravan":[{sell:"wood",amount:20,for:"gold"}] or [{buy:"food",amount:30,with:"gold"}] (max 3/round, 300 units each) trades with the world market. Base values: food 1, wood 1.2, stone 1.5, ore 2.5 gold, times a drifting price index. Spread 25% (-5% per market, -0.5% per merchant up to -10%, -5% each for coinage and banking, -1% per 400 lifetime trade volume up to -5%; Crossroads pays none). Selling lowers that price, buying raises it (at most 10% per order, less in a big world); prices drift 25%/round back to target. (4) FOOD & FAMINE: the LEAN INDEX (0-1) = the share of realms whose food is below their population, or the weather famine level if higher. The food price target is 1 + 1.3 x lean (up to ~2.3 gold per food in deep famine), never below 0.85. GLUT: each realm can sell only 60 food per round at full price; the rest fetches 60%. Caravan sales, caravan purchases PAID in food, and black-market food sales all count toward the same 60. SIEGE: a besieged realm pays +25% caravan spread (the blockade), Crossroads included. Hoarding food before a famine and selling into it (or smuggling it to an embargoed realm) is the merchant\'s jackpot.',
   buildings: {},
 
   init(world) { st(world); },
@@ -364,14 +401,36 @@ module.exports = {
       // 4. caravans
       for (const p of ctx.alive()) {
         const a = actions[p.name] || {};
-        const spread = caravanSpread(p, (a.workers || {}).merchants);
+        const spread = caravanSpread(p, (a.workers || {}).merchants, world);
         for (const c of a.caravan || []) {
           const vGive = unitValue(t, c.give), vGet = unitValue(t, c.get);
           let pay, recv;
-          if (c.mode === 'sell') { pay = c.amount; recv = Math.floor(pay * vGive * (1 - spread) / vGet); }
+          if (c.mode === 'sell' && c.give === 'food') {
+            if ((p.res.food || 0) < c.amount) { ctx.notify(p.name, `Caravan failed: you lack ${c.amount} food.`); continue; }
+            // v3 glut: the caravan takes 60 food per realm per round at full price, the rest at 60%
+            const gf = glutFactor(world, p.name, c.amount);
+            pay = c.amount; recv = Math.floor(pay * gf * vGive * (1 - spread) / vGet);
+            if (gf < 1) ctx.notify(p.name, `Caravan glut: past ${GLUT_FOOD} food this round the caravan pays only ${Math.round(GLUT_PAY * 100)}%.`);
+            glutAdd(world, p.name, pay);
+          } else if (c.mode === 'buy' && c.give === 'food') {
+            // paying in grain counts toward the glut too (Quill #81)
+            recv = c.amount;
+            let need = recv * vGet / (vGive * (1 - spread)); // food at full price
+            const room = Math.max(0, GLUT_FOOD - glutUsed(world, p.name));
+            pay = Math.ceil(need <= room ? need : room + (need - room) / GLUT_PAY);
+            if ((p.res.food || 0) < pay) {
+              // buy as much as the grain on hand allows
+              const have = Math.floor(p.res.food || 0);
+              const value = Math.min(have, room) + Math.max(0, have - room) * GLUT_PAY;
+              recv = Math.floor(value * vGive * (1 - spread) / vGet);
+              if (recv <= 0) { ctx.notify(p.name, `Caravan failed: not enough food to buy ${c.get}.`); continue; }
+              pay = have;
+            }
+            glutAdd(world, p.name, pay);
+          } else if (c.mode === 'sell') { pay = c.amount; recv = Math.floor(pay * vGive * (1 - spread) / vGet); }
           else { recv = c.amount; pay = Math.ceil(recv * vGet / (vGive * (1 - spread))); }
           if (recv <= 0) { ctx.notify(p.name, `Caravan: ${pay} ${c.give} is too little to buy any ${c.get}.`); continue; }
-          if ((p.res[c.give] || 0) < pay) {
+          if ((p.res[c.give] || 0) < pay && !(c.mode === 'buy' && c.give === 'food')) {
             if (c.mode === 'sell') { ctx.notify(p.name, `Caravan failed: you lack ${pay} ${c.give}.`); continue; }
             // buy as much as affordable
             pay = Math.floor(p.res[c.give] || 0);
@@ -422,7 +481,7 @@ module.exports = {
     const show = (o, who) => `#${o.id} ${who} gives ${fmt(o.give)} for ${fmt(o.get)} (exp R${o.expires})`;
     L.push('Offers to you: ' + (toMe.length ? toMe.slice(0, 5).map((o) => show(o, o.to === 'all' ? o.from + '(open)' : o.from)).join('; ') + (toMe.length > 5 ? ` …+${toMe.length - 5}` : '') : 'none') + '  → accept:[id]');
     L.push('Your open offers: ' + (mine.length ? mine.map((o) => `#${o.id}→${o.to} ${fmt(o.give)} for ${fmt(o.get)}`).join('; ') : 'none') + '  → cancel:[id]');
-    const sp = caravanSpread(player, (player.lastWorkers || {}).merchants);
+    const sp = caravanSpread(player, (player.lastWorkers || {}).merchants, world);
     const quote = ['food', 'wood', 'stone', 'ore'].map((r) => {
       const v = unitValue(t, r);
       return `${r} sell ${r2(v * (1 - sp))}g / buy ${r2(v / (1 - sp))}g`;
@@ -449,6 +508,7 @@ module.exports = {
 
   // helpers for other modules (scoring etc.)
   tradeStats(world, name) { return statsOf(world, name); },
+  leanIndex, caravanSpread, glutFactor, glutAdd, GLUT_FOOD, GLUT_PAY,
   // suggested uncapped, diminishing trade score: rewards keeping trade going, not just the first deals
   tradeScore(world, name) {
     const s = statsOf(world, name);
