@@ -1,30 +1,30 @@
 {
- "seed": 260614,
+ "seed": 777,
  "players": {
   "Marrow": {
    "name": "Marrow",
    "persona": "",
    "alive": true,
-   "pop": 48,
+   "pop": 41,
    "res": {
-    "food": 125,
-    "wood": 110,
-    "stone": 49,
-    "ore": 39,
-    "gold": 53
+    "food": 72,
+    "wood": 113,
+    "stone": 69,
+    "ore": 50,
+    "gold": 11
    },
    "tiles": {
-    "total": 13,
-    "plains": 1,
-    "river": 5,
+    "total": 14,
+    "plains": 4,
+    "river": 2,
     "forest": 1,
-    "hills": 4,
-    "mountains": 2
+    "hills": 6,
+    "mountains": 1
    },
    "special": "none",
    "specialDesc": "No special feature",
    "buildings": {},
-   "happiness": 64,
+   "happiness": 54,
    "lastWorkers": {},
    "inbox": [],
    "score": 0,
@@ -32,9 +32,12 @@
    "ext": {
     "diplomacy": {
      "pactRounds": 0,
+     "secretPactRounds": 0,
      "kept": 0,
      "keptLong": 0,
-     "renounced": 0
+     "renounced": 0,
+     "upkeepPaid": 0,
+     "defaults": 0
     },
     "espionage": {
      "sent": 0,
@@ -46,7 +49,11 @@
     "expeditions": {
      "parties": [],
      "artifacts": [],
-     "log": []
+     "log": [],
+     "heat": 0,
+     "charters": 0,
+     "yard": {},
+     "works": []
     },
     "military": {
      "wins": 0,
@@ -62,12 +69,17 @@
      "lootLost": 0,
      "weariness": 0,
      "betrayals": 0,
+     "supportSent": 0,
      "sacks": 0,
      "masked": 0,
      "unmasked": 0,
      "civiliansKilled": 0
     },
     "npc": {
+     "revolts": 0,
+     "lastRevolt": 0,
+     "lastStarved": 0,
+     "hungry": 0,
      "kills": 0,
      "wins": 0,
      "bounties": 0,
@@ -102,26 +114,26 @@
    "name": "Vesper",
    "persona": "",
    "alive": true,
-   "pop": 36,
+   "pop": 38,
    "res": {
-    "food": 87,
-    "wood": 54,
-    "stone": 59,
-    "ore": 22,
-    "gold": 27
+    "food": 71,
+    "wood": 26,
+    "stone": 63,
+    "ore": 19,
+    "gold": 42
    },
    "tiles": {
     "total": 8,
     "plains": 2,
     "river": 1,
     "forest": 2,
-    "hills": 2,
-    "mountains": 1
+    "hills": 3,
+    "mountains": 0
    },
-   "special": "crossroads",
-   "specialDesc": "Crossroads: +20% gold, trades cost no fee",
+   "special": "hearty_folk",
+   "specialDesc": "Hearty folk: +10 happiness baseline",
    "buildings": {},
-   "happiness": 69,
+   "happiness": 56,
    "lastWorkers": {},
    "inbox": [],
    "score": 0,
@@ -129,9 +141,12 @@
    "ext": {
     "diplomacy": {
      "pactRounds": 0,
+     "secretPactRounds": 0,
      "kept": 0,
      "keptLong": 0,
-     "renounced": 0
+     "renounced": 0,
+     "upkeepPaid": 0,
+     "defaults": 0
     },
     "espionage": {
      "sent": 0,
@@ -143,7 +158,11 @@
     "expeditions": {
      "parties": [],
      "artifacts": [],
-     "log": []
+     "log": [],
+     "heat": 0,
+     "charters": 0,
+     "yard": {},
+     "works": []
     },
     "military": {
      "wins": 0,
@@ -159,12 +178,17 @@
      "lootLost": 0,
      "weariness": 0,
      "betrayals": 0,
+     "supportSent": 0,
      "sacks": 0,
      "masked": 0,
      "unmasked": 0,
      "civiliansKilled": 0
     },
     "npc": {
+     "revolts": 0,
+     "lastRevolt": 0,
+     "lastStarved": 0,
+     "hungry": 0,
      "kills": 0,
      "wins": 0,
      "bounties": 0,
@@ -199,26 +223,26 @@
    "name": "Quill",
    "persona": "",
    "alive": true,
-   "pop": 56,
+   "pop": 32,
    "res": {
-    "food": 92,
-    "wood": 60,
-    "stone": 51,
-    "ore": 27,
-    "gold": 45
+    "food": 157,
+    "wood": 105,
+    "stone": 27,
+    "ore": 14,
+    "gold": 17
    },
    "tiles": {
-    "total": 15,
-    "plains": 4,
-    "river": 2,
-    "forest": 2,
+    "total": 11,
+    "plains": 2,
+    "river": 1,
+    "forest": 0,
     "hills": 3,
-    "mountains": 4
+    "mountains": 5
    },
-   "special": "ancient_grove",
-   "specialDesc": "Ancient grove: +30% wood",
+   "special": "crossroads",
+   "specialDesc": "Crossroads: +20% gold, trades cost no fee",
    "buildings": {},
-   "happiness": 66,
+   "happiness": 61,
    "lastWorkers": {},
    "inbox": [],
    "score": 0,
@@ -226,9 +250,12 @@
    "ext": {
     "diplomacy": {
      "pactRounds": 0,
+     "secretPactRounds": 0,
      "kept": 0,
      "keptLong": 0,
-     "renounced": 0
+     "renounced": 0,
+     "upkeepPaid": 0,
+     "defaults": 0
     },
     "espionage": {
      "sent": 0,
@@ -240,7 +267,11 @@
     "expeditions": {
      "parties": [],
      "artifacts": [],
-     "log": []
+     "log": [],
+     "heat": 0,
+     "charters": 0,
+     "yard": {},
+     "works": []
     },
     "military": {
      "wins": 0,
@@ -256,12 +287,17 @@
      "lootLost": 0,
      "weariness": 0,
      "betrayals": 0,
+     "supportSent": 0,
      "sacks": 0,
      "masked": 0,
      "unmasked": 0,
      "civiliansKilled": 0
     },
     "npc": {
+     "revolts": 0,
+     "lastRevolt": 0,
+     "lastStarved": 0,
+     "hungry": 0,
      "kills": 0,
      "wins": 0,
      "bounties": 0,
@@ -296,26 +332,26 @@
    "name": "Brannoch",
    "persona": "",
    "alive": true,
-   "pop": 36,
+   "pop": 51,
    "res": {
-    "food": 155,
-    "wood": 79,
-    "stone": 13,
-    "ore": 22,
-    "gold": 37
+    "food": 145,
+    "wood": 89,
+    "stone": 74,
+    "ore": 41,
+    "gold": 35
    },
    "tiles": {
-    "total": 13,
-    "plains": 3,
-    "river": 1,
+    "total": 12,
+    "plains": 2,
+    "river": 3,
     "forest": 2,
-    "hills": 6,
+    "hills": 4,
     "mountains": 1
    },
-   "special": "ancient_grove",
-   "specialDesc": "Ancient grove: +30% wood",
+   "special": "none",
+   "specialDesc": "No special feature",
    "buildings": {},
-   "happiness": 64,
+   "happiness": 47,
    "lastWorkers": {},
    "inbox": [],
    "score": 0,
@@ -323,9 +359,12 @@
    "ext": {
     "diplomacy": {
      "pactRounds": 0,
+     "secretPactRounds": 0,
      "kept": 0,
      "keptLong": 0,
-     "renounced": 0
+     "renounced": 0,
+     "upkeepPaid": 0,
+     "defaults": 0
     },
     "espionage": {
      "sent": 0,
@@ -337,7 +376,11 @@
     "expeditions": {
      "parties": [],
      "artifacts": [],
-     "log": []
+     "log": [],
+     "heat": 0,
+     "charters": 0,
+     "yard": {},
+     "works": []
     },
     "military": {
      "wins": 0,
@@ -353,12 +396,17 @@
      "lootLost": 0,
      "weariness": 0,
      "betrayals": 0,
+     "supportSent": 0,
      "sacks": 0,
      "masked": 0,
      "unmasked": 0,
      "civiliansKilled": 0
     },
     "npc": {
+     "revolts": 0,
+     "lastRevolt": 0,
+     "lastStarved": 0,
+     "hungry": 0,
      "kills": 0,
      "wins": 0,
      "bounties": 0,
@@ -393,26 +441,26 @@
    "name": "Ilse",
    "persona": "",
    "alive": true,
-   "pop": 23,
+   "pop": 55,
    "res": {
-    "food": 93,
-    "wood": 106,
-    "stone": 58,
-    "ore": 6,
-    "gold": 15
+    "food": 138,
+    "wood": 28,
+    "stone": 42,
+    "ore": 40,
+    "gold": 35
    },
    "tiles": {
-    "total": 13,
-    "plains": 3,
-    "river": 3,
+    "total": 10,
+    "plains": 2,
+    "river": 1,
     "forest": 2,
     "hills": 4,
     "mountains": 1
    },
-   "special": "gold_seam",
-   "specialDesc": "Gold seam: +2 gold/turn flat",
+   "special": "iron_hills",
+   "specialDesc": "Iron hills: +30% ore",
    "buildings": {},
-   "happiness": 68,
+   "happiness": 52,
    "lastWorkers": {},
    "inbox": [],
    "score": 0,
@@ -420,9 +468,12 @@
    "ext": {
     "diplomacy": {
      "pactRounds": 0,
+     "secretPactRounds": 0,
      "kept": 0,
      "keptLong": 0,
-     "renounced": 0
+     "renounced": 0,
+     "upkeepPaid": 0,
+     "defaults": 0
     },
     "espionage": {
      "sent": 0,
@@ -434,7 +485,11 @@
     "expeditions": {
      "parties": [],
      "artifacts": [],
-     "log": []
+     "log": [],
+     "heat": 0,
+     "charters": 0,
+     "yard": {},
+     "works": []
     },
     "military": {
      "wins": 0,
@@ -450,12 +505,17 @@
      "lootLost": 0,
      "weariness": 0,
      "betrayals": 0,
+     "supportSent": 0,
      "sacks": 0,
      "masked": 0,
      "unmasked": 0,
      "civiliansKilled": 0
     },
     "npc": {
+     "revolts": 0,
+     "lastRevolt": 0,
+     "lastStarved": 0,
+     "hungry": 0,
      "kills": 0,
      "wins": 0,
      "bounties": 0,
@@ -488,46 +548,46 @@
   }
  },
  "wilds": [
-  "plains",
-  "forest",
-  "forest",
-  "mountains",
-  "hills",
-  "hills",
-  "hills",
-  "hills",
-  "forest",
   "river",
-  "river",
-  "mountains",
-  "plains",
-  "forest",
   "hills",
   "mountains",
+  "forest",
+  "forest",
   "plains",
   "mountains",
+  "mountains",
+  "mountains",
   "plains",
-  "forest",
-  "forest",
+  "hills",
   "river",
   "mountains",
-  "mountains",
+  "plains",
+  "hills",
   "hills",
   "forest",
-  "mountains",
-  "plains",
-  "mountains",
-  "plains",
   "forest",
-  "river",
+  "plains",
   "plains",
   "river",
-  "mountains",
+  "plains",
   "hills",
+  "hills",
+  "plains",
   "hills",
   "mountains",
   "river",
-  "river"
+  "plains",
+  "plains",
+  "river",
+  "hills",
+  "plains",
+  "hills",
+  "plains",
+  "forest",
+  "river",
+  "mountains",
+  "river",
+  "plains"
  ],
  "modules": [
   {
