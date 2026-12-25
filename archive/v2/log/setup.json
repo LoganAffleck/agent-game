@@ -1,0 +1,584 @@
+{
+ "seed": 260614,
+ "players": {
+  "Marrow": {
+   "name": "Marrow",
+   "persona": "",
+   "alive": true,
+   "pop": 48,
+   "res": {
+    "food": 125,
+    "wood": 110,
+    "stone": 49,
+    "ore": 39,
+    "gold": 53
+   },
+   "tiles": {
+    "total": 13,
+    "plains": 1,
+    "river": 5,
+    "forest": 1,
+    "hills": 4,
+    "mountains": 2
+   },
+   "special": "none",
+   "specialDesc": "No special feature",
+   "buildings": {},
+   "happiness": 64,
+   "lastWorkers": {},
+   "inbox": [],
+   "score": 0,
+   "scoreBreakdown": {},
+   "ext": {
+    "diplomacy": {
+     "pactRounds": 0,
+     "kept": 0,
+     "keptLong": 0,
+     "renounced": 0
+    },
+    "espionage": {
+     "sent": 0,
+     "ok": 0,
+     "caught": 0,
+     "caughtEnemies": 0,
+     "report": []
+    },
+    "expeditions": {
+     "parties": [],
+     "artifacts": [],
+     "log": []
+    },
+    "military": {
+     "wins": 0,
+     "losses": 0,
+     "defended": 0,
+     "fallen": 0,
+     "raidsWon": 0,
+     "tilesTaken": 0,
+     "tilesLost": 0,
+     "soldiersLost": 0,
+     "kills": 0,
+     "lootTaken": 0,
+     "lootLost": 0,
+     "weariness": 0,
+     "betrayals": 0,
+     "sacks": 0,
+     "masked": 0,
+     "unmasked": 0,
+     "civiliansKilled": 0
+    },
+    "npc": {
+     "kills": 0,
+     "wins": 0,
+     "bounties": 0,
+     "lairsCleared": 0,
+     "tributeUntil": 0,
+     "losses": 0,
+     "bribes": 0,
+     "bribesExposed": 0,
+     "lootLost": 0,
+     "lootWon": 0
+    },
+    "techs": [],
+    "research": {
+     "target": null,
+     "queue": [],
+     "progress": {},
+     "bank": 0,
+     "done": {},
+     "lastInsight": 0,
+     "lore": 0
+    }
+   },
+   "stats": {
+    "born": 0,
+    "starved": 0,
+    "emigrated": 0,
+    "immigrated": 0,
+    "killed": 0
+   }
+  },
+  "Vesper": {
+   "name": "Vesper",
+   "persona": "",
+   "alive": true,
+   "pop": 36,
+   "res": {
+    "food": 87,
+    "wood": 54,
+    "stone": 59,
+    "ore": 22,
+    "gold": 27
+   },
+   "tiles": {
+    "total": 8,
+    "plains": 2,
+    "river": 1,
+    "forest": 2,
+    "hills": 2,
+    "mountains": 1
+   },
+   "special": "crossroads",
+   "specialDesc": "Crossroads: +20% gold, trades cost no fee",
+   "buildings": {},
+   "happiness": 69,
+   "lastWorkers": {},
+   "inbox": [],
+   "score": 0,
+   "scoreBreakdown": {},
+   "ext": {
+    "diplomacy": {
+     "pactRounds": 0,
+     "kept": 0,
+     "keptLong": 0,
+     "renounced": 0
+    },
+    "espionage": {
+     "sent": 0,
+     "ok": 0,
+     "caught": 0,
+     "caughtEnemies": 0,
+     "report": []
+    },
+    "expeditions": {
+     "parties": [],
+     "artifacts": [],
+     "log": []
+    },
+    "military": {
+     "wins": 0,
+     "losses": 0,
+     "defended": 0,
+     "fallen": 0,
+     "raidsWon": 0,
+     "tilesTaken": 0,
+     "tilesLost": 0,
+     "soldiersLost": 0,
+     "kills": 0,
+     "lootTaken": 0,
+     "lootLost": 0,
+     "weariness": 0,
+     "betrayals": 0,
+     "sacks": 0,
+     "masked": 0,
+     "unmasked": 0,
+     "civiliansKilled": 0
+    },
+    "npc": {
+     "kills": 0,
+     "wins": 0,
+     "bounties": 0,
+     "lairsCleared": 0,
+     "tributeUntil": 0,
+     "losses": 0,
+     "bribes": 0,
+     "bribesExposed": 0,
+     "lootLost": 0,
+     "lootWon": 0
+    },
+    "techs": [],
+    "research": {
+     "target": null,
+     "queue": [],
+     "progress": {},
+     "bank": 0,
+     "done": {},
+     "lastInsight": 0,
+     "lore": 0
+    }
+   },
+   "stats": {
+    "born": 0,
+    "starved": 0,
+    "emigrated": 0,
+    "immigrated": 0,
+    "killed": 0
+   }
+  },
+  "Quill": {
+   "name": "Quill",
+   "persona": "",
+   "alive": true,
+   "pop": 56,
+   "res": {
+    "food": 92,
+    "wood": 60,
+    "stone": 51,
+    "ore": 27,
+    "gold": 45
+   },
+   "tiles": {
+    "total": 15,
+    "plains": 4,
+    "river": 2,
+    "forest": 2,
+    "hills": 3,
+    "mountains": 4
+   },
+   "special": "ancient_grove",
+   "specialDesc": "Ancient grove: +30% wood",
+   "buildings": {},
+   "happiness": 66,
+   "lastWorkers": {},
+   "inbox": [],
+   "score": 0,
+   "scoreBreakdown": {},
+   "ext": {
+    "diplomacy": {
+     "pactRounds": 0,
+     "kept": 0,
+     "keptLong": 0,
+     "renounced": 0
+    },
+    "espionage": {
+     "sent": 0,
+     "ok": 0,
+     "caught": 0,
+     "caughtEnemies": 0,
+     "report": []
+    },
+    "expeditions": {
+     "parties": [],
+     "artifacts": [],
+     "log": []
+    },
+    "military": {
+     "wins": 0,
+     "losses": 0,
+     "defended": 0,
+     "fallen": 0,
+     "raidsWon": 0,
+     "tilesTaken": 0,
+     "tilesLost": 0,
+     "soldiersLost": 0,
+     "kills": 0,
+     "lootTaken": 0,
+     "lootLost": 0,
+     "weariness": 0,
+     "betrayals": 0,
+     "sacks": 0,
+     "masked": 0,
+     "unmasked": 0,
+     "civiliansKilled": 0
+    },
+    "npc": {
+     "kills": 0,
+     "wins": 0,
+     "bounties": 0,
+     "lairsCleared": 0,
+     "tributeUntil": 0,
+     "losses": 0,
+     "bribes": 0,
+     "bribesExposed": 0,
+     "lootLost": 0,
+     "lootWon": 0
+    },
+    "techs": [],
+    "research": {
+     "target": null,
+     "queue": [],
+     "progress": {},
+     "bank": 0,
+     "done": {},
+     "lastInsight": 0,
+     "lore": 0
+    }
+   },
+   "stats": {
+    "born": 0,
+    "starved": 0,
+    "emigrated": 0,
+    "immigrated": 0,
+    "killed": 0
+   }
+  },
+  "Brannoch": {
+   "name": "Brannoch",
+   "persona": "",
+   "alive": true,
+   "pop": 36,
+   "res": {
+    "food": 155,
+    "wood": 79,
+    "stone": 13,
+    "ore": 22,
+    "gold": 37
+   },
+   "tiles": {
+    "total": 13,
+    "plains": 3,
+    "river": 1,
+    "forest": 2,
+    "hills": 6,
+    "mountains": 1
+   },
+   "special": "ancient_grove",
+   "specialDesc": "Ancient grove: +30% wood",
+   "buildings": {},
+   "happiness": 64,
+   "lastWorkers": {},
+   "inbox": [],
+   "score": 0,
+   "scoreBreakdown": {},
+   "ext": {
+    "diplomacy": {
+     "pactRounds": 0,
+     "kept": 0,
+     "keptLong": 0,
+     "renounced": 0
+    },
+    "espionage": {
+     "sent": 0,
+     "ok": 0,
+     "caught": 0,
+     "caughtEnemies": 0,
+     "report": []
+    },
+    "expeditions": {
+     "parties": [],
+     "artifacts": [],
+     "log": []
+    },
+    "military": {
+     "wins": 0,
+     "losses": 0,
+     "defended": 0,
+     "fallen": 0,
+     "raidsWon": 0,
+     "tilesTaken": 0,
+     "tilesLost": 0,
+     "soldiersLost": 0,
+     "kills": 0,
+     "lootTaken": 0,
+     "lootLost": 0,
+     "weariness": 0,
+     "betrayals": 0,
+     "sacks": 0,
+     "masked": 0,
+     "unmasked": 0,
+     "civiliansKilled": 0
+    },
+    "npc": {
+     "kills": 0,
+     "wins": 0,
+     "bounties": 0,
+     "lairsCleared": 0,
+     "tributeUntil": 0,
+     "losses": 0,
+     "bribes": 0,
+     "bribesExposed": 0,
+     "lootLost": 0,
+     "lootWon": 0
+    },
+    "techs": [],
+    "research": {
+     "target": null,
+     "queue": [],
+     "progress": {},
+     "bank": 0,
+     "done": {},
+     "lastInsight": 0,
+     "lore": 0
+    }
+   },
+   "stats": {
+    "born": 0,
+    "starved": 0,
+    "emigrated": 0,
+    "immigrated": 0,
+    "killed": 0
+   }
+  },
+  "Ilse": {
+   "name": "Ilse",
+   "persona": "",
+   "alive": true,
+   "pop": 23,
+   "res": {
+    "food": 93,
+    "wood": 106,
+    "stone": 58,
+    "ore": 6,
+    "gold": 15
+   },
+   "tiles": {
+    "total": 13,
+    "plains": 3,
+    "river": 3,
+    "forest": 2,
+    "hills": 4,
+    "mountains": 1
+   },
+   "special": "gold_seam",
+   "specialDesc": "Gold seam: +2 gold/turn flat",
+   "buildings": {},
+   "happiness": 68,
+   "lastWorkers": {},
+   "inbox": [],
+   "score": 0,
+   "scoreBreakdown": {},
+   "ext": {
+    "diplomacy": {
+     "pactRounds": 0,
+     "kept": 0,
+     "keptLong": 0,
+     "renounced": 0
+    },
+    "espionage": {
+     "sent": 0,
+     "ok": 0,
+     "caught": 0,
+     "caughtEnemies": 0,
+     "report": []
+    },
+    "expeditions": {
+     "parties": [],
+     "artifacts": [],
+     "log": []
+    },
+    "military": {
+     "wins": 0,
+     "losses": 0,
+     "defended": 0,
+     "fallen": 0,
+     "raidsWon": 0,
+     "tilesTaken": 0,
+     "tilesLost": 0,
+     "soldiersLost": 0,
+     "kills": 0,
+     "lootTaken": 0,
+     "lootLost": 0,
+     "weariness": 0,
+     "betrayals": 0,
+     "sacks": 0,
+     "masked": 0,
+     "unmasked": 0,
+     "civiliansKilled": 0
+    },
+    "npc": {
+     "kills": 0,
+     "wins": 0,
+     "bounties": 0,
+     "lairsCleared": 0,
+     "tributeUntil": 0,
+     "losses": 0,
+     "bribes": 0,
+     "bribesExposed": 0,
+     "lootLost": 0,
+     "lootWon": 0
+    },
+    "techs": [],
+    "research": {
+     "target": null,
+     "queue": [],
+     "progress": {},
+     "bank": 0,
+     "done": {},
+     "lastInsight": 0,
+     "lore": 0
+    }
+   },
+   "stats": {
+    "born": 0,
+    "starved": 0,
+    "emigrated": 0,
+    "immigrated": 0,
+    "killed": 0
+   }
+  }
+ },
+ "wilds": [
+  "plains",
+  "forest",
+  "forest",
+  "mountains",
+  "hills",
+  "hills",
+  "hills",
+  "hills",
+  "forest",
+  "river",
+  "river",
+  "mountains",
+  "plains",
+  "forest",
+  "hills",
+  "mountains",
+  "plains",
+  "mountains",
+  "plains",
+  "forest",
+  "forest",
+  "river",
+  "mountains",
+  "mountains",
+  "hills",
+  "forest",
+  "mountains",
+  "plains",
+  "mountains",
+  "plains",
+  "forest",
+  "river",
+  "plains",
+  "river",
+  "mountains",
+  "hills",
+  "hills",
+  "mountains",
+  "river",
+  "river"
+ ],
+ "modules": [
+  {
+   "id": "crime",
+   "author": "Vesper",
+   "file": "crime.js"
+  },
+  {
+   "id": "diplomacy",
+   "author": "Marrow",
+   "file": "diplomacy.js"
+  },
+  {
+   "id": "espionage",
+   "author": "Marrow",
+   "file": "espionage.js"
+  },
+  {
+   "id": "expeditions",
+   "author": "Quill",
+   "file": "expeditions.js"
+  },
+  {
+   "id": "military",
+   "author": "Brannoch",
+   "file": "military.js"
+  },
+  {
+   "id": "npc",
+   "author": "Brannoch",
+   "file": "npc.js"
+  },
+  {
+   "id": "research",
+   "author": "Quill",
+   "file": "research.js"
+  },
+  {
+   "id": "scoring",
+   "author": "Ilse",
+   "file": "scoring.js"
+  },
+  {
+   "id": "trade",
+   "author": "Vesper",
+   "file": "trade.js"
+  },
+  {
+   "id": "weather",
+   "author": "Ilse",
+   "file": "weather.js"
+  }
+ ]
+}

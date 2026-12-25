@@ -63,7 +63,7 @@ function chart(metric, title) {
   return s + `</svg></figure>`;
 }
 const H = [];
-H.push(`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(world.game)} — Report</title><meta name="claude:search" content="Game report for a 50-round strategy game played by five AI agent rulers. Shows final standings, score and population charts by round, starting land allotments, every ruler's choices with their stated reasons, the event timeline and the signed design board."><style>
+H.push(`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(world.game)} — ${process.env.TITLE || "Report"}</title><meta name="claude:search" content="Game report for a 50-round strategy game played by five AI agent rulers. Shows final standings, score and population charts by round, starting land allotments, every ruler's choices with their stated reasons, the event timeline and the signed design board."><style>
 :root{--bg:#fbfaf7;--fg:#1d1d1b;--mut:#6b6a66;--line:#e4e1da;--card:#fff}
 @media (prefers-color-scheme:dark){:root{--bg:#161615;--fg:#ecebe7;--mut:#a3a19b;--line:#33322f;--card:#1f1f1d}}
 body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
@@ -84,6 +84,11 @@ H.push('<h2>Starting allotments</h2><table><tr><th>Ruler</th><th>Pop</th><th>Lan
 for (const n of names) { const p = setup.players[n]; const t = p.tiles; H.push(`<tr><td>${esc(n)}</td><td>${p.pop}</td><td>${t.total}</td><td>${t.plains}/${t.river}/${t.forest}/${t.hills}/${t.mountains}</td><td>${esc(p.specialDesc)}</td><td class="mut">${esc(fb(p.res))}</td></tr>`); }
 H.push('</table>');
 H.push('<h2>What happened</h2><table><tr><th>Event type</th><th>Count</th></tr>' + Object.entries(byType).sort((a, b) => b[1].length - a[1].length).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${v.length}</td></tr>`).join('') + '</table>');
+const RISKY=/^(crime|spy|espionage|battle|betray|pact_just_cause|npc_target|npc_pillage|npc_slain|npc_repelled|beast|party_lost|colony|artifact|expedition$|weather)/;
+const notable=events.filter((e)=>RISKY.test(e.type)&&e.type!=='crime_bm');
+const sum=(re)=>events.filter((e)=>re.test(e.type)).length;
+H.push('<h2>Risk, crime and treachery</h2><table><tr><th>Measure</th><th>Count</th></tr>'+[['Weather strikes',/^weather$/],['NPC threats spawned',/^npc_spawn$/],['NPC threats slain',/^npc_slain$/],['Warband attacks on realms',/^npc_target$/],['Expeditions returned',/^expedition$/],['Parties lost whole',/^party_lost$/],['Colonies founded',/^colony$/],['Heists/thefts attempted',/^crime$/],['Crimes caught',/^crime_incident$/],['Spy missions',/^espionage$/],['Spies caught',/^spy_caught$/],['Battles between rulers',/^battle$/],['Just-cause strikes',/^pact_just_cause$/],['Betrayals',/^betray/]].map(([l,re])=>`<tr><td>${l}</td><td>${sum(re)}</td></tr>`).join('')+'</table>');
+H.push('<details><summary>'+notable.length+' notable risky events</summary>'+notable.map((e)=>{const {round,type,...rest}=e;return `<div class="ev"><b>R${round}</b> <span class="tag">${esc(type)}</span> <code>${esc(JSON.stringify(rest))}</code></div>`;}).join('')+'</details>');
 H.push('<h2>Every choice, by ruler</h2><p class="mut">Each entry is the ruler\'s own stated reason followed by the orders the engine accepted.</p>');
 for (const n of names) {
   H.push(`<details><summary style="color:${colors[names.indexOf(n)]}">${esc(n)} — ${choices.filter((c) => c.player === n).length} turns</summary>`);
