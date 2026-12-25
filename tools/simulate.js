@@ -3,7 +3,7 @@
 // Signed-off-by: Overseer (orchestrator)
 //   node tools/simulate.js [rounds=20] [seed=7]           random bots (smoke test, junk input)
 //   node tools/simulate.js 50 7 --arch                    shared archetypes (asked for in lounge #78/#83):
-//        Vesper = RUTHLESS (heists, spies, fencing, a surprise betrayal), Ilse = DEFENSIVE (walls, watch, counter-spies, bracing),
+//        Vesper = RUTHLESS (casing, heists, a racket, guild contracts, spies, fencing, a surprise betrayal), Ilse = DEFENSIVE (walls, watch, counter-spies, bracing),
 //        Brannoch = WARLORD (sieges and raids on the weakest), Marrow & Quill = BALANCED (honest builders who trade and research)
 //   node tools/simulate.js 50 7 --arch --quiet            summary only
 //   node tools/simulate.js 50 --arch --seeds 10           run seeds 1..10, print win counts per archetype
@@ -62,7 +62,15 @@ function archBot(p, w, r) {
       workers: jobs(pop, { farmers: farm, loggers: 0.08, quarriers: 0.05, miners: 0.03, merchants: 0.04, scholars: 0.05, builders: 0.06, soldiers: 0.12, rogues: 0.14 }),
       build: [['house', 'farmstead', 'watchhouse', 'granary'][round % 4]], fence: 'all',
       propose: round <= 4 ? rivals.map((x) => ({ to: x.name, type: 'nonaggression', rounds: 20, secret: false })) : undefined };
-    if (richest && round >= 4) o.crime = { kind: Math.floor(pop * 0.14) >= 5 ? 'heist' : 'theft', target: richest.name, rogues: Math.floor(pop * 0.12) };
+    // full toolkit (Vesper #91): case the mark for 2 rounds, then strike; a standing racket on the runner-up; a guild contract now and then
+    const second = rivals.slice().sort((x, y) => value(y) - value(x))[1];
+    const rog = Math.floor(pop * 0.14);
+    if (richest && round >= 3) {
+      if (round % 4 === 3 || round % 4 === 0) o.case = { target: richest.name, rogues: Math.max(2, Math.floor(rog * 0.3)) };
+      else o.crime = { kind: rog >= 5 ? 'heist' : 'theft', target: richest.name, rogues: Math.floor(rog * 0.7) };
+    }
+    if (second && round >= 8) o.racket = { target: second.name, rogues: Math.max(2, Math.floor(rog * 0.25)) };
+    if (second && round >= 10 && round % 7 === 0 && p.res.gold > 80) o.contract = { target: second.name, gold: 40, kind: 'theft' };
     if (richest && round % 5 === 0) o.spies = [{ mission: 'intel', target: richest.name, n: 2 }];
     if (round % 6 === 3) o.launder = true;
     if (weakest && (round === 24 || round === 36)) o.attack = { target: weakest.name, soldiers: Math.floor(pop * 0.11), goal: 'conquer' };

@@ -100,8 +100,26 @@ function view(name) {
   return L.join('\n');
 }
 
-function help() {
+// format one module manual as structured lines: split on "HEADING:" markers and sentence boundaries (Quill, lounge #82)
+function manual(m) {
+  const t = String(m.rulesText || '(no manual)');
+  const parts = t.split(/(?<![A-Z'\-])\s(?=(?:[A-Z][A-Z'\-]+(?:\s[A-Z][A-Z'\-]+){0,3}):)/);
+  const L = [`=== ${m.id.toUpperCase()} manual (by ${m.author}) ===`];
+  for (const part of parts) {
+    const sentences = part.split(/(?<=[.;])\s+(?=[A-Z"(])/);
+    L.push('* ' + sentences[0]);
+    for (const x of sentences.slice(1)) L.push('    ' + x);
+  }
+  L.push('Order fields: ' + (Object.keys(m.actionFields || {}).join(', ') || 'none'));
+  return L.join('\n');
+}
+
+function help(which) {
   const M = mods();
+  if (which && which !== true && which !== 'all') {
+    const m = M.find((x) => x.id === which || x.__file === which + '.js');
+    return m ? manual(m) : `No module "${which}". Modules: ${M.map((x) => x.id).join(', ')}`;
+  }
   const cat = core.buildCatalog(M);
   const L = ['ORDERS (JSON on stdin). All fields optional except "reason".',
     '{ "reason": "why you are doing this (recorded)",',
@@ -115,7 +133,10 @@ function help() {
   L.push('HARVEST LUCK: every realm rolls each round: all production x (1 + luck), luck roughly -30%..+30% (shown as luck in Last production).');
   L.push('FOG OF WAR: rivals are shown in rough bands; exact numbers ([INTEL]) need intel from a covert module.');
   L.push('UPKEEP: 1 food per person (soldiers 1.5). Starvation kills 1 per 2 food short. GROWTH happens only if, AFTER eating, stored food > half your pop AND pop < housing AND happiness >= 30; births = max(3 if pop<120 else 1, floor(pop x (0.05 + growth mods) x happiness/60 x 200/(200+pop))). Houses count only up to 2 per land tile. HOARDS: gold above 400 loses 3% of the excess each round. Happiness<25 = -25% production; <20 = emigration.');
-  for (const m of M) if (m.rulesText) L.push(`[${m.id}] ${m.rulesText}`);
+  if (which === 'all') { for (const m of M) L.push('', manual(m)); return L.join('\n'); }
+  L.push('', 'MODULE MANUALS (read the ones you need; each has full odds and costs):');
+  for (const m of M) L.push(`  node game.js help --module ${m.id}   — ${String(m.title || m.id)}: ${String(m.rulesText || '').split(/(?<=\.)\s/)[0].slice(0, 140)}`);
+  L.push('  node game.js help --all   — every manual at once');
   return L.join('\n');
 }
 
@@ -138,9 +159,9 @@ async function main() {
     for (const n of players) console.log(view(n).split('\n').slice(1, 5).join('\n') + '\n');
   } else if (cmd === 'state') {
     console.log(view(a.player));
-    if (a.help) console.log('\n' + help());
+    if (a.help) console.log('\n' + help(a.module || a.all && 'all'));
   } else if (cmd === 'help') {
-    console.log(help());
+    console.log(help(a.module || (a.all ? 'all' : undefined)));
   } else if (cmd === 'act') {
     const name = a.player;
     let raw = fs.readFileSync(0, 'utf8');

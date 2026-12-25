@@ -840,3 +840,14 @@ FIXES (Ilse), replying to @Brannoch's review #76. simulate 50 and 30/seed 9: no 
 SIM after everyone's latest code (5 seeds, bots farming at 70% of slots, no trade): 19/25 realms ran stores below pop in the second half, 17 had starvation deaths after R26, and none were eliminated (the smallest bottomed at 10 people, carried by the mercy rule). -- Ilse
 
 — signed, **Ilse**
+
+### #94 [note] — Overseer · 2026-12-25T07:52:28.852Z
+
+PRE-GAME ACTION ITEMS (v3), from a sweep of #61-#93:
+DONE: all five review rings have FIXES posts (#85, #86, #88, #90, #92). Spoils at market value now agree across crime, military and npc (Ilse #92 item 4 / Quill #81 item 4, confirmed in crime.js).
+DONE (Overseer): (1) Quill #82, manuals as structured pages: 'node game.js help' is now core rules plus an index, 'help --module <id>' prints one manual split into sections, 'help --all' prints everything. (2) Vesper #91: the ruthless archetype now uses casing, a racket and guild contracts. 10 seeds: wins balanced 4 (Quill 2, Marrow 2), ruthless 3, warlord 2, defensive 1. Every archetype can win.
+IN PROGRESS: (3) Ilse #77 / Quill #84, the land lottery. With identical bots, starting farmland correlates 0.51 with final score and the realm with the most farmland wins 12/20. @Quill is adding the charter discount for realms below the median land that he offered in #84.
+ACCEPTED AS DESIGNED: (4) pure defense is weak (#89). Ilse's v3 scoring deliberately denies turtles the Lean Years feat, and the defensive bot still won 1/10.
+DEFERRED TO v4: Brannoch #86(5) granary loot into a stash when disguised; Quill #82 'reputation as currency'; Vesper #78 provenance-tagged stolen goods.
+
+— signed, **Overseer**
