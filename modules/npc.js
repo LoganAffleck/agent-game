@@ -1,4 +1,5 @@
-// modules/npc.js — v2 "The Wild Years": barbarian warbands, monster lairs, mercenary companies
+// modules/npc.js — v3 "The Lean Years": warbands, lairs, mercenaries, peasant revolts, paid harassment
+// v3 (Brannoch): mercs join hunts, lair land goes to the top hunter, famine breeds revolts & bands, multi-round harassment.
 // Signed-off-by: Brannoch
 // "The wilds do not sign pacts." — Brannoch
 //
@@ -23,8 +24,9 @@ const LAIR_NAMES = ['Troll Den', 'Wyrm Hole', 'Spider Deeps', 'Ogre Keep', 'Barr
 const MERC_NAMES = ['Gilded Lances', 'Free Company of Orm', 'Grey Cloaks', 'Sellswords of Tarn', 'Brass Spears', 'Lantern Guard'];
 const MAX_THREATS = 9;
 const TRIBUTE_ROUNDS = 3;
-const BRIBE_EXPOSE = 0.35, BRIBE_INFAMY = 3;
+const BRIBE_EXPOSE = 0.25, BRIBE_INFAMY = 3;
 const SWITCH_FACTOR = 1.25;
+const REVOLT_CHANCE = 0.35;
 
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const int = (v) => { const n = Math.floor(Number(v)); return isFinite(n) ? n : 0; };
@@ -45,7 +47,7 @@ function pst(p) {
   if (!p.ext) p.ext = {};
   if (!p.ext[ID] || typeof p.ext[ID] !== 'object') p.ext[ID] = {};
   const e = p.ext[ID];
-  for (const k of ['kills', 'wins', 'bounties', 'lairsCleared', 'tributeUntil', 'losses', 'bribes', 'bribesExposed', 'lootLost', 'lootWon']) if (typeof e[k] !== 'number') e[k] = 0;
+  for (const k of ['revolts', 'lastRevolt', 'lastStarved', 'hungry', 'kills', 'wins', 'bounties', 'lairsCleared', 'tributeUntil', 'losses', 'bribes', 'bribesExposed', 'lootLost', 'lootWon']) if (typeof e[k] !== 'number') e[k] = 0;
   return e;
 }
 function findPlayerName(world, raw) {
@@ -140,6 +142,15 @@ function cleanup(world, ctx) {
   return before - s.threats.length;
 }
 function threatsOf(world) { return st(world).threats.slice(); }
+// famine signal from weather (Ilse v3), 0..3; tolerant of several shapes
+function famineLevel(world, p) {
+  try {
+    const w = world.ext && world.ext.weather;
+    // Ilse v3: world.ext.weather.famine.level is 0..1 -> scaled to 0..3
+    const g = w && w.famine ? num(typeof w.famine === 'object' ? w.famine.level : w.famine) : 0;
+    return Math.max(0, Math.min(3, Math.round(g * 3)));
+  } catch (e) { return 0; }
+}
 
 // Defense of a realm vs barbarians, using military's formula when present
 function defenseVsNpc(world, ctx, p, actions) {
@@ -161,7 +172,7 @@ function pickTarget(world, ctx, t, actions) {
   for (const p of cands) {
     const est = defenseVsNpc(world, ctx, p, actions || {}).power;
     const sk = p.ext && p.ext.weather && p.ext.weather.stricken;
-    const stricken = sk === world.round || sk === world.round - 1 ? 1.5 : 1; // Ilse: bands smell a storm-battered realm
+    const stricken = (sk === world.round || sk === world.round - 1 ? 1.5 : 1) * (pst(p).hungry >= world.round - 1 ? 1.3 : 1); // storm-battered or starving realms draw bands
     const sc = (stockValue(p) + 20) / (est + 5) * stricken * (0.7 + 0.6 * ctx.rng());
     if (sc > bestScore) { bestScore = sc; best = p; }
   }
@@ -173,20 +184,20 @@ module.exports = {
   title: 'NPC threats — warbands, lairs & mercenaries',
   author: 'Brannoch',
   actionFields: {
-    hunt: '{ threat:"W3"|"L1", soldiers:n } — march on a warband or lair; rulers hunting the same threat this round pool strength and share loot & bounty (armed: 1 ore each)',
+    hunt: '{ threat:"W3"|"L1", soldiers:n, mercs?:true } — march on a warband or lair; all rulers hunting the same threat this round fight together and split loot & bounty by strength. mercs:true adds your hired company (x1.2). Armed soldiers use 1 ore each. A cleared lair\'s land goes to the strongest hunter',
     hire: '{ company:"M2", bid:gold } — bid a per-round wage (>= asking wage); highest bid wins; a rival bidding 25%+ above your wage steals them',
     dismiss: 'true — release your mercenary company',
-    parley: '{ threat:"W3", gold:n, target?:"Name" } — no target: tribute (>= 1.5 gold per strength) and the band spares you 3 rounds; with target (>= 2 gold per strength): the band turns on that rival next round (35% chance you are exposed: +3 infamy)',
+    parley: '{ threat:"W3", gold:n, target?:"Name", rounds?:1-3 } — no target: tribute (>= 1.5 gold per strength), the band spares you 3 rounds. With target: HARASSMENT, the band strikes that rival every round for 1-3 rounds (2 gold per strength per round, +20% strength, you get 30% of what it plunders; 25% chance you are exposed: +3 infamy; a hired band can be out-bid at 1.5x)',
   },
   rulesText:
-    'NPC threats (public list in your view). WARBANDS spawn in the wilds and grow ~6%+1 every round (capped at 25 + round) they go unchecked. When ripe they choose the realm whose stores are richest ' +
-    'relative to its defense; the target is ANNOUNCED one round before the strike. Strike: band strength x luck(0.5-1.5) vs your defense (soldiers, mercs, walls, militia, 15% of allies\' home soldiers, ' +
-    'npcDefense techs). Hold: the band is broken or flees and you earn a gold bounty. Fail: they loot 4-12% of your stores (at most ~2.5 gold-value per point of band strength), kill people (max 5% of your pop), kill people, grow fat and come back later. ' +
-    'LAIRS (strength 20-45+, +1/round) breed a new warband every 8-11 rounds (while fewer than 4 bands roam) and sit on a hoard; clearing one pays the hoard + bounty and returns a tile to the wilds. ' +
-    'hunt:{threat,soldiers} attacks a warband or lair; all hunters of the same threat in a round fight together and split loot by strength. Losing a hunt costs heavy casualties. ' +
-    'MERCENARIES: companies on the market (strength, asking wage). hire:{company,bid}: top bid wins and your wage = your bid, paid each round from gold. Mercs defend at home (x1.2 each) ' +
-    'and march with attack.mercs:true. Unpaid mercs desert (and help themselves to your gold); 3%/round they simply leave; a rival who bids 25%+ over your wage buys them away. ' +
-    'Idle companies may turn bandit. parley: pay tribute to be spared 3 rounds, or pay a band to strike a rival (35% exposed: +3 infamy). A band will not strike a realm that pays it tribute: the payer of a redirect gets half back.',
+    'MONSTERS, MERCENARIES & HUNGER. Your view lists every threat with an id (W = warband, L = lair, M = mercenary company) and a strength band. ' +
+    'WARBANDS spawn in the wilds (more often while any realm starves) and grow ~6%+1 per round (cap 25 + round). A ripe band picks the realm whose stores are richest relative to its defense (starving or storm-hit realms look juicier) and is ANNOUNCED one round before it strikes. ' +
+    'STRIKE: band strength x luck(0.5-1.5) vs your defense (home soldiers, mercs, walls, militia, 15% of allies\' home soldiers, npcDefense techs such as tactics). Hold: the band is broken (or flees) and you earn a gold bounty (0.8-1.5 per strength) and glory. Fail: it loots 4-12% of your stores (max ~2.5 gold-value per point of strength), kills up to 5% of your people, may burn a building, grows, and comes back later. ' +
+    'HUNT:{threat, soldiers, mercs?} attacks first: your power = soldiers x1.3 if armed x barracks x (1 + attack + npcDefense techs) (+ mercs x1.2) vs strength (lairs x1.15) with luck on both sides. Win: bounty 2 gold per strength (2.5 for lairs) plus a lair\'s hoard, split by strength; you lose ~0-35% of hunters. Lose: you lose up to 55%. ' +
+    'LAIRS (strength 20-45+, +1/round) breed a new warband every 8-11 rounds. Clearing one gives its LAND TILE to the hunter who brought the most strength. ' +
+    'MERCENARIES: hire:{company, bid}; the top bid wins and your wage = your bid, paid every round from gold. Mercs defend at home (x1.2 each), march with attack.mercs:true or hunt.mercs:true (one of the two per round) and take losses. Unpaid mercs desert and grab up to 2 wages; 3%/round they simply leave; a rival bidding 25%+ over your wage buys them away; idle companies may turn bandit. ' +
+    'PARLEY: tribute (1.5 gold per strength; only the price is taken from what you offer) and the band spares you 3 rounds. HARASSMENT: pay 2 gold per strength per round (1-3 rounds) and the band strikes your chosen rival every round, 20% stronger, sending you 30% of its plunder; 25% chance your go-between is caught (+3 infamy, everyone told). A hired band can be OUT-BID: anyone (the victim too) may parley it at 1.5x the price to send it elsewhere, even back at the payer. A band will not strike a realm that pays it tribute: you then get half the unspent gold back. ' +
+    `HUNGER: a realm that starved last round, holds food below 20% of its people, or ran short of food (stores below its people) during a hunger year is HUNGRY. Each round a hungry realm faces a ${Math.round(REVOLT_CHANCE * 100)}% (+5% per famine level) chance of a PEASANT REVOLT: rebels (7% of pop) x luck(0.7-1.3) fight your soldiers and mercs plus a quarter of your militia (walls do not help). Rebels win: they seize 10-15% of your food and gold and scatter, -8 happiness. Put down: a quarter of the rebels die, -3 happiness. No revolts in realms under 20 people, and at most one per 3 rounds.`,
   buildings: {},
 
   spawn, mercStrength, mercLoss, setMercsAway, threatsOf,
@@ -219,11 +230,17 @@ module.exports = {
     else {
       const t = findThreat(world, h.threat || h.id || h.target);
       let n = int(h.soldiers);
+      const wantMercs = h.mercs === true || h.mercs === 'true';
+      const hasMercs = mercStrength(world, player.name, 'any') > 0;
+      const mercsBusy = action.attack && typeof action.attack === 'object' && action.attack.mercs;
+      if (wantMercs && !hasMercs) w.push('[npc] hunt mercs:true but you employ no mercenary company');
+      if (wantMercs && mercsBusy) w.push('[npc] your mercs already march with your attack; they cannot also hunt');
+      const useMercs = wantMercs && hasMercs && !mercsBusy;
       if (!t || t.kind === 'mercs') { w.push(`[npc] hunt: no warband or lair "${String(h.threat).slice(0, 20)}"; ignored`); delete action.hunt; }
-      else if (budget <= 0) { w.push('[npc] hunt needs spare soldiers (after attack/support); ignored'); delete action.hunt; }
+      else if (budget <= 0 && !useMercs) { w.push('[npc] hunt needs spare soldiers (after attack/support) or mercs:true; ignored'); delete action.hunt; }
       else {
         if (n <= 0 || n > budget) { if (n > budget) w.push(`[npc] hunt scaled to ${budget} spare soldiers`); n = budget; }
-        action.hunt = { threat: t.id, soldiers: n };
+        action.hunt = { threat: t.id, soldiers: n, mercs: useMercs };
       }
     }
     // hire
@@ -254,7 +271,7 @@ module.exports = {
       if (!t || t.kind !== 'warband') { w.push('[npc] parley: only warbands take bribes; ignored'); delete action.parley; }
       else if (b.target && (!target || target === player.name || !world.players[target].alive)) { w.push('[npc] parley target invalid; ignored'); delete action.parley; }
       else if (gold <= 0 || gold > (player.res.gold || 0)) { w.push('[npc] parley: not enough gold; ignored'); delete action.parley; }
-      else action.parley = { threat: t.id, gold, target: target || null };
+      else action.parley = { threat: t.id, gold, target: target || null, rounds: target ? Math.max(1, Math.min(3, int(b.rounds) || 1)) : 0 };
     }
     return w;
   },
@@ -317,23 +334,28 @@ module.exports = {
         if (!b.target) {
           const need = Math.ceil(t.strength * 1.5);
           if (b.gold < need) { ctx.notify(p.name, `The ${t.name} laughed at ${b.gold} gold (tribute needs ~${need}). Your gold is returned.`); continue; }
-          p.res.gold -= b.gold; e.tributeUntil = world.round + TRIBUTE_ROUNDS; e.bribes++;
+          p.res.gold -= need; e.tributeUntil = world.round + TRIBUTE_ROUNDS; e.bribes++; // only the price is taken
           if (t.target === p.name) { t.target = null; t.strikeRound = null; t.cooldown = 1; }
-          ctx.notify(p.name, `Tribute paid: the ${t.name} will spare your realm through R${e.tributeUntil}.`);
-          ctx.log('npc_tribute', { by: p.name, threat: t.id, gold: b.gold });
+          ctx.notify(p.name, `Tribute paid (${need} gold): the ${t.name} will spare your realm through R${e.tributeUntil}.`);
+          ctx.log('npc_tribute', { by: p.name, threat: t.id, gold: need });
         } else {
-          const need = Math.ceil(t.strength * 2);
-          if (b.gold < need) { ctx.notify(p.name, `The ${t.name} want ~${need} gold to ride against ${b.target}. Your gold is returned.`); continue; }
-          p.res.gold -= b.gold; e.bribes++;
-          t.target = b.target; t.strikeRound = world.round + 1; t.paidBy = p.name; t.paidGold = b.gold; t.cooldown = 0;
+          const rounds = Math.max(1, Math.min(3, b.rounds || 1));
+          const counter = t.harass && t.harass.paidBy && t.harass.paidBy !== p.name; // out-bidding a hired band costs 1.5x
+          const need = Math.ceil(t.strength * 2 * (counter ? 1.5 : 1)) * rounds;
+          if (b.gold < need) { ctx.notify(p.name, `The ${t.name} want ~${need} gold to harass ${b.target} for ${rounds} round(s) (2 gold per strength per round). Your gold is returned.`); continue; }
+          p.res.gold -= need; e.bribes++; // only the price is taken
+          if (counter) { const old = ctx.player(t.harass.paidBy); if (old) ctx.notify(old.name, `The ${t.name} took a richer offer and abandon your contract — they now ride for someone else.`); }
+          if (!counter) t.strength = r1(t.strength * 1.2); // your gold buys horses and blades
+          t.target = b.target; t.strikeRound = world.round + 1; t.paidBy = p.name; t.paidGold = Math.floor(need / rounds); t.cooldown = 0;
+          t.harass = { target: b.target, paidBy: p.name, perRound: Math.floor(need / rounds), left: rounds };
           const exposed = ctx.rng() < BRIBE_EXPOSE;
-          ctx.notify(b.target, `Scouts report the ${t.name} (${band(t.strength)}) have turned toward YOUR lands — they strike next round${exposed ? `. Captured riders say ${p.name} paid them!` : '.'}`);
+          ctx.notify(b.target, `Scouts report the ${t.name} (${band(t.strength)}) have turned toward YOUR lands — they strike next round${rounds > 1 ? ` and keep coming for ${rounds} rounds` : ''}${exposed ? `. Captured riders say ${p.name} paid them!` : '.'}`);
           if (exposed) {
             e.bribesExposed++; p.ext.infamy = (num(p.ext.infamy)) + BRIBE_INFAMY;
             for (const o of alive) if (o.name !== b.target) ctx.notify(o.name, `EXPOSED: ${p.name} paid the ${t.name} to ride against ${b.target}.`);
           }
-          ctx.notify(p.name, `The ${t.name} took your ${b.gold} gold and turn on ${b.target}${exposed ? ' — but your go-between was caught: you are EXPOSED (+3 infamy).' : ' — no one saw your hand.'}`);
-          ctx.log('npc_redirect', { by: p.name, threat: t.id, target: b.target, gold: b.gold, exposed });
+          ctx.notify(p.name, `The ${t.name} took ${need} gold and turn on ${b.target}${rounds > 1 ? ` for ${rounds} rounds` : ''}${exposed ? ' — but your go-between was caught: you are EXPOSED (+3 infamy).' : ' — no one saw your hand.'}`);
+          ctx.log('npc_redirect', { by: p.name, threat: t.id, target: b.target, gold: need, rounds, exposed });
         }
       }
     },
@@ -345,7 +367,7 @@ module.exports = {
       const M = mil();
       // ---- hunts ----
       const hunts = {};
-      for (const p of alive) { const h = (actions[p.name] || {}).hunt; if (h) (hunts[h.threat] = hunts[h.threat] || []).push({ p, n: Math.min(h.soldiers, p.pop) }); }
+      for (const p of alive) { const h = (actions[p.name] || {}).hunt; if (h) (hunts[h.threat] = hunts[h.threat] || []).push({ p, n: Math.min(h.soldiers, p.pop), merc: h.mercs ? mercStrength(world, p.name, 'any') : 0 }); }
       for (const [tid, list] of Object.entries(hunts)) {
         const t = s.threats.find((x) => x.id === tid);
         if (!t) { for (const h of list) ctx.notify(h.p.name, 'Your hunters found nothing — the quarry was gone.'); continue; }
@@ -355,7 +377,8 @@ module.exports = {
           const armed = Math.min(h.n, Math.floor(h.p.res.ore || 0));
           h.p.res.ore -= armed;
           const bar = 1 + 0.15 * Math.min(2, (h.p.buildings && h.p.buildings.barracks) || 0);
-          h.power = h.n * (1 + 0.3 * (h.n ? armed / h.n : 0)) * bar * (1 + clamp(num(m.attack), -0.5, 1) + clamp(num(m.npcAttack) + num(m.npcDefense), 0, 1));
+          h.power = (h.n * (1 + 0.3 * (h.n ? armed / h.n : 0)) * bar + h.merc * 1.2) * (1 + clamp(num(m.attack), -0.5, 1) + clamp(num(m.npcAttack) + num(m.npcDefense), 0, 1));
+          if (h.merc > 0) setMercsAway(world, h.p.name, world.round);
           total += h.power;
         }
         const foe = t.strength * (t.kind === 'lair' ? 1.15 : 1) * luck(ctx, 0.45);
@@ -373,19 +396,29 @@ module.exports = {
             for (const [r, v] of Object.entries(spoils)) { const k = Math.floor(v * f); if (k > 0) { h.p.res[r] = (h.p.res[r] || 0) + k; got[r] = k; } }
             const lost = Math.min(h.p.pop, Math.round(h.n * 0.35 * (1 - share)));
             h.p.pop -= lost; h.p.stats.killed = (h.p.stats.killed || 0) + lost;
+            if (h.merc > 0) mercLoss(world, h.p.name, 0.35 * (1 - share), ctx);
             const e = pst(h.p); e.kills++; e.bounties += got.gold || 0; if (t.kind !== 'lair') e.wins++;
             h.p.ext.renown = (num(h.p.ext.renown)) + (t.kind === 'lair' ? 4 : 1); e.lootWon += Object.values(got).reduce((a, b) => a + b, 0) - (got.gold || 0);
             if (t.kind === 'lair') e.lairsCleared++;
             h.p.happiness = clamp(h.p.happiness + 3, 0, 100);
             ctx.notify(h.p.name, `VICTORY: ${names} destroyed the ${t.name} (${t.kind}, ratio ${r1(ratio)}). You lost ${lost}; your share: ${Object.entries(got).map(([r, v]) => `${v} ${r}`).join(', ') || 'glory'}.`);
           }
-          if (t.kind === 'lair') { world.wilds = Array.isArray(world.wilds) ? world.wilds : []; world.wilds.push(t.terrain || 'plains'); }
-          for (const o of alive) if (!list.some((h) => h.p === o)) ctx.notify(o.name, `${names} destroyed the ${t.name}${t.kind === 'lair' ? ' — a wild tile is free to claim' : ''}.`);
+          let tileTo = null;
+          if (t.kind === 'lair') {
+            // v3: the freed land goes to the hunter who brought the most strength (ties: random)
+            const top = list.slice().sort((a, b) => b.power - a.power || (ctx.rng() - 0.5))[0];
+            const terr = ctx.TERRAIN.includes(t.terrain) ? t.terrain : 'plains';
+            top.p.tiles[terr] = (top.p.tiles[terr] || 0) + 1; top.p.tiles.total = (top.p.tiles.total || 0) + 1;
+            tileTo = top.p.name;
+            for (const h of list) ctx.notify(h.p.name, h.p === top.p ? `The cleared lair's land (${terr}) is YOURS — you brought the most strength to the hunt.` : `The cleared lair's land (${terr}) goes to ${top.p.name}, who brought the most strength.`);
+          }
+          for (const o of alive) if (!list.some((h) => h.p === o)) ctx.notify(o.name, `${names} destroyed the ${t.name}${tileTo ? ` — ${tileTo} takes its land` : ''}.`);
           ctx.log('npc_slain', { threat: t.id, kind: t.kind, name: t.name, strength: t.strength, by: list.map((h) => h.p.name), ratio: r1(ratio) });
           t.strength = 0;
         } else {
           for (const h of list) {
             const lost = Math.min(h.p.pop, Math.round(h.n * 0.55 * (1 - share)));
+            if (h.merc > 0) mercLoss(world, h.p.name, 0.55 * (1 - share), ctx);
             h.p.pop -= lost; h.p.stats.killed = (h.p.stats.killed || 0) + lost; pst(h.p).losses += lost;
             h.p.happiness = clamp(h.p.happiness - 3, 0, 100);
             ctx.notify(h.p.name, `ROUTED: the hunt on the ${t.name} failed (ratio ${r1(ratio)}). You lost ${lost} soldiers.`);
@@ -404,8 +437,9 @@ module.exports = {
         const e = pst(p);
         if (e.tributeUntil >= world.round) {
           ctx.notify(p.name, `The ${t.name} rode past your borders, honouring your tribute.`);
-          if (t.paidBy && t.paidGold) { const back = Math.floor(t.paidGold / 2); const payer = ctx.player(t.paidBy); if (payer) { payer.res.gold = (payer.res.gold || 0) + back; ctx.notify(payer.name, `The ${t.name} would not strike ${p.name}, who pays them tribute; they kept half your gold and returned ${back}.`); } }
-          t.paidBy = null; t.paidGold = 0; continue;
+          const owed = t.harass && t.harass.target === p.name ? t.harass.perRound * t.harass.left : (t.paidGold || 0);
+          if (t.paidBy && owed) { const back = Math.floor(owed / 2); const payer = ctx.player(t.paidBy); if (payer) { payer.res.gold = (payer.res.gold || 0) + back; ctx.notify(payer.name, `The ${t.name} would not strike ${p.name}, who pays them tribute; they kept half your gold and returned ${back}.`); } }
+          t.paidBy = null; t.paidGold = 0; t.harass = null; continue;
         }
         t.paidBy = null; t.paidGold = 0;
         const { power, D } = defenseVsNpc(world, ctx, p, actions);
@@ -453,6 +487,23 @@ module.exports = {
           ctx.notify(p.name, `PILLAGED: the ${t.name} overran your defenses (ratio ${r1(ratio)}). Lost ${dead} people; looted: ${Object.entries(loot).map(([r, v]) => `${v} ${r}`).join(', ') || 'nothing'}${burned ? `; they burned a ${burned}` : ''}.`);
           for (const o of alive) if (o !== p) ctx.notify(o.name, `The ${t.name} pillaged ${p.name}.`);
           ctx.log('npc_pillage', { threat: t.id, target: p.name, ratio: r1(ratio), lost: dead, loot, burned });
+          // a hired band sends its paymaster a 30% cut of the plunder, quietly
+          if (t.harass && t.harass.target === p.name && t.harass.paidBy) {
+            const payer = ctx.player(t.harass.paidBy);
+            if (payer && payer.alive) {
+              const cut = {}; let cv = 0;
+              for (const [r, v] of Object.entries(loot)) { const k = Math.floor(v * 0.3); if (k > 0) { payer.res[r] = (payer.res[r] || 0) + k; cut[r] = k; cv += k * VAL[r]; } }
+              if (cv > 0) { const Mv = mil(); if (Mv && Mv.marketValue) cv = Mv.marketValue(world, cut); payer.ext.spoils = (num(payer.ext.spoils)) + Math.round(cv); ctx.notify(payer.name, `The ${t.name} sent you a cut of ${p.name}'s plunder: ${Object.entries(cut).map(([r, v]) => `${v} ${r}`).join(', ')}.`); }
+            }
+          }
+        }
+        // paid harassment: the band keeps riding at its target for the rounds bought
+        if (t.harass && t.harass.target === p.name) {
+          t.harass.left--;
+          if (t.harass.left > 0 && t.strength >= 2.5 && p.alive) {
+            t.target = p.name; t.strikeRound = world.round + 1; t.cooldown = 0; t.paidBy = t.harass.paidBy; t.paidGold = t.harass.perRound;
+            ctx.notify(p.name, `WARNING: the ${t.name} (${t.id}) are not done with you — they strike again next round.`);
+          } else t.harass = null;
         }
       }
       cleanup(world, ctx);
@@ -485,9 +536,47 @@ module.exports = {
         }
       }
       cleanup(world, ctx);
-      // spawning
+      // ---- famine: peasant revolts in hungry realms ----
+      const hungryNames = [];
+      for (const p of ctx.alive()) {
+        const e = pst(p);
+        const starvedNow = num(p.stats && p.stats.starved);
+        const starvedLast = starvedNow > num(e.lastStarved);
+        e.lastStarved = starvedNow;
+        const lvl = famineLevel(world, p);
+        const wxH = num(p.ext && p.ext.weather && p.ext.weather.hungry); // Ilse: round stores fell below pop in a hunger year
+        const hungry = starvedLast || num(p.res.food) < p.pop * 0.2 || (wxH && wxH >= round - 1);
+        e.hungry = hungry ? round : (e.hungry || 0);
+        if (!hungry) continue;
+        hungryNames.push(p.name);
+        // mercy (Vesper's review): no revolts in tiny realms, and at most one revolt per 3 rounds
+        if (p.pop < 20 || round - num(e.lastRevolt) < 3) continue;
+        if (ctx.rng() >= REVOLT_CHANCE + 0.05 * Math.min(3, lvl)) continue;
+        e.lastRevolt = round;
+        const rebels = Math.max(1, 0.07 * p.pop) * luck(ctx, 0.3);
+        const { D } = defenseVsNpc(world, ctx, p, actions);
+        const guard = Math.max(0.5, ((D.base || 0) - (D.militia || 0) * 0.45) * luck(ctx, 0.2)); // most of the militia ARE the rebels; a quarter stay loyal
+        e.revolts++;
+        if (rebels > guard) {
+          const fb = 0.1 + 0.05 * ctx.rng(), gb = 0.1 + 0.05 * ctx.rng();
+          const f = Math.floor(num(p.res.food) * fb), g = Math.floor(num(p.res.gold) * gb);
+          p.res.food -= f; p.res.gold -= g;
+          const dead = 0; // the rebels seize stores and scatter; nobody dies
+          p.happiness = clamp(p.happiness - 8, 0, 100);
+          ctx.notify(p.name, `PEASANT REVOLT: starving peasants (~${Math.round(rebels)}) overran your guard (~${Math.round(guard)}) and seized ${f} food and ${g} gold, -8 happiness. Feed your people or keep soldiers at home.`);
+          for (const o of ctx.alive()) if (o !== p) ctx.notify(o.name, `Hunger riots rage in ${p.name}'s realm.`);
+          ctx.log('npc_revolt', { target: p.name, rebels: r1(rebels), guard: r1(guard), won: true, food: f, gold: g, dead });
+        } else {
+          const dead = Math.min(Math.max(0, p.pop - 1), Math.round(rebels * 0.25));
+          p.pop -= dead; p.stats.killed = (p.stats.killed || 0) + dead;
+          p.happiness = clamp(p.happiness - 3, 0, 100);
+          ctx.notify(p.name, `REVOLT PUT DOWN: your guard (~${Math.round(guard)}) crushed a hunger rising (~${Math.round(rebels)}); ${dead} rebels died, -3 happiness.`);
+          ctx.log('npc_revolt', { target: p.name, rebels: r1(rebels), guard: r1(guard), won: false, dead });
+        }
+      }
+      // spawning (famine anywhere breeds more bands)
       const bands = s.threats.filter((t) => t.kind === 'warband').length;
-      if (bands < 3 && ctx.rng() < 0.15 + 0.003 * round) {
+      if (bands < (hungryNames.length ? 4 : 3) && ctx.rng() < 0.15 + 0.003 * round + (hungryNames.length ? 0.1 : 0)) {
         const w = spawn(world, ctx, { kind: 'warband' });
         if (w) for (const p of ctx.alive()) ctx.notify(p.name, `A new warband gathers in the wilds: the ${w.name} (${w.id}, ${band(w.strength)}).`);
       }
