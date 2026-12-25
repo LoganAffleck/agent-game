@@ -15,7 +15,7 @@
 //  * TRAIL HEAT: each launch adds +1 heat; lost/monster/disease odds x(1+0.15*heat) (max x2.5), treasure x(1-0.05*heat) (min x0.6).
 //    Heat cools by 1 every 4 rounds (2 with the Great Lighthouse). cartography makes heat count x0.75.
 //  * SHARE: members / pop at launch. Scouting (<10%): lost x0.6, ruins/colony x0.7. Great (>=25%): colony x1.3, ruins x1.2, disease x1.3.
-//  * DEATH CAP: one expedition can kill at most max(3, 15% of pop at launch); a 'lost' party beyond that straggles home.
+//  * DEATH CAP: one expedition can kill at most max(3, 12% of pop at launch (v4)); a 'lost' party beyond that straggles home.
 //  * GOLD SINKS: charters (buy an Uncharted tile at a rising price) and GREAT WORKS (multi-round wonders funded by pledges;
 //    the unfinished 'works yard' can be robbed by crime.js via robWorks() and burned by espionage via sabotageWorks()).
 //  * Scoring contract (Ilse #65): p.ext.greatWorks = points (18 per finished work, +6 if first in the world).
@@ -57,13 +57,17 @@ const CHARTER = { base: 150, perOwn: 75, perWorld: 25 };
 // realms BELOW the median land pay less, and realms below the median farmland get farm-weighted charter tiles.
 const CHARTER_SMALL = { first: 40, base: 70, perOwn: 40, perWorld: 15 };
 const FARM_WEIGHT = 0.85; // chance a small-farmland realm's charter tile is plains/river
+const FRONTIER_ROUNDS = 6;
+const SETTLE = { rounds: 2, foodPer: 3, woodPer: 2, min: 8, max: 30, ok: 0.70, hostile: 0.18 }; // rest: turned back
+const JUMP = { base: 5, perSoldier: 0.6, needRatio: 1.2 };
+const CAP_FRAC = 0.12; // v4: one expedition kills at most max(3, 12% of pop at launch)
 const HEAT = { step: 0.15, maxMult: 2.5, treasureStep: 0.05, treasureFloor: 0.6, coolEvery: 4 };
 const VAL = { food: 0.2, wood: 0.3, stone: 0.4, ore: 0.5, gold: 1 };
 
 function W(world) {
   if (!world.ext.expeditions || typeof world.ext.expeditions !== 'object') world.ext.expeditions = {};
   const e = world.ext.expeditions;
-  if (typeof e.uncharted !== 'number') e.uncharted = 25;
+  if (typeof e.uncharted !== 'number') e.uncharted = 32; // v4: 32 (was 25), shared by colonies, charters and settlements
   if (!e.artifacts || typeof e.artifacts !== 'object') e.artifacts = {};
   if (typeof e.nextId !== 'number') e.nextId = 1;
   if (typeof e.chartersSold !== 'number') e.chartersSold = 0;
@@ -81,6 +85,7 @@ function S(p) {
   if (typeof s.charters !== 'number') s.charters = 0;
   if (!s.yard || typeof s.yard !== 'object') s.yard = {};
   if (!Array.isArray(s.works)) s.works = [];
+  if (!Array.isArray(s.frontier)) s.frontier = [];   // v4: [{t, until}] tiles still contestable by claim-jumpers
   return s;
 }
 const hasTech = (p, id) => !!(p && p.ext && Array.isArray(p.ext.techs) && p.ext.techs.includes(id));
@@ -211,7 +216,7 @@ function resolveParty(world, ctx, p, party) {
         const rivals = ctx.alive().filter((o) => o.name !== p.name);
         if (rivals.length) s.skymap = ctx.pick(rivals).name;
       }
-      text = `RUINS! The party recovered the ${ARTIFACTS[id].name} (${ARTIFACTS[id].desc}${id === 'sky_map' && s.skymap ? ': ' + s.skymap : ''})${traps ? `; ${traps} died to traps` : ''}.`;
+      text = `RUINS! The party recovered the ${ARTIFACTS[id].name} (${ARTIFACTS[id].desc}${id === 'sky_map' && s.skymap ? ': ' + s.skymap : ''})${traps ? '; {D} died to traps' : ''}.`;
       ctx.log('artifact', { player: p.name, artifact: id });
       renown(p, 4);
       extra = { artifact: id };
@@ -220,7 +225,7 @@ function resolveParty(world, ctx, p, party) {
       ctx.give(p, { gold });
       const r = p.ext.research;
       if (r && typeof r.bank === 'number') r.bank = Math.round((r.bank + 15 * scale) * 10) / 10;
-      text = `ruins already picked over: ${gold} gold and old scrolls (+${Math.round(15 * scale)} insight banked)${traps ? `; ${traps} died to traps` : ''}.`;
+      text = `ruins already picked over: ${gold} gold and old scrolls (+${Math.round(15 * scale)} insight banked)${traps ? '; {D} died to traps' : ''}.`;
     }
   } else if (outcome === 'colony') {
     let tiles = party.region === 'deep' ? ctx.rint(1, 2) : 1;
@@ -229,7 +234,7 @@ function resolveParty(world, ctx, p, party) {
     const got = [];
     for (let i = 0; i < tiles; i++) {
       const t = ctx.pick(ctx.TERRAIN);
-      p.tiles[t] = (p.tiles[t] || 0) + 1; p.tiles.total++; got.push(t);
+      p.tiles[t] = (p.tiles[t] || 0) + 1; p.tiles.total++; got.push(t); addFrontier(world, p, t);
     }
     e.uncharted -= tiles;
     s.colonies = (Number(s.colonies) || 0) + tiles;
@@ -250,7 +255,7 @@ function resolveParty(world, ctx, p, party) {
       p.pop -= home;
       p.stats.plague = (p.stats.plague || 0) + home;
     }
-    text = `the ${party.region} party caught a fever: ${died} died abroad${home ? ` and the sickness came home, killing ${home}` : ''}${med < 1 ? ' (medicine eased it)' : ''}.`;
+    text = `the ${party.region} party caught a fever: {D} died abroad${home ? ` and the sickness came home, killing ${home}` : ''}${med < 1 ? ' (medicine eased it)' : ''}.`;
   } else if (outcome === 'monsters') {
     const beastName = ctx.pick(BEASTS);
     const beast = Math.max(5, rr(ctx, R.beast) * (1 + 0.25 * ctx.noise()));
@@ -260,7 +265,7 @@ function resolveParty(world, ctx, p, party) {
       const died = loseFrac(0.05 + ctx.rng() * 0.1);
       const gold = Math.round(beast * 2);
       ctx.give(p, { gold });
-      text = `the party slew a ${beastName} (strength ~${Math.round(beast)}): bounty ${gold} gold, ${died} fell.`;
+      text = `the party slew a ${beastName} (strength ~${Math.round(beast)}): bounty ${gold} gold, {D} fell.`;
       extra = { slain: beastName };
       renown(p, 2);
       ctx.log('beast_slain', { player: p.name, beast: beastName, strength: Math.round(beast) });
@@ -270,7 +275,7 @@ function resolveParty(world, ctx, p, party) {
       if (ctx.rng() < 0.6) {
         followed = !!npcSpawn(world, ctx, { kind: 'warband', name: beastName, strength: Math.round(beast * 0.8), near: p.name, by: 'expeditions' });
       }
-      text = `a ${beastName} (strength ~${Math.round(beast)}) routed the party: ${died} died.${followed ? ' The beast followed their trail and will strike your realm next round!' : ''}`;
+      text = `a ${beastName} (strength ~${Math.round(beast)}) routed the party: {D} died.${followed ? ' The beast followed their trail and will strike your realm next round!' : ''}`;
       ctx.log('beast_rout', { player: p.name, beast: beastName, followed });
     }
   } else { // lost
@@ -279,9 +284,11 @@ function resolveParty(world, ctx, p, party) {
     else text = `the ${party.region} party of ${total0} vanished in the Uncharted. No word ever came back.`;
     ctx.log('party_lost', { player: p.name, size: total0, dead: Math.min(dead, cap) });
   }
-  // v3 death cap: no single expedition kills more than max(3, 15% of the realm at launch).
+  // v3 death cap: no single expedition kills more than max(3, 12% of the realm at launch (v4)).
   // Survivors spared by the cap come home as ordinary people (escort ore is spent either way).
   if (dead > cap) { people += dead - cap; dead = cap; }
+  // v4 (Thessaly #111): reports always print the CAPPED death toll
+  text = text.split('{D}').join(String(dead));
   const back = Math.max(0, people) + Math.max(0, escort);
   p.pop += back;
   party.returned = true;
@@ -314,7 +321,7 @@ function launch(world, ctx, p, order) {
   const popAtLaunch = p.pop;
   p.pop -= total;
   const party = { id: W(world).nextId++, region: order.region, size: order.party + extraPeople, escort, food, gold, left: world.round, back: world.round + R.rounds,
-    share: Math.round((total / Math.max(1, popAtLaunch)) * 1000) / 1000, cap: Math.max(3, Math.round(popAtLaunch * 0.15)) };
+    share: Math.round((total / Math.max(1, popAtLaunch)) * 1000) / 1000, cap: Math.max(3, Math.round(popAtLaunch * CAP_FRAC)) };
   s.parties.push(party);
   s.heat += 1;
   s.coolAt = world.round + (s.works.includes('lighthouse') ? HEAT.coolEvery / 2 : HEAT.coolEvery);
@@ -322,6 +329,121 @@ function launch(world, ctx, p, order) {
   ctx.notify(p.name, `Expedition #${party.id} (${total} people${escort ? `, ${escort} armed` : ''}, ${Math.round(party.share * 100)}% of your realm) set out for the ${order.region} Uncharted; due back R${party.back}. Trail heat now ${s.heat}; at most ${party.cap} can die.` +
     (food < need ? ` WARNING: supplies ${food}/${need} food — risk of loss and disease is higher.` : ''));
   ctx.log('expedition_out', { player: p.name, id: party.id, region: order.region, size: total, food, gold });
+}
+
+// ---- v4 FRONTIER: settlements and claim-jumping ----
+function addFrontier(world, p, t) {
+  const s = S(p);
+  s.frontier = s.frontier.filter((f) => f.until >= world.round);
+  s.frontier.push({ t, until: world.round + FRONTIER_ROUNDS });
+}
+function liveFrontier(world, p) {
+  const s = S(p);
+  s.frontier = s.frontier.filter((f) => f && f.until >= world.round && (p.tiles[f.t] || 0) > 0);
+  return s.frontier;
+}
+function settleOdds(p) {
+  const bonus = (hasTech(p, 'cartography') || hasTech(p, 'frontier_law')) ? 0.10 : 0;
+  const ok = Math.min(0.9, SETTLE.ok + bonus);
+  return { ok, hostile: SETTLE.hostile * (1 - bonus * 2), back: Math.max(0, 1 - ok - SETTLE.hostile * (1 - bonus * 2)) };
+}
+function launchSettle(world, ctx, p, o) {
+  const s = S(p), e = W(world);
+  if (s.settle) { ctx.notify(p.name, 'Settlement not sent: your settlers are still on the road.'); return; }
+  if (e.uncharted <= 0) { ctx.notify(p.name, 'Settlement not sent: the Uncharted is fully claimed.'); return; }
+  const n = o.settlers;
+  if (p.pop - n < 10) { ctx.notify(p.name, 'Settlement not sent: at least 10 people must stay home.'); return; }
+  const k = Number(s.outposts) || 0; // each outpost you already founded makes the next one dearer (Ilse #136)
+  const food = (SETTLE.foodPer + k) * n, wood = (SETTLE.woodPer + k) * n;
+  if (!ctx.has(p, { food, wood })) { ctx.notify(p.name, `Settlement not sent: ${n} settlers need ${food} food and ${wood} wood.`); return; }
+  ctx.take(p, { food, wood });
+  p.pop -= n;
+  s.settle = { settlers: n, back: world.round + SETTLE.rounds, cap: Math.max(3, Math.round((p.pop + n) * CAP_FRAC)) };
+  ctx.notify(p.name, `SETTLERS: ${n} settlers set out with ${food} food and ${wood} wood to found an outpost in the Uncharted; they arrive R${s.settle.back}.`);
+  ctx.log('settle_out', { player: p.name, settlers: n });
+}
+function resolveSettle(world, ctx, p) {
+  const s = S(p), e = W(world), job = s.settle;
+  delete s.settle;
+  const od = settleOdds(p), r = ctx.rng();
+  let text, outcome;
+  if (r < od.ok && e.uncharted > 0) {
+    const t = ctx.pick(ctx.TERRAIN);
+    p.tiles[t] = (p.tiles[t] || 0) + 1; p.tiles.total++; e.uncharted--;
+    addFrontier(world, p, t);
+    p.pop += job.settlers;
+    s.outposts = (Number(s.outposts) || 0) + 1;
+    outcome = 'founded';
+    text = `an outpost was FOUNDED: +1 ${t} tile and your ${job.settlers} settlers live there. It is FRONTIER land for ${FRONTIER_ROUNDS} rounds: rivals may try to claim-jump it. Uncharted left: ${e.uncharted}.`;
+    renown(p, 1);
+  } else if (r < od.ok + od.hostile) {
+    const dead = Math.min(job.cap, Math.round(job.settlers * (0.25 + 0.25 * ctx.rng())));
+    p.pop += job.settlers - dead;
+    outcome = 'hostile';
+    text = `the settlers met hostile land: ${dead} died and ${job.settlers - dead} came home. No outpost.`;
+  } else {
+    p.pop += job.settlers;
+    outcome = 'turned_back';
+    text = `the settlers found no ground worth holding and came home, all ${job.settlers} of them.`;
+  }
+  report(p, s, ctx, world, 'SETTLEMENT: ' + text);
+  ctx.log('settle', { player: p.name, settlers: job.settlers, outcome });
+}
+function homeSoldiersOf(actions, name) {
+  const a = actions[name] || {};
+  const n = (k) => Math.max(0, Math.floor(Number(k) || 0));
+  const w = a.workers || {};
+  const away = n(a.attack && a.attack.soldiers) + n(a.support && a.support.soldiers) + n(a.hunt && a.hunt.soldiers) + n(a.jump && a.jump.soldiers);
+  return Math.max(0, n(w.soldiers) - away);
+}
+function claimJump(world, ctx, actions, p, o) {
+  const t = world.players[o.target];
+  if (!t || !t.alive || t.name === p.name) return;
+  const a = actions[p.name] || {};
+  const iv = (k) => Math.max(0, Math.floor(Number(k) || 0));
+  // soldiers already marching, lending or hunting this round cannot also jump (Ilse #136)
+  const free = Math.max(0, iv((a.workers || {}).soldiers) - iv(a.attack && a.attack.soldiers) - iv(a.support && a.support.soldiers) - iv(a.hunt && a.hunt.soldiers));
+  const n = Math.min(o.soldiers, free);
+  if (n <= 0) { ctx.notify(p.name, 'Claim-jump called off: no free soldiers (workers.soldiers not already attacking, lending or hunting).'); return; }
+  const fr = liveFrontier(world, t);
+  if (!fr.length || t.tiles.total <= 1) { ctx.notify(p.name, `Claim-jump on ${t.name} found no frontier land to seize (only tiles gained in the last ${FRONTIER_ROUNDS} rounds can be jumped).`); return; }
+  // diplomacy: jumping a pact partner is a betrayal; inside a cooling-off it is a truce breach
+  let pactBroken = false;
+  try {
+    const D = require('./diplomacy');
+    const rel = D && typeof D.relation === 'function' ? D.relation(world, p.name, t.name) : 'none';
+    if (rel && rel !== 'none' && typeof D.recordBetrayal === 'function') { D.recordBetrayal(world, ctx, p.name, t.name, 'claim-jump'); pactBroken = true; }
+    else if (D && typeof D.onAttack === 'function') D.onAttack(world, ctx, p.name, t.name, { known: true, goal: 'claimjump', pactBroken: false });
+  } catch (_) { /* no diplomacy */ }
+  const armed = Math.min(n, Math.floor(p.res.ore || 0));
+  p.res.ore = (p.res.ore || 0) - armed;
+  const am = ctx.mods(p) || {}, dm = ctx.mods(t) || {};
+  const atk = (n + 0.3 * armed) * (1 + Math.max(-0.5, Number(am.attack) || 0)) * (0.75 + 0.5 * ctx.rng());
+  const law = hasTech(t, 'frontier_law') ? 2 : 1;
+  const def = (JUMP.base + JUMP.perSoldier * homeSoldiersOf(actions, t.name)) * (1 + Math.max(-0.5, Number(dm.defense) || 0)) * law * (0.75 + 0.5 * ctx.rng());
+  const win = atk >= def * JUMP.needRatio;
+  const aLost = Math.min(n, Math.round(n * (win ? 0.10 + 0.10 * ctx.rng() : 0.30 + 0.20 * ctx.rng())));
+  const dLost = win ? Math.min(Math.max(0, t.pop - 10), ctx.rint(1, 3)) : 0;
+  p.pop = Math.max(1, p.pop - aLost); t.pop -= dLost;
+  let tile = null;
+  if (win) {
+    const f = fr[fr.length - 1];
+    tile = f.t;
+    t.tiles[tile]--; t.tiles.total--;
+    S(t).frontier = S(t).frontier.filter((x) => x !== f);
+    p.tiles[tile] = (p.tiles[tile] || 0) + 1; p.tiles.total++;
+    addFrontier(world, p, tile); // still frontier: it can be jumped back
+  }
+  const mil = (q) => (q.ext && q.ext.military && typeof q.ext.military === 'object' ? q.ext.military : null);
+  if (win && mil(p)) { const m = mil(p); m.wins = (Number(m.wins) || 0) + 1; m.tilesTaken = (Number(m.tilesTaken) || 0) + 1; }
+  if (!win && mil(t)) { const m = mil(t); m.defended = (Number(m.defended) || 0) + 1; }
+  const rec = { kind: 'claimjump', attacker: p.name, defender: t.name, winner: win ? p.name : t.name, tilesTaken: win ? 1 : 0, terrain: tile, soldiers: n, attackPower: Math.round(atk * 10) / 10, defensePower: Math.round(def * 10) / 10, attackerLost: aLost, defenderLost: dLost, pactBroken };
+  ctx.log('battle', rec);
+  ctx.notify(p.name, win ? `CLAIM-JUMP on ${t.name} succeeded (${Math.round(atk)} vs ${Math.round(def)}): you seized their frontier ${tile} tile; ${aLost} of your ${n} fell. It is frontier land for you now, and can be jumped back.`
+    : `CLAIM-JUMP on ${t.name} failed (${Math.round(atk)} vs ${Math.round(def)}; you needed 1.2x): ${aLost} of your ${n} soldiers fell.`);
+  ctx.notify(t.name, win ? `${p.name} CLAIM-JUMPED your frontier ${tile} tile with ${n} soldiers; ${dLost} of your settlers died. Frontier land (tiles gained in the last ${FRONTIER_ROUNDS} rounds) is defended by your home soldiers${law > 1 ? ' (doubled by frontier_law)' : ''}.`
+    : `${p.name} tried to claim-jump your frontier land with ${n} soldiers and was thrown back.`);
+  for (const q of ctx.alive()) if (q.name !== p.name && q.name !== t.name) ctx.notify(q.name, `FRONTIER: ${p.name} ${win ? 'seized a frontier tile from' : 'failed to claim-jump'} ${t.name}.`);
 }
 
 function buyCharter(world, ctx, p) {
@@ -333,6 +455,7 @@ function buyCharter(world, ctx, p) {
   const t = isFarmPoor(p, world) && ctx.rng() < FARM_WEIGHT ? (ctx.rng() < 0.5 ? 'plains' : 'river') : ctx.pick(ctx.TERRAIN);
   p.tiles[t] = (p.tiles[t] || 0) + 1; p.tiles.total++;
   s.charters++; e.chartersSold++; e.uncharted--;
+  addFrontier(world, p, t);
   ctx.notify(p.name, `CHARTER: you bought an Uncharted ${t} tile for ${price} gold. Your next charter costs ${charterPrice(p, world)}. Uncharted left: ${e.uncharted}.`);
   ctx.log('charter', { player: p.name, terrain: t, price });
 }
@@ -418,10 +541,21 @@ module.exports = {
     for (const y of Object.values(s.yard)) for (const r of ['stone', 'wood']) { const n = Math.floor((y[r] || 0) * f); if (n > 0) { y[r] -= n; val += n * VAL[r]; } }
     return Math.round(val);
   },
+  // v4 god hook (gods/quill.js surveyor's grant): one free Uncharted tile as frontier land; returns terrain or null
+  grantUnchartedTile(world, p, ctx) {
+    const e = W(world);
+    if (!p || e.uncharted <= 0) return null;
+    const t = ctx.pick(ctx.TERRAIN);
+    p.tiles[t] = (p.tiles[t] || 0) + 1; p.tiles.total++; e.uncharted--;
+    addFrontier(world, p, t);
+    return t;
+  },
   yardOf(p) { return JSON.parse(JSON.stringify(S(p).yard)); },
   actionFields: {
     expedition: '{party:5-60, escort:0+ (armed: 1 ore each), food:n, gold:n, region:"near"|"far"|"deep"} — send people beyond the wilds; they leave your population and return after 2/3/4 rounds. Max 1 launch/round, 2 parties abroad, party <= 30% of pop.',
     charter: 'true — buy one Uncharted tile with gold: 150 + 75 per charter you own + 25 per charter sold worldwide (realms below median land: first 40, then 70 + 40/own + 15/world; below-median farmland gets plains/river 85%). Max 1/round.',
+    settle: '{settlers:8-30} — v4: found an outpost in the Uncharted (costs (3 + outposts founded) food and (2 + outposts founded) wood per settler; arrives in 2 rounds; 70% founded (+10% with cartography or frontier_law), 18% hostile land, 12% turned back). One settlement on the road at a time.',
+    jump: '{target:"Rival", soldiers:n} — v4: claim-jump one of a rival\'s FRONTIER tiles (gained in the last 6 rounds by settling, charter or colony). Your soldiers vs 5 + 0.6 x their home soldiers; you need 1.2x. One jump per round.',
     work: '{id:"colossus"|"gardens"|"lighthouse"|"observatory"|"great_wall", gold:n, stone:n, wood:n} — pledge goods toward a Great Work (only what is still needed is taken). One work per round.',
     alchemy: '{gold:10-100} — needs tech alchemy: once per round, gamble gold (35% x2, 10% x3, 10% elixir, 30% fizzle, 15% explosion).',
   },
@@ -431,16 +565,18 @@ module.exports = {
     'COSTS: supplies of 0.5 food x members x rounds (less raises loss and disease); gold >= 2 per member hires guides (lost x0.7, monsters x0.8). ' +
     'TRAIL HEAT (v3): every launch adds +1 heat to your realm. Lost, monster and disease odds are multiplied by (1 + 0.15 x heat), up to x2.5, and treasure by (1 - 0.05 x heat), down to x0.6. Heat falls by 1 for every 4 rounds you send no one. cartography counts heat at 75%. ' +
     'PARTY SHARE (v3): a scouting party (under 10% of your pop) has lost x0.6 but ruins and colony x0.7; a great expedition (25%+) has colony x1.3, ruins x1.2 and disease x1.3. ' +
-    'DEATH CAP (v3): one expedition can kill at most max(3, 15% of your pop at launch), counting any plague it brings home; anyone beyond that straggles home. ' +
+    'DEATH CAP: one expedition can kill at most max(3, 12% of your pop at launch), counting any plague it brings home; anyone beyond that straggles home, and every report prints the true (capped) toll. A beast that FOLLOWS a routed party home is a separate warband attack, outside the cap. ' +
     'Base odds near/far/deep (%): treasure 30/24/18 (gold 30-80 / 50-140 / 80-220, scaled by party size), nothing 24/8/4, ruins 8/18/26 (a unique ARTIFACT 75% of the time), ' +
-    'lost colony 6/14/18 (+1 tile, deep 1-2, plus 4-12 settlers, from a finite Uncharted pool of 25), disease 12/12/12 (30-60% of members die; 40% chance it brings plague home), ' +
+    'lost colony 6/14/18 (+1 tile, deep 1-2, plus 4-12 settlers, from a finite Uncharted pool of 32), disease 12/12/12 (30-60% of members die; 40% chance it brings plague home), ' +
     'monsters 14/14/12 (beast strength ~10-25 / 20-45 / 30-70; your power = escorts x1.3 + others x0.5, plus npcDefense from tactics; a win pays a bounty, a loss kills 40-80% and 60% of the time the beast follows you home to strike next round), lost 6/10/10. ' +
     'medicine (disease x0.7) and navigation also help. Your view shows your current far-region odds. ' +
-    'CHARTERS: charter:true buys one Uncharted tile for 150 gold + 75 per charter you own + 25 per charter sold worldwide (max 1/round). LOTTERY RELIEF: if your land is below the median of living realms, your first charter costs 40 and later ones 70 + 40 per charter you own + 15 per charter sold worldwide; if your farmland (plains + river) is below the median, each charter tile is plains or river 85% of the time (otherwise a random terrain). The price shown in your view is always your current price. Charters and lost colonies draw from the SAME finite Uncharted pool of 25 tiles; once it is empty, charters are refused and colony results turn into treasure. ' +
+    'CHARTERS: charter:true buys one Uncharted tile for 150 gold + 75 per charter you own + 25 per charter sold worldwide (max 1/round). LOTTERY RELIEF: if your land is below the median of living realms, your first charter costs 40 and later ones 70 + 40 per charter you own + 15 per charter sold worldwide; if your farmland (plains + river) is below the median, each charter tile is plains or river 85% of the time (otherwise a random terrain). The price shown in your view is always your current price. Charters, settlements and lost colonies draw from the SAME finite Uncharted pool of 32 tiles; once it is empty, charters are refused and colony results turn into treasure. ' +
     'GREAT WORKS: pledge goods with work:{id, gold, stone, wood} over as many rounds as you like; when the full cost is in, the work is finished: +18 score (+6 if first in the world) and a lasting bonus. ' +
     'Colossus 600 gold + 200 stone (+15% gold); Hanging Gardens 400 gold + 250 wood + 250 stone (+10% food, +4 happiness); Great Lighthouse 450 gold + 300 stone (heat cools twice as fast, lost x0.7); ' +
     'Observatory 500 gold + 150 stone + 150 wood (+20% insight); Great Wall 350 gold + 500 stone (+0.2 defense). Each realm may finish each work once. ' +
     'Pledged goods leave your treasury at once (they no longer count as wealth) and score nothing until the work is finished. WARNING: unfinished pledges sit in your WORKS YARD; thieves can steal up to 30% of its gold per heist and saboteurs can burn up to half its stone and wood. Finished works are safe. ' +
+    'THE FRONTIER (v4, land after the wilds close): SETTLE with settle:{settlers:8-30}. It costs (3 + outposts you already founded) food and (2 + outposts founded) wood per settler, paid at once; the settlers leave your population and arrive after 2 rounds. Then 70% an outpost is FOUNDED (+1 random tile from the Uncharted pool, and the settlers live on it as your people again), 18% HOSTILE land (25-50% of them die, within the death cap, the rest come home, no tile), 12% TURNED BACK (all come home). cartography or frontier_law add +10% to founding. One settlement on the road at a time; at least 10 people stay home. ' +
+    'FRONTIER LAND: every tile you gain by settling, charter or lost colony is FRONTIER for 6 rounds, and rivals may CLAIM-JUMP it with jump:{target, soldiers}. Attack = soldiers (+30% for each one armed with 1 ore) x (1 + attack bonuses) x luck 0.75-1.25. Defense = 5 + 0.6 x the target\'s soldiers at home (not marching, lending or hunting) x (1 + defense bonuses) x luck 0.75-1.25, doubled if the target knows frontier_law (walls, mercenaries and militia do NOT defend frontier land, so it is softer than your homeland). Soldiers already attacking, lending or hunting that round cannot jump. The jumper needs 1.2x the defense. WIN: the newest frontier tile changes hands (and is frontier land for the new owner, so it can be jumped back); the jumper loses 10-20% of the band and the defender 1-3 settlers. LOSS: the jumper loses 30-50% of the band. A realm\'s last tile can never be jumped. A claim-jump is a battle: it counts for raid/conquer decrees, jumping a pact partner is a BETRAYAL (+6 infamy, the pact dissolves), and jumping inside a cooling-off is a truce breach (+3 infamy). ' +
     'ARTIFACTS (8, unique in the world): Astrolabe +15% insight, Sunstone +10% food, Iron Crown +0.15 defense, Great Lodestone +25% ore, Ledger of Kings +20% gold, Seed Vault +0.5% growth and +100 food storage, Mask of Calm +5 happiness, Sky Map (permanent intel on one rival). ALCHEMY (needs tech alchemy): alchemy:{gold:10-100} once per round: 35% doubles it, 10% triples it (+10 insight), 10% an elixir (+6 happiness for 3 rounds, half the gold back), 30% fizzles (lost), 15% explodes (gold lost, 1-4 people and one building destroyed).',
   buildings: {},
 
@@ -473,6 +609,21 @@ module.exports = {
       if (!wid) { w.push(`[expeditions] unknown Great Work; choose one of ${Object.keys(WORKS).join(', ')}`); delete action.work; }
       else action.work = { id: wid, gold: int(wk.gold, 0, 100000), stone: int(wk.stone, 0, 100000), wood: int(wk.wood, 0, 100000) };
     } else delete action.work;
+    // v4 settle / jump
+    const se = action.settle;
+    if (se !== undefined && se !== null && se !== false && se !== 0 && se !== '') {
+      const n = int(se && typeof se === 'object' ? (se.settlers !== undefined ? se.settlers : se.people) : se, 0, SETTLE.max);
+      if (n < SETTLE.min) { w.push(`[expeditions] settle needs {settlers:${SETTLE.min}-${SETTLE.max}}; ignored`); delete action.settle; }
+      else action.settle = { settlers: n };
+    } else delete action.settle;
+    const jp = action.jump;
+    if (jp !== undefined && jp !== null && jp !== false && jp !== '') {
+      const tn = jp && typeof jp === 'object' && typeof jp.target === 'string' ? Object.keys(world.players).find((x) => x.toLowerCase() === jp.target.trim().toLowerCase()) : null;
+      const n = int(jp && jp.soldiers, 0, 500);
+      if (!tn || tn === player.name || !world.players[tn].alive) { w.push('[expeditions] jump needs {target:"Rival", soldiers:n}; ignored'); delete action.jump; }
+      else if (n <= 0) { w.push('[expeditions] jump needs soldiers >= 1; ignored'); delete action.jump; }
+      else { action.jump = { target: tn, soldiers: n }; if (n > int((action.workers || {}).soldiers, 0, 1e6)) w.push(`[expeditions] jump: only ${int((action.workers || {}).soldiers, 0, 1e6)} soldiers assigned (workers.soldiers); fewer will march`); }
+    } else delete action.jump;
     const al = action.alchemy;
     if (al !== undefined && al !== null && al !== false && al !== 0 && al !== '') {
       const g = int(typeof al === 'object' ? al.gold : al, 0, 100);
@@ -511,10 +662,18 @@ module.exports = {
           s.coolAt = world.round + (s.works.includes('lighthouse') ? HEAT.coolEvery / 2 : HEAT.coolEvery);
         }
         const a = actions[p.name] || {};
+        if (s.settle && s.settle.back <= world.round) resolveSettle(world, ctx, p);
+        if (a.settle && typeof a.settle === 'object') launchSettle(world, ctx, p, a.settle);
         if (a.charter === true) buyCharter(world, ctx, p);
         if (a.work && typeof a.work === 'object' && WORKS[a.work.id]) pledgeWork(world, ctx, p, a.work);
         if (a.expedition && typeof a.expedition === 'object') launch(world, ctx, p, { ...a.expedition, _soldiers: (a.workers && a.workers.soldiers) || 0 });
         if (typeof a.alchemy === 'number') alchemy(world, ctx, p, a.alchemy);
+      }
+      // v4: claim-jumps resolve after every realm's settlements/charters (seeded random order)
+      const jumpers = ctx.alive().filter((p) => actions[p.name] && actions[p.name].jump);
+      for (let i = jumpers.length - 1; i > 0; i--) { const j = Math.floor(ctx.rng() * (i + 1)); [jumpers[i], jumpers[j]] = [jumpers[j], jumpers[i]]; }
+      for (const p of jumpers) {
+        try { claimJump(world, ctx, actions, p, actions[p.name].jump); } catch (e) { ctx.log('module_error', { module: 'expeditions', phase: 'expansion', error: 'jump: ' + e.message }); }
       }
     },
   },
@@ -564,10 +723,12 @@ module.exports = {
     lines.push(`Expeditions: ${abroad || 'none abroad'} | trail heat ${s.heat}${s.heat ? ` (cools R${s.coolAt})` : ''} | Uncharted left ${e.uncharted} | artifacts unclaimed ${Object.keys(ARTIFACTS).length - Object.keys(e.artifacts).length}/${Object.keys(ARTIFACTS).length}`);
     const n = Math.max(5, Math.round(player.pop * 0.15));
     const sample = { region: 'far', size: Math.max(1, n - Math.round(n / 3)), escort: Math.round(n / 3), food: n * 2, gold: 0 };
-    lines.push(`Odds now (far, ${n} members = 15% of pop, supplied, no guides): ${pctTable(oddsFor(player, sample, world))}; max deaths ${Math.max(3, Math.round(player.pop * 0.15))}`);
+    lines.push(`Odds now (far, ${n} members = 15% of pop, supplied, no guides): ${pctTable(oddsFor(player, sample, world))}; max deaths ${Math.max(3, Math.round(player.pop * CAP_FRAC))}`);
     const yard = Object.entries(s.yard).map(([id, y]) => `${WORKS[id] ? WORKS[id].name : id} ${Object.keys(WORKS[id].cost).map((r) => `${r} ${y[r] || 0}/${WORKS[id].cost[r]}`).join(' ')}`).join('; ');
+    const fr = liveFrontier(world, player);
+    lines.push(`Frontier: ${fr.length ? fr.map((f) => `${f.t} to R${f.until}`).join(', ') + ' (can be claim-jumped)' : 'none'} | settlers on the road: ${s.settle ? `${s.settle.settlers}, arrive R${s.settle.back}` : 'none'} | settle odds ${Math.round(settleOdds(player).ok * 100)}% founded`);
     lines.push(`Charter price ${charterPrice(player, world)}g (you own ${s.charters}) | Great Works done: ${s.works.map((id) => WORKS[id].name).join(', ') || 'none'}${yard ? ` | works yard (robbable): ${yard}` : ''}`);
-    if (s.artifacts.length) lines.push(`Your artifacts: ${s.artifacts.map((id) => `${ARTIFACTS[id] ? ARTIFACTS[id].name : id} (${ARTIFACTS[id] ? ARTIFACTS[id].desc : ''})`).join('; ')}${s.skymap ? ` [Sky Map watches ${s.skymap}]` : ''}`);
+    if (s.artifacts.length && lines.length < 5) lines.push(`Your artifacts: ${s.artifacts.map((id) => `${ARTIFACTS[id] ? ARTIFACTS[id].name : id} (${ARTIFACTS[id] ? ARTIFACTS[id].desc : ''})`).join('; ')}${s.skymap ? ` [Sky Map watches ${s.skymap}]` : ''}`);
     if (s.log.length) lines.push(`Last reports: ${s.log.slice(-2).join(' | ')}`.slice(0, 400));
     if (s.elixirUntil && world.round <= s.elixirUntil) lines.push(`Elixir of joy active to R${s.elixirUntil} (+6 happiness)`);
     return lines.slice(0, 6);
@@ -585,6 +746,9 @@ module.exports = {
     if (seen && s.parties && s.parties.length) parts.push(`${s.parties.length} expedition(s) abroad (${s.parties.reduce((t, x) => t + x.size + x.escort, 0)} people), heat ${s.heat || 0}`);
     else if (s.parties && s.parties.length) parts.push('explorers abroad');
     if (seen && s.charters) parts.push(`charters ${s.charters}`);
+    const fr = Array.isArray(s.frontier) ? s.frontier.filter((f) => f && f.until >= world.round && (player.tiles[f.t] || 0) > 0) : [];
+    if (fr.length) parts.push(`frontier land: ${fr.length} tile${fr.length > 1 ? 's' : ''} (jumpable)`);
+    if (s.settle) parts.push('settlers on the road');
     return parts.join(', ');
   },
 };
