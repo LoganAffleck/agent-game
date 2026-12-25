@@ -24,10 +24,11 @@ const valueOf = (bundle) => Object.entries(bundle || {}).reduce((s, [r, n]) => s
 
 // weights in one place so the rules text and the code can't drift apart
 const W = {
-  people: 8, land: 4, buildings: 8, techs: 10, wonder: 15, wealthPer100: 1.5, stash: 0.8,
+  people: 8, land: 4, buildings: 8, techs: 10, wonder: 15, wealthPer100: 4, chestPer100: 4, stash: 0.8,
   spoils: 5, conquest: 6, upkeep: 0.75, kept: 0.75, freePacts: 0, support: 1.5, glory: 6, brutality: 1, trade: 4, tradeVol: 0.4,
   renown: 4, happiness: 0.4, infamy: 5, pietyWin: 3, pietyFail: 2,
   crownFrom: 20, crownPerRound: 1, usurper: 12, crownHit: 6,
+  corneredFrom: 8, corneredDefense: 0.25, bullyConquest: 2,
 };
 const PLACEMENT = [30, 10, 0, -10, -20];
 // v3: market value of goods = trade.js caravan mid price (BASE x drifting price); gold is 1. Fallback: v2 weights.
@@ -163,9 +164,15 @@ function computeLiving(world, p, S) {
   let value = 0;
   for (const r of Object.keys(VAL)) value += Math.max(0, num(p.res && p.res[r])) * price[r];
   for (const [r, n] of Object.entries(ext(p, 'crime').stash || {})) value += Math.max(0, num(n)) * num(price[r]) * W.stash;
-  b.wealth = W.wealthPer100 * value / 100; // v4: linear and low, so spending on works/land/buildings beats hoarding
-  b.spoils = W.spoils * sq(spoilsOf(p));
-  b.conquest = W.conquest * militaryOf(p).tilesTaken;
+  // v5: 4 per 100 market value up to 2000, 2 per 100 beyond (saving matters without becoming the whole game)
+  b.wealth = W.wealthPer100 * Math.min(value, 2000) / 100 + (W.wealthPer100 / 2) * Math.max(0, value - 2000) / 100;
+  // v5 WAR CHEST: gold held now that was also kept through a whole hunger year counts double
+  const chest = Math.min(Math.max(0, num(p.res && p.res.gold)), num(S.chest && S.chest[p.name]));
+  if (chest > 0) b.warchest = W.chestPer100 * chest / 100;
+  b.spoils = W.spoils * sq(Math.max(0, spoilsOf(p) - num(S.crownLedger && S.crownLedger[p.name] && S.crownLedger[p.name].bullySpoils)));
+  const bully = Math.min(militaryOf(p).tilesTaken, num(S.crownLedger && S.crownLedger[p.name] && S.crownLedger[p.name].bully));
+  b.conquest = W.conquest * (militaryOf(p).tilesTaken - bully) + W.bullyConquest * bully;
+  const bullyWins = num(S.crownLedger && S.crownLedger[p.name] && S.crownLedger[p.name].bullyWins);
   const h = honorOf(world, p);
   // v3 honor = COSTLY loyalty: pact upkeep actually paid, long terms completed, soldiers lent to allies; free pact-rounds count little
   b.honor = W.upkeep * sq(h.upkeepPaid) + W.kept * h.keptLong + W.freePacts * sq(h.pactRounds) + W.support * sq(num(ext(p, 'military').supportSent));
@@ -175,7 +182,7 @@ function computeLiving(world, p, S) {
   if (!works) works = num(p.ext && p.ext.greatWorks);
   if (works > 0) b.works = works;
   const m = militaryOf(p);
-  b.glory = W.glory * sq(3 * m.wins + 2 * m.defended + m.raids + 2 * npcWinsOf(p));
+  b.glory = W.glory * sq(Math.max(0, 3 * (m.wins - 0.5 * bullyWins) + 2 * m.defended + m.raids + 2 * npcWinsOf(p)));
   b.brutality = -W.brutality * sq(m.kills + 2 * m.civilians);
   const t = tradeOf(world, p);
   b.trade = W.trade * sq(t.deals + 2 * t.partners) + W.tradeVol * sq(t.volume) + 2 * sq(t.active);
@@ -212,14 +219,15 @@ module.exports = {
   author: 'Ilse',
   actionFields: {},
   rulesText:
-    'SCORE (highest at round 50 wins). people 8×√pop; land 4/tile; CONQUEST +6 per tile you took in battle or by claim-jumping a frontier outpost (on top of land); buildings 8×√count; ' +
+    'SCORE (highest at round 50 wins). people 8×√pop; land 4/tile; CONQUEST +6 per tile you took in battle or by claim-jumping a frontier outpost (on top of land; only +2 if taken from the CORNERED realm); buildings 8×√count; ' +
     'techs 10×√(Σ 4+3×tier per tech + 3 per lore level); Grand Library +15; Great Works: their stated points. ' +
-    'WEALTH is LINEAR and low: 1.5 per 100 MARKET VALUE of your stores (each good at the caravan mid price, gold 1, a hot crime stash at 80%), so 3000 hoarded = 45; spending on works, land and buildings scores better than sitting on it. ' +
+    'WEALTH: 4 per 100 MARKET VALUE of your stores up to 2000, 2 per 100 beyond (each good at the caravan mid price, gold 1, a hot crime stash at 80%). WAR CHEST: gold you hold now that you also kept through a whole hunger year counts DOUBLE (+4 per 100 more): for each hunger year the lowest gold you held during it is recorded; your chest is the best such mark, capped at your current gold (the core\'s 3% hoard tax on gold above 400 still applies every round). ' +
     'SPOILS 5×√(lifetime market value you stole, looted or plundered): 100 = +50, 400 = +100. GLORY 6×√(3×attacks won + 2×defenses held + raids + 2×NPC threats beaten); brutality −√(people you killed attacking + 2×civilians). ' +
     'HONOR is modest: 0.75×√(gold value of pact upkeep you paid: gold + ½ food) + 0.75 per completed pact term of 8+ rounds + 1.5×√(soldiers you lent that fought in an ally\'s battle or siege). Free pact-rounds score nothing. ' +
     'trade 4×√(deals + 2×partners) + 0.4×√volume + 2×√(rounds with trade); renown 4×√(relics, colonies, lairs, bounties); happiness (h−50)×0.4; ' +
     'INFAMY −5×√(infamy + ½ hidden infamy): infamy only rises when a crime, spy or betrayal is DISCOVERED. PIETY +3 per divine decree fulfilled, −2 per decree failed. ' +
     'THE CROWN (zero-sum): from R20 the ruler leading the standings at the end of a round is CROWNED, and everyone sees who. The crowned banks +1 per round held. Every real blow against the crowned pays the striker +12 USURPER and costs the crowned −6 (at most one award per striker per round): a battle won against them (raid, conquest, siege or claim-jump); a theft or heist that got away clean with at least 30 value (or an arson); a racket that bled them at least 30 in the round; or a successful sabotage, blight, unrest, rumour or gates mission with 3+ spies. The Crown passes the moment someone else leads. ' +
+    'CORNERED (last-place relief): from R8 the realm last in the standings is publicly CORNERED: it fights at +25% defense, an attacker needs 1.5x its strength to take its land, it cannot be made to fall (military), tiles conquered from it score +2 instead of +6, wins against it count half for glory, and loot or clean thefts taken from it count half for spoils. ' +
     'FINAL STANDING at R50: 1st +30, 2nd +10, 3rd 0, 4th −10, 5th −20. ' +
     'Feats (one-time, 4-5 pts): FIRST to 100/250 pop, 1st/8th tech, 25 tiles, 15 buildings, happiness 85, 500 food stored between a hunger year\'s warning and its end, 8 trades, 20 lent soldiers who fought for allies, a conquest, beating an NPC, 300 spoils, a relic; ' +
     'and at game end every realm with no famine deaths after R25 that also traded in 5+ rounds or sent soldiers to fight for an ally gets "Weathered the Lean Years" (+4). Fallen realms keep half their last score. ' +
@@ -254,6 +262,37 @@ module.exports = {
       // claim-jumped frontier tiles (Quill's expeditions log battle events with kind:'claimjump') count as conquest too
       // (claim-jumps bump p.ext.military.tilesTaken directly, so they already count as conquest; only count them here if military is absent)
       if (!sibling('military')) for (const ev of Array.isArray(world.pendingEvents) ? world.pendingEvents : []) if (ev && ev.type === 'battle' && ev.kind === 'claimjump' && ev.attacker && num(ev.tilesTaken) > 0) led(ev.attacker).claim = num(led(ev.attacker).claim) + num(ev.tilesTaken);
+      // v5 cornered realm (last in the standings from R8): conquests/wins against it count less
+      const cornered = S.cornered && S.cornered.name;
+      if (cornered) for (const ev of Array.isArray(world.pendingEvents) ? world.pendingEvents : []) {
+        if (!ev || ev.type !== 'battle' || ev.defender !== cornered || !ev.attacker || ev.winner !== ev.attacker) continue;
+        led(ev.attacker).bully = num(led(ev.attacker).bully) + num(ev.tilesTaken);
+        led(ev.attacker).bullyWins = num(led(ev.attacker).bullyWins) + 1;
+      }
+      // spoils taken from the cornered realm count half: record half the market value of battle loot and clean crime takes
+      if (cornered) {
+        const price = marketPrices(world);
+        const worth = (b) => (b && typeof b === 'object' ? Object.entries(b).reduce((t, [r, n]) => t + Math.max(0, num(n)) * num(price[r]), 0) : num(b));
+        for (const ev of Array.isArray(world.pendingEvents) ? world.pendingEvents : []) {
+          if (!ev) continue;
+          if (ev.type === 'battle' && ev.defender === cornered && ev.attacker && ev.winner === ev.attacker && ev.loot) led(ev.attacker).bullySpoils = num(led(ev.attacker).bullySpoils) + 0.5 * worth(ev.loot);
+          else if (ev.type === 'crime' && ev.target === cornered && ev.success && ev.thief) led(ev.thief).bullySpoils = num(led(ev.thief).bullySpoils) + 0.5 * worth(ev.took);
+        }
+      }
+      // v5 war chest: lowest gold held through each hunger year; the best such low-water mark is your chest
+      if (!S.chest || typeof S.chest !== 'object') S.chest = {};
+      if (!S.hyLow || typeof S.hyLow !== 'object') S.hyLow = {};
+      const Lw = world.ext && world.ext.weather && world.ext.weather.lean;
+      const hy = Lw && Array.isArray(Lw.hunger) ? Lw.hunger.find((h) => h && world.round >= num(h.from) && world.round <= num(h.until)) : null;
+      if (hy) {
+        const key = String(hy.from);
+        for (const p of players) if (p.alive) {
+          const g = Math.max(0, num(p.res && p.res.gold));
+          const k = p.name + '@' + key;
+          S.hyLow[k] = S.hyLow[k] === undefined ? g : Math.min(S.hyLow[k], g);
+          if (world.round >= num(hy.until)) S.chest[p.name] = Math.max(num(S.chest[p.name]), S.hyLow[k]);
+        }
+      }
       const holder = S.crown && S.crown.holder;
       if (holder && world.players[holder] && world.players[holder].alive) {
         led(holder).held += W.crownPerRound; led(holder).rounds++;
@@ -319,11 +358,24 @@ module.exports = {
           for (const o of ctx.alive()) ctx.notify(o.name, `THE CROWN passes to ${lead}${prev ? ` (from ${prev})` : ''}: the realms' leader. Every battle won, theft/heist, or sabotage/blight/unrest/rumour that succeeds against the crowned pays the striker +${W.usurper}.`);
         }
       }
+      // v5 cornered: the last-placed living realm from R8 (public), +25% defense via modifiers
+      const living = board.filter(([n]) => world.players[n] && world.players[n].alive);
+      if (world.round >= W.corneredFrom && living.length >= 3) {
+        const last = living[living.length - 1][0];
+        if (!S.cornered || S.cornered.name !== last) {
+          S.cornered = { name: last, since: world.round };
+          ctx.log('cornered', { player: last });
+          for (const o of ctx.alive()) ctx.notify(o.name, `CORNERED: ${last} stands last in the realms. The cornered fight hardest (+25% defense), and beating them earns little: conquests from them score +2 instead of +6, wins against them half glory.`);
+        }
+      }
       S.leader = board[0] ? board[0][0] : null;
       S.standings = board; // kept in world state for the chronicle/report; never shown to players directly
     },
   },
-  modifiers() { return {}; },
+  modifiers(p, world) {
+    const S = world && world.ext && world.ext.scoring;
+    return S && S.cornered && S.cornered.name === p.name && p.alive ? { defense: W.corneredDefense } : {};
+  },
   view(p, world) {
     const S = (world.ext && world.ext.scoring) || {};
     const parts = Object.entries(p.scoreBreakdown || {}).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])).slice(0, 7).map(([k, v]) => `${k} ${v}`).join(', ');
@@ -336,7 +388,7 @@ module.exports = {
   },
   publicView(p, world, ctx, seen) {
     const S = world.ext && world.ext.scoring;
-    const crowned = S && S.crown && S.crown.holder === p.name ? 'CROWNED leader' : '';
+    const crowned = [S && S.crown && S.crown.holder === p.name ? 'CROWNED leader' : '', S && S.cornered && S.cornered.name === p.name ? 'CORNERED (last)' : ''].filter(Boolean).join(', ');
     if (seen === true) return [crowned, `[INTEL] score ${p.score}`].filter(Boolean).join(', ');
     return crowned;
   },

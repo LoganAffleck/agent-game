@@ -302,7 +302,7 @@ function maybeBandits(world, ctx, p) {
 // ================= v3 "THE LEAN YEARS": soil exhaustion, lean trend, hunger years =================
 const SOIL_TERRAINS = { plains: { job: 'farmers', per: 6 }, river: { job: 'farmers', per: 8 }, forest: { job: 'loggers', per: 6 } };
 const SOIL_FLOOR = 0.5;
-const LEAN_CAP = -0.6; // trend + hunger + soil never cut food by more than 60% (seasons and hazards come on top)
+const LEAN_CAP = -0.7; // v5: trend + hunger + soil never cut food by more than 70% (seasons and hazards come on top)
 // global food trend: 0 to R12, down to -15% by R30, down to -30% by R50
 function leanTrend(round) {
   if (round <= 12) return 0;
@@ -310,7 +310,7 @@ function leanTrend(round) {
   return -0.15 - 0.15 * Math.min(1, (round - 30) / 20);
 }
 // scheduled hunger years (jittered once per world): from, len, mult
-const HUNGER_PLAN = [{ at: 13, len: 2, mult: -0.25 }, { at: 24, len: 3, mult: -0.35 }, { at: 36, len: 3, mult: -0.45 }, { at: 45, len: 3, mult: -0.35 }];
+const HUNGER_PLAN = [{ at: 13, len: 2, mult: -0.30 }, { at: 24, len: 3, mult: -0.40 }, { at: 36, len: 3, mult: -0.50 }, { at: 45, len: 3, mult: -0.40 }];
 function leanState(world, ctx) {
   const W = ensure(world);
   if (!W.lean || typeof W.lean !== 'object') W.lean = {};
@@ -393,7 +393,7 @@ module.exports = {
     'Order "brace":"<hazard>" (12 gold, paid either way) halves that hazard; "brace":true (15 gold, only if harm strikes) cuts any hazard 25%. storm_walls tech/weatherResist reduces all weather damage. ' +
     'Barren tiles return on their own; no realm loses more than 6% of its people to one storm. Effects from this round\'s weather apply to NEXT round\'s production. ' +
     'THE LEAN YEARS (v3 scarcity): (1) SOIL: plains, river and forest each have a fertility (100% at start, floor 50%) that multiplies their yield. Each round, if you work more than 70% of a job\'s slots (farmers: 6 per plains + 8 per river tile; loggers: 6 per forest tile) that land loses 2% (at 70%) up to 6% (full or crowded) fertility; at 50% use or less it regains 3%. crop_rotation halves the loss, crop_science cuts it a further 30%, irrigation slows river loss. "fallow":["plains"] rests a terrain for a round (no yield, +12% fertility). ' +
-    '(2) LEAN TREND: all food yields drift down: 0% until R12, -15% by R30, -30% by R50. (3) HUNGER YEARS: four brutal lean seasons hit everyone, each announced 2 rounds ahead: about R13 (-25% food, 2 rds), R24 (-35%, 3 rds), R36 (-45%, 3 rds) and R45 (-35%, 3 rds) (each may shift by a round; irrigation softens each by 5 points; preservation shrinks the trend and hunger years by 25%). The trend, hunger year and tired soil together never cut food by more than 60%, but seasons and hazards come on top: a winter hunger year on tired soil can leave an unimproved realm (no farmsteads or agriculture) with almost no harvest. MERCY: a realm under 20 people whose stores are below its population is spared the trend and hunger years. ' +
+    '(2) LEAN TREND: all food yields drift down: 0% until R12, -15% by R30, -30% by R50. (3) HUNGER YEARS: four brutal lean seasons hit everyone, each announced 2 rounds ahead: about R13 (-30% food, 2 rds), R24 (-40%, 3 rds), R36 (-50%, 3 rds) and R45 (-40%, 3 rds) (each may shift by a round; irrigation softens each by 5 points; preservation shrinks the trend and hunger years by 25%). During a hunger year GRANARY ROT eats 8% a round of stored food above twice your people (5% with preservation), and a realm whose stores fall below its people loses 3 happiness a round (starving fever). The trend, hunger year and tired soil together never cut food by more than 70%, but seasons and hazards come on top: a winter hunger year on tired soil can leave an unimproved realm (no farmsteads or agriculture) with almost no harvest. MERCY: a realm under 20 people whose stores are below its population is spared the trend and hunger years. ' +
     'Food you cannot grow must be stored (granaries), bought, traded for, or taken. Starvation kills 1 person per 2 food short.',
   buildings: {},
   init(world) { ensure(world); },
@@ -472,7 +472,19 @@ module.exports = {
         const fallowed = fallowedBy[p.name] || new Set();
         try { updateSoil(world, ctx, p, fallowed); } catch (err) { ctx.log('module_error', { module: 'weather', phase: 'events', error: 'soil: ' + err.message }); }
         const h = hungerAt(world, R);
-        if (h && num(p.res.food) < p.pop) e.hungry = R;
+        if (h && num(p.res.food) < p.pop) {
+          e.hungry = R;
+          // v5 STARVING FEVER: a realm whose stores fall below its people in a hunger year loses extra heart
+          if (!(p.pop < 20)) p.happiness = Math.max(0, num(p.happiness) - 3);
+        }
+        // v5 GRANARY ROT: in a hunger year, stored food above 2x your people loses 8% a round (vermin, the starving at the gates)
+        if (h) {
+          const over = num(p.res.food) - 2 * p.pop;
+          if (over > 0) {
+            const rot = Math.floor(over * (hasTech(p, 'preservation') ? 0.05 : 0.08));
+            if (rot > 0) { p.res.food -= rot; e.rot = num(e.rot) + rot; if (rot >= 10) ctx.notify(p.name, `GRANARY ROT: ${rot} stored food spoiled in the hunger year (stores above twice your people lose 8% a round; sell, share or eat it).`); }
+          }
+        }
       }
       for (const h of L.hunger) {
         if (h.from === R + 2 && !h.announced) {

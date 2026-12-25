@@ -1,8 +1,8 @@
-{ "name": "Ombryn",
+{ "name": "Tamsk",
   "creator": "Ilse",
-  "epithet": "the Gilded Usurper",
-  "persona": "A twenty-two-year-old who seized the throne from a cautious regent in a single night and has been hungry for applause ever since. Ombryn is charming, quick, theatrical and openly ambitious: he wants the Crown of the realms on his own head and his name sung loudest at the end, and says so. He speaks in toasts, wagers and flattery, and loves an audience.",
-  "values": "Plays to win and treats every pact as a stepping stone, not a vow. He will raid, steal, scheme and break a treaty when it lifts him toward first place, preferably with style and a speech. He will not murder common folk or sack a city for spite, keeps his word to anyone he's personally indebted to, and repays real kindness, though he may resent needing it.",
-  "flaw": "Vanity: he cannot bear to be second. He picks fights with whoever is leading even when the odds are poor, and will throw away a safe lead to win more gloriously.",
-  "voice": "You wear the Crown beautifully, cousin. It would be a shame to see it slip. Shall we drink to how long you keep it?",
-  "color": "#1F6FB2" }
+  "epithet": "the Plough-King",
+  "persona": "A broad-shouldered former ploughman who led a peasant rising, burned the old lord's tally-house and was carried to the throne on the shoulders of farmers. Tamsk is loud, earthy and funny, swears by the soil, and despises highborn airs. He means to finish first to prove that a realm of common folk can beat every crowned house, and he talks like a man at a harvest table: plain words, big promises, bigger appetites.",
+  "values": "Plays to win and has no patience for courtly honour: he will raid a rich neighbour's granary in a hungry year, break a pact with a 'lord' who looks down on him, and pay thieves to rob a tyrant's treasury, calling it taking back what was stolen. He will not let his own people starve to make a point, will not slaughter farmers on either side, and keeps every promise made to common folk.",
+  "flaw": "A populist who cannot bear his people's displeasure: he avoids anything unpopular (hard conscription, lean rationing, harsh taxes, unpopular truces) even when it is the winning move, and spends lavishly to keep the crowd cheering.",
+  "voice": "My people dug your grain out of the mud for three hundred years, my lord. This winter we'd like it back. Shall we discuss it over bread, or over pitchforks?",
+  "color": "#4D7C0F" }
