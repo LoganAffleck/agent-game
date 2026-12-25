@@ -11,7 +11,7 @@ const fs = require('fs');
 const path = require('path');
 
 const RES = ['food', 'wood', 'stone', 'ore', 'gold'];
-const JOBS = ['farmers', 'loggers', 'quarriers', 'miners', 'merchants', 'scholars', 'builders', 'soldiers'];
+const JOBS = ['farmers', 'loggers', 'quarriers', 'miners', 'merchants', 'scholars', 'builders', 'soldiers', 'rogues'];
 const TERRAIN = ['plains', 'river', 'forest', 'hills', 'mountains'];
 const PHASES = ['diplomacy', 'trade', 'research', 'production', 'construction', 'military', 'expansion', 'events', 'upkeep', 'score'];
 
@@ -86,6 +86,18 @@ function makeCtx(world, mods, catalog) {
       return ev;
     },
     // tell a specific player something (shows up in their next state view)
+    // v2: shared rogue budget. crime/espionage/etc. call claimRogues(name, n) to take rogues for an operation;
+    // returns how many were actually available (rogues = actions[name].workers.rogues, set by core each round).
+    _rogues: {},
+    claimRogues(name, n) {
+      const left = ctx._rogues[name] || 0;
+      const got = Math.max(0, Math.min(left, Math.floor(Number(n) || 0)));
+      ctx._rogues[name] = left - got;
+      return got;
+    },
+    roguesLeft(name) { return ctx._rogues[name] || 0; },
+    // v2: gaussian-ish noise in [-1,1] (sum of 3 uniforms), for luck rolls
+    noise() { return (rng() + rng() + rng()) / 1.5 - 1; },
     notify(name, text) {
       const p = world.players[name];
       if (p) p.inbox.push(`[R${world.round}] ${text}`);
@@ -208,6 +220,9 @@ const corePhases = {
       const sp = SPECIALS.find((s) => s.id === p.special) || {};
       const spm = sp.mods || {};
       const unrest = p.happiness < 25 ? -0.25 : p.happiness > 80 ? 0.1 : 0;
+      // v2: harvest luck — every realm rolls each round, roughly -30%..+30% on all production
+      const luck = Math.round(ctx.noise() * 30) / 100;
+      p.lastLuck = luck;
       const out = { food: 0, wood: 0, stone: 0, ore: 0, gold: 0 };
       // tile-based jobs
       const capacity = { farmers: [], loggers: [], quarriers: [], miners: [] };
@@ -221,15 +236,20 @@ const corePhases = {
         const res = caps[0].res;
         let made = 0;
         for (const c of caps) { const k = Math.min(n, c.slots); made += k * c.yield; n -= k; }
-        made += n * 0.4; // overflow workers on crowded land
+        made += n * 0.3; // overflow workers on crowded land (v2: 0.3, and overflow is not boosted by multipliers below)
+        p.__overflow = (p.__overflow || {}); p.__overflow[res] = n * 0.3;
         out[res] += made;
       }
       out.gold += wk.miners * 0.15 + wk.merchants * 0.8;
       const mult = (r) => 1 + (m[r + 'Mult'] || 0) + (spm[r + 'Mult'] || 0) + m.prodMult + unrest;
-      for (const r of RES) out[r] = Math.max(0, Math.round(out[r] * mult(r)));
+      for (const r of RES) {
+        const ov = (p.__overflow || {})[r] || 0;
+        out[r] = Math.max(0, Math.round(((out[r] - ov) * mult(r) + ov * (1 + unrest)) * (1 + luck)));
+      }
+      delete p.__overflow;
       if (sp.flat) for (const [r, n] of Object.entries(sp.flat)) out[r] += n;
       ctx.give(p, out);
-      p.lastProduction = out;
+      p.lastProduction = out; p.lastProduction.luck = luck;
       p.lastWorkers = wk;
     }
   },
@@ -342,6 +362,7 @@ function resolveRound(world, rawActions, mods) {
     }
     actions[p.name] = a; warnings[p.name] = w;
   }
+  for (const p of ctx.alive()) ctx._rogues[p.name] = actions[p.name].workers.rogues || 0;
   for (const phase of PHASES) {
     if (corePhases[phase]) corePhases[phase](world, actions, ctx);
     for (const m of mods) {

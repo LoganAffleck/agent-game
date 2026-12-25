@@ -1,0 +1,414 @@
+{
+ "seed": 5,
+ "players": {
+  "Marrow": {
+   "name": "Marrow",
+   "persona": "",
+   "alive": true,
+   "pop": 56,
+   "res": {
+    "food": 100,
+    "wood": 96,
+    "stone": 68,
+    "ore": 12,
+    "gold": 6
+   },
+   "tiles": {
+    "total": 14,
+    "plains": 2,
+    "river": 2,
+    "forest": 3,
+    "hills": 6,
+    "mountains": 1
+   },
+   "special": "ancient_grove",
+   "specialDesc": "Ancient grove: +30% wood",
+   "buildings": {},
+   "happiness": 65,
+   "lastWorkers": {},
+   "inbox": [],
+   "score": 0,
+   "scoreBreakdown": {},
+   "ext": {
+    "diplomacy": {
+     "pactRounds": 0,
+     "kept": 0,
+     "renounced": 0
+    },
+    "military": {
+     "wins": 0,
+     "losses": 0,
+     "defended": 0,
+     "fallen": 0,
+     "raidsWon": 0,
+     "tilesTaken": 0,
+     "tilesLost": 0,
+     "soldiersLost": 0,
+     "kills": 0,
+     "lootTaken": 0,
+     "lootLost": 0,
+     "weariness": 0,
+     "betrayals": 0
+    },
+    "techs": [],
+    "research": {
+     "target": null,
+     "queue": [],
+     "progress": {},
+     "bank": 0,
+     "done": {},
+     "lastInsight": 0
+    }
+   },
+   "stats": {
+    "born": 0,
+    "starved": 0,
+    "emigrated": 0,
+    "immigrated": 0,
+    "killed": 0
+   }
+  },
+  "Vesper": {
+   "name": "Vesper",
+   "persona": "",
+   "alive": true,
+   "pop": 31,
+   "res": {
+    "food": 114,
+    "wood": 41,
+    "stone": 80,
+    "ore": 36,
+    "gold": 54
+   },
+   "tiles": {
+    "total": 9,
+    "plains": 2,
+    "river": 3,
+    "forest": 2,
+    "hills": 0,
+    "mountains": 2
+   },
+   "special": "none",
+   "specialDesc": "No special feature",
+   "buildings": {},
+   "happiness": 58,
+   "lastWorkers": {},
+   "inbox": [],
+   "score": 0,
+   "scoreBreakdown": {},
+   "ext": {
+    "diplomacy": {
+     "pactRounds": 0,
+     "kept": 0,
+     "renounced": 0
+    },
+    "military": {
+     "wins": 0,
+     "losses": 0,
+     "defended": 0,
+     "fallen": 0,
+     "raidsWon": 0,
+     "tilesTaken": 0,
+     "tilesLost": 0,
+     "soldiersLost": 0,
+     "kills": 0,
+     "lootTaken": 0,
+     "lootLost": 0,
+     "weariness": 0,
+     "betrayals": 0
+    },
+    "techs": [],
+    "research": {
+     "target": null,
+     "queue": [],
+     "progress": {},
+     "bank": 0,
+     "done": {},
+     "lastInsight": 0
+    }
+   },
+   "stats": {
+    "born": 0,
+    "starved": 0,
+    "emigrated": 0,
+    "immigrated": 0,
+    "killed": 0
+   }
+  },
+  "Quill": {
+   "name": "Quill",
+   "persona": "",
+   "alive": true,
+   "pop": 60,
+   "res": {
+    "food": 61,
+    "wood": 55,
+    "stone": 71,
+    "ore": 16,
+    "gold": 42
+   },
+   "tiles": {
+    "total": 15,
+    "plains": 3,
+    "river": 4,
+    "forest": 1,
+    "hills": 4,
+    "mountains": 3
+   },
+   "special": "ancient_grove",
+   "specialDesc": "Ancient grove: +30% wood",
+   "buildings": {},
+   "happiness": 46,
+   "lastWorkers": {},
+   "inbox": [],
+   "score": 0,
+   "scoreBreakdown": {},
+   "ext": {
+    "diplomacy": {
+     "pactRounds": 0,
+     "kept": 0,
+     "renounced": 0
+    },
+    "military": {
+     "wins": 0,
+     "losses": 0,
+     "defended": 0,
+     "fallen": 0,
+     "raidsWon": 0,
+     "tilesTaken": 0,
+     "tilesLost": 0,
+     "soldiersLost": 0,
+     "kills": 0,
+     "lootTaken": 0,
+     "lootLost": 0,
+     "weariness": 0,
+     "betrayals": 0
+    },
+    "techs": [],
+    "research": {
+     "target": null,
+     "queue": [],
+     "progress": {},
+     "bank": 0,
+     "done": {},
+     "lastInsight": 0
+    }
+   },
+   "stats": {
+    "born": 0,
+    "starved": 0,
+    "emigrated": 0,
+    "immigrated": 0,
+    "killed": 0
+   }
+  },
+  "Brannoch": {
+   "name": "Brannoch",
+   "persona": "",
+   "alive": true,
+   "pop": 55,
+   "res": {
+    "food": 179,
+    "wood": 78,
+    "stone": 87,
+    "ore": 35,
+    "gold": 35
+   },
+   "tiles": {
+    "total": 8,
+    "plains": 1,
+    "river": 2,
+    "forest": 1,
+    "hills": 2,
+    "mountains": 2
+   },
+   "special": "marble_cliffs",
+   "specialDesc": "Marble cliffs: +30% stone",
+   "buildings": {},
+   "happiness": 47,
+   "lastWorkers": {},
+   "inbox": [],
+   "score": 0,
+   "scoreBreakdown": {},
+   "ext": {
+    "diplomacy": {
+     "pactRounds": 0,
+     "kept": 0,
+     "renounced": 0
+    },
+    "military": {
+     "wins": 0,
+     "losses": 0,
+     "defended": 0,
+     "fallen": 0,
+     "raidsWon": 0,
+     "tilesTaken": 0,
+     "tilesLost": 0,
+     "soldiersLost": 0,
+     "kills": 0,
+     "lootTaken": 0,
+     "lootLost": 0,
+     "weariness": 0,
+     "betrayals": 0
+    },
+    "techs": [],
+    "research": {
+     "target": null,
+     "queue": [],
+     "progress": {},
+     "bank": 0,
+     "done": {},
+     "lastInsight": 0
+    }
+   },
+   "stats": {
+    "born": 0,
+    "starved": 0,
+    "emigrated": 0,
+    "immigrated": 0,
+    "killed": 0
+   }
+  },
+  "Ilse": {
+   "name": "Ilse",
+   "persona": "",
+   "alive": true,
+   "pop": 31,
+   "res": {
+    "food": 194,
+    "wood": 52,
+    "stone": 66,
+    "ore": 37,
+    "gold": 10
+   },
+   "tiles": {
+    "total": 10,
+    "plains": 3,
+    "river": 2,
+    "forest": 2,
+    "hills": 2,
+    "mountains": 1
+   },
+   "special": "fertile_delta",
+   "specialDesc": "Fertile delta: +25% food",
+   "buildings": {},
+   "happiness": 65,
+   "lastWorkers": {},
+   "inbox": [],
+   "score": 0,
+   "scoreBreakdown": {},
+   "ext": {
+    "diplomacy": {
+     "pactRounds": 0,
+     "kept": 0,
+     "renounced": 0
+    },
+    "military": {
+     "wins": 0,
+     "losses": 0,
+     "defended": 0,
+     "fallen": 0,
+     "raidsWon": 0,
+     "tilesTaken": 0,
+     "tilesLost": 0,
+     "soldiersLost": 0,
+     "kills": 0,
+     "lootTaken": 0,
+     "lootLost": 0,
+     "weariness": 0,
+     "betrayals": 0
+    },
+    "techs": [],
+    "research": {
+     "target": null,
+     "queue": [],
+     "progress": {},
+     "bank": 0,
+     "done": {},
+     "lastInsight": 0
+    }
+   },
+   "stats": {
+    "born": 0,
+    "starved": 0,
+    "emigrated": 0,
+    "immigrated": 0,
+    "killed": 0
+   }
+  }
+ },
+ "wilds": [
+  "mountains",
+  "hills",
+  "plains",
+  "river",
+  "forest",
+  "plains",
+  "forest",
+  "mountains",
+  "river",
+  "hills",
+  "plains",
+  "mountains",
+  "plains",
+  "forest",
+  "mountains",
+  "river",
+  "forest",
+  "plains",
+  "river",
+  "hills",
+  "river",
+  "hills",
+  "river",
+  "river",
+  "mountains",
+  "hills",
+  "forest",
+  "hills",
+  "plains",
+  "hills",
+  "hills",
+  "plains",
+  "plains",
+  "river",
+  "river",
+  "hills",
+  "mountains",
+  "forest",
+  "mountains",
+  "hills"
+ ],
+ "modules": [
+  {
+   "id": "diplomacy",
+   "author": "Marrow",
+   "file": "diplomacy.js"
+  },
+  {
+   "id": "events",
+   "author": "Ilse",
+   "file": "events.js"
+  },
+  {
+   "id": "military",
+   "author": "Brannoch",
+   "file": "military.js"
+  },
+  {
+   "id": "research",
+   "author": "Quill",
+   "file": "research.js"
+  },
+  {
+   "id": "scoring",
+   "author": "Ilse",
+   "file": "scoring.js"
+  },
+  {
+   "id": "trade",
+   "author": "Vesper",
+   "file": "trade.js"
+  }
+ ]
+}

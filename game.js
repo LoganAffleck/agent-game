@@ -84,8 +84,13 @@ function view(name) {
   for (const m of M) if (typeof m.view === 'function') { try { const v = m.view(p, w, ctx); if (v) L.push(...[].concat(v)); } catch (e) { L.push(`[${m.id} view error ${e.message}]`); } }
   L.push('--- Rivals ---');
   for (const o of Object.values(w.players)) if (o.name !== name) {
-    let s = `${o.name}: ${o.alive ? '' : '(fallen) '}pop ${o.pop}, land ${o.tiles.total}, happy ${o.happiness}, score ${o.score}`;
-    for (const m of M) if (typeof m.publicView === 'function') { try { const v = m.publicView(o, w, ctx); if (v) s += ', ' + v; } catch (_) {} }
+    // v2 fog of war: rivals are seen in rough bands unless some module grants intel (module.reveal(viewer, target, world) === true)
+    const seen = M.some((m) => { try { return typeof m.reveal === 'function' && m.reveal(name, o, w) === true; } catch (_) { return false; } });
+    const band = (v, step) => { const lo = Math.floor(v / step) * step; return `${lo}-${lo + step}`; };
+    let s = seen
+      ? `${o.name} [INTEL]: ${o.alive ? '' : '(fallen) '}pop ${o.pop}, land ${o.tiles.total}, happy ${o.happiness}, score ${o.score}, res ${fmtBundle(o.res)}, buildings ${fmtBundle(o.buildings)}`
+      : `${o.name}: ${o.alive ? '' : '(fallen) '}pop ~${band(o.pop, o.pop < 100 ? 20 : 100)}, land ${o.tiles.total}, mood ${o.happiness >= 70 ? 'content' : o.happiness >= 40 ? 'uneasy' : 'restless'}, score ~${band(o.score, 100)}`;
+    for (const m of M) if (typeof m.publicView === 'function') { try { const v = m.publicView(o, w, ctx, seen); if (v) s += ', ' + v; } catch (_) {} }
     L.push(s);
   }
   L.push(`Wild tiles left: ${w.wilds.length}`);
@@ -106,8 +111,10 @@ function help() {
   for (const m of M) for (const [k, d] of Object.entries(m.actionFields || {})) L.push(`  "${k}": ${d}   // [${m.id} by ${m.author}]`);
   L.push('}', 'BUILDINGS:');
   for (const [k, v] of Object.entries(cat)) L.push(`  ${k}: ${fmtBundle(v.cost)}; labor ${v.labor}; ${v.desc}${v.requires ? '; requires tech ' + v.requires : ''}`);
-  L.push('JOB YIELDS: farmers 2.5 food on plains (6/tile), 3 on river (8/tile); loggers 2 wood (forest 6/tile); quarriers 1.5 stone (hills 5/tile); miners 1.2 ore +0.15 gold (mountains 4/tile); overflow 0.4; merchants 0.8 gold; scholars feed research; builders give labor; soldiers eat 1.5 food.');
-  L.push('UPKEEP: 1 food per person. Starvation kills. Growth needs food surplus, housing, happiness>=30. Happiness<25 = -25% production; <20 = emigration.');
+  L.push('JOB YIELDS: farmers 2.5 food on plains (6/tile), 3 on river (8/tile); loggers 2 wood (forest 6/tile); quarriers 1.5 stone (hills 5/tile); miners 1.2 ore +0.15 gold (mountains 4/tile); overflow 0.3 (not boosted by multipliers); merchants 0.8 gold; scholars feed research; builders give labor; soldiers eat 1.5 food; rogues are spent by covert modules (unused rogues do nothing).');
+  L.push('HARVEST LUCK: every realm rolls each round: all production x (1 + luck), luck roughly -30%..+30% (shown as luck in Last production).');
+  L.push('FOG OF WAR: rivals are shown in rough bands; exact numbers ([INTEL]) need intel from a covert module.');
+  L.push('UPKEEP: 1 food per person (soldiers 1.5). Starvation kills 1 per 2 food short. GROWTH happens only if, AFTER eating, stored food > half your pop AND pop < housing AND happiness >= 30; births = max(1, floor(pop x (0.04 + growth mods) x happiness/60)). Happiness<25 = -25% production; <20 = emigration.');
   for (const m of M) if (m.rulesText) L.push(`[${m.id}] ${m.rulesText}`);
   return L.join('\n');
 }

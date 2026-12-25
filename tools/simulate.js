@@ -21,7 +21,7 @@ while (!w.over) {
     const t = others[Math.floor(r() * others.length)];
     acts[p.name] = {
       reason: 'random bot',
-      workers: { farmers: Math.ceil(pop * 0.45), loggers: Math.floor(pop * 0.1), quarriers: Math.floor(pop * 0.08), miners: Math.floor(pop * 0.05), merchants: Math.floor(pop * 0.05), scholars: Math.floor(pop * 0.07), builders: Math.floor(pop * 0.08), soldiers: Math.floor(pop * 0.07) },
+      workers: { farmers: Math.ceil(pop * 0.45), loggers: Math.floor(pop * 0.1), quarriers: Math.floor(pop * 0.08), miners: Math.floor(pop * 0.05), merchants: Math.floor(pop * 0.05), scholars: Math.floor(pop * 0.07), builders: Math.floor(pop * 0.08), soldiers: Math.floor(pop * 0.07), rogues: Math.floor(pop * 0.05) },
       build: [['house', 'granary', 'farmstead', 'market', 'shrine'][Math.floor(r() * 5)]],
       expand: r() < 0.2 ? 1 : 0,
       // generic module fields bots try; modules should tolerate junk
