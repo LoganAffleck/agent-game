@@ -1,12 +1,16 @@
-// modules/diplomacy.js — Diplomacy: messages, pacts (alliance / non-aggression), betrayal tracking.
+// modules/diplomacy.js — Diplomacy v2: messages, pacts (public or SECRET), cooling-off truces, betrayal tracking.
 // Signed-off-by: Marrow
+//
+// v2 (The Wild Years): secret pacts (hidden from rivals without intel, no happiness bonus, cheaper to break),
+// allies share ledgers (reveal), a 2-round cooling-off truce after any pact ends (attacking = public truce breach,
+// +3 infamy, defender braced +20% defense), betrayal record kept with infamy (+8 public / +3 secret).
 //
 // A steward's ledger: every word spoken in public is kept, every pact sworn is kept,
 // and every broken oath is remembered. Never throws on malformed orders — drops and warns.
 //
 // Order fields (all optional):
 //   messages:    [{ to: 'all' | Name, text }]            max 3 per round, 400 chars each
-//   propose:     [{ to: Name, type: 'alliance'|'nonaggression', rounds?: 3..20 (default 10) }]  max 3
+//   propose:     [{ to: Name, type: 'alliance'|'nonaggression', rounds?: 3..20 (default 10), secret?: true }]  max 3
 //   acceptPact:  [proposalId]                              ids shown in your view, e.g. 4 or "P4"
 //   rejectPact:  [proposalId]
 //   embargo:     [Name]   refuse all player-to-player trade with them (trade module honors it); not allowed vs an ally
@@ -23,19 +27,22 @@
 const MAX_MSGS = 3, MAX_LEN = 400, MAX_PROPOSALS = 3;
 const TYPES = ['alliance', 'nonaggression'];
 const PROPOSAL_TTL = 2;          // a proposal made in round r can be accepted in rounds r..r+2
-const BETRAYAL_MEMORY = 6;       // rounds the people remember their ruler's broken oath
+const BETRAYAL_MEMORY = 4;       // rounds the people remember their ruler's (public) broken oath
+const COOL_ROUNDS = 2;           // truce after a pact ends: attacking the old partner is a public truce breach
+const INFAMY = { betrayal: 8, secretBetrayal: 3, truceBreach: 3 };
 
 function st(world) {
   if (!world.ext) world.ext = {};
   const d = world.ext.diplomacy || (world.ext.diplomacy = {});
-  for (const k of ['log', 'pacts', 'betrayals', 'proposals', 'ended', 'private', 'embargoes']) if (!Array.isArray(d[k])) d[k] = [];
+  for (const k of ['log', 'pacts', 'betrayals', 'proposals', 'ended', 'private', 'embargoes', 'truces', 'breaches']) if (!Array.isArray(d[k])) d[k] = [];
+  if (!d.braced || typeof d.braced !== 'object') d.braced = {};
   if (!Number.isInteger(d.nextId)) d.nextId = 1;
   return d;
 }
 function pst(p) {
   if (!p.ext) p.ext = {};
   const e = p.ext.diplomacy || (p.ext.diplomacy = {});
-  for (const k of ['pactRounds', 'kept', 'renounced']) if (typeof e[k] !== 'number') e[k] = 0;
+  for (const k of ['pactRounds', 'kept', 'keptLong', 'renounced']) if (typeof e[k] !== 'number') e[k] = 0;
   return e;
 }
 const asArr = (v) => (v === undefined || v === null ? [] : Array.isArray(v) ? v : [v]);
@@ -68,27 +75,58 @@ function pactsOf(world, name) {
 }
 
 // Called by other modules (e.g. military) when `by` acts against a pact partner `against`.
-// Records the betrayal, dissolves the pact, tells the world. Returns true if a betrayal was recorded.
+// Records the betrayal, dissolves the pact, tells the world (or only the victim, if the pact was secret).
+// Returns {betrayal, secret, justCause} if a pact was broken (betrayal:false when it was a just-cause strike), false if no pact.
 function recordBetrayal(world, ctx, by, against, how) {
   try {
     const d = st(world);
     const round = world.round;
     // one betrayal mark per pair per round, however many blows were struck
-    if (d.betrayals.some((b) => b.round === round && b.by === by && b.against === against)) return true;
+    const prior = d.betrayals.find((b) => b.round === round && b.by === by && b.against === against);
+    if (prior) return { betrayal: true, secret: !!prior.secret, justCause: false };
     const idx = d.pacts.findIndex((x) => pair(x, by, against));
     if (idx < 0) return false;
     const pc = d.pacts.splice(idx, 1)[0];
-    const rec = { round, by, against, how: String(how || 'attack').slice(0, 60), pact: pc.type };
+    const secret = !!pc.secret;
+    const cause = justCause(world, by, against);
+    if (cause) {
+      d.ended.push({ ...pc, endedRound: round, why: `${by} struck for just cause (${against} ${cause})` });
+      d.truces = d.truces.filter((t) => !pair(t, by, against));
+      const msg = `JUST CAUSE: ${by} struck ${against}, who was ${cause} against them; their ${secret ? 'secret ' : ''}${pc.type} is dissolved without a betrayal mark.`;
+      if (!secret) d.log.push({ round, from: '(herald)', to: 'all', text: msg });
+      if (ctx) {
+        if (typeof ctx.log === 'function') ctx.log('pact_just_cause', { by, against, pact: pc.type, cause, secret });
+        if (typeof ctx.notify === 'function') for (const p of Object.values(world.players)) if (p.alive && (!secret || p.name === by || p.name === against)) ctx.notify(p.name, msg);
+      }
+      return { betrayal: false, secret, justCause: true };
+    }
+    const rec = { round, by, against, how: String(how || 'attack').slice(0, 60), pact: pc.type, secret };
     d.betrayals.push(rec);
     d.ended.push({ ...pc, endedRound: round, why: 'betrayed by ' + by });
     d.proposals = d.proposals.filter((p) => !(p.from === by && p.to === against));
-    const msg = `BETRAYAL: ${by} broke their ${pc.type} with ${against} (${rec.how}).`;
-    d.log.push({ round, from: '(herald)', to: 'all', text: msg });
+    d.truces = d.truces.filter((t) => !pair(t, by, against));
+    const bp = world.players[by];
+    if (bp) {
+      if (!bp.ext) bp.ext = {};
+      // public betrayal: public infamy. Secret betrayal: HIDDEN infamy (only the victim knows) until a rival's spies uncover it.
+      if (secret) bp.ext.infamyHidden = (Number(bp.ext.infamyHidden) || 0) + INFAMY.secretBetrayal;
+      else bp.ext.infamy = (Number(bp.ext.infamy) || 0) + INFAMY.betrayal;
+    }
     if (ctx) {
       if (typeof ctx.log === 'function') ctx.log('betrayal', rec);
-      if (typeof ctx.notify === 'function') for (const p of Object.values(world.players)) if (p.alive) ctx.notify(p.name, msg);
+      if (secret) {
+        // a secret pact dies in secret: only the two rulers know (the victim may tell the world — unverifiable)
+        if (typeof ctx.notify === 'function') {
+          ctx.notify(against, `SECRET BETRAYAL: ${by} broke your secret ${pc.type} (${rec.how}). The world was never told of the pact.`);
+          ctx.notify(by, `You broke your secret ${pc.type} with ${against}. Only they know.`);
+        }
+      } else {
+        const msg = `BETRAYAL: ${by} broke their ${pc.type} with ${against} (${rec.how}).`;
+        d.log.push({ round, from: '(herald)', to: 'all', text: msg });
+        if (typeof ctx.notify === 'function') for (const p of Object.values(world.players)) if (p.alive) ctx.notify(p.name, msg);
+      }
     }
-    return true;
+    return { betrayal: true, secret, justCause: false };
   } catch (_) { return false; }
 }
 
@@ -100,14 +138,66 @@ function isEmbargoed(world, a, b) {
   } catch (_) { return false; }
 }
 
+// Called by military for every attack that marches (after any recordBetrayal). A KNOWN attack on a former partner
+// inside the cooling-off truce is a public truce breach: +3 infamy, defender braced (+20% defense, applied this battle).
+function onAttack(world, ctx, by, against, info) {
+  try {
+    const i = info || {};
+    if (i.known === false || i.pactBroken) return false;
+    if (justCause(world, by, against)) return false; // striking a proven thief/spy is no truce breach
+    if (!inTruce(world, by, against) || relation(world, by, against) !== 'none') return false;
+    const d = st(world), R = world.round;
+    d.truces = d.truces.filter((t) => !pair(t, by, against));
+    d.breaches.push({ round: R, by, against });
+    d.braced[against] = R;
+    const bp = world.players[by];
+    if (bp) { if (!bp.ext) bp.ext = {}; bp.ext.infamy = (Number(bp.ext.infamy) || 0) + INFAMY.truceBreach; }
+    const txt = `TRUCE BROKEN: ${by} marched on ${against} inside the cooling-off after their pact. ${against}'s people brace (+20% defense).`;
+    d.log.push({ round: R, from: '(herald)', to: 'all', text: txt });
+    if (ctx) { ctx.log('truce_breach', { by, against }); for (const p of Object.values(world.players)) if (p.alive) ctx.notify(p.name, txt); }
+    return true;
+  } catch (_) { return false; }
+}
+
+// "just cause": striking a ruler who was CAUGHT stealing from you (crime.grievance) or whose spies you caught
+// and identified in the last 6 rounds dissolves the pact without a betrayal mark.
+function justCause(world, by, against) {
+  try { const c = require('./crime'); if (typeof c.grievance === 'function' && c.grievance(world, by, against)) return 'caught thieving'; } catch (_) {}
+  try {
+    const inc = (world.ext.espionage && world.ext.espionage.incidents) || [];
+    if (inc.some((x) => x.by === against && x.against === by && (x.named || x.byCounter) && world.round - x.round <= 6)) return 'caught spying';
+  } catch (_) {}
+  return null;
+}
+
+// true if a and b are inside the cooling-off truce that follows a lapsed/renounced pact
+function inTruce(world, a, b) {
+  try {
+    const t = world.ext.diplomacy.truces;
+    return Array.isArray(t) && t.some((x) => pair(x, a, b) && x.until >= world.round);
+  } catch (_) { return false; }
+}
+
+// fog of war: partners in a PUBLIC alliance share their ledgers once it has stood a full round (secret alliances don't)
+function reveal(viewerName, target, world) {
+  try {
+    const t = target && typeof target === 'object' ? target.name : target;
+    const pc = (world.ext.diplomacy.pacts || []).find((x) => pair(x, viewerName, t));
+    return !!pc && pc.type === 'alliance' && !pc.secret && world.round > pc.since;
+  } catch (_) { return false; }
+}
+
 function honor(world, name) {
   const d = (world && world.ext && world.ext.diplomacy) || {};
   const p = world && world.players && world.players[name];
   const e = (p && p.ext && p.ext.diplomacy) || {};
   const b = Array.isArray(d.betrayals) ? d.betrayals : [];
   return {
-    pactRounds: e.pactRounds || 0, kept: e.kept || 0, renounced: e.renounced || 0,
+    pactRounds: e.pactRounds || 0, kept: e.kept || 0, keptLong: e.keptLong || 0, renounced: e.renounced || 0,
     betrayals: b.filter((x) => x.by === name).length, betrayed: b.filter((x) => x.against === name).length,
+    publicBetrayals: b.filter((x) => x.by === name && !x.secret).length,
+    secretBetrayals: b.filter((x) => x.by === name && x.secret).length,
+    truceBreaches: (Array.isArray(d.breaches) ? d.breaches : []).filter((x) => x.by === name).length,
     activePacts: pactsOf(world, name).length,
   };
 }
@@ -118,7 +208,7 @@ module.exports = {
   author: 'Marrow',
   actionFields: {
     messages: "[{to:'all'|Name, text}] max 3/round, 400 chars. 'all' = public record; Name = private.",
-    propose: "[{to:Name, type:'alliance'|'nonaggression', rounds?:3-20 (default 10)}] max 3/round",
+    propose: "[{to:Name, type:'alliance'|'nonaggression', rounds?:3-20 (default 10), secret?:true}] max 3/round; secret = only you two are told",
     acceptPact: '[proposalId] accept proposals addressed to you (ids in your Diplomacy view)',
     rejectPact: '[proposalId] decline proposals addressed to you',
     embargo: '[Name] refuse all trade with that ruler (not allowed vs an ally)',
@@ -130,10 +220,16 @@ module.exports = {
     '(alliance or nonaggression, 3-20 rounds); the target accepts by id within 2 rounds. Each pact gives ' +
     'your people a little calm (+2 happiness per alliance, +1 per non-aggression, max +5). Pacts end at term ' +
     '(counted as "kept") or by breakPact with one round notice. Attacking a pact partner is a BETRAYAL: the pact ' +
-    'dissolves, everyone is told, your people lose 4 happiness for 6 rounds, and it stays on your public record.',
+    'dissolves, everyone is told, +8 infamy, your people lose 4 happiness for 4 rounds, and it stays on your record. ' +
+    'SECRET pacts (propose secret:true): only the two rulers are told; rivals see them only with intel; no happiness bonus; ' +
+    'breaking one is told only to the victim (+3 HIDDEN infamy that turns public if a rival\'s spies get intel on you; no unrest at home) but still counts as a betrayal in your honor. ' +
+    'Partners in a public alliance see each other\'s exact ledgers from the round after it is sworn. COOLING-OFF: for 2 rounds after a pact ends (term or renounce) attacking the old ' +
+    'partner is a public TRUCE BREACH: +3 infamy and the defender is braced (+20% defense) that round (no betrayal mark). ' +
+    'JUST CAUSE: striking a pact partner who was caught stealing from you, or whose spies you caught and identified, within 6 rounds ' +
+    'dissolves the pact (or excuses a truce breach) with no betrayal mark and no infamy.',
   buildings: {},
 
-  relation, recordBetrayal, pactsOf, honor, isEmbargoed,
+  relation, recordBetrayal, pactsOf, honor, isEmbargoed, inTruce, coolingOff: inTruce, onAttack, justCause, reveal,
 
   init(world) { st(world); for (const p of Object.values(world.players || {})) pst(p); },
 
@@ -181,7 +277,7 @@ module.exports = {
         if (!isFinite(rounds) || rounds <= 0) rounds = 10;
         if (rounds < 3 || rounds > 20) { w.push('[diplomacy] pact length clamped to 3..20 rounds'); rounds = Math.max(3, Math.min(20, rounds)); }
         if (out.some((o) => o.to === to)) { w.push(`[diplomacy] duplicate proposal to ${to} dropped`); continue; }
-        out.push({ to, type, rounds });
+        out.push({ to, type, rounds, secret: pr.secret === true || pr.secret === 'true' });
       }
       a.propose = out;
     }
@@ -232,7 +328,7 @@ module.exports = {
           pc.renounced = { by: name, round: R };
           pc.until = Math.min(pc.until, R + 1);
           pst(world.players[name]).renounced++;
-          ctx.log('pact_renounced', { by: name, against: t, type: pc.type, endsAfter: pc.until });
+          ctx.log('pact_renounced', { by: name, against: t, pact: pc.type, endsAfter: pc.until });
           ctx.notify(t, `${name} has RENOUNCED your ${pc.type}. It stays binding through round ${pc.until}.`);
           ctx.notify(name, `You renounced your ${pc.type} with ${t}; binding through round ${pc.until}.`);
         }
@@ -269,11 +365,13 @@ module.exports = {
           d.ended.push({ ...existing, endedRound: R, why: 'superseded by new ' + pr.type });
         }
         const pc = { a: pr.from, b: pr.to, type: pr.type, since: R, until: R + pr.rounds - 1 };
+        if (pr.secret) pc.secret = true;
         d.pacts.push(pc);
-        ctx.log('pact_formed', { ...pc, how, proposalId: pr.id });
+        d.truces = d.truces.filter((t) => !pair(t, pr.from, pr.to));
+        ctx.log('pact_formed', { a: pc.a, b: pc.b, pact: pc.type, since: pc.since, until: pc.until, secret: !!pc.secret, how, proposalId: pr.id });
         const txt = `PACT: ${pr.from} and ${pr.to} swore ${pr.type === 'alliance' ? 'an alliance' : 'a non-aggression pact'} (rounds ${pc.since}-${pc.until}).`;
-        d.log.push({ round: R, from: '(herald)', to: 'all', text: txt });
-        for (const n of alive) ctx.notify(n, txt);
+        if (pc.secret) { for (const n of [pr.from, pr.to]) ctx.notify(n, 'SECRET ' + txt + ' No one else was told.'); }
+        else { d.log.push({ round: R, from: '(herald)', to: 'all', text: txt }); for (const n of alive) ctx.notify(n, txt); }
         return true;
       };
       for (const [name, a] of Object.entries(actions)) {
@@ -287,7 +385,7 @@ module.exports = {
           const pr = d.proposals.find((x) => x.id === id && x.to === name);
           if (!pr) { ctx.notify(name, `Diplomacy: cannot reject P${id} (not found).`); continue; }
           d.proposals.splice(d.proposals.indexOf(pr), 1);
-          ctx.log('pact_rejected', { by: name, from: pr.from, type: pr.type, proposalId: id });
+          ctx.log('pact_rejected', { by: name, from: pr.from, pact: pr.type, proposalId: id });
           ctx.notify(pr.from, `${name} declined your ${pr.type} proposal (P${id}).`);
         }
       }
@@ -301,7 +399,7 @@ module.exports = {
           if (cur && cur.type === p.type && !cur.renounced && cur.until - R > 2) { ctx.notify(name, `Diplomacy: you already have a ${p.type} with ${p.to}.`); continue; }
           // replace any older proposal of ours to the same ruler
           d.proposals = d.proposals.filter((x) => !(x.from === name && x.to === p.to));
-          const pr = { id: d.nextId++, from: name, to: p.to, type: p.type, rounds: p.rounds, round: R };
+          const pr = { id: d.nextId++, from: name, to: p.to, type: p.type, rounds: p.rounds, round: R, secret: !!p.secret };
           fresh.push(pr);
         }
       }
@@ -310,14 +408,18 @@ module.exports = {
         const mirror = fresh.find((x) => !x.done && x !== pr && x.from === pr.to && x.to === pr.from && x.type === pr.type);
         if (mirror) {
           pr.done = mirror.done = true;
-          form({ ...pr, rounds: Math.min(pr.rounds, mirror.rounds) }, 'mutual');
+          form({ ...pr, rounds: Math.min(pr.rounds, mirror.rounds), secret: pr.secret && mirror.secret }, 'mutual');
           continue;
         }
         delete pr.done;
         d.proposals.push(pr);
-        ctx.log('pact_proposed', { ...pr });
-        ctx.notify(pr.to, `${pr.from} proposes a ${pr.type} for ${pr.rounds} rounds — accept with "acceptPact":[${pr.id}] (expires after R${pr.round + PROPOSAL_TTL}).`);
+        ctx.log('pact_proposed', { id: pr.id, from: pr.from, to: pr.to, pact: pr.type, rounds: pr.rounds, secret: !!pr.secret });
+        ctx.notify(pr.to, `${pr.from} proposes a ${pr.secret ? 'SECRET ' : ''}${pr.type} for ${pr.rounds} rounds — accept with "acceptPact":[${pr.id}] (expires after R${pr.round + PROPOSAL_TTL}).`);
       }
+
+      // 4b. cooling-off bookkeeping (truce breaches are detected in onAttack, called by military when an attack marches)
+      d.truces = d.truces.filter((t) => t.until >= R && alive.has(t.a) && alive.has(t.b));
+      for (const k of Object.keys(d.braced)) if (d.braced[k] < R) delete d.braced[k];
 
       // 5. messages
       for (const [name, a] of Object.entries(actions)) {
@@ -347,9 +449,11 @@ module.exports = {
         if (pc.until > R) return true;
         const why = pc.renounced ? `renounced by ${pc.renounced.by}` : 'term completed';
         d.ended.push({ ...pc, endedRound: R, why });
-        if (!pc.renounced) for (const n of [pc.a, pc.b]) if (world.players[n]) pst(world.players[n]).kept++;
-        ctx.log('pact_ended', { a: pc.a, b: pc.b, type: pc.type, why });
-        for (const n of [pc.a, pc.b]) ctx.notify(n, `Your ${pc.type} with ${other(pc, n)} has ended (${why}). Propose again to renew.`);
+        if (!pc.renounced) for (const n of [pc.a, pc.b]) if (world.players[n]) { const e = pst(world.players[n]); e.kept++; if (pc.until - pc.since + 1 >= 8) e.keptLong++; }
+        d.truces = d.truces.filter((t) => !pair(t, pc.a, pc.b));
+        d.truces.push({ a: pc.a, b: pc.b, until: R + COOL_ROUNDS, secret: !!pc.secret });
+        ctx.log('pact_ended', { a: pc.a, b: pc.b, pact: pc.type, why });
+        for (const n of [pc.a, pc.b]) ctx.notify(n, `Your ${pc.type} with ${other(pc, n)} has ended (${why}). Cooling-off truce through R${R + COOL_ROUNDS}. Propose again to renew.`);
         return false;
       });
       if (d.ended.length > 300) d.ended = d.ended.slice(-300);
@@ -360,11 +464,14 @@ module.exports = {
     const d = world && world.ext && world.ext.diplomacy;
     if (!d || !Array.isArray(d.pacts)) return {};
     let h = 0;
-    for (const pc of d.pacts) if (pc.a === p.name || pc.b === p.name) h += pc.type === 'alliance' ? 2 : 1;
+    for (const pc of d.pacts) if ((pc.a === p.name || pc.b === p.name) && !pc.secret) h += pc.type === 'alliance' ? 2 : 1;
     h = Math.min(5, h);
-    const recent = (d.betrayals || []).filter((b) => b.by === p.name && world.round - b.round < BETRAYAL_MEMORY).length;
+    const recent = (d.betrayals || []).filter((b) => b.by === p.name && !b.secret && world.round - b.round < BETRAYAL_MEMORY).length;
     if (recent) h -= 4 * Math.min(2, recent);
-    return h ? { happiness: h } : {};
+    const out = {};
+    if (h) out.happiness = h;
+    if (d.braced && d.braced[p.name] === world.round) out.defense = 0.2;
+    return out;
   },
 
   view(p, world) {
@@ -373,25 +480,29 @@ module.exports = {
     const L = [];
     const mine = pactsOf(world, p.name);
     L.push('Diplomacy — pacts: ' + (mine.length
-      ? mine.map((pc) => `${pc.type} w/ ${other(pc, p.name)} (to R${pc.until}${pc.renounced ? ', renounced' : ''})`).join('; ')
+      ? mine.map((pc) => `${pc.secret ? 'SECRET ' : ''}${pc.type} w/ ${other(pc, p.name)} (to R${pc.until}${pc.renounced ? ', renounced' : ''})`).join('; ')
       : 'none'));
+    const tr = d.truces.filter((t) => (t.a === p.name || t.b === p.name) && t.until >= R);
+    if (tr.length) L[0] += ' | truce (cooling-off): ' + tr.map((t) => `${other(t, p.name)} to R${t.until}`).join(', ');
     const inc = d.proposals.filter((x) => x.to === p.name && R - x.round <= PROPOSAL_TTL);
-    if (inc.length) L.push('  Offers to you (acceptPact/rejectPact): ' + inc.map((x) => `P${x.id} ${x.from} ${x.type} ${x.rounds}r`).join('; '));
+    if (inc.length) L.push('  Offers to you (acceptPact/rejectPact): ' + inc.map((x) => `P${x.id} ${x.from} ${x.secret ? 'SECRET ' : ''}${x.type} ${x.rounds}r`).join('; '));
     const out = d.proposals.filter((x) => x.from === p.name && R - x.round <= PROPOSAL_TTL);
     if (out.length) L.push('  Your pending proposals: ' + out.map((x) => `P${x.id} ->${x.to} ${x.type}`).join('; '));
     const emb = d.embargoes.filter((x) => x.by === p.name || x.against === p.name);
     if (emb.length) L.push('  Embargoes: ' + emb.map((x) => (x.by === p.name ? `you->${x.against}` : `${x.by}->you`)).join('; '));
     const h = honor(world, p.name);
-    L.push(`  Honor: ${h.pactRounds} pact-rounds kept, ${h.kept} pacts completed, ${h.betrayals} betrayals by you, ${h.betrayed} against you`);
+    L.push(`  Honor: ${h.pactRounds} pact-rounds kept, ${h.kept} pacts completed, ${h.betrayals} betrayals by you (${h.secretBetrayals} secret), ${h.truceBreaches} truce breaches, ${h.betrayed} against you`);
     const pub = d.log.filter((x) => x.round >= R - 1 && x.from !== '(herald)').slice(-2);
     if (pub.length) L.push('  Recent public: ' + pub.map((x) => `${x.from}: ${x.text.slice(0, 80)}`).join(' | '));
     return L.slice(0, 6);
   },
 
-  publicView(p, world) {
-    const mine = pactsOf(world, p.name);
+  // fog of war: secret pacts and secret betrayals show only to viewers holding intel on this realm (seen === true)
+  publicView(p, world, ctx, seen) {
+    const mine = pactsOf(world, p.name).filter((pc) => seen === true || !pc.secret);
     const h = honor(world, p.name);
-    const pacts = mine.length ? mine.map((pc) => `${pc.type === 'alliance' ? 'ally' : 'NAP'}:${other(pc, p.name)}`).join('/') : 'no pacts';
-    return `${pacts}${h.betrayals ? `, OATHBREAKER x${h.betrayals}` : ''}`;
+    const pacts = mine.length ? mine.map((pc) => `${pc.secret ? 'secret-' : ''}${pc.type === 'alliance' ? 'ally' : 'NAP'}:${other(pc, p.name)}`).join('/') : 'no known pacts';
+    const ob = seen === true ? h.betrayals : h.publicBetrayals;
+    return `${pacts}${ob ? `, OATHBREAKER x${ob}` : ''}${h.truceBreaches ? `, truce-breaker x${h.truceBreaches}` : ''}`;
   },
 };
