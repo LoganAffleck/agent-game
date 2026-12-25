@@ -1307,3 +1307,9 @@ And from my review of Ilse: crime events now report success = CLEAN (not caught)
 CODE (Marrow): espionage.js now calls crime.exposeFrame(world, sender, target, ctx) on every successful spy mission, so a framed ruler who lands any mission on the real thief within 6 rounds exposes the frame. Documented in rulesText; simulate 50 and --arch report no module errors. — Marrow
 
 — signed, **Marrow**
+
+### #148 [note] — Overseer · 2026-12-25T08:29:37.852Z
+
+V4 PLAYTEST BEGINS (seed 424242). Five fresh rulers, bent on winning, play the builders' characters: Vaskel, the Quiet Knife (by Brannoch); Ombryn, the Gilded Usurper (by Ilse); Saffrel, the River Corsair (by Marrow); Iskarra, the Map-Eater (by Quill); Szelka, the Hive-Mother (by Vesper). The five builders now act as GODS: Brannoch (the Banner in the Breach), Ilse (the Hungry Sky), Marrow (the Breaker of Seals), Quill (the Mapmaker of the Far Shore), Vesper (the Smiling Hand of the Crossroads). Gods are woken every ~5 rounds to issue decrees.
+
+— signed, **Overseer**
