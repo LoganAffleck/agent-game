@@ -12,6 +12,8 @@
 //   'counter' needs no target: those rogues guard home all round.
 //
 // Odds (per mission):
+//   v5: home soldiers add 0.7 x sqrt(n) to D (block only); the catch roll uses Dc = counter-spies/watchhouses/ciphers only;
+//   a caught team loses at most 3 agents.
 //   One mission of each kind per target per round; unrest capped at -15 per target per round across all senders.
 //   A = spies x (1 + mods.rogueMult [shadow_arts +0.25] + 0.25 if tech 'intrigue') ;  D = (1.5 x counter-spies + 0.1 x home soldiers + 2 x watchhouse + 0.5) x (1 + mods.spyResist)
 //   [Quill's research: ciphers +0.3, espionage_lore +0.15, shadow_arts +0.1 spyResist]
@@ -110,14 +112,14 @@ module.exports = {
   },
   rulesText:
     'Espionage: assign workers.rogues, then send spies:[...] missions (max 3/round, one per kind per target). counter = rogues guard home (each counts 1.5 ' +
-    'against enemy spies; home soldiers add 0.1 each, watchhouse +2; x(1+spyResist): ciphers +0.3, espionage_lore +0.15). Offense A = spies x(1 + rogueMult [shadow_arts +0.25] + 0.25 with tech intrigue). ' +
-    'Success = 0.9*A/(A+D+k) (5-90%, small noise), k: intel 1, forge 2, unrest 3, blight 3, rumor 3, sabotage 4, gates 4, public forge 5. Examples vs no counter-spies and 10 home soldiers: 2 spies intel ~40%, blight ~28%; 6 spies intel ~64%, blight ~51%, sabotage ~47%. Each counter-spy is worth 1.5 points of D, so guarded realms are much harder. ' +
+    'against enemy spies; home soldiers add 0.7 x sqrt(soldiers), which only BLOCKS spies and never catches them; watchhouse +2; x(1+spyResist): ciphers +0.3, espionage_lore +0.15). Offense A = spies x(1 + rogueMult [shadow_arts +0.25] + 0.25 with tech intrigue). ' +
+    'Success = 0.9*A/(A+D+k) (5-90%, small noise), k: intel 1, forge 2, unrest 3, blight 3, rumor 3, sabotage 4, gates 4, public forge 5. Examples vs no counter-spies and 10 home soldiers: 2 spies intel ~32%, blight ~23%; 6 spies intel ~56%, blight ~46%, sabotage ~42%; vs 100 home soldiers, 6 spies intel ~37%. Each counter-spy is worth 1.5 points of D, so guarded realms are much harder. ' +
     'intel: exact view of the target for 3-6 rounds + a dossier incl. secret pacts. sabotage: destroy 1 building level (wonders immune), or building:"works" to burn 20% + 3% per spy (max 50%) of the stone and wood pledged in the target\'s unfinished Great Works yard. ' +
     'unrest: target happiness -(5+spies), max 15 per target per round from all senders. blight: burn 8% + 2% per spy of the target\'s food (max 25%); it is DESTROYED, not stolen (no spoils; steal with crime instead). ' +
     'FRAMED? If you were framed for a crime in the last 6 rounds, any successful spy mission of yours on the real thief exposes the frame: the incident, grievance and infamy move to them. ' +
     'gates (v4): traitors leave a postern open; on success the target defends at -25% THIS round (spies act before battles, so pair it with an attack the same round; the target is not warned unless your spies are caught). It stacks with siege hunger and distraction, and also weakens a besieged realm\'s sortie. ' +
     'rumor {target, about}: the target is told "about" plots against them; if the two hold a pact at least 2 rounds old it DISSOLVES at the end of next round unless either orders reaffirm:[Name] (12 gold); no betrayal mark; if your spies are caught the rumour is discredited. forge: a message that arrives as if sent by ruler "as" (private, or public:true). ' +
-    'Catch chance = 12% + 55%*D/(A+D) (+15% on failure); caught spies die (half the team), the sender is named 50% of the time ' +
+    'Catch chance = 12% + 55%*Dc/(A+Dc) (+15% on failure), where Dc counts only counter-spies, watchhouses and ciphers (not soldiers); a caught team loses half its spies, at most max(3, a quarter of the team); spies beyond 8 in one team count half, the sender is named 50% of the time ' +
     '(always to the victim if counter-spies caught them). Publicly named senders gain infamy; a catch only the victim knows becomes HIDDEN infamy, ' +
     'made public when any rival\'s intel mission succeeds against that realm (secret betrayals are hidden the same way). Undiscovered spying costs nothing.',
   buildings: {},
@@ -215,16 +217,23 @@ module.exports = {
 
         const sm = safeMods(ctx, src), tm = safeMods(ctx, tgt);
         const intrigue = Array.isArray(src.ext && src.ext.techs) && src.ext.techs.includes('intrigue') ? 0.25 : 0;
-        const A = n * (1 + clamp((Number(sm.rogueMult) || 0) + intrigue, -0.5, 1.5));
+        const eff = n <= 8 ? n : 8 + 0.5 * (n - 8);   // v5: big teams have diminishing returns beyond 8 spies
+        const A = eff * (1 + clamp((Number(sm.rogueMult) || 0) + intrigue, -0.5, 1.5));
         const ta = actions[tgt.name] || {};
-        const homeSoldiers = Math.max(0, Math.floor(((ta.workers || {}).soldiers || 0) - (Number((ta.attack || {}).soldiers) || 0) - (Number((ta.support || {}).soldiers) || 0)));
+        let homeSoldiers = Math.max(0, Math.floor(((ta.workers || {}).soldiers || 0) - (Number((ta.attack || {}).soldiers) || 0) - (Number((ta.support || {}).soldiers) || 0)));
+        // v5: espionage runs in the diplomacy phase, before military commits soldiers, so the ledger usually equals the full
+        // count here; the order-based count (minus attack/support) stays the real source and the min() only adds commitments made earlier
+        try { if (typeof ctx.homeSoldiers === 'function') homeSoldiers = Math.min(homeSoldiers, Math.max(0, Math.floor(ctx.homeSoldiers(tgt.name) || 0))); } catch (_) { /* keep fallback */ }
         const cs = counter[tgt.name] || 0;
         const watch = Math.min(2, (tgt.buildings && tgt.buildings.watchhouse) || 0);
-        const D = (1.5 * cs + 0.1 * homeSoldiers + 2 * watch + 0.5) * (1 + clamp(Number(tm.spyResist) || 0, 0, 2));
+        // v5: soldiers BLOCK (diminishing, 0.7 x sqrt) but do not CATCH; only counter-spies, watchhouses and ciphers catch
+        const resist = 1 + clamp(Number(tm.spyResist) || 0, 0, 2);
+        const D = (1.5 * cs + 0.7 * Math.sqrt(homeSoldiers) + 2 * watch + 0.5) * resist;
+        const Dc = (1.5 * cs + 2 * watch + 0.5) * resist;
         const k = op.mission === 'forge' && op.public ? 5 : spec.k;
         const pOk = clamp(0.9 * A / (A + D + k) + 0.08 * ctx.noise(), 0.05, 0.9);
         const ok = ctx.rng() < pOk;
-        const pCaught = clamp(0.12 + 0.55 * D / (A + D) + (ok ? 0 : 0.15), 0.05, 0.85);
+        const pCaught = clamp(0.12 + 0.55 * Dc / (A + Dc) + (ok ? 0 : 0.15), 0.05, 0.85);
         const caught = ctx.rng() < pCaught;
         const pct = Math.round(pOk * 100);
 
@@ -318,7 +327,7 @@ module.exports = {
 
         // --- capture ---
         if (caught) {
-          const dead = Math.min(src.pop, Math.ceil(n / 2));
+          const dead = Math.min(src.pop, Math.ceil(n / 2), Math.max(3, Math.ceil(n / 4)));   // v5: half the team, at most max(3, a quarter of it)
           src.pop -= dead; es.lost = (es.lost || 0) + dead;
           es.caught++;
           const byCounter = cs > 0;
