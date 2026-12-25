@@ -41,7 +41,7 @@ if (cmd === 'missions') {
   const spec = { seed: world.seed, god: a.god, to: a.to, mission: a.mission, target: a.target, res: a.res, amount: a.amount, rounds: a.rounds, gift: a.gift, curse: a.curse, text: a.text === true ? '' : a.text, at: new Date().toISOString() };
   // validate now against the current world (the engine re-validates when it ingests next round)
   world.round = Math.min(world.round, world.maxRounds);
-  const err = divine.validate(world, spec);
+  const err = divine.validateDecree(world, spec);
   if (err) { console.log('REJECTED: ' + err); process.exit(0); }
   fs.appendFileSync(path.join(ROOT, 'state', 'decrees.jsonl'), JSON.stringify(spec) + '\n');
   console.log(`DECREE QUEUED: ${spec.to} — ${divine.describe({ ...spec, amount: spec.amount })} within ${spec.rounds} rounds. It reaches them at the start of the next round.`);

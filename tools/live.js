@@ -35,7 +35,7 @@ for (const p of rd(path.join(ROOT, 'board', 'posts.jsonl'))) {
 // turns (play-phase reasoning)
 const ORD = ['reason', 'workers', 'build', 'expand', '__submittedAt', '__missing'];
 for (const c of rd(path.join(ROOT, 'log', 'choices.jsonl'))) {
-  const key = `r${String(c.round).padStart(2, '0')}-${c.player}`;
+  const key = `${version}-r${String(c.round).padStart(2, '0')}-${c.player}`;
   if (seen.turns[key]) continue;
   const act = c.action || {};
   const extras = Object.entries(act).filter(([k, v]) => !ORD.includes(k) && v != null && !(Array.isArray(v) && !v.length) && !(typeof v === 'object' && !Array.isArray(v) && !Object.keys(v).length))
@@ -56,7 +56,7 @@ for (const r of rounds) {
   if (r.round <= seen.rounds) continue;
   const ev = r.events.filter((e) => !SKIP.test(e.type)).slice(0, 40).map((e) => { const { round, type, ...rest } = e; return { type, text: clip(JSON.stringify(rest), 240) }; });
   const msgs = r.events.filter((e) => e.type === 'message').slice(0, 12).map((e) => ({ from: e.from || e.player || '', to: e.to || '', text: clip(e.text || JSON.stringify(e), 300) }));
-  put(`rounds/r${String(r.round).padStart(2, '0')}`, { seq: r.round, round: r.round, events: ev, messages: msgs, counts: r.events.reduce((m, e) => ((m[e.type] = (m[e.type] || 0) + 1), m), {}), version });
+  put(`rounds/${version}-r${String(r.round).padStart(2, '0')}`, { seq: r.round, round: r.round, events: ev, messages: msgs, counts: r.events.reduce((m, e) => ((m[e.type] = (m[e.type] || 0) + 1), m), {}), version });
   seen.rounds = r.round;
 }
 // status every call

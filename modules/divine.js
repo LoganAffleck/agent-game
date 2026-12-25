@@ -112,7 +112,7 @@ module.exports = {
   id: 'divine',
   title: 'The Gods',
   author: 'Overseer',
-  CATALOGUE, gods, validate, queue, tempMod, describe,
+  CATALOGUE, gods, validateDecree: validate, queue, tempMod, describe,
   actionFields: {
     worship: '"GodName" — choose your patron (once at the start; switching later angers the old god: their open decrees fail)',
     offering: 'n — give n gold to your patron at the temple (counts toward tithe missions; gods remember generosity)',
