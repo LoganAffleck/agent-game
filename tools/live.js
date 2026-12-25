@@ -24,7 +24,7 @@ const version = arg('version', 'v3');
 const minPost = Number(arg('fromPost', 61));
 for (const p of rd(path.join(ROOT, 'board', 'posts.jsonl'))) {
   if (p.id <= seen.board || p.id < minPost) continue;
-  put(`board/p${String(p.id).padStart(4, '0')}`, { seq: p.id, author: p.author, tag: p.tag, text: clip(p.text, 6000), at: p.at, version });
+  put(`board/p${String(p.id).padStart(4, '0')}`, { seq: p.id, author: p.author, tag: p.tag, parent: p.parent || 0, text: clip(p.text, 6000), at: p.at, version });
   seen.board = Math.max(seen.board, p.id);
 }
 

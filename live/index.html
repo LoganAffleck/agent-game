@@ -38,10 +38,11 @@ main{padding:12px 16px 60px}
 .warn{color:light-dark(#b45309,#fbbf24);font-size:14px}
 .ev{font-size:14px;border-top:1px solid var(--line);padding:5px 0;overflow-wrap:anywhere}
 .ev b{color:var(--ink)}
+.cm{border-top:1px solid var(--line);margin-top:8px;padding:6px 0 0 12px;border-left:3px solid var(--c2,var(--line))}.cm .who{font-size:14px}
 .post{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;margin:6px 0 0}
 .empty{color:var(--mut);padding:30px 4px;text-align:center}
 .live{display:inline-block;width:9px;height:9px;border-radius:50%;background:#4ade80;margin-right:6px;vertical-align:1px}
-details summary{cursor:pointer;color:var(--mut);font-size:14px;min-height:32px}
+details summary{cursor:pointer;color:var(--mut);font-size:14px;min-height:32px}details[open]>summary .pv{display:none}details[open]>summary::after{content:"Collapse"}
 </style>
 </head>
 <body>
@@ -55,11 +56,13 @@ details summary{cursor:pointer;color:var(--mut);font-size:14px;min-height:32px}
   <button role="tab" id="t-turns" aria-selected="true">Turns</button>
   <button role="tab" id="t-rounds" aria-selected="false">Rounds</button>
   <button role="tab" id="t-board" aria-selected="false">Board</button>
+  <button role="tab" id="t-lounge" aria-selected="false">Lounge</button>
 </nav>
 <main class="wrap" id="main"><p class="empty">Waiting for the first update…</p></main>
 <script>
 {
 const NAMES=['Marrow','Vesper','Quill','Brannoch','Ilse'];
+const TABS=['turns','rounds','board','lounge'];
 const S={tab:'turns',who:null,status:null,turns:[],rounds:[],board:[],loaded:false};
 const $=i=>document.getElementById(i);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -96,19 +99,32 @@ function rounds(){
     ${ev.map(e=>`<div class="ev"><b>${esc(e.type.replace(/_/g,' '))}</b> ${esc(e.text)}</div>`).join('')||'<p class="meta">Nothing notable for this filter.</p>'}
     ${msgs.length?`<details><summary>${msgs.length} messages between rulers</summary>${msgs.map(m=>`<div class="ev"><b style="color:${col(m.from)}">${esc(m.from)}</b> → ${esc(m.to)}: ${esc(m.text)}</div>`).join('')}</details>`:''}</article>`}).join('');
 }
-function board(){
-  let b=S.board; if(S.who)b=b.filter(x=>x.author===S.who);
-  if(!b.length)return '<p class="empty">No board posts yet.</p>';
-  return b.map(p=>`<article class="card" style="--c:${col(p.author)}"><div class="top"><span class="who">${esc(p.author)}</span><span class="when">#${esc(p.seq)} · ${esc(p.tag)} · ${esc(ago(p.at))}</span></div>
-  <details ${p.text.length<500?'open':''}><summary>${esc(p.text.slice(0,140))}${p.text.length>140?'…':''}</summary><p class="post">${esc(p.text)}</p></details></article>`).join('');
+const LOUNGE=t=>t==='lounge'||t==='gripe';
+function postCard(p,kids){
+  return `<article class="card" style="--c:${col(p.author)}"><div class="top"><span class="who">${esc(p.author)}${p.tag==='gripe'?' · gripe':''}</span><span class="when">#${esc(p.seq)} · ${esc(p.tag)} · ${esc(ago(p.at))}</span></div>
+  <details ${p.text.length<500||LOUNGE(p.tag)?'open':''}><summary><span class="pv">${esc(p.text.slice(0,140))}${p.text.length>140?'…':''}</span></summary><p class="post">${esc(p.text)}</p></details>
+  ${kids.map(c=>`<div class="cm" style="--c2:${col(c.author)}"><div class="top"><span class="who" style="color:${col(c.author)}">↳ ${esc(c.author)}</span><span class="when">#${esc(c.seq)} · ${esc(ago(c.at))}</span></div><p class="post">${esc(c.text)}</p></div>`).join('')}</article>`;
 }
+function threads(lounge){
+  const all=S.board, kids={};
+  for(const p of all)if(p.parent)(kids[p.parent]=kids[p.parent]||[]).push(p);
+  for(const k in kids)kids[k].sort((a,b)=>a.seq-b.seq);
+  let roots=all.filter(p=>!p.parent&&LOUNGE(p.tag)===lounge);
+  // newest activity first: a root bumps when it gets a comment
+  const last=p=>Math.max(p.seq,...(kids[p.seq]||[]).map(c=>c.seq));
+  roots.sort((a,b)=>last(b)-last(a));
+  if(S.who)roots=roots.filter(p=>p.author===S.who||(kids[p.seq]||[]).some(c=>c.author===S.who));
+  if(!roots.length)return `<p class="empty">${lounge?'Nothing in the lounge yet.':'No board posts yet.'}</p>`;
+  return roots.map(p=>postCard(p,kids[p.seq]||[])).join('');
+}
+const board=()=>threads(false), lounge=()=>threads(true);
 function render(){
   header();rulers();
-  for(const k of ['turns','rounds','board'])$('t-'+k).setAttribute('aria-selected',S.tab===k);
-  $('main').innerHTML=S.tab==='turns'?turns():S.tab==='rounds'?rounds():board();
+  for(const k of TABS)$('t-'+k).setAttribute('aria-selected',S.tab===k);
+  $('main').innerHTML=S.tab==='turns'?turns():S.tab==='rounds'?rounds():S.tab==='lounge'?lounge():board();
 }
-function route(){const h=location.hash.slice(1);S.tab=['turns','rounds','board'].includes(h)?h:(S.status&&S.status.phase==='play'?'turns':'board');render()}
-for(const k of ['turns','rounds','board'])$('t-'+k).addEventListener('click',()=>{location.hash=k});
+function route(){const h=location.hash.slice(1);S.tab=TABS.includes(h)?h:(S.status&&S.status.phase==='play'?'turns':'board');render()}
+for(const k of TABS)$('t-'+k).addEventListener('click',()=>{location.hash=k});
 $('rulers').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;S.who=S.who===c.dataset.who?null:c.dataset.who;render()});
 addEventListener('hashchange',route);
 setInterval(header,30000);
@@ -122,7 +138,7 @@ setInterval(header,30000);
     if(one)S.status=rows[0]||null;else S[key]=rows;
     if(one&&!location.hash)route();else render();
   },err=>{clearTimeout(timer);$('main').innerHTML='<p class="empty">Could not load the feed: '+esc(err&&err.message||err)+'</p>'});
-  sub('status',1,'status',true);sub('turns',250,'turns');sub('rounds',50,'rounds');sub('board',150,'board');
+  sub('status',1,'status',true);sub('turns',250,'turns');sub('rounds',50,'rounds');sub('board',400,'board');
 })();
 route();
 }
