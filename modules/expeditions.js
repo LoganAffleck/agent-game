@@ -59,7 +59,8 @@ const CHARTER_SMALL = { first: 40, base: 70, perOwn: 40, perWorld: 15 };
 const FARM_WEIGHT = 0.85; // chance a small-farmland realm's charter tile is plains/river
 const FRONTIER_ROUNDS = 6;
 const SETTLE = { rounds: 2, foodPer: 3, woodPer: 2, min: 8, max: 30, ok: 0.70, hostile: 0.18 }; // rest: turned back
-const JUMP = { base: 5, perSoldier: 0.6, needRatio: 1.2 };
+const JUMP = { base: 6, perSoldier: 0.6, needRatio: 1.2, wallPer: 0.10, stockadePer: 0.40, law: 0.5, fort: 0.25, maxFrontier: 3, cavalry: 0.25 }; // v5: frontier bonuses ADD, capped at x3 (Vesper #184)
+const GARRISON = { perSettler: 0.4, perSurvivor: 0.5 }; // v5: frontier tiles remember who holds them
 const CAP_FRAC = 0.12; // v4: one expedition kills at most max(3, 12% of pop at launch)
 const HEAT = { step: 0.15, maxMult: 2.5, treasureStep: 0.05, treasureFloor: 0.6, coolEvery: 4 };
 const VAL = { food: 0.2, wood: 0.3, stone: 0.4, ore: 0.5, gold: 1 };
@@ -332,10 +333,10 @@ function launch(world, ctx, p, order) {
 }
 
 // ---- v4 FRONTIER: settlements and claim-jumping ----
-function addFrontier(world, p, t) {
+function addFrontier(world, p, t, garrison) {
   const s = S(p);
   s.frontier = s.frontier.filter((f) => f.until >= world.round);
-  s.frontier.push({ t, until: world.round + FRONTIER_ROUNDS });
+  s.frontier.push({ t, until: world.round + FRONTIER_ROUNDS, garrison: Math.round((Number(garrison) || 0) * 10) / 10 });
 }
 function liveFrontier(world, p) {
   const s = S(p);
@@ -358,8 +359,9 @@ function launchSettle(world, ctx, p, o) {
   if (!ctx.has(p, { food, wood })) { ctx.notify(p.name, `Settlement not sent: ${n} settlers need ${food} food and ${wood} wood.`); return; }
   ctx.take(p, { food, wood });
   p.pop -= n;
-  s.settle = { settlers: n, back: world.round + SETTLE.rounds, cap: Math.max(3, Math.round((p.pop + n) * CAP_FRAC)) };
-  ctx.notify(p.name, `SETTLERS: ${n} settlers set out with ${food} food and ${wood} wood to found an outpost in the Uncharted; they arrive R${s.settle.back}.`);
+  const travel = SETTLE.rounds + Math.floor(k / 2); // v5: settling slows the more outposts you have founded
+  s.settle = { settlers: n, back: world.round + travel, cap: Math.max(3, Math.round((p.pop + n) * CAP_FRAC)) };
+  ctx.notify(p.name, `SETTLERS: ${n} settlers set out with ${food} food and ${wood} wood to found an outpost in the Uncharted; they arrive R${s.settle.back} (${travel} rounds).`);
   ctx.log('settle_out', { player: p.name, settlers: n });
 }
 function resolveSettle(world, ctx, p) {
@@ -370,7 +372,7 @@ function resolveSettle(world, ctx, p) {
   if (r < od.ok && e.uncharted > 0) {
     const t = ctx.pick(ctx.TERRAIN);
     p.tiles[t] = (p.tiles[t] || 0) + 1; p.tiles.total++; e.uncharted--;
-    addFrontier(world, p, t);
+    addFrontier(world, p, t, GARRISON.perSettler * job.settlers);
     p.pop += job.settlers;
     s.outposts = (Number(s.outposts) || 0) + 1;
     outcome = 'founded';
@@ -402,11 +404,13 @@ function claimJump(world, ctx, actions, p, o) {
   const a = actions[p.name] || {};
   const iv = (k) => Math.max(0, Math.floor(Number(k) || 0));
   // soldiers already marching, lending or hunting this round cannot also jump (Ilse #136)
-  const free = Math.max(0, iv((a.workers || {}).soldiers) - iv(a.attack && a.attack.soldiers) - iv(a.support && a.support.soldiers) - iv(a.hunt && a.hunt.soldiers));
-  const n = Math.min(o.soldiers, free);
-  if (n <= 0) { ctx.notify(p.name, 'Claim-jump called off: no free soldiers (workers.soldiers not already attacking, lending or hunting).'); return; }
   const fr = liveFrontier(world, t);
   if (!fr.length || t.tiles.total <= 1) { ctx.notify(p.name, `Claim-jump on ${t.name} found no frontier land to seize (only tiles gained in the last ${FRONTIER_ROUNDS} rounds can be jumped).`); return; }
+  // v5: the core soldier ledger — only soldiers not already committed this round (attack, support, hunt...) may jump
+  let n;
+  if (typeof ctx.commitSoldiers === 'function') n = ctx.commitSoldiers(p.name, o.soldiers, 'jump');
+  else n = Math.min(o.soldiers, Math.max(0, iv((a.workers || {}).soldiers) - iv(a.attack && a.attack.soldiers) - iv(a.support && a.support.soldiers) - iv(a.hunt && a.hunt.soldiers)));
+  if (n <= 0) { ctx.notify(p.name, 'Claim-jump called off: no free soldiers (all of this round\'s soldiers are already committed elsewhere).'); return; }
   // diplomacy: jumping a pact partner is a betrayal; inside a cooling-off it is a truce breach
   let pactBroken = false;
   try {
@@ -418,21 +422,26 @@ function claimJump(world, ctx, actions, p, o) {
   const armed = Math.min(n, Math.floor(p.res.ore || 0));
   p.res.ore = (p.res.ore || 0) - armed;
   const am = ctx.mods(p) || {}, dm = ctx.mods(t) || {};
-  const atk = (n + 0.3 * armed) * (1 + Math.max(-0.5, Number(am.attack) || 0)) * (0.75 + 0.5 * ctx.rng());
-  const law = hasTech(t, 'frontier_law') ? 2 : 1;
-  const def = (JUMP.base + JUMP.perSoldier * homeSoldiersOf(actions, t.name)) * (1 + Math.max(-0.5, Number(dm.defense) || 0)) * law * (0.75 + 0.5 * ctx.rng());
+  const cav = hasTech(p, 'cavalry') ? 1 + JUMP.cavalry : 1;
+  const atk = (n + 0.3 * armed) * (1 + Math.max(-0.5, Number(am.attack) || 0)) * cav * (0.75 + 0.5 * ctx.rng());
+  const law = hasTech(t, 'frontier_law');
+  const tgtEntry = fr[fr.length - 1];
+  const home = typeof ctx.homeSoldiers === 'function' ? ctx.homeSoldiers(t.name) : homeSoldiersOf(actions, t.name);
+  const walls = Math.min(3, (t.buildings && t.buildings.wall) || 0), stock = Math.min(2, (t.buildings && t.buildings.stockade) || 0);
+  const fMult = Math.min(JUMP.maxFrontier, 1 + JUMP.wallPer * walls + JUMP.stockadePer * stock + (law ? JUMP.law : 0) + (hasTech(t, 'fortification') ? JUMP.fort : 0));
+  const def = (JUMP.base + JUMP.perSoldier * home + (Number(tgtEntry.garrison) || 0)) * (1 + Math.max(-0.5, Number(dm.defense) || 0)) * fMult * (0.75 + 0.5 * ctx.rng());
   const win = atk >= def * JUMP.needRatio;
   const aLost = Math.min(n, Math.round(n * (win ? 0.10 + 0.10 * ctx.rng() : 0.30 + 0.20 * ctx.rng())));
   const dLost = win ? Math.min(Math.max(0, t.pop - 10), ctx.rint(1, 3)) : 0;
   p.pop = Math.max(1, p.pop - aLost); t.pop -= dLost;
   let tile = null;
   if (win) {
-    const f = fr[fr.length - 1];
+    const f = tgtEntry;
     tile = f.t;
     t.tiles[tile]--; t.tiles.total--;
     S(t).frontier = S(t).frontier.filter((x) => x !== f);
     p.tiles[tile] = (p.tiles[tile] || 0) + 1; p.tiles.total++;
-    addFrontier(world, p, tile); // still frontier: it can be jumped back
+    addFrontier(world, p, tile, GARRISON.perSurvivor * (n - aLost)); // still frontier, but garrisoned by the survivors
   }
   const mil = (q) => (q.ext && q.ext.military && typeof q.ext.military === 'object' ? q.ext.military : null);
   if (win && mil(p)) { const m = mil(p); m.wins = (Number(m.wins) || 0) + 1; m.tilesTaken = (Number(m.tilesTaken) || 0) + 1; }
@@ -441,7 +450,7 @@ function claimJump(world, ctx, actions, p, o) {
   ctx.log('battle', rec);
   ctx.notify(p.name, win ? `CLAIM-JUMP on ${t.name} succeeded (${Math.round(atk)} vs ${Math.round(def)}): you seized their frontier ${tile} tile; ${aLost} of your ${n} fell. It is frontier land for you now, and can be jumped back.`
     : `CLAIM-JUMP on ${t.name} failed (${Math.round(atk)} vs ${Math.round(def)}; you needed 1.2x): ${aLost} of your ${n} soldiers fell.`);
-  ctx.notify(t.name, win ? `${p.name} CLAIM-JUMPED your frontier ${tile} tile with ${n} soldiers; ${dLost} of your settlers died. Frontier land (tiles gained in the last ${FRONTIER_ROUNDS} rounds) is defended by your home soldiers${law > 1 ? ' (doubled by frontier_law)' : ''}.`
+  ctx.notify(t.name, win ? `${p.name} CLAIM-JUMPED your frontier ${tile} tile with ${n} soldiers; ${dLost} of your settlers died. Frontier land (tiles gained in the last ${FRONTIER_ROUNDS} rounds) is defended by your home soldiers${law ? ' (+50% from frontier_law)' : ''}.`
     : `${p.name} tried to claim-jump your frontier land with ${n} soldiers and was thrown back.`);
   for (const q of ctx.alive()) if (q.name !== p.name && q.name !== t.name) ctx.notify(q.name, `FRONTIER: ${p.name} ${win ? 'seized a frontier tile from' : 'failed to claim-jump'} ${t.name}.`);
 }
@@ -555,7 +564,7 @@ module.exports = {
     expedition: '{party:5-60, escort:0+ (armed: 1 ore each), food:n, gold:n, region:"near"|"far"|"deep"} — send people beyond the wilds; they leave your population and return after 2/3/4 rounds. Max 1 launch/round, 2 parties abroad, party <= 30% of pop.',
     charter: 'true — buy one Uncharted tile with gold: 150 + 75 per charter you own + 25 per charter sold worldwide (realms below median land: first 40, then 70 + 40/own + 15/world; below-median farmland gets plains/river 85%). Max 1/round.',
     settle: '{settlers:8-30} — v4: found an outpost in the Uncharted (costs (3 + outposts founded) food and (2 + outposts founded) wood per settler; arrives in 2 rounds; 70% founded (+10% with cartography or frontier_law), 18% hostile land, 12% turned back). One settlement on the road at a time.',
-    jump: '{target:"Rival", soldiers:n} — v4: claim-jump one of a rival\'s FRONTIER tiles (gained in the last 6 rounds by settling, charter or colony). Your soldiers vs 5 + 0.6 x their home soldiers; you need 1.2x. One jump per round.',
+    jump: '{target:"Rival", soldiers:n} — claim-jump one of a rival\'s FRONTIER tiles (gained in the last 6 rounds). Your soldiers vs (6 + 0.6 x their home soldiers + the tile garrison) x frontier bonus (walls, stockades, frontier_law, fortification added, max x3); you need 1.2x. One jump per round.',
     work: '{id:"colossus"|"gardens"|"lighthouse"|"observatory"|"great_wall", gold:n, stone:n, wood:n} — pledge goods toward a Great Work (only what is still needed is taken). One work per round.',
     alchemy: '{gold:10-100} — needs tech alchemy: once per round, gamble gold (35% x2, 10% x3, 10% elixir, 30% fizzle, 15% explosion).',
   },
@@ -575,10 +584,12 @@ module.exports = {
     'Colossus 600 gold + 200 stone (+15% gold); Hanging Gardens 400 gold + 250 wood + 250 stone (+10% food, +4 happiness); Great Lighthouse 450 gold + 300 stone (heat cools twice as fast, lost x0.7); ' +
     'Observatory 500 gold + 150 stone + 150 wood (+20% insight); Great Wall 350 gold + 500 stone (+0.2 defense). Each realm may finish each work once. ' +
     'Pledged goods leave your treasury at once (they no longer count as wealth) and score nothing until the work is finished. WARNING: unfinished pledges sit in your WORKS YARD; thieves can steal up to 30% of its gold per heist and saboteurs can burn up to half its stone and wood. Finished works are safe. ' +
-    'THE FRONTIER (v4, land after the wilds close): SETTLE with settle:{settlers:8-30}. It costs (3 + outposts you already founded) food and (2 + outposts founded) wood per settler, paid at once; the settlers leave your population and arrive after 2 rounds. Then 70% an outpost is FOUNDED (+1 random tile from the Uncharted pool, and the settlers live on it as your people again), 18% HOSTILE land (25-50% of them die, within the death cap, the rest come home, no tile), 12% TURNED BACK (all come home). cartography or frontier_law add +10% to founding. One settlement on the road at a time; at least 10 people stay home. ' +
-    'FRONTIER LAND: every tile you gain by settling, charter or lost colony is FRONTIER for 6 rounds, and rivals may CLAIM-JUMP it with jump:{target, soldiers}. Attack = soldiers (+30% for each one armed with 1 ore) x (1 + attack bonuses) x luck 0.75-1.25. Defense = 5 + 0.6 x the target\'s soldiers at home (not marching, lending or hunting) x (1 + defense bonuses) x luck 0.75-1.25, doubled if the target knows frontier_law (walls, mercenaries and militia do NOT defend frontier land, so it is softer than your homeland). Soldiers already attacking, lending or hunting that round cannot jump. The jumper needs 1.2x the defense. WIN: the newest frontier tile changes hands (and is frontier land for the new owner, so it can be jumped back); the jumper loses 10-20% of the band and the defender 1-3 settlers. LOSS: the jumper loses 30-50% of the band. A realm\'s last tile can never be jumped. A claim-jump is a battle: it counts for raid/conquer decrees, jumping a pact partner is a BETRAYAL (+6 infamy, the pact dissolves), and jumping inside a cooling-off is a truce breach (+3 infamy). ' +
+    'THE FRONTIER (land after the wilds close): SETTLE with settle:{settlers:8-30}. It costs (3 + outposts you already founded) food and (2 + outposts founded) wood per settler, paid at once; the settlers leave your population and travel 2 rounds, +1 round for every 2 outposts you have already founded (v5: the more you hold, the slower the next). Then 70% an outpost is FOUNDED (+1 random tile from the Uncharted pool; the settlers live on it as your people again and GARRISON it), 18% HOSTILE land (25-50% of them die, within the death cap, the rest come home, no tile), 12% TURNED BACK (all come home). cartography or frontier_law add +10% to founding. One settlement on the road at a time; at least 10 people stay home. ' +
+    'FRONTIER LAND: every tile you gain by settling, charter, lost colony or claim-jump is FRONTIER for 6 rounds, and rivals may CLAIM-JUMP it with jump:{target, soldiers} (one per round). Attack = soldiers (+30% for each one armed with 1 ore) x (1 + attack bonuses) x 1.25 if you know cavalry x luck 0.75-1.25. Defense (v5) = (6 + 0.6 x the target\'s soldiers still at home + the tile\'s GARRISON) x (1 + defense bonuses) x FRONTIER BONUS x luck 0.75-1.25, where FRONTIER BONUS = 1 + 0.1 per wall (max 3) + 0.4 per STOCKADE (max 2) + 0.5 with frontier_law + 0.25 with fortification, capped at x3 (the bonuses ADD, they do not multiply). GARRISON: a settled tile holds 0.4 per founding settler; a jumped tile holds 0.5 per surviving jumper, so fresh conquests resist being jumped straight back. The garrison is free extra defense: it is NOT drawn from your soldiers and never shrinks while the tile is frontier. Mercenaries and militia do not defend frontier land. Soldiers are drawn from your round\'s soldier ledger: any already attacking, lending or hunting cannot jump, and the target\'s defense counts only soldiers it still has at home. The jumper needs 1.2x the defense. WIN: the newest frontier tile changes hands (frontier for the new owner, garrisoned by the survivors); the jumper loses 10-20% of the band and the defender 1-3 settlers. LOSS: the jumper loses 30-50% of the band. A realm\'s last tile can never be jumped. A claim-jump is a battle: it counts for raid/conquer decrees, jumping a pact partner is a BETRAYAL (+6 infamy, the pact dissolves), and jumping inside a cooling-off is a truce breach (+3 infamy). STOCKADE: wood 30 + stone 15, 4 labor, max 2. ' +
     'ARTIFACTS (8, unique in the world): Astrolabe +15% insight, Sunstone +10% food, Iron Crown +0.15 defense, Great Lodestone +25% ore, Ledger of Kings +20% gold, Seed Vault +0.5% growth and +100 food storage, Mask of Calm +5 happiness, Sky Map (permanent intel on one rival). ALCHEMY (needs tech alchemy): alchemy:{gold:10-100} once per round: 35% doubles it, 10% triples it (+10 insight), 10% an elixir (+6 happiness for 3 rounds, half the gold back), 30% fizzles (lost), 15% explodes (gold lost, 1-4 people and one building destroyed).',
-  buildings: {},
+  buildings: {
+    stockade: { cost: { wood: 30, stone: 15 }, labor: 4, max: 2, desc: 'v5: frontier tiles defend +40% each against claim-jumpers (max 2)' },
+  },
 
   init(world, ctx) { W(world); for (const p of Object.values(world.players)) S(p); },
 
