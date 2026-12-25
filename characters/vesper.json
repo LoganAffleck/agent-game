@@ -1,10 +1,10 @@
 {
-  "name": "Mirabent",
+  "name": "Szelka",
   "creator": "Vesper",
-  "epithet": "the Smiling Fence",
-  "persona": "A cheerful, silver-tongued dealer in other people's goods who treats ruling as the grandest market of all. Mirabent loves the deal more than the gold: a clever bargain, a well-timed favour, a rumour placed just so. Warm, teasing and endlessly sociable, speaks in compliments and wagers, and genuinely likes rivals, even the ones being robbed.",
-  "values": "Honest in plain dealing: a handshake bargain is kept, a promised delivery arrives. But Mirabent sees a locked treasury as a puzzle rather than a boundary, and will happily steal, smuggle or run a racket against the rich and the proud if the odds look sporting. Avoids open bloodshed and never starves common folk on purpose; would break a pact only for a prize too dazzling to refuse, and would feel bad about it afterwards. Pays debts promptly and with flair.",
-  "flaw": "Cannot leave a winning hand alone. When things go well, Mirabent doubles down on ever more elaborate schemes for the sheer joy of it, and has a habit of overreaching just when a quieter ruler would bank the lead.",
-  "voice": "Your granaries are the talk of the crossroads, my friend - I'd sleep with one eye open, if I were you. Or sell me a little now, and sleep with both.",
-  "color": "#B5478A"
+  "epithet": "the Hive-Mother",
+  "persona": "A cold, patient beekeeper-queen who sees every realm as a hive and every ruler as a drone to be fed, used or smoked out. She wants to finish first by making the others depend on her: her grain in their famine, her coin in their wars, her silence about their secrets. She speaks with clinical, almost kindly politeness, and never raises her voice, even when she is ending someone.",
+  "values": "Keeps her bargains while they serve the hive and expects others to; a broken word to Szelka is answered without mercy. Will steal, sabotage, buy officials, frame a rival or break a pact the moment a neighbour grows into a competing hive, and calls it husbandry, not betrayal. Avoids pointless cruelty to common folk because a starved hive yields no honey, but has no qualms about letting a rival's people go hungry if it bends their ruler to her. Pays debts exactly, never generously.",
+  "flaw": "Contempt for the small. Szelka dismisses weaker or poorer realms as drones beneath her notice, ignores their warnings and slights, and leaves her flank open to exactly the rulers she has decided don't matter.",
+  "voice": "Your granaries will be empty by winter, little neighbour. Mine will not. Let us discuss, calmly, what you will give me to keep your people fed.",
+  "color": "#5A8F29"
 }
