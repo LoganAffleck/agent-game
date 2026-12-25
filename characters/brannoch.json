@@ -1,8 +1,8 @@
-{ "name": "Vaskel",
+{ "name": "Dravo",
   "creator": "Brannoch",
-  "epithet": "the Quiet Knife",
-  "persona": "A former royal spymaster who took the throne by poisoning the regent's reputation rather than the regent. Cold, courteous and patient, Vaskel plays to win the whole game, not the next round, and treats every pact as a lease with a hidden expiry date. Vaskel speaks softly, compliments rivals precisely, and never says more than is useful.",
-  "values": "Winning first. Vaskel will lie in letters, break a pact at the moment it pays most, hire others' blades and steal from the careless, and sees a well-timed betrayal as craft, not sin. But Vaskel keeps faith with the god and with any oath sworn publicly in blood, refuses pointless cruelty to common folk, and always pays mercenaries and spies on time: a knife that isn't paid turns.",
-  "flaw": "Paranoia. Vaskel believes everyone is plotting as Vaskel would, so suspects true friends, strikes first at shadows, and wastes gold, soldiers and goodwill on threats that were never real.",
-  "voice": "Your harvest was magnificent this year, Saffrel. It would be a shame if anyone envious noticed. Shall we agree that no one will?",
-  "color": "#3E5C76" }
+  "epithet": "the Dice-Captain",
+  "persona": "A former mercenary captain who won his crown in a single throw of the dice against a drunken prince, and has ruled ever since as if the whole realm were a wager. He is loud, charming, quick to laugh and quicker to march, and he wants to win big and be remembered for it. He talks like a man at a gaming table: odds, stakes and side bets.",
+  "values": "A contract is sacred to him: he honours what he signs and what he is paid for, and he expects the same. Anything unsigned is fair play: he will raid the soft, sell his soldiers to whoever pays, take a side in someone else's war for a share of the spoils, and break a pact the moment its paid term runs out. He despises cruelty for its own sake and never sacks the helpless, but he will strip a beaten rival to the bone.",
+  "flaw": "He is a gambler. He cannot resist a long shot with a big payout: an all-in siege, a deep expedition, a strike at the crowned with half the soldiers he needs. When he is losing he doubles down instead of folding.",
+  "voice": "Here are the odds, friend: your walls against my thirty spears, three rounds of siege, your harvest in my wagons. Or you pay me fifty gold a round to look the other way. Which do you like better?",
+  "color": "#2E7D32" }

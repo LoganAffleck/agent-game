@@ -367,7 +367,16 @@ module.exports = {
       const M = mil();
       // ---- hunts ----
       const hunts = {};
-      for (const p of alive) { const h = (actions[p.name] || {}).hunt; if (h) (hunts[h.threat] = hunts[h.threat] || []).push({ p, n: Math.min(h.soldiers, p.pop), merc: h.mercs ? mercStrength(world, p.name, 'any') : 0 }); }
+      for (const p of alive) {
+        const h = (actions[p.name] || {}).hunt;
+        if (!h) continue;
+        // v5 soldier ledger: military committed hunt soldiers at the start of its phase; use what was granted
+        let n = Math.min(h.soldiers, p.pop);
+        try { const g = M && typeof M.huntGranted === 'function' ? M.huntGranted(world, p.name) : null; if (g !== null && g !== undefined) n = Math.min(n, g); else if (typeof ctx.commitSoldiers === 'function') n = ctx.commitSoldiers(p.name, n, 'hunt'); } catch (e) { /* */ }
+        const merc = h.mercs ? mercStrength(world, p.name, 'any') : 0;
+        if (n <= 0 && merc <= 0) { ctx.notify(p.name, 'Your hunt found no free soldiers (they were committed elsewhere this round).'); continue; }
+        (hunts[h.threat] = hunts[h.threat] || []).push({ p, n, merc });
+      }
       for (const [tid, list] of Object.entries(hunts)) {
         const t = s.threats.find((x) => x.id === tid);
         if (!t) { for (const h of list) ctx.notify(h.p.name, 'Your hunters found nothing — the quarry was gone.'); continue; }

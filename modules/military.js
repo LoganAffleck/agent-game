@@ -29,10 +29,14 @@ const SACK_INFAMY = 3, UNMASK_INFAMY = 4;
 const MAX_LOG = 150;
 const GOALS = ['raid', 'conquer', 'sack', 'granary', 'siege', 'subjugate'];
 const SIEGE_CONQUER = 1.15;   // conquest threshold for an assault after 2+ siege rounds
-const DOUBLE_CONQUER = 2.0;   // ratio that seizes 2 tiles (or ends a realm on its last tile / a vassal)
-const SUBJUGATE_RATIO = 1.5, VASSAL_ROUNDS = 8, VASSAL_TRIBUTE = 0.2;
+const DOUBLE_CONQUER = 2.0;   // ratio that seizes 2 tiles
+const DESTROY_RATIO = 1.6, DESTROY_TILES = 2; // v5: a realm on its last 2 tiles falls to a conquer at 1.6x+
+const GARRISON_ROUNDS = 5, GARRISON_DEF = 0.3, GARRISON_CONQUER = 1.8; // v5: borders that hold
+const RALLY_DEF = 0.25, RALLY_CONQUER = 1.5; // v5: last-place rally
+const SUBJUGATE_RATIO = 1.3, VASSAL_ROUNDS = 8, VASSAL_TRIBUTE = 0.2;
 const SIEGE_FORAGE = 0.4;     // share of the defender's food harvest the camp takes each siege round
-const SIEGE_BREAK = 1.2;      // the defender's field force must beat the camp by this to break the siege
+const SIEGE_BREAK = 1.6;      // v5: the defender must CLEARLY win (field force > 1.6x camp) to break a siege
+const SIEGE_PRESS = 1.2;      // between 1.2x and 1.6x the camp is pressed back (loses 10% and a round of progress) but holds
 const SIEGE_BONUS = 0.08;      // assault bonus per siege round (max 3 rounds)
 const GRANARY_CARRY = 25;     // food each survivor carries on a granary raid
 
@@ -61,6 +65,8 @@ function wstate(world) {
   if (!w.distracted || typeof w.distracted !== 'object') w.distracted = {};
   if (!w.sieges || typeof w.sieges !== 'object') w.sieges = {};
   if (!w.vassals || typeof w.vassals !== 'object') w.vassals = {};
+  if (!Array.isArray(w.garrisons)) w.garrisons = [];
+  if (!w.huntGranted || typeof w.huntGranted !== 'object') w.huntGranted = {};
   return w;
 }
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
@@ -88,7 +94,33 @@ function findPlayerName(world, raw) {
   const want = raw.trim().toLowerCase();
   return Object.keys(world.players || {}).find((n) => n.toLowerCase() === want) || null;
 }
-function canSubjugate(def, att) { return (def.tiles.total || 0) <= 4 || def.pop < att.pop * 0.5; }
+function canSubjugate(def, att) { return (def.tiles.total || 0) <= 6 || def.pop < att.pop * 0.7; }
+// v5 last-place RALLY: the lowest-scoring living realm (3+ realms alive, from R5) defends +25%, can't be eliminated, conquest from it needs 1.5x
+function isRallied(world, name) {
+  try {
+    // v5: one source of truth with Ilse's scoring 'CORNERED' (the last-placed realm from R8); own fallback otherwise
+    const S = world.ext && world.ext.scoring;
+    if (S && typeof S === 'object' && 'cornered' in S) return !!(S.cornered && S.cornered.name === name);
+    if ((world.round || 0) < 8) return false;
+    const alive = Object.values(world.players || {}).filter((q) => q.alive);
+    if (alive.length < 3) return false;
+    const low = alive.slice().sort((a, b) => (num(a.score) - num(b.score)) || (a.name < b.name ? -1 : 1))[0];
+    return !!low && low.name === name && num(low.score) > 0;
+  } catch (e) { return false; }
+}
+// the cornered realm's shield against FALLING lasts only its first 3 rounds in last place (Marrow's review)
+function fallShield(world, name) {
+  try {
+    if (!isRallied(world, name)) return false;
+    const S = world.ext && world.ext.scoring;
+    const since = S && S.cornered && S.cornered.name === name ? num(S.cornered.since) : world.round;
+    return world.round - since <= 3;
+  } catch (e) { return false; }
+}
+function garrisonOf(world, holder, attacker) {
+  const ws = wstate(world);
+  return (ws.garrisons || []).find((g) => g && g.holder === holder && g.from === attacker && g.until >= world.round) || null;
+}
 function barracksMult(p) { return 1 + 0.15 * Math.min(2, (p.buildings && p.buildings.barracks) || 0); }
 function luckRoll(ctx, spread) {
   const n = typeof ctx.noise === 'function' ? ctx.noise() : (ctx.rng() * 2 - 1);
@@ -152,10 +184,14 @@ function defenseOf(world, ctx, def, opts = {}) {
   let mult = 1 + 0.15 * walls + clamp(num(m.defense), -0.5, 1.5);
   const starving = sr >= 1 && (def.res.food || 0) < def.pop;
   if (starving) mult *= 0.8;
+  if (opts.garrison) mult += GARRISON_DEF + clamp(num(m.garrison), 0, 0.5);
+  const rallied = !opts.vsNpc && isRallied(world, def.name);
+  // the +25% defense itself comes from scoring's CORNERED modifier (mods.defense); add it here only if scoring is absent
+  if (rallied && !(world.ext && world.ext.scoring)) mult += RALLY_DEF;
   if (opts.vsNpc) mult += clamp(num(m.npcDefense), 0, 1);
   const distracted = opts.vsNpc ? null : isDistracted(world, def.name, ws, ordered, dHome);
   if (distracted) mult *= DISTRACTED;
-  return { base, mult, dHome, dArmed, mercs, garrison, garrisonFrom, militia, walls, wallsBuilt, distracted, civilians, starving, siegeRounds: sr };
+  return { base, mult, dHome, dArmed, mercs, garrison, garrisonFrom, militia, walls, wallsBuilt, distracted, civilians, starving, siegeRounds: sr, rallied };
 }
 
 module.exports = {
@@ -163,7 +199,7 @@ module.exports = {
   title: 'Military v2 — raids, conquest, sacks, surprise & masked raids',
   author: 'Brannoch',
   actionFields: {
-    attack: '{ target:"Name", soldiers:n, goal:"raid"|"conquer"|"sack"|"granary"|"siege"|"subjugate", disguise?:true, mercs?:true } — one attack per round; 1 food per soldier; armed soldiers use 1 ore each. granary = take food only (30-50%). siege = camp outside, forage 40% of their harvest, see their realm, batter walls each round; re-order every round, then assault with +8%/round (max +24%), conquest at 1.15x after 2 rounds. subjugate = make a small or weaker realm your tribute-paying vassal (1.5x). Conquer at 2x takes 2 tiles, or ends a realm on its last tile. disguise = masked raid (x0.85, 40% unmasked). mercs = your hired company marches too (even one hired this round)',
+    attack: '{ target:"Name", soldiers:n, goal:"raid"|"conquer"|"sack"|"granary"|"siege"|"subjugate", disguise?:true, mercs?:true } — one attack per round; 1 food per soldier; armed soldiers use 1 ore each. granary = take food only (30-50%). siege = camp outside, forage 40% of their harvest, see their realm, batter walls each round; re-order every round, then assault with +8%/round (max +24%), conquest at 1.15x after 2 rounds. subjugate = make a small or weaker realm (6 tiles or fewer, or under 70% of your people) your tribute-paying vassal (1.3x). Conquer at 2x takes 2 tiles; at 1.6x it ends a realm on its last 2 tiles. Conquered land is garrisoned 5 rounds (1.8x to retake). disguise = masked raid (x0.85, 40% unmasked). mercs = your hired company marches too (even one hired this round)',
     support: '{ to:"Name", soldiers:n } — lend defenders to an ally (alliance pact needed) for this round',
   },
   rulesText:
@@ -171,10 +207,10 @@ module.exports = {
     'ATTACK power = soldiers x1.3 if armed (1 ore each, spent) x barracks (+15% each, max 2) x (1 + attack techs) x luck (bell curve 0.4-1.6); a hired company adds x1.2 per point of its strength with mercs:true. ' +
     'DEFENSE = home soldiers x1.3 if armed (0.5 ore each) x barracks + mercs at home x1.2 + allied support + 15% of each ally\'s home soldiers + militia (10% of civilians at 0.6), x (1 + 15% per wall, max 3, + defense techs) x luck (0.6-1.4). ' +
     'Distracted defenders (army away, or hit by barbarians or a fresh disaster last round) get x0.8. Rough odds: 10% of your pop vs a realm with 5% soldiers and 1 wall wins about half the time; against 12% soldiers, 2 walls and an ally it almost never does. That is what sieges are for. ' +
-    `OUTCOMES (ratio = attack/defense): below 1 repulsed. RAID: steal 15-40% of every store (12 per survivor). CONQUER at ${CONQUER_RATIO}x+ (only ${SIEGE_CONQUER}x+ after 2+ siege rounds): take one tile, TWO tiles at ${DOUBLE_CONQUER}x+, and half of each tile's average share of their people moves to you with the land; below the threshold, half a raid. A realm on its LAST tile cannot lose it unless you conquer at ${DOUBLE_CONQUER}x+: then the realm FALLS, and its last tile and half its people are yours. SUBJUGATE (vs a realm with 4 tiles or fewer, or under half your people) at ${SUBJUGATE_RATIO}x+: it becomes your VASSAL for ${VASSAL_ROUNDS} rounds and pays you ${Math.round(VASSAL_TRIBUTE * 100)}% of the food and gold it produced the round before, every round (counted as your spoils); a vassal that attacks its overlord REBELS (win: free; lose: 5% more people lost); below ${SUBJUGATE_RATIO}x a subjugation is just a raid. GRANARY: food only, 30-50% of their food (${GRANARY_CARRY} per survivor), the lean-years prize. ` +
+    `OUTCOMES (ratio = attack/defense): below 1 repulsed. RAID: steal 15-40% of every store (12 per survivor). CONQUER at ${CONQUER_RATIO}x+ (only ${SIEGE_CONQUER}x+ after 2+ siege rounds): take one tile, TWO tiles at ${DOUBLE_CONQUER}x+, and half of each tile's average share of their people moves to you with the land; below the threshold, half a raid. A realm down to its last ${DESTROY_TILES} tiles that loses a conquer at ${DESTROY_RATIO}x+ FALLS: all its land and half its people are yours (a lone last tile is never taken otherwise). GARRISONS: land you conquer is garrisoned for ${GARRISON_ROUNDS} rounds; until then the realm you took it from needs ${GARRISON_CONQUER}x to conquer land back from you, and you defend +${Math.round(GARRISON_DEF * 100)}% against it (others are unaffected; raids still work at 1x). CORNERED (last place, see scoring): the cornered realm defends +${Math.round(RALLY_DEF * 100)}%, needs ${RALLY_CONQUER}x to lose land, and cannot be made to fall during its first 3 rounds in last place; it can still be raided or made a vassal. SUBJUGATE (vs a realm with 6 tiles or fewer, or under 70% of your people) at ${SUBJUGATE_RATIO}x+ (one vassal per overlord at a time): it becomes your VASSAL for ${VASSAL_ROUNDS} rounds and pays you ${Math.round(VASSAL_TRIBUTE * 100)}% of the food and gold it produced the round before, every round (counted as your spoils); a vassal that attacks its overlord REBELS (win: free; lose: 5% more people lost); below ${SUBJUGATE_RATIO}x a subjugation is just a raid. GRANARY: food only, 30-50% of their food (${GRANARY_CARRY} per survivor), the lean-years prize. ` +
     `SACK (atrocity): 1.5x loot, burns a building, kills 5% of civilians, always known, +${SACK_INFAMY} infamy. ` +
     `SIEGE: goal "siege" camps your host outside their walls; RE-ORDER it every round or it goes home. Each siege round: you forage ${Math.round(SIEGE_FORAGE * 100)}% of their food harvest, you see their realm in full ([INTEL]: exact army and stores), they lose 3 happiness, their walls lose a third of their worth (gone after 3 rounds), and both sides lose up to ~10% in skirmishes. ` +
-    `If their home force (soldiers, mercs, allied support, techs, no walls or militia) beats ${SIEGE_BREAK}x your camp, the siege is BROKEN and you lose 25%. ` +
+    `SORTIES: their home force (soldiers, mercs, allied support, techs; no walls or militia) is checked against your camp every round. Above ${SIEGE_BREAK}x the siege is BROKEN and you lose 25%; between ${SIEGE_PRESS}x and ${SIEGE_BREAK}x the camp is PRESSED (you lose 10% and one round of progress) but holds; below that, the siege grinds on. If your hired company is bought away mid-siege, your camp simply shrinks. ` +
     `ASSAULT: a raid, conquer, sack or granary order against a realm you besieged last round gets +${Math.round(SIEGE_BONUS * 100)}% per siege round (max +24%; the siegecraft tech adds more), weakened walls, militia halved after 3 rounds, and defense x0.8 if they are starving (food < pop). The assault ends the siege. If you swear a pact with a realm you are besieging, holding the siege next round is a BETRAYAL. ` +
     `SURPRISE: striking a pact partner gives x${SURPRISE} attack, no allied garrison and 3/4 militia (first siege round only), and diplomacy records the BETRAYAL. ` +
     `DISGUISE (not for sieges): masked raid at x${DISGUISE_POWER} power; ${Math.round(DISGUISE_UNMASK * 100)}% chance you are unmasked (+${UNMASK_INFAMY} infamy, and any pact betrayal is recorded); otherwise the victim sees only "masked raiders". ` +
@@ -186,6 +222,9 @@ module.exports = {
 
   defenseOf,
   marketValue,
+  isRallied,
+  garrisonOf(world, holder, attacker) { try { return garrisonOf(world, holder, attacker); } catch (e) { return null; } },
+  huntGranted(world, name) { try { const ws = wstate(world); return ws.homeRound === world.round && ws.huntGranted && name in ws.huntGranted ? int(ws.huntGranted[name]) : null; } catch (e) { return null; } },
   // {overlord, since, until} if `name` is someone's vassal, else null
   vassalOf(world, name) { try { const v = wstate(world).vassals[name]; return v && v.until >= world.round ? { ...v } : null; } catch (e) { return null; } },
   // {by, rounds} if `name` is under a siege that is active this round (or was held last round), else null
@@ -284,12 +323,24 @@ module.exports = {
           ctx.log('tribute', { vassal: vn, overlord: op.name, food: f, gold: g });
         }
       }
+      // v5: the core soldier ledger. Military commits attack, support and npc hunts at the start of its phase;
+      // later phases (claim-jumps) commit from what is left. Home defense = what the ledger leaves at home.
+      const ledger = typeof ctx.commitSoldiers === 'function' && typeof ctx.homeSoldiers === 'function';
+      ws.huntGranted = {};
       for (const p of alive) {
         const a = actions[p.name] || {};
         const s = int(a.workers && a.workers.soldiers);
-        const hunt = (a.hunt && typeof a.hunt === 'object' ? int(a.hunt.soldiers) : 0) + (a.jump && typeof a.jump === 'object' ? int(a.jump.soldiers) : 0); // npc.js hunts + Quill's claim-jumps
-        const away = (a.attack ? int(a.attack.soldiers) : 0) + (a.support ? int(a.support.soldiers) : 0) + hunt;
-        ws.home[p.name] = Math.max(0, s - away);
+        const jump = a.jump && typeof a.jump === 'object' ? int(a.jump.soldiers) : 0; // Quill commits these later; they don't defend either
+        if (ledger) {
+          if (a.attack) a.attack.soldiers = ctx.commitSoldiers(p.name, int(a.attack.soldiers), 'attack');
+          if (a.support) { a.support.soldiers = ctx.commitSoldiers(p.name, int(a.support.soldiers), 'support'); if (a.support.soldiers <= 0) delete a.support; }
+          if (a.hunt && typeof a.hunt === 'object') ws.huntGranted[p.name] = ctx.commitSoldiers(p.name, int(a.hunt.soldiers), 'hunt');
+          ws.home[p.name] = Math.max(0, ctx.homeSoldiers(p.name) - jump);
+        } else {
+          const hunt = a.hunt && typeof a.hunt === 'object' ? int(a.hunt.soldiers) : 0;
+          ws.huntGranted[p.name] = hunt;
+          ws.home[p.name] = Math.max(0, s - (a.attack ? int(a.attack.soldiers) : 0) - (a.support ? int(a.support.soldiers) : 0) - hunt - jump);
+        }
         support[p.name] = [];
       }
       for (const p of alive) {
@@ -355,6 +406,18 @@ module.exports = {
           const F = Math.max(0, (Ds.base - Ds.militia * 0.6 + allyS) * (1 + clamp(num(ctx.mods(def).defense), -0.5, 1.5)) * luckRoll(ctx, 0.2));
           const dm = ensure(def);
           am.weariness = Math.min(10, am.weariness + 1); am.lastAttackRound = world.round;
+          if (F > SIEGE_PRESS * P && F <= SIEGE_BREAK * P) {
+            const lostP = Math.min(att.pop, Math.ceil(n * 0.1));
+            att.pop -= lostP; att.stats.killed += lostP; am.soldiersLost += lostP;
+            if (mercN > 0 && N && N.mercLoss) { try { N.mercLoss(world, att.name, 0.1, ctx); } catch (e) { /* */ } }
+            sg.rounds = Math.max(0, sg.rounds - 1);
+            if (betrayal) { try { if (diplo && typeof diplo.settleBetrayal === 'function') diplo.settleBetrayal(world, ctx, att.name, def.name, true); } catch (e) { /* */ } } // the camp held
+            const recP = { round: world.round, attacker: att.name, defender: def.name, goal: 'siege', sent: n, outcome: 'siege pressed', ratio: Math.round(P / Math.max(0.5, F) * 100) / 100, attackerLost: lostP, defenderLost: 0, known: true, betrayal };
+            ws.battles.push(recP); ctx.log('battle', recP);
+            ctx.notify(att.name, `SIEGE PRESSED: ${def.name}'s sortie (~${Math.round(F)} vs your camp ~${Math.round(P)}) drove your lines back. You lost ${lostP} and a round of siege progress (now ${sg.rounds}), but the camp holds. Re-order "siege" to stay.`);
+            ctx.notify(def.name, `Your sortie PRESSED ${att.name}'s siege back (you ~${Math.round(F)} vs camp ~${Math.round(P)}; they lost ${lostP}), but the camp holds. Beat them by more than ${SIEGE_BREAK}x to break it.`);
+            continue;
+          }
           if (F > SIEGE_BREAK * P) {
             const lost = Math.min(att.pop, Math.ceil(n * 0.25));
             att.pop -= lost; att.stats.killed += lost; am.soldiersLost += lost; am.losses++; dm.defended++;
@@ -399,7 +462,8 @@ module.exports = {
         const siegeStep = SIEGE_BONUS + clamp(num(aMods.siegecraft), 0, 0.2); // Quill's siegecraft tech adds to the per-round assault bonus
         const aPower = aRaw * (1 + clamp(num(aMods.attack), -0.5, 1)) * (surprise ? SURPRISE : 1) * (disguised ? DISGUISE_POWER : 1) * (1 + siegeStep * siegeRounds) * luckRoll(ctx, 0.6);
 
-        const D = defenseOf(world, ctx, def, { actions, surprise, exclude: att.name, siegeRounds });
+        const garr = garrisonOf(world, def.name, att.name);
+        const D = defenseOf(world, ctx, def, { actions, surprise, exclude: att.name, siegeRounds, garrison: !!garr });
         const dArmedUsed = Math.min(D.dHome, D.dArmed);
         def.res.ore = Math.max(0, (def.res.ore || 0) - Math.ceil(dArmedUsed * 0.5));
         const allies = (support[def.name] || []).filter((s) => { const o = ctx.player(s.from); return o && o.alive && s.n > 0; });
@@ -459,31 +523,45 @@ module.exports = {
           am.losses++; dm.defended++;
           att.happiness = clamp(att.happiness - 5, 0, 100);
           def.happiness = clamp(def.happiness + 2, 0, 100);
-        } else if (order.goal === 'subjugate' && ratio >= SUBJUGATE_RATIO && canSubjugate(def, att)) {
+        } else if (order.goal === 'subjugate' && ratio >= SUBJUGATE_RATIO && canSubjugate(def, att) && !Object.entries(ws.vassals).some(([vn, v]) => v && v.overlord === att.name && vn !== def.name && v.until >= world.round)) {
           outcome = 'subjugated';
           ws.vassals[def.name] = { overlord: att.name, since: world.round, until: world.round + VASSAL_ROUNDS - 1 };
           stealShare(0.1);
           am.wins++; am.vassalsTaken = (am.vassalsTaken || 0) + 1; dm.fallen++;
           def.happiness = clamp(def.happiness - 10, 0, 100);
           for (const o of alive) if (o.name !== att.name && o.name !== def.name) ctx.notify(o.name, `VASSALAGE: ${att.name} has forced ${def.name} to bend the knee for ${VASSAL_ROUNDS} rounds.`);
-        } else if (order.goal === 'conquer' && def.tiles.total <= 1 && ratio >= DOUBLE_CONQUER) {
+        } else if (order.goal === 'conquer' && def.tiles.total <= DESTROY_TILES && ratio >= Math.max(DESTROY_RATIO, garr ? GARRISON_CONQUER : 0, D.rallied ? RALLY_CONQUER : 0) && !fallShield(world, def.name)) {
           outcome = 'destroyed';
           let last = ctx.TERRAIN.find((t) => def.tiles[t] > 0);
           if (!last) { // last tile is barren (weather): take its real terrain and cancel the barren record
             try { const wx = def.ext && def.ext.weather; const bl = wx && Array.isArray(wx.barren) ? wx.barren : []; if (bl.length) { last = bl[0].terrain || bl[0].t || bl[0].kind; wx.barren = []; } } catch (e) { /* */ }
             if (!ctx.TERRAIN.includes(last)) last = 'plains';
           }
-          att.tiles[last] = (att.tiles[last] || 0) + 1; att.tiles.total++;
-          def.tiles[last] = Math.max(0, (def.tiles[last] || 0) - 1); def.tiles.total = Math.max(0, def.tiles.total - 1);
+          const takenAll = [];
+          for (const t of ctx.TERRAIN) { const k = num(def.tiles[t]); for (let i = 0; i < k; i++) takenAll.push(t); if (k > 0) { att.tiles[t] = (att.tiles[t] || 0) + k; att.tiles.total += k; def.tiles[t] = 0; } }
+          // barren (weather) tiles go with the realm: the victor inherits them and they recover onto the victor's land
+          try {
+            const wxD = def.ext && def.ext.weather; const bl = wxD && Array.isArray(wxD.barren) ? wxD.barren : [];
+            if (bl.length) {
+              if (!att.ext.weather || typeof att.ext.weather !== 'object') att.ext.weather = {};
+              if (!Array.isArray(att.ext.weather.barren)) att.ext.weather.barren = [];
+              for (const b of bl) { const k = Math.max(0, int(b && b.n)); if (!k) continue; att.ext.weather.barren.push({ ...b }); att.tiles.total += k; for (let i = 0; i < k; i++) takenAll.push((b.t || 'barren') + ' (barren)'); }
+              wxD.barren = [];
+            }
+          } catch (e) { /* */ }
+          if (!takenAll.length) { att.tiles[last] = (att.tiles[last] || 0) + 1; att.tiles.total++; takenAll.push(last); }
+          // the shared outcome code below adds the last +1 to tilesTaken/tilesLost, so add n-1 here (no double count)
+          am.tilesTaken += Math.max(0, takenAll.length - 1); dm.tilesLost += Math.max(0, takenAll.length - 1);
+          def.tiles.total = 0;
           stealShare(0.5);
           const joined = Math.floor(def.pop / 2);
-          att.pop += joined; tile = last;
+          att.pop += joined; tile = takenAll.join(' and ');
           def.pop = 0; def.alive = false;
           am.wins++; am.tilesTaken++; am.realmsDestroyed = (am.realmsDestroyed || 0) + 1; dm.fallen++; dm.tilesLost++;
           delete ws.vassals[def.name];
           ctx.log('collapse', { player: def.name, by: att.name, cause: 'conquest' });
-          for (const o of alive) if (o.name !== att.name) ctx.notify(o.name, `A REALM FALLS: ${att.name} has conquered ${def.name}'s last land. ${joined} of its people now serve the victor.`);
-        } else if (order.goal === 'conquer' && ratio >= (siegeRounds >= 2 ? SIEGE_CONQUER : CONQUER_RATIO) && def.tiles.total > 1 && ctx.TERRAIN.some((t) => def.tiles[t] > 0)) {
+          for (const o of alive) if (o.name !== att.name) ctx.notify(o.name, `A REALM FALLS: ${att.name} has conquered the last of ${def.name}'s land. ${joined} of its people now serve the victor.`);
+        } else if (order.goal === 'conquer' && ratio >= Math.max(siegeRounds >= 2 ? SIEGE_CONQUER : CONQUER_RATIO, garr ? GARRISON_CONQUER : 0, D.rallied ? RALLY_CONQUER : 0) && def.tiles.total > 1 && ctx.TERRAIN.some((t) => def.tiles[t] > 0)) {
           outcome = 'conquered';
           const nTiles = ratio >= DOUBLE_CONQUER && def.tiles.total > 2 ? 2 : 1;
           const taken = [];
@@ -503,9 +581,11 @@ module.exports = {
           tile = taken.join(' and ');
           am.wins++; am.tilesTaken += taken.length; dm.fallen++; dm.tilesLost += taken.length;
           am.settlersTaken = (am.settlersTaken || 0) + settlers;
+          ws.garrisons = (ws.garrisons || []).filter((g) => g && g.until >= world.round && !(g.holder === att.name && g.from === def.name));
+          ws.garrisons.push({ holder: att.name, from: def.name, since: world.round, until: world.round + GARRISON_ROUNDS });
           stealShare(0.1);
           def.happiness = clamp(def.happiness - 10, 0, 100);
-          conquestNote = settlers ? ` ${settlers} of their people came with the land.` : '';
+          conquestNote = (settlers ? ` ${settlers} of their people came with the land.` : '') + ` Your garrison holds it: until R${world.round + GARRISON_ROUNDS}, ${def.name} needs ${GARRISON_CONQUER}x to take land back from you and you defend +${Math.round(GARRISON_DEF * 100)}% against them.`;
         } else if (order.goal === 'granary') {
           outcome = 'granary seized';
           const share = clamp(0.3 + 0.2 * (ratio - 1), 0.3, 0.5);
@@ -615,6 +695,10 @@ module.exports = {
       `Military: ${s} soldiers last round, barracks ${bar}, walls ${walls}${mercs ? `, mercs ~${Math.round(mercs)}` : ''}, ore ${player.res.ore}. Defense est ~${est} (x0.8 if distracted).`,
       `Record: won ${m.wins}, lost ${m.losses}; held ${m.defended}, fell ${m.fallen}; tiles +${m.tilesTaken}/-${m.tilesLost}; sacks ${m.sacks}; masked ${m.masked} (unmasked ${m.unmasked}); weariness ${m.weariness}.`,
     ];
+    const gs = (wstate(world).garrisons || []).filter((g) => g && g.until >= world.round && (g.holder === player.name || g.from === player.name));
+    const gTxt = gs.map((g) => g.holder === player.name ? `your garrison holds land taken from ${g.from} (to R${g.until})` : `${g.holder} garrisons land taken from you (to R${g.until}: you need ${GARRISON_CONQUER}x)`);
+    if (isRallied(world, player.name)) gTxt.unshift(`CORNERED: +${Math.round(RALLY_DEF * 100)}% defense, ${RALLY_CONQUER}x needed to take your land${fallShield(world, player.name) ? ', you cannot fall (first 3 rounds)' : ''}`);
+    if (gTxt.length) lines.push(gTxt.slice(0, 3).join('; ') + '.');
     const vs = wstate(world).vassals;
     if (vs[player.name]) lines.push(`VASSAL of ${vs[player.name].overlord} until R${vs[player.name].until}: you pay ${Math.round(VASSAL_TRIBUTE * 100)}% of your food & gold production each round; attacking them is rebellion.`);
     const mine2 = Object.entries(vs).filter(([, v]) => v.overlord === player.name).map(([n, v]) => `${n} (to R${v.until})`);
