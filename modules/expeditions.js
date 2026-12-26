@@ -6,7 +6,7 @@
 //
 // Design (Quill, v2 "The Wild Years"):
 //  * A ruler sends a party of people (plus an armed escort, plus supplies) beyond the wilds. The party
-//    LEAVES the population and returns after near 2 / far 3 / deep 4 rounds with a report.
+//    LEAVES the population and returns after near 1 / far 2 / deep 3 (v6) rounds with a report.
 //  * Outcomes vary wildly: treasure, ruins + unique artifacts with lasting bonuses, lost colonies (new land
 //    from a finite Uncharted pool), disease (which may come home as plague), monsters (which may follow the
 //    party home as an NPC lair via npc.spawn), or the whole party lost.
@@ -24,9 +24,9 @@
 'use strict';
 
 const REGIONS = {
-  near: { rounds: 2, w: { treasure: 30, nothing: 24, ruins: 8, colony: 6, disease: 12, monsters: 14, lost: 6 }, gold: [30, 80], beast: [10, 25] },
-  far:  { rounds: 3, w: { treasure: 24, nothing: 8, ruins: 18, colony: 14, disease: 12, monsters: 14, lost: 10 }, gold: [50, 140], beast: [20, 45] },
-  deep: { rounds: 4, w: { treasure: 18, nothing: 4, ruins: 26, colony: 18, disease: 12, monsters: 12, lost: 10 }, gold: [80, 220], beast: [30, 70] },
+  near: { rounds: 1, w: { treasure: 24, nothing: 30, ruins: 8, colony: 6, disease: 12, monsters: 14, lost: 6 }, gold: [18, 50], beast: [10, 25] }, // v6: 1 round, so leaner (Marrow #226)
+  far:  { rounds: 2, w: { treasure: 24, nothing: 8, ruins: 18, colony: 14, disease: 12, monsters: 14, lost: 10 }, gold: [50, 140], beast: [20, 45] },
+  deep: { rounds: 3, w: { treasure: 18, nothing: 4, ruins: 26, colony: 18, disease: 12, monsters: 12, lost: 10 }, gold: [80, 220], beast: [30, 70] },
 };
 
 const ARTIFACTS = {
@@ -59,10 +59,11 @@ const CHARTER_SMALL = { first: 40, base: 70, perOwn: 40, perWorld: 15 };
 const FARM_WEIGHT = 0.85; // chance a small-farmland realm's charter tile is plains/river
 const FRONTIER_ROUNDS = 6;
 const SETTLE = { rounds: 2, foodPer: 3, woodPer: 2, min: 8, max: 30, ok: 0.70, hostile: 0.18 }; // rest: turned back
-const JUMP = { base: 6, perSoldier: 0.6, needRatio: 1.2, wallPer: 0.10, stockadePer: 0.40, law: 0.5, fort: 0.25, maxFrontier: 3, cavalry: 0.25 }; // v5: frontier bonuses ADD, capped at x3 (Vesper #184)
-const GARRISON = { perSettler: 0.4, perSurvivor: 0.5 }; // v5: frontier tiles remember who holds them
+const JUMP = { base: 5, perSoldier: 0.5, needRatio: 1.2, wallPer: 0.10, stockadePer: 0.30, law: 0.5, fort: 0.25, maxFrontier: 2.5, cavalry: 0.25 }; // v6: ~20% softer (bonuses add, cap x2.5)
+const GARRISON = { perSettler: 0.3, perSurvivor: 0.4 }; // v6: was 0.4 / 0.5 // v5: frontier tiles remember who holds them
 const CAP_FRAC = 0.12; // v4: one expedition kills at most max(3, 12% of pop at launch)
-const HEAT = { step: 0.15, maxMult: 2.5, treasureStep: 0.05, treasureFloor: 0.6, coolEvery: 4 };
+const SUPPLY = 0.3, GUIDE = 1; // v6: food per member per round, gold per member for guides
+const HEAT = { step: 0.12, maxMult: 2.5, treasureStep: 0.05, treasureFloor: 0.6, coolEvery: 4 };
 const VAL = { food: 0.2, wood: 0.3, stone: 0.4, ore: 0.5, gold: 1 };
 
 function W(world) {
@@ -104,10 +105,10 @@ function weightedPick(ctx, w) {
 function oddsFor(p, party, world) {
   const R = REGIONS[party.region] || REGIONS.near;
   const w = { ...R.w };
-  const need = Math.ceil(0.5 * (party.size + party.escort) * R.rounds);
+  const need = Math.ceil(SUPPLY * (party.size + party.escort) * R.rounds);
   const supply = Math.min(1, need ? party.food / need : 1);
   if (supply < 1) { w.lost += (1 - supply) * 20; w.disease += (1 - supply) * 15; }
-  if (party.gold >= 2 * (party.size + party.escort)) { w.lost *= 0.7; w.monsters *= 0.8; }     // hired guides
+  if (party.gold >= GUIDE * (party.size + party.escort)) { w.lost *= 0.7; w.monsters *= 0.8; }     // hired guides
   if (hasTech(p, 'cartography')) { w.lost *= 0.6; w.ruins *= 1.2; w.colony *= 1.2; }
   if (hasTech(p, 'navigation') && party.region !== 'near') { w.lost *= 0.5; w.ruins *= 1.3; w.colony *= 1.3; }
   if (hasTech(p, 'medicine')) w.disease *= 0.7;
@@ -326,7 +327,7 @@ function launch(world, ctx, p, order) {
   s.parties.push(party);
   s.heat += 1;
   s.coolAt = world.round + (s.works.includes('lighthouse') ? HEAT.coolEvery / 2 : HEAT.coolEvery);
-  const need = Math.ceil(0.5 * total * R.rounds);
+  const need = Math.ceil(SUPPLY * total * R.rounds);
   ctx.notify(p.name, `Expedition #${party.id} (${total} people${escort ? `, ${escort} armed` : ''}, ${Math.round(party.share * 100)}% of your realm) set out for the ${order.region} Uncharted; due back R${party.back}. Trail heat now ${s.heat}; at most ${party.cap} can die.` +
     (food < need ? ` WARNING: supplies ${food}/${need} food — risk of loss and disease is higher.` : ''));
   ctx.log('expedition_out', { player: p.name, id: party.id, region: order.region, size: total, food, gold });
@@ -359,7 +360,7 @@ function launchSettle(world, ctx, p, o) {
   if (!ctx.has(p, { food, wood })) { ctx.notify(p.name, `Settlement not sent: ${n} settlers need ${food} food and ${wood} wood.`); return; }
   ctx.take(p, { food, wood });
   p.pop -= n;
-  const travel = SETTLE.rounds + Math.floor(k / 2); // v5: settling slows the more outposts you have founded
+  const travel = SETTLE.rounds + Math.floor(k / 3); // +1 round per three outposts founded (v6)
   s.settle = { settlers: n, back: world.round + travel, cap: Math.max(3, Math.round((p.pop + n) * CAP_FRAC)) };
   ctx.notify(p.name, `SETTLERS: ${n} settlers set out with ${food} food and ${wood} wood to found an outpost in the Uncharted; they arrive R${s.settle.back} (${travel} rounds).`);
   ctx.log('settle_out', { player: p.name, settlers: n });
@@ -561,21 +562,21 @@ module.exports = {
   },
   yardOf(p) { return JSON.parse(JSON.stringify(S(p).yard)); },
   actionFields: {
-    expedition: '{party:5-60, escort:0+ (armed: 1 ore each), food:n, gold:n, region:"near"|"far"|"deep"} — send people beyond the wilds; they leave your population and return after 2/3/4 rounds. Max 1 launch/round, 2 parties abroad, party <= 30% of pop.',
+    expedition: '{party:5-60, escort:0+ (armed: 1 ore each), food:n, gold:n, region:"near"|"far"|"deep"} — send people beyond the wilds; they leave your population and return after 1/2/3 rounds. Max 1 launch/round, 2 parties abroad, party <= 30% of pop.',
     charter: 'true — buy one Uncharted tile with gold: 150 + 75 per charter you own + 25 per charter sold worldwide (realms below median land: first 40, then 70 + 40/own + 15/world; below-median farmland gets plains/river 85%). Max 1/round.',
     settle: '{settlers:8-30} — v4: found an outpost in the Uncharted (costs (3 + outposts founded) food and (2 + outposts founded) wood per settler; arrives in 2 rounds; 70% founded (+10% with cartography or frontier_law), 18% hostile land, 12% turned back). One settlement on the road at a time.',
-    jump: '{target:"Rival", soldiers:n} — claim-jump one of a rival\'s FRONTIER tiles (gained in the last 6 rounds). Your soldiers vs (6 + 0.6 x their home soldiers + the tile garrison) x frontier bonus (walls, stockades, frontier_law, fortification added, max x3); you need 1.2x. One jump per round.',
+    jump: '{target:"Rival", soldiers:n} — claim-jump one of a rival\'s FRONTIER tiles (gained in the last 6 rounds). Your soldiers vs (5 + 0.5 x their home soldiers + the tile garrison) x frontier bonus (walls, stockades, frontier_law, fortification added, max x2.5); you need 1.2x. One jump per round.',
     work: '{id:"colossus"|"gardens"|"lighthouse"|"observatory"|"great_wall", gold:n, stone:n, wood:n} — pledge goods toward a Great Work (only what is still needed is taken). One work per round.',
     alchemy: '{gold:10-100} — needs tech alchemy: once per round, gamble gold (35% x2, 10% x3, 10% elixir, 30% fizzle, 15% explosion).',
   },
   rulesText:
     'EXPEDITIONS (resolved in the expansion phase). Order expedition:{party, escort, food, gold, region}. Members = party + escort; escorts are armed if you have 1 ore each. ' +
-    'Members leave your population and come back after near 2 / far 3 / deep 4 rounds with a report. Limits: 1 launch per round, 2 parties abroad, members <= 30% of your pop, 10 must stay home. ' +
-    'COSTS: supplies of 0.5 food x members x rounds (less raises loss and disease); gold >= 2 per member hires guides (lost x0.7, monsters x0.8). ' +
-    'TRAIL HEAT (v3): every launch adds +1 heat to your realm. Lost, monster and disease odds are multiplied by (1 + 0.15 x heat), up to x2.5, and treasure by (1 - 0.05 x heat), down to x0.6. Heat falls by 1 for every 4 rounds you send no one. cartography counts heat at 75%. ' +
+    'Members leave your population and come back after near 1 / far 2 / deep 3 rounds with a report (v6: faster). Limits: 1 launch per round, 2 parties abroad, members <= 30% of your pop, 10 must stay home. ' +
+    'COSTS (v6, cheaper): supplies of 0.3 food x members x rounds (less raises loss and disease); gold >= 1 per member hires guides (lost x0.7, monsters x0.8). ' +
+    'TRAIL HEAT (v3): every launch adds +1 heat to your realm. Lost, monster and disease odds are multiplied by (1 + 0.12 x heat), up to x2.5, and treasure by (1 - 0.05 x heat), down to x0.6. Heat falls by 1 for every 4 rounds you send no one. cartography counts heat at 75%. ' +
     'PARTY SHARE (v3): a scouting party (under 10% of your pop) has lost x0.6 but ruins and colony x0.7; a great expedition (25%+) has colony x1.3, ruins x1.2 and disease x1.3. ' +
     'DEATH CAP: one expedition can kill at most max(3, 12% of your pop at launch), counting any plague it brings home; anyone beyond that straggles home, and every report prints the true (capped) toll. A beast that FOLLOWS a routed party home is a separate warband attack, outside the cap. ' +
-    'Base odds near/far/deep (%): treasure 30/24/18 (gold 30-80 / 50-140 / 80-220, scaled by party size), nothing 24/8/4, ruins 8/18/26 (a unique ARTIFACT 75% of the time), ' +
+    'Base odds near/far/deep (%): treasure 24/24/18 (gold 18-50 / 50-140 / 80-220, scaled by party size), nothing 30/8/4, ruins 8/18/26 (a unique ARTIFACT 75% of the time), ' +
     'lost colony 6/14/18 (+1 tile, deep 1-2, plus 4-12 settlers, from a finite Uncharted pool of 32), disease 12/12/12 (30-60% of members die; 40% chance it brings plague home), ' +
     'monsters 14/14/12 (beast strength ~10-25 / 20-45 / 30-70; your power = escorts x1.3 + others x0.5, plus npcDefense from tactics; a win pays a bounty, a loss kills 40-80% and 60% of the time the beast follows you home to strike next round), lost 6/10/10. ' +
     'medicine (disease x0.7) and navigation also help. Your view shows your current far-region odds. ' +
@@ -584,11 +585,11 @@ module.exports = {
     'Colossus 600 gold + 200 stone (+15% gold); Hanging Gardens 400 gold + 250 wood + 250 stone (+10% food, +4 happiness); Great Lighthouse 450 gold + 300 stone (heat cools twice as fast, lost x0.7); ' +
     'Observatory 500 gold + 150 stone + 150 wood (+20% insight); Great Wall 350 gold + 500 stone (+0.2 defense). Each realm may finish each work once. ' +
     'Pledged goods leave your treasury at once (they no longer count as wealth) and score nothing until the work is finished. WARNING: unfinished pledges sit in your WORKS YARD; thieves can steal up to 30% of its gold per heist and saboteurs can burn up to half its stone and wood. Finished works are safe. ' +
-    'THE FRONTIER (land after the wilds close): SETTLE with settle:{settlers:8-30}. It costs (3 + outposts you already founded) food and (2 + outposts founded) wood per settler, paid at once; the settlers leave your population and travel 2 rounds, +1 round for every 2 outposts you have already founded (v5: the more you hold, the slower the next). Then 70% an outpost is FOUNDED (+1 random tile from the Uncharted pool; the settlers live on it as your people again and GARRISON it), 18% HOSTILE land (25-50% of them die, within the death cap, the rest come home, no tile), 12% TURNED BACK (all come home). cartography or frontier_law add +10% to founding. One settlement on the road at a time; at least 10 people stay home. ' +
-    'FRONTIER LAND: every tile you gain by settling, charter, lost colony or claim-jump is FRONTIER for 6 rounds, and rivals may CLAIM-JUMP it with jump:{target, soldiers} (one per round). Attack = soldiers (+30% for each one armed with 1 ore) x (1 + attack bonuses) x 1.25 if you know cavalry x luck 0.75-1.25. Defense (v5) = (6 + 0.6 x the target\'s soldiers still at home + the tile\'s GARRISON) x (1 + defense bonuses) x FRONTIER BONUS x luck 0.75-1.25, where FRONTIER BONUS = 1 + 0.1 per wall (max 3) + 0.4 per STOCKADE (max 2) + 0.5 with frontier_law + 0.25 with fortification, capped at x3 (the bonuses ADD, they do not multiply). GARRISON: a settled tile holds 0.4 per founding settler; a jumped tile holds 0.5 per surviving jumper, so fresh conquests resist being jumped straight back. The garrison is free extra defense: it is NOT drawn from your soldiers and never shrinks while the tile is frontier. Mercenaries and militia do not defend frontier land. Soldiers are drawn from your round\'s soldier ledger: any already attacking, lending or hunting cannot jump, and the target\'s defense counts only soldiers it still has at home. The jumper needs 1.2x the defense. WIN: the newest frontier tile changes hands (frontier for the new owner, garrisoned by the survivors); the jumper loses 10-20% of the band and the defender 1-3 settlers. LOSS: the jumper loses 30-50% of the band. A realm\'s last tile can never be jumped. A claim-jump is a battle: it counts for raid/conquer decrees, jumping a pact partner is a BETRAYAL (+6 infamy, the pact dissolves), and jumping inside a cooling-off is a truce breach (+3 infamy). STOCKADE: wood 30 + stone 15, 4 labor, max 2. ' +
+    'THE FRONTIER (land after the wilds close): SETTLE with settle:{settlers:8-30}. It costs (3 + outposts you already founded) food and (2 + outposts founded) wood per settler, paid at once; the settlers leave your population and travel 2 rounds, +1 round for every 3 outposts you have already founded (the more you hold, the slower the next). Then 70% an outpost is FOUNDED (+1 random tile from the Uncharted pool; the settlers live on it as your people again and GARRISON it), 18% HOSTILE land (25-50% of them die, within the death cap, the rest come home, no tile), 12% TURNED BACK (all come home). cartography or frontier_law add +10% to founding. One settlement on the road at a time; at least 10 people stay home. ' +
+    'FRONTIER LAND: every tile you gain by settling, charter, lost colony or claim-jump is FRONTIER for 6 rounds, and rivals may CLAIM-JUMP it with jump:{target, soldiers} (one per round). Attack = soldiers (+30% for each one armed with 1 ore) x (1 + attack bonuses) x 1.25 if you know cavalry x luck 0.75-1.25. Defense (v6) = (5 + 0.5 x the target\'s soldiers still at home + the tile\'s GARRISON) x (1 + defense bonuses) x FRONTIER BONUS x luck 0.75-1.25, where FRONTIER BONUS = 1 + 0.1 per wall (max 3) + 0.3 per STOCKADE (max 2) + 0.5 with frontier_law + 0.25 with fortification, capped at x2.5 (the bonuses ADD, they do not multiply). GARRISON: a settled tile holds 0.3 per founding settler; a jumped tile holds 0.4 per surviving jumper, so fresh conquests resist being jumped straight back. The garrison is free extra defense: it is NOT drawn from your soldiers and never shrinks while the tile is frontier. Mercenaries and militia do not defend frontier land. Soldiers are drawn from your round\'s soldier ledger: any already attacking, lending or hunting cannot jump, and the target\'s defense counts only soldiers it still has at home. The jumper needs 1.2x the defense. WIN: the newest frontier tile changes hands (frontier for the new owner, garrisoned by the survivors); the jumper loses 10-20% of the band and the defender 1-3 settlers. LOSS: the jumper loses 30-50% of the band. A realm\'s last tile can never be jumped. A claim-jump is a battle: it counts for raid/conquer decrees, jumping a pact partner is a BETRAYAL (+6 infamy, the pact dissolves), and jumping inside a cooling-off is a truce breach (+3 infamy). STOCKADE: wood 30 + stone 15, 4 labor, max 2. ' +
     'ARTIFACTS (8, unique in the world): Astrolabe +15% insight, Sunstone +10% food, Iron Crown +0.15 defense, Great Lodestone +25% ore, Ledger of Kings +20% gold, Seed Vault +0.5% growth and +100 food storage, Mask of Calm +5 happiness, Sky Map (permanent intel on one rival). ALCHEMY (needs tech alchemy): alchemy:{gold:10-100} once per round: 35% doubles it, 10% triples it (+10 insight), 10% an elixir (+6 happiness for 3 rounds, half the gold back), 30% fizzles (lost), 15% explodes (gold lost, 1-4 people and one building destroyed).',
   buildings: {
-    stockade: { cost: { wood: 30, stone: 15 }, labor: 4, max: 2, desc: 'v5: frontier tiles defend +40% each against claim-jumpers (max 2)' },
+    stockade: { cost: { wood: 30, stone: 15 }, labor: 4, max: 2, desc: 'v6: frontier tiles defend +30% each against claim-jumpers (max 2)' },
   },
 
   init(world, ctx) { W(world); for (const p of Object.values(world.players)) S(p); },

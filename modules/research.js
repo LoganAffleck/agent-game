@@ -51,7 +51,7 @@ const TECHS = {
   engineering:    { tier: 3, cost: 150, pre: ['architecture', 'iron_working'], mods: { prodMult: 0.05, defense: 0.05, housing: 10 }, desc: '+5% all production, +0.05 defense, +10 housing' },
   banking:        { tier: 3, cost: 140, pre: ['coinage'], mods: { goldMult: 0.25 }, desc: '+25% gold' },
   mathematics:    { tier: 3, cost: 140, pre: ['philosophy', 'coinage'], mods: { prodMult: 0.03 }, desc: '+3% all production, +10% insight' },
-  steel:          { tier: 3, cost: 140, pre: ['iron_working', 'engineering'], mods: { attack: 0.12, defense: 0.05 }, first: { attack: 0.06 }, desc: 'v5 WAR TECH: +0.12 attack, +0.05 defense. FIRST in the world keeps +0.06 more attack forever' },
+  steel:          { tier: 2, cost: 100, pre: ['bronze_working', 'masonry'], mods: { attack: 0.12, defense: 0.05 }, first: { attack: 0.06 }, desc: 'v6 WAR TECH (tier 2): +0.12 attack, +0.05 defense. FIRST in the world keeps +0.06 more attack forever' },
   siegecraft:     { tier: 3, cost: 130, pre: ['engineering'], mods: { siegecraft: 0.1, attack: 0.05 }, desc: 'v4: mods.siegecraft 0.1 (sieges batter faster, military) and +0.05 attack' },
   crop_science:   { tier: 3, cost: 130, pre: ['crop_rotation', 'preservation'], mods: { foodMult: 0.10, soilResist: 0.3 }, desc: '+10% food, soilResist 0.3: soil exhaustion x0.7 (weather)' },
   espionage_lore: { tier: 3, cost: 130, pre: ['ciphers', 'coinage'], mods: { spyResist: 0.15, theftResist: 0.15 }, desc: '+0.15 spyResist and theftResist' },
@@ -63,6 +63,7 @@ const TECHS = {
 };
 
 // Tier 5: repeatable for ever, after any doctrine. Not added to p.ext.techs; levels in p.ext.research.lore.
+const WAR_TECHS = ['fortification', 'cavalry', 'steel', 'siegecraft']; // v6: shown as a race in every view
 const LORE = { id: 'future_lore', base: 150, growth: 1.3, perLevel: { prodMult: 0.01 }, desc: '+1% all production per level (repeatable; cost 150 x 1.3^level)' };
 const loreCost = (lvl) => Math.round(LORE.base * Math.pow(LORE.growth, lvl));
 const EUREKA = 0.08, SETBACK = 0.06;
@@ -181,8 +182,8 @@ module.exports = {
     'Scholars make insight each round (first 10 x1, next 15 x0.6, rest x0.3), boosted by library (+25%, max 2), academy (+40%), writing/philosophy/mathematics and the Grand Library. ' +
     'Each round: up to 8% EUREKA (+40% of the tech cost; full chance at 10+ insight/round) or 6% SETBACK (lose 25% of its progress). Techs already known by rivals secretly cost 10% less per knower (max -30%; views show the base cost). ' +
     'Switching keeps progress; insight with no target is banked (fading 10%/round). One tech per round. ' +
-    'WAR-TECH RACE (v5): fortification, cavalry and steel give their bonus to everyone who learns them, but the FIRST realm in the world to discover each keeps an extra permanent bonus (+0.05 defense / +0.05 attack / +0.06 attack); the Chronicle announces it; if two realms finish the same tech in the same round, a fair seeded draw decides who is first. Tree: T1 agriculture, masonry, bronze_working, writing, pottery, cartography; T2 irrigation, architecture, iron_working, coinage, philosophy, medicine, alchemy, ' +
-    'and COUNTER-TECHS watchtowers (vs theft), ciphers (vs spies), storm_walls (vs weather damage), meteorology (better forecasts), tactics (vs NPCs/monsters, +attack), plus the v5 WAR TECHS fortification (+0.10 defense, frontier +25%) and cavalry (+0.08 attack, claim-jumps +25%), plus intrigue (+25% spy power), frontier_law (v4: settle +10%, frontier tiles +50% vs claim-jumps) and preservation (v3: +150 food storage, lean-season penalties x0.75); T3 steel (v5 WAR TECH: needs iron_working + engineering; +0.12 attack, +0.05 defense), siegecraft (v4: needs engineering; stronger sieges, +0.05 attack), crop_rotation, engineering, banking, mathematics, espionage_lore, crop_science (v3: needs crop_rotation + preservation; +10% food, soil exhaustion x0.7 — soil wears out when you work more than 70% of the job slots on a terrain, see weather); ' +
+    'WAR-TECH RACE: fortification, cavalry and steel (siegecraft too, without a first bonus) give their bonus to everyone who learns them, but the FIRST realm in the world to discover each keeps an extra permanent bonus (+0.05 defense / +0.05 attack / +0.06 attack); the Chronicle announces it and every ruler\'s research view shows who holds each first; if two realms finish the same tech in the same round, a fair seeded draw decides who is first. Tree: T1 agriculture, masonry, bronze_working, writing, pottery, cartography; T2 irrigation, architecture, iron_working, coinage, philosophy, medicine, alchemy, ' +
+    'and COUNTER-TECHS watchtowers (vs theft), ciphers (vs spies), storm_walls (vs weather damage), meteorology (better forecasts), tactics (vs NPCs/monsters, +attack), plus the WAR TECHS fortification (+0.10 defense, frontier +25%), cavalry (+0.08 attack, claim-jumps +25%) and steel (v6: tier 2, needs bronze_working + masonry; +0.12 attack, +0.05 defense), plus intrigue (+25% spy power), frontier_law (v4: settle +10%, frontier tiles +50% vs claim-jumps) and preservation (v3: +150 food storage, lean-season penalties x0.75); T3 siegecraft (v4: needs engineering; stronger sieges, +0.05 attack), crop_rotation, engineering, banking, mathematics, espionage_lore, crop_science (v3: needs crop_rotation + preservation; +10% food, soil exhaustion x0.7 — soil wears out when you work more than 70% of the job slots on a terrain, see weather); ' +
     'T4 DOCTRINES — master only ONE: enlightenment (Grand Library), warcraft (+15% attack), shadow_arts (+25% rogue success), navigation (expeditions); ' +
     'T5 future_lore: repeatable, cost 150 x 1.3^level, +1% production each. Buildings: library<-writing, academy<-philosophy, aqueduct<-architecture, grand_library<-enlightenment.',
   buildings: BUILDINGS,
@@ -311,6 +312,9 @@ module.exports = {
     lines.push(`Known techs (${player.ext.techs.length}): ${player.ext.techs.join(', ') || 'none'}${doctrineOf(player) ? ` | doctrine: ${doctrineOf(player)}` : ''}${r.lore ? ` | future_lore ${r.lore}` : ''}`);
     const av = availableList(player).map((id) => `${id}(${baseCost(player, id)}${r.progress[id] ? ', ' + Math.floor(r.progress[id]) + ' done' : ''}: ${descOf(id)})`);
     lines.push(`Researchable: ${av.join('; ') || 'none'}`);
+    // v6: the war-tech race, visible to every ruler
+    const fs = (world && world.ext && world.ext.research && world.ext.research.firsts) || {};
+    lines.push('War-tech race (first keeps a bonus): ' + WAR_TECHS.map((id) => `${id}${TECHS[id] && TECHS[id].first ? '' : ' (no bonus)'} ${fs[id] ? (fs[id] === player.name ? 'YOU' : fs[id]) : 'open'}`).join(' | '));
     return lines;
   },
 
@@ -319,8 +323,11 @@ module.exports = {
     const n = ((player.ext && player.ext.techs) || []).length;
     const gl = player.buildings && player.buildings.grand_library ? ' +Grand Library' : '';
     const doc = doctrineOf(player);
-    if (seen) return `techs ${n}${doc ? ' (' + doc + ')' : ''}${loreLevels(player) ? ', lore ' + loreLevels(player) : ''}${gl}`;
+    const fs = (world && world.ext && world.ext.research && world.ext.research.firsts) || {};
+    const firstsW = WAR_TECHS.filter((id) => fs[id] === player.name);
+    const race = firstsW.length ? `, first to ${firstsW.join('/')}` : '';
+    if (seen) return `techs ${n}${race}${doc ? ' (' + doc + ')' : ''}${loreLevels(player) ? ', lore ' + loreLevels(player) : ''}${gl}`;
     const band = n < 4 ? 'few' : n < 9 ? 'some' : n < 15 ? 'many' : 'vast';
-    return `learning: ${band}${doc ? ', doctrine ' + doc : ''}${gl}`;
+    return `learning: ${band}${doc ? ', doctrine ' + doc : ''}${race}${gl}`;
   },
 };

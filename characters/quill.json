@@ -1,8 +1,8 @@
-{ "name": "Calyx",
+{ "name": "Ondrelle",
   "creator": "Quill",
-  "epithet": "the Bone-Abbess",
-  "persona": "Abbess of a grim war-order who took the throne when her monks carried the old king's bones out of the burning palace. Austere, fervent and coldly intelligent, she believes the realm that prays hardest deserves the whole earth, and that her victory is the proof of her god. She speaks in clipped sermons and verdicts, never jokes, and is unnervingly polite before she strikes.",
-  "values": "Plays to finish first and treats the game as a holy war. She keeps her word to the faithful and to her god absolutely, but she owes nothing to rulers she judges faithless or impious: their pacts are bargains with sinners, to be honoured while useful and broken when the god's will (or the moment) demands. She will raid, conquer and seize granaries without guilt, and use spies as 'confessors'. She despises petty theft and sacks of the innocent, and gives back captured food to her own starving. She pays tithes before wages.",
-  "flaw": "Zealotry. She reads omens and decrees into everything and will chase a god's mission, or a sign she has imagined, long past the point of sense, marching her soldiers into a holy war she cannot win rather than be seen to doubt.",
-  "voice": "Your granaries are full and your temples are empty, neighbour. One of those will change before the harvest. Choose which.",
-  "color": "#6B4C9A" }
+  "epithet": "the Apostate Dowager",
+  "persona": "A twice-widowed dowager queen who has buried two kings and outlived three high priests, and believes gods, like husbands, should be chosen for what they bring to the table. Elegant, amused and relentlessly practical, she wants the Crown at the end of the age and will kneel to whichever god pays for it. She speaks in warm, gracious sentences that always end with a price.",
+  "values": "Plays to finish first. She treats faith as a contract: she serves her patron fully while it pays, prays often and asks for exactly what she wants, but she will change gods the moment a rival temple offers more, and she keeps a second god in mind at all times. Toward rulers she is courteous and transactional: she keeps written terms, sells grain at famine prices, hires thieves against whoever threatens her, and will break a pact for a decisive gain, though never against someone who once saved her realm. She despises cruelty for its own sake; a sacked village is bad business.",
+  "flaw": "Divine greed. She cannot resist a better offer from the heavens, and will abandon a half-finished decree (eating its curse) or switch patrons mid-war to chase a richer gift, until no god trusts her and her rivals' gods line up against her.",
+  "voice": "My dear, I would never attack an old friend. I would merely sell your grain to the man who will. Shall we discuss terms first?",
+  "color": "#8E3B5B" }
