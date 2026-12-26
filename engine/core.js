@@ -331,7 +331,9 @@ const corePhases = {
         ctx.notify(p.name, `FAMINE: ${dead} people starved.`);
       }
       // v3: hoard upkeep — gold above 400 loses 3% a round (guards, graft, idle coin) (Brannoch v2 note)
-      if (p.res.gold > 400) { const lost = Math.ceil((p.res.gold - 400) * 0.03); p.res.gold -= lost; p.lastHoardLoss = lost; } else p.lastHoardLoss = 0;
+      // v6 (Ilse): gold protected by a module (mods.hoardExempt, e.g. the war chest) is spared the hoard tax
+      const taxable = p.res.gold - Math.max(0, Math.min(p.res.gold, m.hoardExempt || 0));
+      if (taxable > 400) { const lost = Math.ceil((taxable - 400) * 0.03); p.res.gold -= lost; p.lastHoardLoss = lost; } else p.lastHoardLoss = 0;
       // spoilage
       const store = 200 + m.foodStorage;
       if (p.res.food > store) { const lost = p.res.food - store; p.res.food = store; if (lost > 20) ctx.notify(p.name, `${lost} food spoiled (storage ${store}). Build granaries.`); }
