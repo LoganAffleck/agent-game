@@ -41,6 +41,15 @@ ok(rec.events.some((e) => e.type === 'calling_answered'), 'conversion answers th
 rec = core.resolveRound(w, idle(), M);
 const dd = w.ext.divine.decrees.find((d) => d.mission === 'defend');
 ok(dd && dd.status === 'fulfilled', 'defend (hold) fulfilled at deadline when unattacked');
+// v6: temples hold two. god0 has A,B; D tries to join god0 -> refused
+rec = core.resolveRound(w, idle({ D: { worship: gn[0] } }), M);
+ok(w.players.D.ext.patron === gn[2] && rec.events.some((e) => e.type === 'worship_refused'), 'full temple refuses a third worshipper');
+// v6: convert's first decree pays twice (C converted to god4 above)
+const g4b = G[gn[4]];
+divine.queue(w, { god: gn[4], to: 'C', mission: 'grow', amount: 1, rounds: 3, gift: g4b.gifts[0].id, curse: g4b.curses[0].id, text: 'first' });
+rec = core.resolveRound(w, idle(), M);
+const ful = rec.events.find((e) => e.type === 'decree_fulfilled' && e.to === 'C');
+ok(ful && /twice/.test(ful.note || ''), "convert's first decree pays its gift twice");
 ok(!rec.events.some((e) => e.type === 'module_error'), 'no module errors');
 console.log(fails ? `${fails} FAILED` : 'ALL PASS');
 process.exit(fails ? 1 : 0);

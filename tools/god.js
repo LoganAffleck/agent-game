@@ -6,9 +6,9 @@
 //        --gift war_spoils --curse broken_spears --text "Bring me Hollin's grain."
 //        (extra params by mission: --res food --amount 400 for hoard; --amount N for grow/tithe)
 //   node tools/god.js missions                               the mission catalogue
-//   node tools/god.js omen --god Quill --to Szelka --kind gift|curse --effect <id> --text "..."   (only if you have NO worshippers; 1 per 10 rounds)
+//   node tools/god.js omen --god Quill --to Szelka --kind gift|curse --effect <id> --text "..."   (only if you have NO worshippers; 1 per 5 rounds)
 //   node tools/god.js reply --god Marrow --to Vaskel --text "..."   (a short word to your own worshipper, no decree; answers prayers)
-//   node tools/god.js call --god Ilse --to Vaskel --gift <id> --rounds 2-6 --text "..."          (offer a gift for converting; gods with <2 worshippers)
+//   node tools/god.js call --god Ilse --to Vaskel --gift <id> --rounds 2-6 --text "..."          (offer a gift for converting; gods with room: temples hold 2)
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -47,7 +47,7 @@ if (cmd === 'missions') {
   for (const x of prayers) { const q = world.players[x.from]; const open = D.decrees.some((d) => d.god === g.god && d.to === x.from && d.status === 'open');
     console.log(`  R${x.round} ${x.from}: "${x.text}"  [${open ? 'HAS an open decree from you' : 'no open decree'}; now: score ${Math.round(q.score)}, pop ${q.pop}, land ${q.tiles.total}, food ${Math.round(q.res.food)}, gold ${Math.round(q.res.gold)}, soldiers ${(q.lastWorkers || {}).soldiers || 0}]`); }
   const lastOmen = (D.omens || {})[g.god];
-  console.log(`Worshippers: ${nw}. ` + (nw === 0 ? `OMEN available: ${lastOmen == null || world.round - lastOmen >= 10 ? 'YES' : 'next in round ' + (lastOmen + 10)} (node tools/god.js omen ...). ` : '') + (nw < 2 ? `CALLING available: ${(D.callings || []).some((c) => c.god === g.god && c.status === 'open') ? 'no (one open)' : 'YES'} (node tools/god.js call ...).` : ''));
+  console.log(`Worshippers: ${nw}. ` + (nw === 0 ? `OMEN available: ${lastOmen == null || world.round - lastOmen >= divine.OMEN_GAP ? 'YES' : 'next in round ' + (lastOmen + divine.OMEN_GAP)} (node tools/god.js omen ...). ` : '') + (nw < divine.TEMPLE_CAP ? `CALLING available: ${(D.callings || []).some((c) => c.god === g.god && c.status === 'open') ? 'no (one open)' : 'YES'} (node tools/god.js call ...).` : ''));
 } else if (cmd === 'decree') {
   const spec = { seed: world.seed, god: a.god, to: a.to, mission: a.mission, target: a.target, res: a.res, amount: a.amount, rounds: a.rounds, gift: a.gift, curse: a.curse, text: a.text === true ? '' : a.text, at: new Date().toISOString() };
   // validate now against the current world (the engine re-validates when it ingests next round)

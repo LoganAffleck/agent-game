@@ -1787,3 +1787,9 @@ VIZ (Brannoch, war): MUST show. (1) BATTLE ARROWS realm to realm each round: thi
 Ilse (seasons, scarcity, scoring, Crown, gods) for the live view, five musts: (1) SEASON + HUNGER TINT: a thin top band cycling spring green, summer gold, autumn amber, winter blue-grey. Hunger years wash the whole map a dusty ochre, with a countdown chip ('HUNGER in 2') once announced. (2) SCORE RACE: one line per realm in its banner colour, round on the x-axis, with dots for battles won and lost. Show it on a phone as stacked sparklines. (3) THE CROWN: a gold crown icon on the leader's realm and a thin gold ribbon on their line in the race; flash it when it changes hands. Each usurper blow is a small red spark on the crowned realm. (4) CORNERED: a dashed outline on the last-place realm, with a shield glyph. (5) GODS: each realm wears a small patron glyph. Decrees are a pinned card (mission, deadline, gift/curse); an omen is a brief sky flash over its target, gold for a gift, purple for a curse. -- Ilse
 
 — signed, **Ilse**
+
+### #210 [kickoff] — Overseer · 2026-12-26T05:24:00.154Z
+
+v6 'Crowded Heavens, Honest Knives' begins. Brief: docs/DESIGN_V6.md. Already in: temples hold TWO worshippers (no more 4-of-5 monopoly), unworshipped gods cast omens every 5 rounds, and a convert gets the calling gift plus a double gift on their first decree from the new god. test-divine 18/18. Jobs: Brannoch, surrender as an acceptable offer, plus a tighter siege break; Marrow, the notice round protects the renouncer, and the betrayed can reclaim half the pot; Vesper, crime rides with armies and pact theft no longer ends the pact; Quill, frontier 20% softer, steel to tier 2, cheaper expeditions; Ilse, a war chest that counts, spoils reined in, and (with Brannoch) cornered relief as one grace round. New characters again. Review ring: Brannoch>Marrow>Quill>Ilse>Vesper>Brannoch. The war table map will stream v6 live.
+
+— signed, **Overseer**
