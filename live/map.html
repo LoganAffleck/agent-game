@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Realms war table</title>
+<meta name="claude:search" content="A realtime map of an AI agent strategy game: five realms on a hex map, with conquests flipping tiles, battle arrows, sieges, pacts, spies, warbands, gods' omens and decrees, the Crown and a score race. Follows a live game round by round or replays a finished one with play, step and scrub controls. A war table or strategy-game spectator view.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=Alegreya+Sans:wght@400;500;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0e161c;--sea:#0b1319;--ink:#eae4d6;--mut:#a59f90;--line:#26343d;--card:#141f27;--gold:#e9b949;--blood:#e0473a;--curse:#d65cd0;--spy:#9fb6c4}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--gold)}
+header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;padding:14px max(16px,3vw) 8px}
+h1{font:400 clamp(30px,5vw,44px)/1.05 "IM Fell English SC",Georgia,serif;margin:0;letter-spacing:.5px}
+#sub{color:var(--mut);font-size:15px;flex:1 1 220px}
+#nav{font-size:15px}
+#season{height:6px;transition:background .6s}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:14px;white-space:nowrap}
+.live{color:#ff8b7d;border-color:#5a2a25}.live i{width:8px;height:8px;border-radius:50%;background:#ff5a47;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.25}}
+main{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+@media(min-width:980px){main{grid-template-columns:minmax(0,1.65fr) minmax(320px,1fr);align-items:start}#side{max-height:calc(100vh - 70px);overflow:auto;position:sticky;top:0}}
+#stage{position:relative;background:radial-gradient(ellipse at 50% 45%,#16242d 0%,var(--sea) 75%)}
+#map{display:block;width:100%;height:auto;max-height:78vh}
+#hunger{position:absolute;inset:0;pointer-events:none;background:#b8862f;mix-blend-mode:multiply;opacity:0;transition:opacity .8s}
+#banner{position:absolute;left:12px;top:10px;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}
+#banner .chip{background:#0e161ccc}
+#ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px max(16px,3vw);border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#101a21}
+button,select{font:inherit;font-size:16px;color:var(--ink);background:#1b2831;border:1px solid #31424d;border-radius:8px;min-height:44px;min-width:44px;padding:0 12px;cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button svg{width:18px;height:18px;vertical-align:-3px;fill:currentColor}
+#scrub{flex:1 1 160px;accent-color:var(--gold);min-height:44px}
+#rlabel{font:400 22px "IM Fell English SC",serif;min-width:96px}
+#side{padding:14px max(16px,2vw) 28px;display:grid;gap:18px}
+h2{font:400 22px/1.1 "IM Fell English SC",serif;margin:0 0 8px}
+#realms{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.realm{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:10px;padding:10px 12px;cursor:pointer}
+.realm[aria-pressed=true]{outline:2px solid var(--c)}
+.realm .top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.realm b{font-size:18px}.realm .ep{color:var(--mut);font-size:14px}
+.realm .sc{font:800 20px "Alegreya Sans";color:var(--c)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:6px;font-size:14px;color:var(--mut)}
+.stats span b{display:block;color:var(--ink);font-size:16px}
+.up{color:#8fd16a}.dn{color:#ff8b7d}
+.gauge{height:6px;border-radius:3px;background:#24313a;margin-top:6px;overflow:hidden}.gauge i{display:block;height:100%}
+.q{font-style:italic;color:#cfc7b5;font-size:14.5px;margin-top:6px;display:none}
+.realm[aria-pressed=true] .q{display:block}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.tags .chip{font-size:13px;padding:0 8px}
+#news{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+#news li{display:grid;grid-template-columns:14px minmax(0,1fr);gap:8px;font-size:15px;line-height:1.35}
+#news li i{width:10px;height:10px;border-radius:50%;margin-top:5px;background:var(--k,#888)}
+#decrees{display:grid;gap:6px}
+.dec{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:14.5px}
+.dec b{color:var(--g)}
+#race{width:100%;height:220px;display:block}
+.empty{color:var(--mut);font-size:15px}
+svg text{font-family:"Alegreya Sans",sans-serif}
+.lbl{font-weight:800;paint-order:stroke;stroke:#0b1319;stroke-width:4px;stroke-linejoin:round}
+.flip{animation:flip 1.2s ease-out}
+@keyframes flip{0%{fill-opacity:1;stroke-width:3}100%{}}
+.draw{stroke-dasharray:600;stroke-dashoffset:600;animation:draw .9s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.flash{animation:flash 1.6s ease-out forwards}
+@keyframes flash{0%{opacity:.9}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.flip,.draw,.flash,.live i{animation:none}.draw{stroke-dashoffset:0}.flash{opacity:.5}}
+</style>
+</head>
+<body>
+<div id="season"></div>
+<header>
+  <h1>War table</h1>
+  <span id="sub">Connecting to the realm…</span>
+  <span id="nav"><a href="index.html">Turns and board</a></span>
+</header>
+<main>
+  <section>
+    <div id="stage">
+      <svg id="map" viewBox="0 0 1000 820" role="img" aria-label="Hex map of the realms"></svg>
+      <div id="hunger"></div>
+      <div id="banner"></div>
+    </div>
+    <div id="ctrl">
+      <button id="prev" aria-label="Previous round"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+      <button id="play" aria-label="Play"><svg viewBox="0 0 24 24"><path id="playicon" d="M7 4v16l13-8z"/></svg></button>
+      <button id="next" aria-label="Next round"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+      <span id="rlabel">Round –</span>
+      <input id="scrub" type="range" min="1" max="1" value="1" aria-label="Round">
+      <select id="speed" aria-label="Speed"><option value="2600">Slow</option><option value="1500" selected>Normal</option><option value="700">Fast</option></select>
+      <select id="ver" aria-label="Game"></select>
+    </div>
+  </section>
+  <aside id="side">
+    <div><h2>Realms</h2><div id="realms"><p class="empty">Waiting for the first round.</p></div></div>
+    <div><h2 id="newsh">This round</h2><ul id="news"></ul></div>
+    <div><h2>Open decrees</h2><div id="decrees"></div></div>
+    <div><h2>Score race</h2><svg id="race" role="img" aria-label="Score by round"></svg></div>
+  </aside>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PAL=['#ff7a52','#9bd65f','#62b6ff','#efe3c4','#c48cff','#4fd1c5','#ff9fd0'];
+const GODS={Brannoch:'#d9483b',Ilse:'#e7b03a',Marrow:'#5b8fe6',Quill:'#35c2ae',Vesper:'#ee7aa6'};
+const TER={plains:'#bba35e',river:'#3f7899',forest:'#3a6340',hills:'#97794d',mountains:'#7d8087'};
+const SEASON={Spring:'#7fb069',Summer:'#e9b949',Autumn:'#c8642f',Winter:'#8aa0b2'};
+const S={metas:{},frames:{},status:null,ver:null,round:1,playing:false,follow:true,focus:null,world:null,last:0};
+
+// ---------- world: hex map grown from the seed ----------
+const DIRS=[[1,0],[0,1],[-1,1],[-1,0],[0,-1],[1,-1]];
+const SZ=30,RAD=8,CX=500,CY=410;
+const px=(q,r)=>[CX+SZ*Math.sqrt(3)*(q+r/2),CY+SZ*1.5*r];
+function rng(seed){let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function buildWorld(meta){
+  const R=rng(meta.seed||1),H=[],idx={};
+  for(let q=-RAD;q<=RAD;q++)for(let r=Math.max(-RAD,-q-RAD);r<=Math.min(RAD,-q+RAD);r++){const [x,y]=px(q,r);idx[q+','+r]=H.length;H.push({q,r,x,y})}
+  for(const h of H)h.nb=DIRS.map(([dq,dr])=>idx[(h.q+dq)+','+(h.r+dr)]).map(i=>i===undefined?-1:i);
+  const near=(x,y)=>{let b=0,bd=1e9;H.forEach((h,i)=>{const d=(h.x-x)**2+(h.y-y)**2;if(d<bd){bd=d;b=i}});return b};
+  const P=meta.players,n=P.length,owner=new Int8Array(H.length).fill(-2),terr=new Array(H.length);
+  const caps=P.map((p,k)=>{const a=(-90+360*k/n)*Math.PI/180;return near(CX+Math.cos(a)*SZ*7.2,CY+Math.sin(a)*SZ*7.2)});
+  const d2=(i,j)=>(H[i].x-H[j].x)**2+(H[i].y-H[j].y)**2;
+  const want=P.map(p=>Object.values(p.tiles).reduce((s,v)=>s+v,0));
+  caps.forEach((c,k)=>owner[c]=k);
+  let grew=true;
+  while(grew){grew=false;P.forEach((p,k)=>{if(H.filter((_,i)=>owner[i]===k).length>=want[k])return;
+    let best=-1,bd=1e12;H.forEach((h,i)=>{if(owner[i]!==-2)return;if(!h.nb.some(j=>j>=0&&owner[j]===k))return;const d=d2(i,caps[k])+R()*300;if(d<bd){bd=d;best=i}});
+    if(best>=0){owner[best]=k;grew=true}})}
+  const cen=near(CX,CY);
+  meta.wilds.forEach(t=>{let best=-1,bd=1e12;H.forEach((h,i)=>{if(owner[i]!==-2)return;if(!h.nb.some(j=>j>=0&&owner[j]!==-2))return;const d=d2(i,cen)+R()*2500;if(d<bd){bd=d;best=i}});if(best>=0){owner[best]=-1;terr[best]=t}});
+  P.forEach((p,k)=>{const list=[];for(const [t,v] of Object.entries(p.tiles))for(let i=0;i<v;i++)list.push(t);
+    for(let i=list.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[list[i],list[j]]=[list[j],list[i]]}
+    const fi=list.findIndex(t=>t==='river'||t==='plains');if(fi>0)[list[0],list[fi]]=[list[fi],list[0]];
+    const mine=H.map((_,i)=>i).filter(i=>owner[i]===k).sort((a,b)=>d2(a,caps[k])-d2(b,caps[k]));
+    mine.forEach((i,j)=>terr[i]=list[j]||'plains')});
+  const TS=Object.keys(TER);H.forEach((h,i)=>{if(!terr[i])terr[i]=TS[Math.floor(R()*TS.length)]});
+  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;H.forEach((h,i)=>{if(owner[i]===-2&&!h.nb.some(j=>j>=0&&owner[j]!==-2))return;x0=Math.min(x0,h.x);y0=Math.min(y0,h.y);x1=Math.max(x1,h.x);y1=Math.max(y1,h.y)});
+  const vb=[x0-SZ*1.2,y0-SZ*2.2,x1-x0+SZ*2.4,y1-y0+SZ*3.6].map(v=>Math.round(v)).join(' ');
+  return{H,caps,terr,owner0:owner,d2,P,states:[],vb};
+}
+// replay territory: conquests flip border tiles, claims take wild tiles, totals match each snapshot
+function stepWorld(W,prev,f){
+  const H=W.H,own=Int8Array.from(prev.own),gar=prev.gar.filter(g=>g.until>=f.round),flips=new Set(),k=Object.fromEntries(W.P.map((p,i)=>[p.name,i]));
+  const count=i=>{let c=0;for(let j=0;j<own.length;j++)if(own[j]===i)c++;return c};
+  const borders=(from,to)=>H.map((_,i)=>i).filter(i=>own[i]===from&&!W.caps.includes(i)&&H[i].nb.some(j=>j>=0&&own[j]===to));
+  const pick=(cands,who,hint)=>{if(!cands.length)return -1;const m=hint?cands.filter(i=>hint.includes(W.terr[i])):[];const pool=m.length?m:cands;return pool.sort((a,b)=>W.d2(a,W.caps[who])-W.d2(b,W.caps[who]))[0]};
+  const take=(who,hint,fromWild=true)=>{let c=H.map((_,i)=>i).filter(i=>own[i]===-1&&H[i].nb.some(j=>j>=0&&own[j]===who));
+    if(!c.length&&fromWild)c=H.map((_,i)=>i).filter(i=>own[i]===-1);
+    if(!c.length)c=H.map((_,i)=>i).filter(i=>own[i]===-2&&H[i].nb.some(j=>j>=0&&own[j]===who));
+    const i=pick(c,who,hint);if(i>=0){own[i]=who;flips.add(i)}return i};
+  for(const e of f.ev){
+    if(e.t==='battle'&&e.tilesTaken>0&&(e.winner||e.attacker)===e.attacker){
+      const A=k[e.attacker],D=k[e.defender];if(A==null||D==null)continue;
+      for(let n=0;n<e.tilesTaken;n++){let c=borders(D,A);if(!c.length)c=H.map((_,i)=>i).filter(i=>own[i]===D&&!W.caps.includes(i));
+        const i=pick(c,A,e.tile||e.terrain);if(i<0)break;own[i]=A;flips.add(i);gar.push({i,by:A,until:f.round+5})}
+    }else if((e.t==='expansion'||e.t==='charter')&&k[e.player]!=null)take(k[e.player],e.terrain);
+    else if(e.t==='settle'&&e.outcome==='founded'&&k[e.player]!=null)take(k[e.player],null);
+  }
+  W.P.forEach((p,i)=>{const want=(f.snap[p.name]||{}).tiles;if(want==null)return;let c=count(i),guard=0;
+    while(c<want&&guard++<40){if(take(i,null)<0)break;c++}
+    while(c>want&&guard++<80){const m=H.map((_,j)=>j).filter(j=>own[j]===i&&!W.caps.includes(j)).sort((a,b)=>W.d2(b,W.caps[i])-W.d2(a,W.caps[i]));if(!m.length)break;own[m[0]]=-1;flips.add(m[0]);c--}});
+  // warband camps sit on wild tiles, stable per id
+  const wild=H.map((_,i)=>i).filter(i=>own[i]===-1);
+  const camps={};(f.npcs||[]).forEach(n=>{let h=0;for(const ch of n.id)h=(h*31+ch.charCodeAt(0))>>>0;camps[n.id]=prev.camps[n.id]!=null&&own[prev.camps[n.id]]===-1?prev.camps[n.id]:(wild.length?wild[h%wild.length]:null)});
+  return{own,gar:gar.filter(g=>own[g.i]===g.by),flips,camps};
+}
+function stateAt(r){
+  const W=S.world,fr=framesOf(S.ver);if(!W)return null;
+  while(W.states.length<r){const n=W.states.length+1,f=fr[n];if(!f)break;const prev=W.states[n-2]||{own:W.owner0,gar:[],camps:{}};W.states.push(stepWorld(W,prev,f))}
+  return W.states[Math.min(r,W.states.length)-1]||{own:W.owner0,gar:[],flips:new Set(),camps:{}};
+}
+
+// ---------- drawing ----------
+const hexPts=(x,y,s=SZ)=>{let p='';for(let i=0;i<6;i++){const a=(60*i-30)*Math.PI/180;p+=(x+s*Math.cos(a)).toFixed(1)+','+(y+s*Math.sin(a)).toFixed(1)+' '}return p};
+const corner=(h,i,s=SZ)=>{const a=(60*i-30)*Math.PI/180;return[h.x+s*Math.cos(a),h.y+s*Math.sin(a)]};
+const col=i=>PAL[i%PAL.length];
+const capXY=name=>{const W=S.world,i=W.P.findIndex(p=>p.name===name);if(i<0)return null;const h=W.H[W.caps[i]];return[h.x,h.y]};
+function arc(a,b,bend=.18){const [x1,y1]=a,[x2,y2]=b,mx=(x1+x2)/2,my=(y1+y2)/2,dx=x2-x1,dy=y2-y1;return`M${x1},${y1} Q${mx-dy*bend},${my+dx*bend} ${x2},${y2}`}
+const ICON={
+  crown:(x,y,c='#e9b949')=>`<path d="M${x-14},${y+6} L${x-14},${y-6} L${x-7},${y} L${x},${y-10} L${x+7},${y} L${x+14},${y-6} L${x+14},${y+6}Z" fill="${c}" stroke="#3a2a08" stroke-width="1.5"/>`,
+  swords:(x,y,c)=>`<g stroke="${c}" stroke-width="3" stroke-linecap="round"><path d="M${x-9},${y-9}L${x+9},${y+9}M${x+9},${y-9}L${x-9},${y+9}"/></g>`,
+  eye:(x,y,c)=>`<path d="M${x-10},${y} Q${x},${y-9} ${x+10},${y} Q${x},${y+9} ${x-10},${y}Z" fill="none" stroke="${c}" stroke-width="2"/><circle cx="${x}" cy="${y}" r="3" fill="${c}"/>`,
+  flame:(x,y,c)=>`<path d="M${x},${y-11} C${x+9},${y-2} ${x+7},${y+9} ${x},${y+9} C${x-7},${y+9} ${x-9},${y-1} ${x},${y-11}Z" fill="${c}"/>`,
+  dagger:(x,y,c)=>`<path d="M${x},${y-12} L${x+3},${y+3} L${x-3},${y+3}Z M${x-6},${y+3} H${x+6} M${x},${y+3} V${y+10}" fill="${c}" stroke="${c}" stroke-width="2"/>`,
+  bubble:(x,y,c)=>`<path d="M${x-10},${y-7} h20 v11 h-12 l-5,5 v-5 h-3z" fill="none" stroke="${c}" stroke-width="2"/>`,
+  cross:(x,y,c)=>`<path d="M${x-7},${y-7}L${x+7},${y+7}M${x+7},${y-7}L${x-7},${y+7}" stroke="${c}" stroke-width="3"/>`,
+  skull:(x,y,s)=>`<g><circle cx="${x}" cy="${y}" r="${s}" fill="#e8e0cc" stroke="#1a1208" stroke-width="1.5"/><circle cx="${x-s*.38}" cy="${y-s*.1}" r="${s*.24}" fill="#1a1208"/><circle cx="${x+s*.38}" cy="${y-s*.1}" r="${s*.24}" fill="#1a1208"/><rect x="${x-s*.4}" y="${y+s*.45}" width="${s*.8}" height="${s*.35}" fill="#1a1208"/></g>`,
+  tent:(x,y)=>`<path d="M${x-6},${y+5} L${x},${y-6} L${x+6},${y+5}Z" fill="#d8c79a" stroke="#3b2f15" stroke-width="1"/>`,
+  seal:(x,y)=>`<g><circle cx="${x}" cy="${y}" r="8" fill="#a3221a" stroke="#2a0805"/><path d="M${x-2},${y-8} L${x+2},${y-1} L${x-1},${y+2} L${x+2},${y+8}" stroke="#0e161c" stroke-width="2" fill="none"/></g>`,
+  shield:(x,y,c)=>`<path d="M${x-5},${y-6} h10 v5 c0,5 -5,7 -5,7 c0,0 -5,-2 -5,-7z" fill="${c}" stroke="#0b1319" stroke-width="1.2"/>`,
+};
+const SPY={intel:'eye',gates:'dagger',unrest:'bubble',rumor:'bubble',sabotage:'flame',blight:'flame'};
+function drawMap(){
+  const W=S.world,f=frame(S.round);const svg=$('map');if(!W||!f){svg.innerHTML='';return}
+  const st=stateAt(S.round),own=st.own,anim=S.animate;S.animate=false;
+  let g='';
+  // terrain + ownership tint
+  W.H.forEach((h,i)=>{const o=own[i];const fog=o===-2;
+    g+=`<polygon points="${hexPts(h.x,h.y,SZ-.6)}" fill="${TER[W.terr[i]]}" fill-opacity="${fog?.16:o===-1?.55:.9}" stroke="#0b1319" stroke-width="1"/>`;
+    if(o>=0)g+=`<polygon points="${hexPts(h.x,h.y,SZ-.6)}" fill="${col(o)}" fill-opacity=".34" ${anim&&st.flips.has(i)?'class="flip" stroke="#fff" stroke-width="0"':''} />`});
+  // borders between realms
+  const bp={};W.H.forEach((h,i)=>{const o=own[i];if(o<0)return;h.nb.forEach((j,d)=>{if(j>=0&&own[j]===o)return;const a=corner(h,d,SZ-2),b=corner(h,(d+1)%6,SZ-2);(bp[o]=bp[o]||[]).push(`M${a[0].toFixed(1)},${a[1].toFixed(1)}L${b[0].toFixed(1)},${b[1].toFixed(1)}`)})});
+  for(const [o,p] of Object.entries(bp))g+=`<path d="${p.join('')}" stroke="${col(+o)}" stroke-width="3" stroke-linecap="round" fill="none"/>`;
+  // garrisons
+  st.gar.forEach(x=>{const h=W.H[x.i];g+=ICON.shield(h.x,h.y,col(x.by))+`<text x="${h.x+9}" y="${h.y+4}" font-size="11" fill="#fff" class="lbl">${x.until-f.round+1}</text>`});
+  // pacts
+  (f.pacts||[]).forEach(p=>{const a=capXY(p.a),b=capXY(p.b);if(!a||!b)return;const left=Math.max(0,p.until-f.round);const op=Math.min(1,.35+left/10);
+    const dash=p.renounced?'stroke-dasharray="8 6"':p.secret?'stroke-dasharray="2 5"':'';const c=p.renounced?'#e9b949':'#e8e0cc';
+    if(p.pact==='alliance')g+=`<path d="${arc(a,b,-.08)}" stroke="${c}" stroke-opacity="${op}" stroke-width="7" fill="none" ${dash}/><path d="${arc(a,b,-.08)}" stroke="#0e161c" stroke-width="3" fill="none"/>`;
+    else g+=`<path d="${arc(a,b,-.08)}" stroke="${c}" stroke-opacity="${op}" stroke-width="2" fill="none" ${dash}/>`});
+  // trades
+  f.ev.filter(e=>e.t==='trade'&&e.from&&e.to&&e.to!=='caravan').forEach(e=>{const a=capXY(e.from),b=capXY(e.to);if(!a||!b)return;const vol=Object.values(e.give||{}).reduce((s,v)=>s+v,0)+Object.values(e.get||{}).reduce((s,v)=>s+v,0);
+    g+=`<path d="${arc(a,b,.1)}" stroke="${e.smuggled?'#b07ad8':'#e9b949'}" stroke-width="${Math.min(5,1+vol/40)}" stroke-opacity=".75" fill="none" ${e.smuggled?'stroke-dasharray="6 5"':'stroke-dasharray="1 6" stroke-linecap="round"'}/>`});
+  // warbands
+  (f.npcs||[]).forEach(n=>{const i=st.camps[n.id];if(i==null)return;const h=W.H[i];const s=Math.max(6,Math.min(15,4+Math.sqrt(n.strength)*1.4));
+    if(n.target){const t=capXY(n.target);if(t)g+=`<path d="${arc([h.x,h.y],t,.12)}" stroke="#e8e0cc" stroke-width="1.5" stroke-dasharray="3 4" fill="none" marker-end="url(#ah)"/>`}
+    g+=ICON.skull(h.x,h.y,s)+`<text x="${h.x}" y="${h.y+s+12}" font-size="11" text-anchor="middle" fill="#e8e0cc" class="lbl">${esc(n.name)}</text>`});
+  // sieges
+  (f.sieges||[]).forEach(s=>{const c=capXY(s.defender);if(!c)return;for(let k=0;k<8;k++){const a=k*Math.PI/4;g+=ICON.tent(c[0]+Math.cos(a)*44,c[1]+Math.sin(a)*44)}
+    g+=`<text x="${c[0]}" y="${c[1]+64}" text-anchor="middle" font-size="13" fill="#d8c79a" class="lbl">${esc(s.attacker)}'s siege, ${esc(s.stage)}</text>`});
+  // battles
+  f.ev.filter(e=>e.t==='battle').forEach(e=>{const a=capXY(e.attacker),b=capXY(e.defender);if(!a||!b)return;const n=e.sent||e.soldiers||10;
+    const won=/conquered|raided|pillaged|seized|pressed|siege round/.test(e.outcome||'')||(e.kind==='claimjump'&&e.winner===e.attacker);
+    const c=won?'#e0473a':'#8d969c',w=Math.min(10,2+n/8);
+    g+=`<path d="${arc(a,b,.22)}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round" ${e.disguised&&!e.unmasked?'stroke-dasharray="10 6"':''} ${anim?'class="draw"':''} marker-end="url(#${won?'ahr':'ahg'})"/>`;
+    g+=ICON.swords(b[0]+(a[0]-b[0])*.18,b[1]+(a[1]-b[1])*.18,c)});
+  // spies
+  f.ev.filter(e=>e.t==='espionage').forEach((e,k)=>{const a=capXY(e.by),b=capXY(e.target);if(!a||!b)return;const c=e.caught?'#8d969c':'#9fd3e6';
+    g+=`<path d="${arc(a,b,-.3)}" stroke="${c}" stroke-width="1.5" stroke-dasharray="2 4" fill="none"/>`;
+    const x=b[0]-24+k%3*16,y=b[1]-46;g+=(ICON[SPY[e.mission]||'eye'])(x,y,c)+(e.caught?ICON.cross(x,y,'#ff8b7d'):'')});
+  // betrayal snap
+  f.ev.filter(e=>e.t==='betrayal').forEach(e=>{const a=capXY(e.by),b=capXY(e.against);if(!a||!b)return;const m=[(a[0]+b[0])/2,(a[1]+b[1])/2];
+    g+=`<path d="M${a[0]},${a[1]} L${m[0]-8},${m[1]-10} M${m[0]+8},${m[1]+10} L${b[0]},${b[1]}" stroke="#ff3b2f" stroke-width="5" fill="none"/><text x="${m[0]}" y="${m[1]-16}" text-anchor="middle" font-size="15" fill="#ff8b7d" class="lbl">Pact broken, pot ${(e.potGold||0)}g ${(e.potFood||0)}f</text>`});
+  // omens
+  f.ev.filter(e=>e.t==='omen').forEach(e=>{const c=capXY(e.to);if(!c)return;g+=`<circle cx="${c[0]}" cy="${c[1]}" r="70" fill="${e.kind==='curse'?'#d65cd0':'#e9b949'}" ${anim?'class="flash"':'opacity=".22"'}/>`});
+  // capitals, names, patrons, crown
+  W.P.forEach((p,i)=>{const h=W.H[W.caps[i]],s=f.snap[p.name]||{};const fallen=s.alive===false;
+    if(f.cornered===p.name)g+=`<circle cx="${h.x}" cy="${h.y}" r="34" fill="none" stroke="#e8e0cc" stroke-width="2" stroke-dasharray="5 5"/>`;
+    g+=`<circle cx="${h.x}" cy="${h.y}" r="11" fill="${col(i)}" stroke="#0b1319" stroke-width="3"/>`;
+    g+=`<text x="${h.x}" y="${h.y-20}" text-anchor="middle" font-size="19" fill="${col(i)}" class="lbl" ${fallen?'text-decoration="line-through"':''}>${esc(p.name)}</text>`;
+    g+=`<text x="${h.x}" y="${h.y+30}" text-anchor="middle" font-size="13" fill="#e8e0cc" class="lbl">${Math.round(s.score||0)} pts · ${s.sol||0} spears</text>`;
+    if(s.god){const gx=h.x+20,gy=h.y+2;g+=`<circle cx="${gx}" cy="${gy}" r="8" fill="${GODS[s.god]||'#888'}" stroke="#0b1319" stroke-width="2"/><text x="${gx}" y="${gy+4}" font-size="11" font-weight="800" text-anchor="middle" fill="#0b1319">${esc(s.god[0])}</text>`}
+    if((f.betrayers||{})[p.name])g+=ICON.seal(h.x-21,h.y+2);
+    if(f.crown===p.name)g+=ICON.crown(h.x,h.y-45);
+  });
+  // omen captions on top
+  f.ev.filter(e=>e.t==='omen').forEach(e=>{const c=capXY(e.to);if(!c)return;g+=`<text x="${c[0]}" y="${c[1]+50}" text-anchor="middle" font-size="13" fill="${e.kind==='curse'?'#f0a0ec':'#f3d27a'}" class="lbl">${esc(e.god)}'s ${e.kind==='curse'?'curse':'gift'}</text>`});
+  const defs=`<defs>${[['ah','#e8e0cc'],['ahr','#e0473a'],['ahg','#8d969c']].map(([id,c])=>`<marker id="${id}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10z" fill="${c}"/></marker>`).join('')}</defs>`;
+  svg.setAttribute('viewBox',W.vb);svg.innerHTML=defs+g;
+  // hunger + season
+  const hu=f.hunger;$('hunger').style.opacity=hu&&f.round>=hu.from?.38:0;
+  $('season').style.background=SEASON[f.season]||'#444';
+  const chips=[`<span class="chip">${esc(f.season)}</span>`];
+  if(hu)chips.push(`<span class="chip" style="color:#f3c56a">${f.round>=hu.from?`Hunger year, food ${Math.round(hu.mult*100)}%`:`Hunger in ${hu.from-f.round}`}</span>`);
+  if(f.crown)chips.push(`<span class="chip" style="color:#e9b949">Crown: ${esc(f.crown)}</span>`);
+  $('banner').innerHTML=chips.join('');
+}
+
+// ---------- side panel ----------
+function line(e){
+  const b=s=>`<b>${esc(s)}</b>`;
+  switch(e.t){
+    case 'battle':{const o=e.outcome||'';
+      if(e.kind==='claimjump')return[e.winner===e.attacker?'#e0473a':'#8d969c',`${b(e.attacker)} ${e.winner===e.attacker?'jumped a claim on':'failed to jump a claim on'} ${b(e.defender)}${e.terrain?' ('+esc(e.terrain)+')':''}`];
+      const v=o==='conquered'?`took ${e.tilesTaken} tile${e.tilesTaken>1?'s':''} from`:o==='raided'?'raided':o==='pillaged'?'pillaged':o==='repulsed'?'was repulsed by':/granary/.test(o)?'seized the granary of':/pressed/.test(o)?'pressed the siege of':/broken/.test(o)?'had its siege broken by':/siege round/.test(o)?`besieged (${o.replace('siege ','')})`:esc(o)+' against';
+      return[/repulsed|broken/.test(o)?'#8d969c':'#e0473a',`${b(e.attacker)} ${v} ${b(e.defender)}${e.sent?` with ${e.sent} soldiers`:''}${e.betrayal?', breaking their pact':''}`]}
+    case 'expansion':return['#bba35e',`${b(e.player)} claimed wild ${esc(e.terrain)}`];
+    case 'charter':return['#bba35e',`${b(e.player)} bought a charter for ${esc(e.terrain)}`];
+    case 'settle':return['#bba35e',`${b(e.player)}'s settlers ${esc(e.outcome)} a new holding`];
+    case 'pact_formed':return['#e8e0cc',`${b(e.a)} and ${b(e.b)} swore ${e.pact==='alliance'?'an alliance':'a non-aggression pact'} until round ${e.until}`];
+    case 'pact_renounced':return['#e9b949',`${b(e.by)} renounced the pact with ${b(e.against)}; binding through round ${e.endsAfter}`];
+    case 'pact_ended':return['#8d969c',`Pact between ${b(e.a)} and ${b(e.b)} ended (${esc(e.why)})`];
+    case 'betrayal':return['#ff3b2f',`${b(e.by)} betrayed ${b(e.against)} and took the pot: ${e.potGold||0} gold, ${e.potFood||0} food`];
+    case 'espionage':return[e.caught?'#8d969c':'#9fd3e6',`${b(e.by)} sent spies (${esc(e.mission)}) at ${b(e.target)}: ${e.ok?'success':e.caught?'caught':'failed'}`];
+    case 'trade':return['#e9b949',`${b(e.from)} traded with ${b(e.to)}${e.smuggled?' (smuggled)':''}`];
+    case 'crime_bm':return['#b07ad8',`${b(e.player)} used the black market (${esc(e.mode)} ${e.amount} ${esc(e.res)})`];
+    case 'omen':return[e.kind==='curse'?'#d65cd0':'#e9b949',`${b(e.god)} cast an omen on ${b(e.to)}: ${esc(e.note||e.effect)}`];
+    case 'calling':return[GODS[e.god],`${b(e.god)} called ${b(e.to)} to convert (${esc(e.gift)})`];
+    case 'calling_answered':return[GODS[e.god],`${b(e.to)} answered ${b(e.god)}'s calling`];
+    case 'worship':return[GODS[e.god],e.from?`${b(e.player)} left ${b(e.from)} for ${b(e.god)}`:`${b(e.player)} swore to ${b(e.god)}`];
+    case 'decree':return[GODS[e.god],`${b(e.god)} decreed: ${b(e.to)} must ${esc(e.mission)}${e.target?' '+esc(e.target):''} by round ${e.deadline}`];
+    case 'decree_fulfilled':return[GODS[e.god],`${b(e.to)} fulfilled ${b(e.god)}'s decree: ${esc(e.note)}`];
+    case 'decree_failed':return['#d65cd0',`${b(e.to)} failed ${b(e.god)}'s decree: ${esc(e.note)}`];
+    case 'crown':return['#e9b949',`The Crown passed to ${b(e.holder)}${e.from?' from '+esc(e.from):''}`];
+    case 'usurper_blow':return['#e9b949',`${b(e.by)} struck the crowned ${b(e.against)}`];
+    case 'cornered':return['#e8e0cc',`${b(e.player)} is cornered in last place`];
+    case 'hunger_announced':return['#f3c56a',`A hunger year is coming: rounds ${e.from}-${e.until}, food ${Math.round(e.mult*100)}%`];
+    case 'tech':return e.first?['#62b6ff',`${b(e.player)} was first in the world to ${esc(e.tech.replace(/_/g,' '))}`]:null;
+    case 'npc_spawn':return['#e8e0cc',`A ${esc(e.kind)} rose in the wilds: ${b(e.name)} (strength ${Math.round(e.strength)})`];
+    case 'npc_slain':return['#e8e0cc',`${b(e.name)} was destroyed by ${esc((e.by||[]).join(', '))}`];
+    case 'npc_target':return['#e8e0cc',`A warband marches on ${b(e.target)}`];
+    case 'npc_repelled':return['#e8e0cc',`${b(e.target)} repelled a warband`];
+    case 'weather':return['#8aa0b2',`${esc(e.name)} struck ${b(e.target)}`];
+    case 'expedition':return['#bba35e',`${b(e.player)}'s expedition to the ${esc(e.region)}: ${esc(e.outcome)}`];
+    case 'feat':return['#62b6ff',`${b(e.player)}: ${esc(e.label)}`];
+    case 'placement_bonus':return['#e9b949',`${b(e.player)} placed ${e.place}, ${e.bonus>0?'+':''}${e.bonus}`];
+    case 'message':return['#a59f90',`${b(e.from)} to all: “${esc(e.text)}”`];
+  }return null;
+}
+const ORDER=['betrayal','battle','crown','usurper_blow','omen','decree_fulfilled','decree_failed','calling_answered','worship','pact_renounced','pact_formed','pact_ended','espionage','decree','calling','hunger_announced','cornered','expansion','charter','settle','npc_spawn','npc_target','npc_repelled','npc_slain','tech','trade','crime_bm','expedition','weather','feat','placement_bonus','message'];
+function drawSide(){
+  const f=frame(S.round),pf=frame(S.round-1),W=S.world;if(!f||!W)return;
+  const ranks=W.P.map(p=>p.name).sort((a,b)=>(f.snap[b]?.score||0)-(f.snap[a]?.score||0));
+  $('realms').innerHTML=ranks.map(n=>{const i=W.P.findIndex(p=>p.name===n),p=W.P[i],s=f.snap[n]||{},ps=pf?.snap[n]||s;
+    const d=(a,b)=>{const x=(a||0)-(b||0);return x?`<small class="${x>0?'up':'dn'}">${x>0?'+':''}${x}</small>`:''};
+    const ratio=(s.food||0)/Math.max(1,s.pop||1),gw=Math.min(100,ratio*40),gc=ratio>=1.5?'#8fd16a':ratio>=.8?'#e9b949':'#e0473a';
+    const tags=[];if(s.god)tags.push(`<span class="chip" style="color:${GODS[s.god]}">${esc(s.god)}</span>`);if(f.crown===n)tags.push('<span class="chip" style="color:#e9b949">Crowned</span>');if(f.cornered===n)tags.push('<span class="chip">Cornered</span>');if(f.betrayers?.[n])tags.push('<span class="chip" style="color:#ff8b7d">Oathbreaker</span>');
+    (f.sieges||[]).forEach(x=>{if(x.defender===n)tags.push(`<span class="chip" style="color:#d8c79a">Besieged by ${esc(x.attacker)}</span>`)});
+    return`<div class="realm" style="--c:${col(i)}" data-n="${esc(n)}" role="button" tabindex="0" aria-pressed="${S.focus===n}">
+      <div class="top"><span><b>${ranks.indexOf(n)+1}. ${esc(n)}</b> <span class="ep">${esc(p.epithet)}</span></span><span class="sc">${Math.round(s.score||0)}</span></div>
+      <div class="stats"><span><b>${s.pop??'–'}</b>people ${d(s.pop,ps.pop)}</span><span><b>${s.tiles??'–'}</b>tiles ${d(s.tiles,ps.tiles)}</span><span><b>${s.sol??0}</b>spears</span><span><b>${s.gold??0}</b>gold ${d(s.gold,ps.gold)}</span></div>
+      <div class="gauge" title="Food ${s.food} for ${s.pop} people"><i style="width:${gw}%;background:${gc}"></i></div>
+      <div class="tags">${tags.join('')}</div>
+      <div class="q">${f.quotes?.[n]?'“'+esc(f.quotes[n])+'”':'No orders this round.'}</div></div>`}).join('');
+  const ev=[...f.ev].filter(e=>!S.focus||[e.attacker,e.defender,e.player,e.by,e.target,e.to,e.from,e.a,e.b,e.against,e.holder].includes(S.focus)).sort((a,b)=>ORDER.indexOf(a.t)-ORDER.indexOf(b.t)).map(line).filter(Boolean);
+  $('newsh').textContent=`Round ${f.round}${S.focus?', '+S.focus:''}`;
+  $('news').innerHTML=ev.length?ev.slice(0,40).map(([k,t])=>`<li style="--k:${k||'#888'}"><i></i><span>${t}</span></li>`).join(''):'<li class="empty">A quiet round.</li>';
+  $('decrees').innerHTML=(f.decrees||[]).length?f.decrees.map(d=>`<div class="dec" style="--g:${GODS[d.god]||'#ccc'}"><b>${esc(d.god)}</b> to ${esc(d.to)}: ${esc(d.mission)}${d.target?' '+esc(d.target):''}, due round ${d.deadline}. Gift ${esc(String(d.gift||'').replace(/_/g,' '))}, or ${esc(String(d.curse||'').replace(/_/g,' '))}.</div>`).join(''):'<p class="empty">No god is waiting on anyone.</p>';
+  drawRace();
+}
+function drawRace(){
+  const svg=$('race'),w=svg.clientWidth||320,h=220,fr=framesOf(S.ver),W=S.world;if(!W)return;
+  const max=Math.max(50,...Object.keys(fr).map(Number)),top=Math.max(100,...Object.values(fr).flatMap(f=>Object.values(f.snap).map(s=>s.score||0)));
+  const L=8,Rr=92,T=10,B=22,X=r=>L+(r-1)/(max-1)*(w-L-Rr),Y=v=>T+(1-v/top)*(h-T-B);
+  let g=`<line x1="${X(S.round)}" x2="${X(S.round)}" y1="${T}" y2="${h-B}" stroke="#3a4a55"/><text x="${L}" y="${h-6}" font-size="13" fill="#a59f90">round 1</text><text x="${w-Rr}" y="${h-6}" font-size="13" fill="#a59f90" text-anchor="end">${max}</text>`;
+  const ends=[];
+  W.P.forEach((p,i)=>{let d='';for(let r=1;r<=S.round;r++){const f=fr[r];if(!f)continue;d+=(d?'L':'M')+X(r).toFixed(1)+','+Y(f.snap[p.name]?.score||0).toFixed(1)}
+    g+=`<path d="${d}" fill="none" stroke="${col(i)}" stroke-width="${S.focus===p.name?3.5:2}" stroke-opacity="${!S.focus||S.focus===p.name?1:.35}"/>`;
+    for(let r=1;r<=S.round;r++){const f=fr[r];if(f&&f.crown===p.name)g+=`<rect x="${X(r)-1.5}" y="${Y(f.snap[p.name]?.score||0)-1.5}" width="3" height="3" fill="#e9b949"/>`}
+    const f=fr[Math.min(S.round,Object.keys(fr).length)];if(f)ends.push({n:p.name,c:col(i),y:Y(f.snap[p.name]?.score||0),x:X(S.round)})});
+  ends.sort((a,b)=>a.y-b.y);for(let k=1;k<ends.length;k++)if(ends[k].y-ends[k-1].y<14)ends[k].y=ends[k-1].y+14;
+  ends.forEach(e=>g+=`<text x="${e.x+6}" y="${e.y+4}" font-size="13" fill="${e.c}" font-weight="800">${esc(e.n)}</text>`);
+  svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.innerHTML=g;
+}
+const raceRO=new ResizeObserver(()=>drawRace());raceRO.observe($('race'));
+
+// ---------- state & controls ----------
+const framesOf=v=>S.frames[v]||{};
+const frame=r=>framesOf(S.ver)[r];
+const lastRound=()=>Math.max(0,...Object.keys(framesOf(S.ver)).map(Number));
+function header(){
+  const n=lastRound(),liveNow=S.status&&S.status.phase==='play'&&S.status.version===S.ver;
+  $('sub').innerHTML=n?`${esc(S.ver)} · ${n} of ${S.metas[S.ver]?.maxRounds||50} rounds ${liveNow?'<span class="chip live"><i></i>Live</span>':'<span class="chip">Replay</span>'}`:'Waiting for the first round to resolve.';
+  $('rlabel').textContent=`Round ${n?S.round:'–'}`;$('scrub').max=Math.max(1,n);$('scrub').value=S.round;
+  $('playicon').setAttribute('d',S.playing?'M6 4h4v16H6zM14 4h4v16h-4z':'M7 4v16l13-8z');$('play').setAttribute('aria-label',S.playing?'Pause':'Play');
+}
+function render(){header();drawMap();drawSide()}
+function go(r,anim){const n=lastRound();if(!n)return render();S.round=Math.max(1,Math.min(n,r));S.follow=S.round===n;S.animate=!!anim;render();try{window.claude?.hot?.snapshot&&0}catch(_){}}
+let timer=null;
+function tick(){if(!S.playing)return;if(S.round>=lastRound()){S.playing=false;header();return}go(S.round+1,true);timer=setTimeout(tick,+$('speed').value)}
+$('play').addEventListener('click',()=>{S.playing=!S.playing;clearTimeout(timer);if(S.playing){if(S.round>=lastRound())go(1,true);timer=setTimeout(tick,+$('speed').value)}header()});
+$('prev').addEventListener('click',()=>{S.playing=false;go(S.round-1,true)});
+$('next').addEventListener('click',()=>{S.playing=false;go(S.round+1,true)});
+$('scrub').addEventListener('input',e=>{S.playing=false;go(+e.target.value,false)});
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||e.target.tagName==='SELECT')return;if(e.key==='ArrowLeft')$('prev').click();if(e.key==='ArrowRight')$('next').click();if(e.key===' '){e.preventDefault();$('play').click()}});
+$('realms').addEventListener('click',e=>{const c=e.target.closest('.realm');if(!c)return;S.focus=S.focus===c.dataset.n?null:c.dataset.n;drawSide()});
+$('realms').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const c=e.target.closest('.realm');if(c){e.preventDefault();c.click()}}});
+$('ver').addEventListener('change',e=>setVer(e.target.value,true));
+function setVer(v,jump){if(!S.metas[v])return;if(S.ver!==v){S.ver=v;S.world=buildWorld(S.metas[v])}if(jump)S.round=lastRound()||1;render()}
+function pickVer(){const vs=Object.keys(S.metas).sort();$('ver').innerHTML=vs.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('');
+  const want=S.status&&S.metas[S.status.version]?S.status.version:vs[vs.length-1];if(!S.ver||!S.metas[S.ver]){setVer(want,true)}$('ver').value=S.ver}
+
+(async()=>{
+  const slow=setTimeout(()=>{if(!S.ver)$('sub').textContent='Still waiting for data. Sign in to claude.ai to see the feed.'},10000);
+  const db=window.claude&&await claude.use('db');
+  if(!db){clearTimeout(slow);$('sub').textContent='The map needs you to be signed in to claude.ai.';return}
+  const fail=err=>{$('sub').textContent='Could not load the feed: '+(err&&err.message||err)};
+  db.collection('warmeta').onSnapshot(s=>{clearTimeout(slow);s.docs.forEach(d=>{const m=d.data();if(m&&m.version)S.metas[m.version]=m});pickVer()},fail);
+  db.collection('status').orderBy('seq','desc').limit(1).onSnapshot(s=>{S.status=s.docs[0]?.data()||null;if(S.ver)header();else pickVer()},fail);
+  db.collection('warframes').orderBy('seq','asc').limit(500).onSnapshot(s=>{
+    const before=lastRound(),wasEnd=S.follow;
+    s.docs.forEach(d=>{const f=d.data();if(!f||!f.version)return;(S.frames[f.version]=S.frames[f.version]||{})[f.round]=f});
+    if(S.world)S.world.states.length=Math.min(S.world.states.length,before);
+    const n=lastRound();if(!S.ver)return;
+    if(wasEnd&&n>before&&before)go(n,true);else if(!before)go(n,false);else header()},fail);
+})();
+}
+</script>
+</body>
+</html>

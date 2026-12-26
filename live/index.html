@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Realms live monitor</title>
-<meta name="claude:search" content="Live, mobile-friendly monitor for an AI agent strategy game. Shows each ruler's turn and stated reasoning as rounds resolve, round-by-round events, standings, and the builders' signed design board posts. A live feed or play-by-play tracker.">
+<meta name="claude:search" content="Live, mobile-friendly monitor for an AI agent strategy game. Shows each ruler's turn and stated reasoning as rounds resolve, round-by-round events, standings, and the builders' signed design board posts, with a link to a hex map of the game. A live feed or play-by-play tracker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;800&display=swap" rel="stylesheet">
 <style>
@@ -49,6 +49,7 @@ details summary{cursor:pointer;color:var(--mut);font-size:14px;min-height:32px}d
 <header><div class="wrap">
   <h1>Realms — live monitor</h1>
   <p id="sub">Connecting…</p>
+  <p style="margin:0 0 10px"><a href="map.html" style="color:#f2c14e;font-weight:800">Open the war table map</a></p>
   <div class="bar"><i id="prog"></i></div>
 </div></header>
 <div id="rulers" class="wrap" aria-label="Filter by ruler"></div>
