@@ -50,6 +50,15 @@ divine.queue(w, { god: gn[4], to: 'C', mission: 'grow', amount: 1, rounds: 3, gi
 rec = core.resolveRound(w, idle(), M);
 const ful = rec.events.find((e) => e.type === 'decree_fulfilled' && e.to === 'C');
 ok(ful && /twice/.test(ful.note || ''), "convert's first decree pays its gift twice");
+// v6: offering with a prayer -> answered decree returns it on success; unanswered -> half back after 3 rounds
+w.players.A.res.gold += 100; w.players.B.res.gold += 100;
+rec = core.resolveRound(w, idle({ A: { pray: 'take my gold', offering: 40 }, B: { pray: 'hear me', offering: 40 } }), M);
+divine.queue(w, { god: gn[0], to: 'A', mission: 'grow', amount: 1, rounds: 3, gift: g0.gifts[0].id, curse: g0.curses[0].id, text: 'paid' });
+rec = core.resolveRound(w, idle(), M);
+const fa = rec.events.find((e) => e.type === 'decree_fulfilled' && e.to === 'A');
+ok(fa && /offering of 40 gold returned/.test(fa.note || ''), 'answered offering returns on fulfilment');
+for (let i = 0; i < 3; i++) rec = core.resolveRound(w, idle(), M);
+ok(w.ext.divine.prayers.some((x) => x.from === 'B' && x.status === 'lapsed') , 'unanswered offering lapses (half returned)');
 ok(!rec.events.some((e) => e.type === 'module_error'), 'no module errors');
 console.log(fails ? `${fails} FAILED` : 'ALL PASS');
 process.exit(fails ? 1 : 0);

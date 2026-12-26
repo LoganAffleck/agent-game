@@ -45,7 +45,7 @@ if (cmd === 'missions') {
   console.log('Prayers to you (Marrow #163: with state and open-decree flag):');
   if (!prayers.length) console.log('  none');
   for (const x of prayers) { const q = world.players[x.from]; const open = D.decrees.some((d) => d.god === g.god && d.to === x.from && d.status === 'open');
-    console.log(`  R${x.round} ${x.from}: "${x.text}"  [${open ? 'HAS an open decree from you' : 'no open decree'}; now: score ${Math.round(q.score)}, pop ${q.pop}, land ${q.tiles.total}, food ${Math.round(q.res.food)}, gold ${Math.round(q.res.gold)}, soldiers ${(q.lastWorkers || {}).soldiers || 0}]`); }
+    console.log(`  R${x.round} ${x.from}: "${x.text}"${x.offering ? `  (OFFERING ${x.offering} gold, ${x.status}: answer by decree within 3 rounds and it is returned to them on success; unanswered, half returns)` : ''}  [${open ? 'HAS an open decree from you' : 'no open decree'}; now: score ${Math.round(q.score)}, pop ${q.pop}, land ${q.tiles.total}, food ${Math.round(q.res.food)}, gold ${Math.round(q.res.gold)}, soldiers ${(q.lastWorkers || {}).soldiers || 0}]`); }
   const lastOmen = (D.omens || {})[g.god];
   console.log(`Worshippers: ${nw}. ` + (nw === 0 ? `OMEN available: ${lastOmen == null || world.round - lastOmen >= divine.OMEN_GAP ? 'YES' : 'next in round ' + (lastOmen + divine.OMEN_GAP)} (node tools/god.js omen ...). ` : '') + (nw < divine.TEMPLE_CAP ? `CALLING available: ${(D.callings || []).some((c) => c.god === g.god && c.status === 'open') ? 'no (one open)' : 'YES'} (node tools/god.js call ...).` : ''));
 } else if (cmd === 'decree') {
