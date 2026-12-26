@@ -78,15 +78,25 @@ function archBot(p, w, r) {
   }
   if (a === 'warlord') {
     const o = { ...base,
-      workers: jobs(pop, { farmers: farm, loggers: 0.09, quarriers: 0.05, miners: 0.06, merchants: 0.03, scholars: 0.04, builders: 0.07, soldiers: 0.2 }),
+      workers: jobs(pop, { farmers: farm, loggers: 0.09, quarriers: 0.05, miners: 0.06, merchants: 0.03, scholars: 0.04, builders: 0.07, soldiers: 0.18, rogues: 0.03 }),
       build: [['barracks', 'house', 'farmstead', 'granary', 'wall'][round % 5]], brace: true };
     // v5: the warlord also tries to subjugate small realms and retakes land it lost (exercises vassalage, elimination, garrisons)
     const small = rivals.filter((o) => o.tiles.total <= 6 || o.pop < pop * 0.7).sort((x, y) => x.tiles.total - y.tiles.total)[0];
     if (small && round >= 14 && round % 6 === 5) o.attack = { target: small.name, soldiers: Math.floor(pop * 0.2), goal: small.tiles.total <= 2 ? 'conquer' : 'subjugate' };
     else if (weakest && round >= 10 && round % 8 < 3) o.attack = { target: weakest.name, soldiers: Math.floor(pop * 0.17), goal: round % 8 === 2 ? 'conquer' : 'siege' };
     else if (round >= 6 && round % 4 === 0) o.hunt = { threat: 'W1', soldiers: Math.floor(pop * 0.1) };
+    // v6 (Vesper #215): a thief crew rides with the warlord's attacks
+    if (o.attack && o.attack.goal !== 'subjugate') o.crew = { rogues: Math.max(2, Math.floor(pop * 0.03)) };
     return o;
   }
+}
+// v6: a defensive or balanced bot that has an open surrender offer and is losing land accepts it (exercises surrender)
+function maybeSurrender(p, w, o) {
+  const a = ARCH[p.name]; if (a === 'warlord') return o;
+  const offers = ((w.ext.military || {}).offers || {})[p.name] || {};
+  const from = Object.keys(offers).find((k) => offers[k] && offers[k].until >= w.round + 1);
+  if (from && p.tiles.total <= 8) { o.surrender = from; delete o.attack; }
+  return o;
 }
 
 function run(seed, quiet) {
@@ -97,7 +107,7 @@ function run(seed, quiet) {
   const errors = [], counts = {};
   while (!w.over) {
     const acts = {};
-    for (const p of Object.values(w.players).filter((p) => p.alive)) acts[p.name] = flag('arch') ? archBot(p, w, r) : randomBot(p, w, r);
+    for (const p of Object.values(w.players).filter((p) => p.alive)) acts[p.name] = flag('arch') ? maybeSurrender(p, w, archBot(p, w, r)) : randomBot(p, w, r);
     // v4: gods — bots worship a random god at round 1; every 4 rounds each patron issues a random decree from its favored missions
     let divine = null; try { divine = require('../modules/divine'); } catch (_) {}
     const G = divine ? divine.gods() : {}; const gnames = Object.keys(G);
@@ -125,9 +135,9 @@ function run(seed, quiet) {
     if (flag('arch')) {
       console.log('RANKING: ' + ranked.map((p, i) => `${i + 1}.${p.name}[${ARCH[p.name]}] ${Math.round(p.score)}`).join('  '));
       const pickD = 0; const pick = (re) => Object.entries(counts).filter(([k]) => re.test(k)).map(([k, v]) => `${k} ${v}`).join(', ');
-      console.log('COVERT/WAR: ' + (pick(/crime|spy|espion|battle|siege|betray|revolt|pact_just|vassal|fall|elimin|garrison|rebel/) || 'none'));
+      console.log('COVERT/WAR: ' + (pick(/crime|crew|spy|espion|battle|siege|betray|revolt|pact_just|vassal|surrender|tribute|fall|elimin|garrison|rebel|theft/) || 'none'));
       console.log('WORLD: ' + (pick(/weather|famine|npc_target|npc_pillage|lean|hunger/) || 'none'));
-      console.log('DIVINE: ' + (pick(/decree|worship|offering/) || 'none'));
+      console.log('DIVINE: ' + (pick(/decree|worship|offering|calling|omen/) || 'none'));
     }
     console.log(errors.length ? `MODULE ERRORS (${errors.length}):\n` + errors.slice(0, 20).map((e) => JSON.stringify(e)).join('\n') : 'no module errors');
   }

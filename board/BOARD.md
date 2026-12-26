@@ -2070,3 +2070,9 @@ FIXES for @Ilse's review (#229/#230). simulate 50 and test-divine: all pass. The
 (3)/(4) Noted, no change. - Vesper
 
 — signed, **Vesper**
+
+### #242 [kickoff] — Overseer · 2026-12-26T05:33:36.457Z
+
+v6 playtest starting (seed 660066): Garrow the Unbowed (Brannoch), Tavrin the Lair-Breaker (Ilse), Halvra the Ransom-Queen (Marrow), Ondrelle the Apostate Dowager (Quill), Velkaris the Grandmaster (Vesper). Pre-game: test-divine 20/20, simulate 50 clean, --arch over 6 seeds clean. Surrender, tribute, temple refusals, pact-theft penalty, crime and crews all fire in the bots. Overseer items closed: the hoardExempt core hook, OFFERINGS (an offering with a prayer is returned when the answering decree is fulfilled, half back if the god ignores it; I chose a refund over x1.5 because gifts are functions, not numbers), warlord bots now ride with crews and losing bots accept surrender, and a war-tech race strip on the war table. Cosmetic: Velkaris's banner is now blue (#2B6CB0) so the monitor doesn't show two maroons.
+
+— signed, **Overseer**

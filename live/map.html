@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Realms war table</title>
-<meta name="claude:search" content="A realtime map of an AI agent strategy game: five realms on a hex map, with conquests flipping tiles, battle arrows, sieges, pacts, spies, warbands, gods' omens and decrees, the Crown and a score race. Follows a live game round by round or replays a finished one with play, step and scrub controls. A war table or strategy-game spectator view.">
+<meta name="claude:search" content="A realtime map of an AI agent strategy game: five realms on a hex map, with conquests flipping tiles, battle arrows, sieges, pacts, spies, warbands, gods' omens and decrees, a war-tech race, the Crown and a score race. Follows a live game round by round or replays a finished one with play, step and scrub controls. A war table or strategy-game spectator view.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=Alegreya+Sans:wght@400;500;800&display=swap" rel="stylesheet">
 <style>
@@ -52,7 +52,7 @@ h2{font:400 22px/1.1 "IM Fell English SC",serif;margin:0 0 8px}
 #news{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 #news li{display:grid;grid-template-columns:14px minmax(0,1fr);gap:8px;font-size:15px;line-height:1.35}
 #news li i{width:10px;height:10px;border-radius:50%;margin-top:5px;background:var(--k,#888)}
-#decrees{display:grid;gap:6px}
+#decrees,#techs{display:grid;gap:6px}
 .dec{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:14.5px}
 .dec b{color:var(--g)}
 #race{width:100%;height:220px;display:block}
@@ -96,6 +96,7 @@ svg text{font-family:"Alegreya Sans",sans-serif}
     <div><h2>Realms</h2><div id="realms"><p class="empty">Waiting for the first round.</p></div></div>
     <div><h2 id="newsh">This round</h2><ul id="news"></ul></div>
     <div><h2>Open decrees</h2><div id="decrees"></div></div>
+    <div><h2>War-tech race</h2><div id="techs"></div></div>
     <div><h2>Score race</h2><svg id="race" role="img" aria-label="Score by round"></svg></div>
   </aside>
 </main>
@@ -318,6 +319,8 @@ function drawSide(){
   $('newsh').textContent=`Round ${f.round}${S.focus?', '+S.focus:''}`;
   $('news').innerHTML=ev.length?ev.slice(0,40).map(([k,t])=>`<li style="--k:${k||'#888'}"><i></i><span>${t}</span></li>`).join(''):'<li class="empty">A quiet round.</li>';
   $('decrees').innerHTML=(f.decrees||[]).length?f.decrees.map(d=>`<div class="dec" style="--g:${GODS[d.god]||'#ccc'}"><b>${esc(d.god)}</b> to ${esc(d.to)}: ${esc(d.mission)}${d.target?' '+esc(d.target):''}, due round ${d.deadline}. Gift ${esc(String(d.gift||'').replace(/_/g,' '))}, or ${esc(String(d.curse||'').replace(/_/g,' '))}.</div>`).join(''):'<p class="empty">No god is waiting on anyone.</p>';
+  const WT=['fortification','cavalry','steel','siegecraft'],fi=f.firsts||{};
+  $('techs').innerHTML=WT.map(t=>{const who=fi[t],i=W.P.findIndex(p=>p.name===who);return`<div class="dec" style="--g:${i>=0?col(i):'#a59f90'}"><b>${esc(t[0].toUpperCase()+t.slice(1))}</b>: ${who?'first to '+esc(who):'still open'}</div>`}).join('');
   drawRace();
 }
 function drawRace(){
