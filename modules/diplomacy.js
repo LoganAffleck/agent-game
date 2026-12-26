@@ -68,6 +68,8 @@ function escrowPot(world, pc, by, against) {
   } catch (_) { /* never throw */ }
   return t;
 }
+// v6 (Honest Knives): attacking a RENOUNCER during the notice round sends the whole pot to the renouncer at once;
+// a betrayed victim holds a 5-round CLAIM for half of what the betrayer took, paid if the victim wins a battle back.
 // v5 (for crime.js): a DISCOVERED theft on a pact partner breaches the pact. It is recorded as a betrayal (infamy as
 // usual, hidden for a secret pact), the pact dissolves, and the whole pot goes to the VICTIM as reparations (not spoils).
 function breachByTheft(world, ctx, thief, victim, how) {
@@ -100,6 +102,51 @@ function breachByTheft(world, ctx, thief, victim, how) {
   } catch (_) { return { breached: false }; }
 }
 
+// v6 (for crime.js): a DISCOVERED theft on a pact partner no longer ends the pact. The thief takes +3 infamy (hidden if the
+// pact is secret) and the whole pot, interest included, goes to the victim as reparations; the pact itself stands.
+function theftPenalty(world, ctx, thief, victim, how) {
+  try {
+    const d = st(world);
+    const pc = d.pacts.find((x) => pair(x, thief, victim));
+    if (!pc) return { penalized: false };
+    const secret = !!pc.secret;
+    const t = settlePot(world, ctx, pc, 'seize', victim, true) || { gold: 0, food: 0 };
+    const tp = world.players[thief];
+    if (tp) {
+      if (!tp.ext) tp.ext = {};
+      if (secret) tp.ext.infamyHidden = (Number(tp.ext.infamyHidden) || 0) + 3;
+      else tp.ext.infamy = (Number(tp.ext.infamy) || 0) + 3;
+    }
+    if (!Array.isArray(d.thefts)) d.thefts = [];
+    d.thefts.push({ round: world.round, thief, victim, how: String(how || 'theft').slice(0, 60), gold: Math.floor(t.gold), food: Math.floor(t.food), secret });
+    if (ctx) {
+      if (typeof ctx.log === 'function') ctx.log('pact_theft_penalty', { thief, victim, pact: pc.type, gold: Math.floor(t.gold), food: Math.floor(t.food), secret });
+      const msg = `PACT THEFT: ${thief} was caught stealing from their ${secret ? 'secret ' : ''}${pc.type} partner ${victim}. ${victim} takes the pact pot and its interest as reparations (${Math.floor(t.gold)} gold, ${Math.floor(t.food)} food); the pact itself stands.`;
+      if (typeof ctx.notify === 'function') {
+        if (secret) { ctx.notify(victim, msg); ctx.notify(thief, msg); }
+        else { d.log.push({ round: world.round, from: '(herald)', to: 'all', text: msg }); for (const p of Object.values(world.players)) if (p.alive) ctx.notify(p.name, msg); }
+      }
+    }
+    return { penalized: true, secret, gold: Math.floor(t.gold), food: Math.floor(t.food) };
+  } catch (_) { return { penalized: false }; }
+}
+
+// v6 (for military.js): a surrender that makes `vassal` the vassal of `overlord` ends any pact between them (settled as peace)
+function onVassal(world, ctx, overlord, vassal) {
+  try {
+    const d = st(world);
+    const idx = d.pacts.findIndex((x) => pair(x, overlord, vassal));
+    if (idx < 0) return false;
+    const pc = d.pacts.splice(idx, 1)[0];
+    settlePot(world, ctx, pc, 'peace');
+    d.ended.push({ ...pc, endedRound: world.round, why: `${vassal} became ${overlord}'s vassal` });
+    d.truces = d.truces.filter((x) => !pair(x, overlord, vassal));
+    if (ctx && typeof ctx.notify === 'function') for (const n of [overlord, vassal]) ctx.notify(n, `Your ${pc.type} between ${overlord} and ${vassal} is dissolved: the yoke replaces it. The pot is returned as at a peaceful end.`);
+    if (ctx && typeof ctx.log === 'function') ctx.log('pact_ended', { a: pc.a, b: pc.b, pact: pc.type, why: 'vassalage' });
+    return true;
+  } catch (_) { return false; }
+}
+
 function settleBetrayal(world, ctx, by, against, won) {
   try {
     const d = world.ext.diplomacy;
@@ -110,6 +157,16 @@ function settleBetrayal(world, ctx, by, against, won) {
     const winner = won ? by : against;
     const pc = { a: by, b: against, dep: { x: { gold: e.gold, food: e.food } } };
     const t = settlePot(world, ctx, pc, 'seize', winner);
+    // v6 RECLAIM: the victim may win back half of what the betrayer took within 5 rounds
+    if (won) {
+      const half = Math.round(0.5 * ((Number(e.gold) || 0) + 0.5 * (Number(e.food) || 0)));
+      if (half > 0) {
+        if (!Array.isArray(d.claims)) d.claims = [];
+        d.claims.push({ victim: against, betrayer: by, amount: half, since: world.round, until: world.round + 5 });
+        if (ctx) ctx.notify(against, `CLAIM: win a battle you start against ${by} by R${world.round + 5} and you reclaim ${half} gold of the pot from them.`);
+        if (ctx) ctx.notify(by, `${against} holds a claim on ${half} gold of the pot until R${world.round + 5}: if they beat you in a battle they start, they take it back.`);
+      }
+    }
     if (ctx) for (const n of [by, against]) ctx.notify(n, `PACT POT: ${winner} takes the broken pact's pot (${Math.floor(e.gold)} gold, ${Math.floor(e.food)} food)${won ? '' : ' as reparations'}.`);
     if (ctx) ctx.log('pact_pot', { winner, by, against, gold: Math.floor(e.gold), food: Math.floor(e.food) });
     return t;
@@ -223,7 +280,11 @@ function recordBetrayal(world, ctx, by, against, how) {
       }
       return { betrayal: false, secret, justCause: true };
     }
-    const seized = escrowPot(world, pc, by, against);
+    // v6: if the VICTIM had renounced (honest notice), the attacker cannot profit: the whole pot goes to the renouncer now
+    const toRenouncer = !!(pc.renounced && pc.renounced.by === against);
+    let seized;
+    if (toRenouncer) { seized = settlePot(world, ctx, pc, 'seize', against) || { gold: 0, food: 0 }; }
+    else seized = escrowPot(world, pc, by, against);
     const rec = { round, by, against, how: String(how || 'attack').slice(0, 60), pact: pc.type, secret, potGold: Math.floor(seized.gold), potFood: Math.floor(seized.food) };
     d.betrayals.push(rec);
     d.ended.push({ ...pc, endedRound: round, why: 'betrayed by ' + by });
@@ -248,7 +309,9 @@ function recordBetrayal(world, ctx, by, against, how) {
           ctx.notify(by, `You broke your secret ${pc.type} with ${against}. Win the battle and the pot (${rec.potGold} gold, ${rec.potFood} food) is yours; lose and it goes to them. Only they know.`);
         }
       } else {
-        const msg = `BETRAYAL: ${by} broke their ${pc.type} with ${against} (${rec.how}). The pact pot (${rec.potGold} gold, ${rec.potFood} food) goes to the winner of the battle.`;
+        const msg = toRenouncer
+          ? `BETRAYAL: ${by} struck ${against} during the notice round of a pact ${against} had honestly renounced. ${against} takes the whole pot and its interest as reparations (${rec.potGold} gold, ${rec.potFood} food).`
+          : `BETRAYAL: ${by} broke their ${pc.type} with ${against} (${rec.how}). The pact pot (${rec.potGold} gold, ${rec.potFood} food) goes to the winner of the battle.`;
         d.log.push({ round, from: '(herald)', to: 'all', text: msg });
         if (typeof ctx.notify === 'function') for (const p of Object.values(world.players)) if (p.alive) ctx.notify(p.name, msg);
       }
@@ -362,11 +425,14 @@ module.exports = {
     'paid ONLY to the winner of a betrayal battle (or to a theft victim); on a peaceful end the temple keeps it. If either side ' +
     'ATTACKS the other while the pact stands (BETRAYAL), the pact dissolves, the attacker gets a surprise bonus in battle, and the WHOLE POT (both deposits) goes to whoever WINS that battle: ' +
     'the betrayer takes it as spoils, or the victim takes it as reparations if the attack is beaten back. ' +
-    'everyone is told, +6 infamy and -4 happiness for 4 rounds. Breaking a SECRET pact this way is told only to the victim (+3 hidden infamy, public only if spies later get ' +
+    'everyone is told, +6 infamy and -4 happiness for 4 rounds. RECLAIM (v6): the betrayed victim then holds a CLAIM for half of what the betrayer took; if the victim wins a battle THEY START against the betrayer within 5 rounds (counting from the round of the betrayal itself), they take it back from the betrayer\'s gold (food at 2:1 if gold runs out). ' +
+    'HONEST NOTICE (v6): breakPact binds BOTH sides through next round. If anyone attacks the RENOUNCER during that notice, it is a betrayal and the renouncer takes the whole pot at once, win or lose; if the renouncer attacks, it is their betrayal as usual. ' +
+    ' Breaking a SECRET pact this way is told only to the victim (+3 hidden infamy, public only if spies later get ' +
     'intel on you). The longer a pact runs, the richer the prize for breaking it. Public pacts give calm (+2 happiness per alliance, +1 per NAP, max +5) and honor grows with ' +
     'the upkeep you pay. Allies of 3+ rounds see an envoy line about each other (army band, food short or not), not their stores; allies can lend soldiers and add 15% of home ' +
     'soldiers to each other\'s defense. COOLING-OFF: for 2 rounds after a pact ends, attacking the old partner is a public TRUCE BREACH (+3 infamy; defender +20% defense). ' +
-    'THEFT ON A PARTNER: if your thieves are caught stealing from a pact partner, the pact is BREACHED as a betrayal (infamy as above) and the victim takes the whole pot as reparations. ' +
+    'THEFT ON A PARTNER (v6): if your thieves are caught stealing from a pact partner, you take +3 infamy (hidden if secret) and the victim takes the whole pot and its interest as reparations, but the pact STANDS. ' +
+    'A surrender that makes a vassal ends any pact between overlord and vassal (pot returned as at a peaceful end). ' +
     'JUST CAUSE: striking a partner who was caught stealing from you or whose spies you caught (last 6 rounds) dissolves the pact with no mark; the pot goes to the battle\'s winner. ' +
     'No pacts between a vassal and its overlord. ' +
     'RUMOURS (espionage) break a pact at the end of the next round unless either partner orders reaffirm:[Name] (12 gold); the pot is then returned like any peaceful end (80%/50%). ' +
@@ -374,7 +440,7 @@ module.exports = {
     'EMBARGO [Name] stops trade between you (not vs an ally).',
   buildings: {},
 
-  relation, recordBetrayal, settleBetrayal, breachByTheft, pactsOf, honor, isEmbargoed, inTruce, coolingOff: inTruce, onAttack, justCause, reveal, upkeepOf, potOf,
+  relation, recordBetrayal, settleBetrayal, breachByTheft, theftPenalty, onVassal, pactsOf, honor, isEmbargoed, inTruce, coolingOff: inTruce, onAttack, justCause, reveal, upkeepOf, potOf,
 
   init(world) { st(world); for (const p of Object.values(world.players || {})) pst(p); },
 
@@ -668,6 +734,25 @@ module.exports = {
       for (const pc of d.pacts) for (const n of [pc.a, pc.b]) if (world.players[n]) { if (pc.secret) pst(world.players[n]).secretPactRounds++; else pst(world.players[n]).pactRounds++; }
       // v5: the temple pays 4% interest on every standing pot (pot goods are safe from hoard decay and thieves)
       for (const pc of d.pacts) pc.prize = (Number(pc.prize) || 0) + POT_INTEREST * (potOf(pc).gold + (Number(pc.prize) || 0));
+      // v6: claims — a victim who won a battle they started against their betrayer this round reclaims half the pot
+      if (Array.isArray(d.claims) && d.claims.length) {
+        const wins = (world.pendingEvents || []).filter((e) => e.type === 'battle' && e.winner && e.winner === e.attacker);
+        for (const c of d.claims) {
+          if (c.paid || c.until < R) continue;
+          if (!wins.some((e) => e.attacker === c.victim && e.defender === c.betrayer)) continue;
+          const v = world.players[c.victim], b = world.players[c.betrayer];
+          if (!v || !b) continue;
+          const g = Math.min(c.amount, Math.floor(b.res.gold || 0));
+          const f = Math.min(Math.floor(b.res.food || 0), 2 * (c.amount - g));
+          b.res.gold -= g; b.res.food -= f; v.res.gold = (v.res.gold || 0) + g; v.res.food = (v.res.food || 0) + f;
+          if (!v.ext) v.ext = {}; v.ext.spoils = (Number(v.ext.spoils) || 0) + Math.round(potValue(world, { gold: g, food: f }));
+          c.paid = R;
+          ctx.log('pact_reclaim', { victim: c.victim, betrayer: c.betrayer, gold: g, food: f });
+          for (const p of Object.values(world.players)) if (p.alive) ctx.notify(p.name, `RECLAIMED: ${c.victim} beat their betrayer ${c.betrayer} and took back ${g} gold${f ? ` and ${f} food` : ''} of the broken pact's pot.`);
+        }
+        for (const c of d.claims) if (!c.paid && c.until === R) ctx.notify(c.victim, `Your claim on ${c.betrayer} (${c.amount} gold of the broken pot) lapses at the end of this round.`);
+        d.claims = d.claims.filter((c) => !c.paid && c.until > R);
+      }
       // unsettled escrow (no battle followed the betrayal) goes back in halves
       if (Array.isArray(d.escrow)) {
         for (const e of d.escrow) settlePot(world, ctx, { a: e.by, b: e.against, dep: e.dep }, 'peace');
@@ -739,6 +824,8 @@ module.exports = {
       return `${o.name}: soldiers ${band}, food ${(o.res.food || 0) < o.pop * 0.5 ? 'SHORT' : 'ok'}`;
     }).filter(Boolean);
     if (env.length) L.push('  Envoys: ' + env.join('; '));
+    const cl = (d.claims || []).filter((c) => !c.paid && c.until >= R && (c.victim === p.name || c.betrayer === p.name));
+    if (cl.length) L.push('  Claims: ' + cl.map((c) => c.victim === p.name ? `you may reclaim ${c.amount}g from ${c.betrayer} by beating them (to R${c.until})` : `${c.victim} may reclaim ${c.amount}g from you (to R${c.until})`).join('; '));
     const tr = d.truces.filter((t) => (t.a === p.name || t.b === p.name) && t.until >= R);
     if (tr.length) L[0] += ' | truce (cooling-off): ' + tr.map((t) => `${other(t, p.name)} to R${t.until}`).join(', ');
     const inc = d.proposals.filter((x) => x.to === p.name && R - x.round <= PROPOSAL_TTL);
