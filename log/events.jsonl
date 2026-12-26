@@ -747,3 +747,286 @@
 {"round":32,"type":"weather","kind":"blizzard","name":"blizzard","harmful":true,"target":"Halvra","toll":4,"food":19,"wood":0,"dead":0}
 {"round":32,"type":"usurper_blow","by":"Ondrelle","against":"Velkaris","how":"theft"}
 {"round":32,"type":"usurper_blow","by":"Tavrin","against":"Velkaris","how":"claimjump"}
+{"round":33,"type":"message","from":"Garrow","to":"Tavrin","private":true,"text":"Good riding on the Grandmaster's frontier. My band's too thin to crack his walls this season; I'm guarding your flank and building. When you see an opening he can't cover, tell me where and I'll strike it."}
+{"round":33,"type":"message","from":"Tavrin","to":"Velkaris","private":true,"text":"The arithmetic tempted me. Your mountain says it added up. Good hunting, Grandmaster - come take it back if you can."}
+{"round":33,"type":"message","from":"Velkaris","to":"Ondrelle","private":true,"text":"The taverns name you for the thieves in my stores, Dowager. I will assume, for now, that the taverns are wrong. Civil for six rounds, as you say."}
+{"round":33,"type":"omen","god":"Vesper","to":"Ondrelle","kind":"gift","effect":"light_fingers","note":"your rogues move like shadows: +25% rogue power for 5 rounds"}
+{"round":33,"type":"calling","god":"Vesper","to":"Ondrelle","gift":"golden_handshake","deadline":36}
+{"round":33,"type":"omen","god":"Ilse","to":"Velkaris","kind":"curse","effect":"blight","note":"food -25% for 4 rounds"}
+{"round":33,"type":"calling","god":"Ilse","to":"Ondrelle","gift":"tailwind","deadline":36}
+{"round":33,"type":"decree","id":11,"god":"Brannoch","to":"Tavrin","mission":"raid","target":"Velkaris","deadline":38,"gift":"veterans","curse":"war_tax"}
+{"round":33,"type":"decree","id":12,"god":"Brannoch","to":"Garrow","mission":"raid","target":"Halvra","deadline":37,"gift":"war_chest","curse":"cowards_shame"}
+{"round":33,"type":"decree","id":13,"god":"Marrow","to":"Halvra","mission":"spy","target":"Velkaris","deadline":36,"gift":"witness_gold","curse":"seal_tax"}
+{"round":33,"type":"calling","god":"Marrow","to":"Ondrelle","gift":"witness_gold","deadline":36}
+{"round":33,"type":"decree","id":14,"god":"Quill","to":"Ondrelle","mission":"steal","target":"Velkaris","deadline":37,"gift":"surveyors_grant","curse":"lost_maps"}
+{"round":33,"type":"decree","id":15,"god":"Quill","to":"Velkaris","mission":"tithe","target":null,"deadline":35,"gift":"long_lamp","curse":"ink_fever"}
+{"round":33,"type":"espionage","by":"Velkaris","target":"Tavrin","mission":"intel","spies":6,"ok":false,"caught":false}
+{"round":33,"type":"crime_case","player":"Halvra","target":"Tavrin","ok":true}
+{"round":33,"type":"crime_case","player":"Ondrelle","target":"Velkaris","ok":false}
+{"round":33,"type":"crime","thief":"Ondrelle","target":"Velkaris","kind":"theft","rogues":15,"guild":false,"casing":0,"insiders":5,"veteran":4,"lean":0.23,"power":24.82,"security":27.61,"pSucc":0.47,"success":true,"pCaught":0.16,"caught":false,"bribe":0,"rumour":"Tavrin","took":{"gold":21},"rolled":true}
+{"round":33,"type":"crime","thief":"Halvra","target":"Tavrin","kind":"heist","rogues":14,"guild":false,"casing":1,"insiders":5,"veteran":2,"lean":0.23,"power":19.01,"security":24.94,"pSucc":0.43,"success":false,"pCaught":0.44,"caught":false,"bribe":0,"took":{},"rolled":false}
+{"round":33,"type":"crime_fence","player":"Ondrelle","sold":{"food":70,"gold":21},"gold":95}
+{"round":33,"type":"trade","kind":"offer","id":21,"from":"Garrow","to":"Halvra","give":{"wood":8},"get":{"gold":9},"received":{"Garrow":{"gold":9},"Halvra":{"wood":8}},"open":true,"smuggled":false}
+{"round":33,"type":"trade","kind":"contract","id":15,"from":"Velkaris","to":"Ondrelle","give":{"wood":10},"get":{"food":12},"received":{"Velkaris":{"food":12},"Ondrelle":{"wood":10}},"open":false,"smuggled":false}
+{"round":33,"type":"trade","kind":"contract","id":18,"from":"Garrow","to":"Tavrin","give":{"stone":4},"get":{"wood":4},"received":{"Garrow":{"wood":4},"Tavrin":{"stone":4}},"open":false,"smuggled":false}
+{"round":33,"type":"caravan","kind":"caravan","from":"Garrow","to":"caravan","give":{"gold":25},"get":{"food":15},"spread":0.16}
+{"round":33,"type":"caravan","kind":"caravan","from":"Tavrin","to":"caravan","give":{"food":100},"get":{"gold":126},"spread":0.14}
+{"round":33,"type":"caravan","kind":"caravan","from":"Tavrin","to":"caravan","give":{"gold":89},"get":{"ore":30},"spread":0.14}
+{"round":33,"type":"tech","player":"Halvra","tech":"philosophy","tier":2,"first":false}
+{"round":33,"type":"tech","player":"Garrow","tech":"tactics","tier":2,"first":false}
+{"round":33,"type":"tech","player":"Velkaris","tech":"irrigation","tier":2,"first":false}
+{"round":33,"type":"construction","player":"Garrow","built":["watchhouse"],"failed":[]}
+{"round":33,"type":"construction","player":"Tavrin","built":["house","forge"],"failed":[]}
+{"round":33,"type":"tribute","vassal":"Ondrelle","overlord":"Velkaris","food":25,"gold":0}
+{"round":33,"type":"npc_spawn","id":"W17","kind":"warband","name":"Gilded Lances (turned bandit)","strength":7.5,"by":"npc"}
+{"round":33,"type":"npc_spawn","id":"M18","kind":"mercs","name":"Free Company of Orm","strength":13.5,"by":"npc"}
+{"round":33,"type":"hunger_announced","from":35,"until":37,"mult":-0.5}
+{"round":33,"type":"weather","kind":"flood","name":"flood","harmful":true,"target":"Garrow","toll":8,"drowned":2,"dead":2,"food":8,"dur":1}
+{"round":33,"type":"weather","kind":"earthquake","name":"earthquake","harmful":true,"target":"Tavrin","toll":0,"wrecks":[],"dead":0,"vein":null}
+{"round":33,"type":"weather","kind":"storm","name":"great storm","harmful":true,"target":"Halvra","toll":9,"food":44,"wood":2,"wreck":null}
+{"round":33,"type":"weather","kind":"storm","name":"great storm","harmful":true,"target":"Ondrelle","toll":3,"food":14,"wood":1,"wreck":null}
+{"round":33,"type":"weather","kind":"flood","name":"flood","harmful":true,"target":"Velkaris","toll":15,"drowned":2,"dead":3,"food":29,"dur":2}
+{"round":33,"type":"decree_fulfilled","id":14,"god":"Quill","to":"Ondrelle","mission":"steal","target":"Velkaris","effect":"surveyors_grant","note":"a free river tile from the Uncharted (frontier land for 6 rounds: guard it)"}
+{"round":34,"type":"message","from":"Tavrin","to":"Garrow","private":true,"text":"Thanks, brother. The Grandmaster's fields are blighted and the hunger year comes. When he pushes a new frontier field out, I'll call. Hold my flank."}
+{"round":34,"type":"worship","player":"Ondrelle","god":"Vesper","from":"Quill"}
+{"round":34,"type":"calling_answered","god":"Vesper","to":"Ondrelle","gift":"golden_handshake"}
+{"round":34,"type":"espionage","by":"Ondrelle","target":"Velkaris","mission":"sabotage","spies":6,"ok":true,"caught":true,"effect":"burned 14 value of Velkaris's Great Works yard"}
+{"round":34,"type":"spy_caught","by":"Ondrelle","target":"Velkaris","mission":"sabotage","dead":3,"named":true,"byCounter":false,"infamy":5,"hiddenInfamy":0}
+{"round":34,"type":"espionage","by":"Halvra","target":"Velkaris","mission":"intel","spies":8,"ok":true,"caught":false,"effect":"intel on Velkaris through R39"}
+{"round":34,"type":"espionage","by":"Velkaris","target":"Halvra","mission":"intel","spies":6,"ok":true,"caught":false,"effect":"intel on Halvra through R39"}
+{"round":34,"type":"mercs_hired","company":"M18","by":"Garrow","wage":10}
+{"round":34,"type":"crime","thief":"Ondrelle","target":"Velkaris","kind":"theft","rogues":14,"guild":false,"casing":0,"insiders":5,"veteran":5,"lean":0.24,"power":22.87,"security":20.79,"pSucc":0.52,"success":false,"pCaught":0.38,"caught":false,"bribe":0,"took":{},"rolled":false}
+{"round":34,"type":"crime","thief":"Halvra","target":"Tavrin","kind":"heist","rogues":14,"guild":false,"casing":2,"insiders":5,"veteran":2,"lean":0.24,"power":19.39,"security":22.43,"pSucc":0.46,"success":false,"pCaught":0.39,"caught":false,"bribe":0,"took":{},"rolled":false}
+{"round":34,"type":"trade","kind":"contract","id":15,"from":"Velkaris","to":"Ondrelle","give":{"wood":10},"get":{"food":12},"received":{"Velkaris":{"food":12},"Ondrelle":{"wood":10}},"open":false,"smuggled":false}
+{"round":34,"type":"trade","kind":"contract","id":18,"from":"Garrow","to":"Tavrin","give":{"stone":4},"get":{"wood":4},"received":{"Garrow":{"wood":4},"Tavrin":{"stone":4}},"open":false,"smuggled":false}
+{"round":34,"type":"caravan","kind":"caravan","from":"Velkaris","to":"caravan","give":{"ore":40},"get":{"gold":100},"spread":0.02}
+{"round":34,"type":"caravan","kind":"caravan","from":"Velkaris","to":"caravan","give":{"gold":98},"get":{"food":70},"spread":0.02}
+{"round":34,"type":"construction","player":"Tavrin","built":["house"],"failed":[]}
+{"round":34,"type":"tribute","vassal":"Ondrelle","overlord":"Velkaris","food":24,"gold":0}
+{"round":34,"type":"battle","attacker":"Garrow","defender":"Halvra","goal":"granary","sent":28,"mercs":14,"armed":28,"defenders":14,"defMercs":0,"allies":[],"allySoldiers":0,"militia":8,"walls":2,"garrison":0,"garrisonFrom":[],"distracted":"battling the weather","surprise":false,"disguised":false,"unmasked":false,"known":true,"aPower":71.7,"dPower":23.1,"ratio":3.1,"outcome":"granary seized","winner":"Garrow","tilesTaken":0,"burned":null,"civilians":0,"killed":10,"attackerLost":3,"defenderLost":7,"allyLosses":{},"loot":{"food":281},"tile":null,"betrayal":false,"infamy":0}
+{"round":34,"type":"npc_slain","threat":"W17","kind":"warband","name":"Gilded Lances (turned bandit)","strength":9,"by":["Tavrin"],"ratio":3.5}
+{"round":34,"type":"npc_spawn","id":"W19","kind":"warband","name":"Hollow Kings","strength":15.4,"by":"npc"}
+{"round":34,"type":"npc_spawn","id":"L20","kind":"lair","name":"Ogre Keep","strength":39.4,"by":"npc"}
+{"round":34,"type":"weather","kind":"wildfire","name":"wildfire","harmful":true,"target":"Garrow","toll":5,"burnt":1,"wood":16,"wreck":null,"dead":0,"dur":1}
+{"round":34,"type":"weather","kind":"scholars","name":"wandering scholars","harmful":false,"target":"Tavrin","toll":0}
+{"round":34,"type":"weather","kind":"rains","name":"gentle rains","harmful":false,"target":"Ondrelle","toll":0}
+{"round":34,"type":"decree_fulfilled","id":12,"god":"Brannoch","to":"Garrow","mission":"raid","target":"Halvra","effect":"war_chest","note":"+60 gold, +25 ore"}
+{"round":34,"type":"decree_fulfilled","id":13,"god":"Marrow","to":"Halvra","mission":"spy","target":"Velkaris","effect":"witness_gold","note":"+120 gold"}
+{"round":34,"type":"usurper_blow","by":"Ondrelle","against":"Velkaris","how":"sabotage"}
+{"round":34,"type":"cornered","player":"Halvra"}
+{"round":35,"type":"message","from":"Garrow","to":"Halvra","private":true,"text":"Your bread fed my people, Ransom-Queen. Pay the hills a fifth for six rounds and I'll leave your barns standing. Refuse and I'll come back for the rest."}
+{"round":35,"type":"message","from":"Halvra","to":"Garrow","private":true,"text":"Unbowed, you took 281 grain from me. I do not pay ransom to a man whose granary I can see from my walls. Every grain will come home, one way or another, and the price of the next visit has gone up: twenty-six spears and a paid company are waiting for you."}
+{"round":35,"type":"message","from":"Velkaris","to":"Ondrelle","private":true,"text":"Six of your saboteurs are in my cells, Dowager, and your thieves before them. Your term under my banner ends soon. Remember that I keep books too."}
+{"round":35,"type":"prayer","player":"Ondrelle","god":"Vesper"}
+{"round":35,"type":"offering","player":"Velkaris","god":"Quill","gold":150}
+{"round":35,"type":"mercs_hired","company":"M11","by":"Halvra","wage":17}
+{"round":35,"type":"crime_case","player":"Ondrelle","target":"Velkaris","ok":false}
+{"round":35,"type":"crime","thief":"Halvra","target":"Garrow","kind":"heist","rogues":14,"guild":false,"casing":0,"insiders":5,"veteran":2,"lean":0.92,"power":16.59,"security":12.49,"pSucc":0.57,"success":true,"pCaught":0.3,"caught":false,"bribe":0,"took":{"gold":17,"food":77,"wood":8,"stone":3,"ore":4},"rolled":true}
+{"round":35,"type":"crime","thief":"Ondrelle","target":"Velkaris","kind":"theft","rogues":15,"guild":false,"casing":1,"insiders":5,"veteran":5,"lean":0.92,"power":29.74,"security":16.83,"pSucc":0.64,"success":false,"pCaught":0.32,"caught":false,"bribe":0,"took":{},"rolled":false}
+{"round":35,"type":"trade","kind":"contract","id":15,"from":"Velkaris","to":"Ondrelle","give":{"wood":10},"get":{"food":12},"received":{"Velkaris":{"food":12},"Ondrelle":{"wood":10}},"open":false,"smuggled":false}
+{"round":35,"type":"trade","kind":"contract","id":18,"from":"Garrow","to":"Tavrin","give":{"stone":4},"get":{"wood":4},"received":{"Garrow":{"wood":4},"Tavrin":{"stone":4}},"open":false,"smuggled":false}
+{"round":35,"type":"trade_expired","id":22,"from":"Garrow","to":"Halvra"}
+{"round":35,"type":"tech","player":"Velkaris","tech":"medicine","tier":2,"first":true}
+{"round":35,"type":"tech","player":"Ondrelle","tech":"intrigue","tier":2,"first":true}
+{"round":35,"type":"construction","player":"Tavrin","built":["house"],"failed":[]}
+{"round":35,"type":"tribute","vassal":"Ondrelle","overlord":"Velkaris","food":27,"gold":0}
+{"round":35,"type":"battle","attacker":"Velkaris","defender":"Halvra","goal":"granary","sent":36,"mercs":0,"armed":36,"defenders":26,"defMercs":18,"allies":[],"allySoldiers":0,"militia":6,"walls":2,"garrison":0,"garrisonFrom":[],"distracted":null,"surprise":false,"disguised":false,"unmasked":false,"known":true,"aPower":54,"dPower":117.4,"ratio":0.46,"outcome":"repulsed","winner":"Halvra","tilesTaken":0,"burned":null,"civilians":0,"killed":14,"attackerLost":10,"defenderLost":4,"allyLosses":{},"loot":{},"tile":null,"betrayal":false,"infamy":0}
+{"round":35,"type":"npc_slain","threat":"L20","kind":"lair","name":"Ogre Keep","strength":39.4,"by":["Garrow","Tavrin"],"ratio":3.2}
+{"round":35,"type":"crime","thief":"Velkaris","target":"Halvra","kind":"warcrew","rogues":4,"guild":false,"battleWon":false,"siege":false,"power":4.32,"security":30.15,"pSucc":0.13,"rolled":false,"success":false,"caught":true,"took":{}}
+{"round":35,"type":"npc_spawn","id":"M21","kind":"mercs","name":"Lantern Guard","strength":11,"by":"npc"}
+{"round":35,"type":"weather","kind":"storm","name":"great storm","harmful":true,"target":"Garrow","toll":2,"food":7,"wood":2,"wreck":"farmstead"}
+{"round":35,"type":"weather","kind":"wildfire","name":"wildfire","harmful":true,"target":"Tavrin","toll":5,"burnt":2,"wood":17,"wreck":"market","dead":0,"dur":1}
+{"round":35,"type":"weather","kind":"migrants","name":"migrants","harmful":false,"target":"Halvra","toll":0,"arrived":7}
+{"round":35,"type":"weather","kind":"flood","name":"flood","harmful":true,"target":"Ondrelle","toll":2,"drowned":1,"dead":0,"food":11,"dur":1}
+{"round":35,"type":"weather","kind":"migrants","name":"migrants","harmful":false,"target":"Velkaris","toll":0,"arrived":5}
+{"round":35,"type":"decree_fulfilled","id":15,"god":"Quill","to":"Velkaris","mission":"tithe","target":null,"effect":"long_lamp","note":"insight +25% for 5 rounds"}
+{"round":36,"type":"message","from":"Garrow","to":"Halvra","private":true,"text":"Come for it then, Queen. My walls are marble and my lads are fed on your bread. The hills never paid ransom and never will."}
+{"round":36,"type":"message","from":"Tavrin","to":"Garrow","private":true,"text":"Fair kill, the Keep's yours. Brother - I mean to camp outside Velkaris' walls soon. If you march on him the same rounds, his spears can't be everywhere."}
+{"round":36,"type":"message","from":"Halvra","to":"Garrow","private":true,"text":"Unbowed, the price of my barns was twenty-six spears and a paid company, and the Grandmaster has just learned what that buys. No fifth, no tenth, not a grain. Shall we call it even and trade instead? I sell bread to friends at a fair number."}
+{"round":36,"type":"message","from":"Ondrelle","to":"Tavrin","private":true,"text":"Lair-Breaker, our peace has held and I have kept my knives off you, as promised. Velkaris wears the Crown on the strength of my stolen pot; every blow against him pays the striker. When he marches on me, his home will be thin. I mention it only as a friend."}
+{"round":36,"type":"mercs_hired","company":"M21","by":"Ondrelle","wage":8}
+{"round":36,"type":"crime","thief":"Halvra","target":"Tavrin","kind":"heist","rogues":14,"guild":false,"casing":3,"insiders":5,"veteran":3,"lean":0.93,"power":22.72,"security":21.5,"pSucc":0.51,"success":true,"pCaught":0.19,"caught":false,"bribe":0,"rumour":"Halvra","took":{"gold":39,"food":74,"wood":7,"stone":7,"ore":2},"rolled":true}
+{"round":36,"type":"crime","thief":"Ondrelle","target":"Velkaris","kind":"theft","rogues":15,"guild":false,"casing":2,"insiders":5,"veteran":5,"lean":0.93,"power":32.52,"security":20.54,"pSucc":0.61,"success":true,"pCaught":0.13,"caught":false,"bribe":0,"took":{"food":94},"rolled":true}
+{"round":36,"type":"trade","kind":"contract","id":15,"from":"Velkaris","to":"Ondrelle","give":{"wood":10},"get":{"food":12},"received":{"Velkaris":{"food":12},"Ondrelle":{"wood":10}},"open":false,"smuggled":false}
+{"round":36,"type":"trade","kind":"contract","id":18,"from":"Garrow","to":"Tavrin","give":{"stone":4},"get":{"wood":4},"received":{"Garrow":{"wood":4},"Tavrin":{"stone":4}},"open":false,"smuggled":false}
+{"round":36,"type":"caravan","kind":"caravan","from":"Tavrin","to":"caravan","give":{"gold":50},"get":{"ore":16},"spread":0.19}
+{"round":36,"type":"caravan","kind":"caravan","from":"Ondrelle","to":"caravan","give":{"ore":85},"get":{"gold":197},"spread":0.08}
+{"round":36,"type":"tech","player":"Tavrin","tech":"irrigation","tier":2,"first":false}
+{"round":36,"type":"tech","player":"Halvra","tech":"intrigue","tier":2,"first":false}
+{"round":36,"type":"construction","player":"Garrow","built":["farmstead"],"failed":[]}
+{"round":36,"type":"construction","player":"Tavrin","built":["market"],"failed":[]}
+{"round":36,"type":"tribute","vassal":"Ondrelle","overlord":"Velkaris","food":16,"gold":0}
+{"round":36,"type":"npc_slain","threat":"W19","kind":"warband","name":"Hollow Kings","strength":17.3,"by":["Garrow","Tavrin"],"ratio":4.7}
+{"round":36,"type":"npc_spawn","id":"M22","kind":"mercs","name":"Gilded Lances","strength":25.8,"by":"npc"}
+{"round":36,"type":"weather","kind":"migrants","name":"migrants","harmful":false,"target":"Velkaris","toll":0,"arrived":9}
+{"round":36,"type":"usurper_blow","by":"Ondrelle","against":"Velkaris","how":"theft"}
+{"round":36,"type":"cornered","player":"Garrow"}
+{"round":37,"type":"message","from":"Garrow","to":"Halvra","private":true,"text":"No tribute then; I respect a queen who won't bow, I won't either. Call it trade. I've sent a small timber deal to start."}
+{"round":37,"type":"message","from":"Garrow","to":"Tavrin","private":true,"text":"Tell me the round you camp outside Velkaris' walls and I'll march the round his walls are down. Two wolves at one door."}
+{"round":37,"type":"message","from":"Tavrin","to":"Garrow","private":true,"text":"I'm camped outside Velkaris' walls this round, assault next. If your spears can hit him now or next round, the crown pays us both."}
+{"round":37,"type":"message","from":"Tavrin","to":"Ondrelle","private":true,"text":"Heard, and thanks. I'm at his gates now."}
+{"round":37,"type":"mercs_hired","company":"M22","by":"Tavrin","wage":16}
+{"round":37,"type":"crime_case","player":"Halvra","target":"Tavrin","ok":true}
+{"round":37,"type":"crime","thief":"Halvra","target":"Garrow","kind":"heist","rogues":14,"guild":false,"casing":1,"insiders":5,"veteran":4,"lean":0.94,"power":18.92,"security":20.56,"pSucc":0.48,"success":true,"pCaught":0.28,"caught":false,"bribe":0,"rumour":"Halvra","took":{"gold":35,"food":42,"wood":9,"stone":4},"rolled":true}
+{"round":37,"type":"crime","thief":"Ondrelle","target":"Velkaris","kind":"theft","rogues":15,"guild":false,"casing":0,"insiders":5,"veteran":5,"lean":0.94,"power":23.99,"security":25.59,"pSucc":0.48,"success":true,"pCaught":0.23,"caught":false,"bribe":0,"took":{"food":50},"rolled":true}
+{"round":37,"type":"crime_fence","player":"Ondrelle","sold":{"food":144},"gold":242}
+{"round":37,"type":"trade","kind":"contract","id":18,"from":"Garrow","to":"Tavrin","give":{"stone":4},"get":{"wood":4},"received":{"Garrow":{"wood":4},"Tavrin":{"stone":4}},"open":false,"smuggled":false}
+{"round":37,"type":"trade_offer","id":23,"from":"Garrow","to":"Halvra","give":{"wood":8},"get":{"gold":8}}
+{"round":37,"type":"trade_offer","id":24,"from":"Garrow","to":"Ondrelle","give":{"wood":8},"get":{"gold":8}}
+{"round":37,"type":"trade_offer","id":25,"from":"Garrow","to":"Velkaris","give":{"food":10},"get":{"gold":14}}
+{"round":37,"type":"caravan","kind":"caravan","from":"Halvra","to":"caravan","give":{"food":80},"get":{"gold":142},"spread":0.13}
+{"round":37,"type":"construction","player":"Garrow","built":["granary"],"failed":[]}
+{"round":37,"type":"battle","attacker":"Tavrin","defender":"Velkaris","goal":"siege","sent":34,"outcome":"siege round 1","ratio":1.2,"attackerLost":2,"defenderLost":2,"forage":48,"known":true,"betrayal":false}
+{"round":37,"type":"great_work","player":"Ondrelle","work":"observatory","first":true}
+{"round":37,"type":"npc_spawn","id":"M23","kind":"mercs","name":"Brass Spears","strength":10.8,"by":"npc"}
+{"round":37,"type":"weather","kind":"migrants","name":"migrants","harmful":false,"target":"Tavrin","toll":0,"arrived":8}
+{"round":37,"type":"weather","kind":"flood","name":"flood","harmful":true,"target":"Halvra","toll":2,"drowned":1,"dead":0,"food":9,"dur":1}
+{"round":37,"type":"war_chest","hunger":35,"chests":{"Garrow":92,"Tavrin":16,"Halvra":128,"Ondrelle":199,"Velkaris":19}}
+{"round":37,"type":"usurper_blow","by":"Ondrelle","against":"Velkaris","how":"theft"}
+{"round":38,"type":"message","from":"Garrow","to":"Tavrin","private":true,"text":"His walls are too thick for my spears this round, so my knives went in instead: his barns and his people's tempers will feel it. Assault hard next round, brother."}
+{"round":38,"type":"message","from":"Tavrin","to":"Garrow","private":true,"text":"Now, brother. His walls are at two-thirds, his granary empty. I storm his gates this round. Two wolves, one door."}
+{"round":38,"type":"message","from":"Velkaris","to":"Tavrin","private":true,"text":"A siege is a fine opening, Tavrin, but you have parked thirty-five horsemen in front of fifty steel spears. No collar. Mind your camp."}
+{"round":38,"type":"espionage","by":"Garrow","target":"Velkaris","mission":"unrest","spies":8,"ok":false,"caught":false}
+{"round":38,"type":"espionage","by":"Garrow","target":"Velkaris","mission":"sabotage","spies":8,"ok":true,"caught":false,"effect":"sabotaged Velkaris's watchhouse"}
+{"round":38,"type":"espionage","by":"Garrow","target":"Velkaris","mission":"blight","spies":8,"ok":false,"caught":true}
+{"round":38,"type":"spy_caught","by":"Garrow","target":"Velkaris","mission":"blight","dead":3,"named":true,"byCounter":true,"infamy":6,"hiddenInfamy":0}
+{"round":38,"type":"mercs_hired","company":"M23","by":"Velkaris","wage":8}
+{"round":38,"type":"mercs_desert","company":"M22","from":"Tavrin","grabbed":3}
+{"round":38,"type":"crime_insider","player":"Ondrelle","target":"Velkaris","exposed":true,"by":"counter"}
+{"round":38,"type":"crime_incident","thief":"Ondrelle","victim":"Velkaris","kind":"theft","until":44,"guild":false}
+{"round":38,"type":"crime","thief":"Ondrelle","target":"Velkaris","kind":"theft","rogues":14,"guild":false,"casing":0,"insiders":0,"veteran":5,"lean":0.28,"power":18.53,"security":45.73,"pSucc":0.29,"success":false,"pCaught":0.5,"caught":true,"bribe":0,"lost":7,"restitution":1,"named":true,"took":{},"rolled":false}
+{"round":38,"type":"crime_bm","player":"Velkaris","mode":"sell","res":"stone","amount":130}
+{"round":38,"type":"crime_bm","player":"Velkaris","mode":"buy","res":"food","amount":110}
+{"round":38,"type":"trade","kind":"offer","id":23,"from":"Garrow","to":"Halvra","give":{"wood":8},"get":{"gold":8},"received":{"Garrow":{"gold":8},"Halvra":{"wood":8}},"open":false,"smuggled":false}
+{"round":38,"type":"trade","kind":"contract","id":18,"from":"Garrow","to":"Tavrin","give":{"stone":4},"get":{"wood":4},"received":{"Garrow":{"wood":4},"Tavrin":{"stone":4}},"open":false,"smuggled":false}
+{"round":38,"type":"caravan","kind":"caravan","from":"Tavrin","to":"caravan","give":{"food":70},"get":{"gold":132},"spread":0.14}
+{"round":38,"type":"caravan","kind":"caravan","from":"Tavrin","to":"caravan","give":{"gold":75},"get":{"ore":26},"spread":0.14}
+{"round":38,"type":"caravan","kind":"caravan","from":"Ondrelle","to":"caravan","give":{"gold":49},"get":{"stone":30},"spread":0.08}
+{"round":38,"type":"caravan","kind":"caravan","from":"Velkaris","to":"caravan","give":{"wood":100},"get":{"gold":86},"spread":0.27}
+{"round":38,"type":"caravan","kind":"caravan","from":"Velkaris","to":"caravan","give":{"ore":15},"get":{"gold":27},"spread":0.27}
+{"round":38,"type":"tech","player":"Tavrin","tech":"steel","tier":2,"first":false}
+{"round":38,"type":"tech","player":"Velkaris","tech":"watchtowers","tier":2,"first":false}
+{"round":38,"type":"tech","player":"Halvra","tech":"ciphers","tier":2,"first":false}
+{"round":38,"type":"tech","player":"Ondrelle","tech":"watchtowers","tier":2,"first":false}
+{"round":38,"type":"tech","player":"Garrow","tech":"cartography","tier":1,"first":false}
+{"round":38,"type":"construction","player":"Halvra","built":["house","shrine"],"failed":[]}
+{"round":38,"type":"construction","player":"Ondrelle","built":["academy","house"],"failed":[]}
+{"round":38,"type":"battle","attacker":"Tavrin","defender":"Velkaris","goal":"conquer","sent":32,"mercs":0,"armed":32,"defenders":52,"defMercs":11,"allies":[],"allySoldiers":0,"militia":10,"walls":2,"garrison":0,"garrisonFrom":[],"distracted":null,"surprise":false,"disguised":false,"unmasked":false,"known":true,"aPower":97,"dPower":192.1,"ratio":0.51,"outcome":"repulsed","winner":"Velkaris","tilesTaken":0,"burned":null,"civilians":0,"killed":18,"attackerLost":9,"defenderLost":9,"allyLosses":{},"loot":{},"tile":null,"betrayal":false,"infamy":0}
+{"round":38,"type":"battle","attacker":"Halvra","defender":"Tavrin","goal":"conquer","sent":24,"mercs":15,"armed":24,"defenders":4,"defMercs":0,"allies":[],"allySoldiers":0,"militia":7,"walls":3,"garrison":2,"garrisonFrom":["Garrow"],"distracted":"army away","surprise":false,"disguised":false,"unmasked":false,"known":true,"aPower":71.6,"dPower":21.6,"ratio":3.32,"outcome":"conquered","winner":"Halvra","tilesTaken":2,"burned":null,"civilians":0,"killed":5,"attackerLost":2,"defenderLost":3,"allyLosses":{},"loot":{"food":26,"wood":8,"stone":6,"ore":1,"gold":5},"tile":"river and forest","betrayal":false,"infamy":0}
+{"round":38,"type":"crime","thief":"Halvra","target":"Tavrin","kind":"warcrew","rogues":8,"guild":false,"battleWon":true,"siege":false,"power":10.95,"security":7.82,"pSucc":0.58,"rolled":false,"success":false,"caught":false,"took":{}}
+{"round":38,"type":"weather","kind":"migrants","name":"migrants","harmful":false,"target":"Garrow","toll":0,"arrived":9}
+{"round":38,"type":"weather","kind":"flood","name":"flood","harmful":true,"target":"Halvra","toll":5,"drowned":1,"dead":1,"food":11,"dur":1}
+{"round":38,"type":"weather","kind":"storm","name":"great storm","harmful":true,"target":"Ondrelle","toll":4,"food":16,"wood":4,"wreck":null}
+{"round":38,"type":"decree_failed","id":11,"god":"Brannoch","to":"Tavrin","mission":"raid","target":"Velkaris","effect":"war_tax","note":"54 gold and 30 food taken"}
+{"round":38,"type":"feat","player":"Halvra","feat":"land25","label":"First to hold 25 tiles","points":5}
+{"round":38,"type":"usurper_blow","by":"Garrow","against":"Velkaris","how":"sabotage"}
+{"round":39,"type":"pact_unpaid_lapse","by":"Tavrin","against":"Ondrelle","pact":"nonaggression"}
+{"round":39,"type":"pact_formed","a":"Garrow","b":"Tavrin","pact":"alliance","since":39,"until":48,"secret":false,"how":"mutual","proposalId":13}
+{"round":39,"type":"message","from":"Garrow","to":"Tavrin","private":true,"text":"Burned a watchhouse in his court while you stormed. Our wall-pact runs out this round; I've sent it again, ten rounds, to the end of the game. Brothers to the last."}
+{"round":39,"type":"message","from":"Tavrin","to":"Halvra","private":true,"text":"No collar, Queen. You caught me with my spears abroad - well hunted. I'll be back for those fields when your garrison sleeps."}
+{"round":39,"type":"message","from":"Tavrin","to":"Garrow","private":true,"text":"The Grandmaster's walls held and the Queen bit my flank. Our pact ends - I've sent a fresh alliance. Wolves heal."}
+{"round":39,"type":"message","from":"Halvra","to":"Tavrin","private":true,"text":"Lair-Breaker, you once told me threats are a poor ransom. Here is a better one: twenty in a hundred of your harvest for eight rounds, and my spears stay home. Refuse, and you will learn I keep my books to the copper. Your old terms were fifteen; I am a patient woman, but not a cheap one."}
+{"round":39,"type":"message","from":"Velkaris","to":"all","text":"Let the record show: my guards caught Ondrelle's thieves in my granary this round, after a string of 'unknown' robberies. While the rest of you broke spears on my walls, the Dowager has been robbing whoever wears the Crown and finished an Observatory on the proceeds. Count her score before you count mine."}
+{"round":39,"type":"message","from":"Velkaris","to":"Halvra","private":true,"text":"Queen, a word from one bookkeeper to another: Ondrelle is near the top of the lists now, fed by theft. Whoever stands second at the end is decided between her and you. I have no quarrel with you this season."}
+{"round":39,"type":"espionage","by":"Garrow","target":"Velkaris","mission":"unrest","spies":8,"ok":false,"caught":false}
+{"round":39,"type":"espionage","by":"Garrow","target":"Velkaris","mission":"sabotage","spies":8,"ok":false,"caught":false}
+{"round":39,"type":"espionage","by":"Ondrelle","target":"Velkaris","mission":"intel","spies":4,"ok":true,"caught":true,"effect":"intel on Velkaris through R43"}
+{"round":39,"type":"spy_caught","by":"Ondrelle","target":"Velkaris","mission":"intel","dead":2,"named":false,"byCounter":true,"infamy":0,"hiddenInfamy":2}
+{"round":39,"type":"crime_insider","player":"Halvra","target":"Velkaris","pts":5}
+{"round":39,"type":"crime_insider","player":"Halvra","target":"Velkaris","exposed":true,"by":"counter"}
+{"round":39,"type":"crime_case","player":"Halvra","target":"Velkaris","ok":true}
+{"round":39,"type":"crime","thief":"Ondrelle","target":"Velkaris","kind":"theft","rogues":10,"guild":false,"casing":1,"insiders":0,"veteran":5,"lean":0.6,"power":14.84,"security":55.87,"pSucc":0.21,"success":false,"pCaught":0.48,"caught":false,"bribe":0,"took":{},"rolled":false}
+{"round":39,"type":"trade","kind":"offer","id":25,"from":"Garrow","to":"Velkaris","give":{"food":10},"get":{"gold":14},"received":{"Garrow":{"gold":14},"Velkaris":{"food":10}},"open":false,"smuggled":false}
+{"round":39,"type":"trade","kind":"contract","id":18,"from":"Garrow","to":"Tavrin","give":{"stone":4},"get":{"wood":4},"received":{"Garrow":{"wood":4},"Tavrin":{"stone":4}},"open":false,"smuggled":false}
+{"round":39,"type":"caravan","kind":"caravan","from":"Tavrin","to":"caravan","give":{"wood":40},"get":{"gold":40},"spread":0.13}
+{"round":39,"type":"caravan","kind":"caravan","from":"Tavrin","to":"caravan","give":{"stone":25},"get":{"gold":32},"spread":0.13}
+{"round":39,"type":"caravan","kind":"caravan","from":"Ondrelle","to":"caravan","give":{"food":60},"get":{"gold":106},"spread":0.08}
+{"round":39,"type":"tech","player":"Ondrelle","tech":"tactics","tier":2,"first":false}
+{"round":39,"type":"tech","player":"Velkaris","tech":"banking","tier":3,"first":true}
+{"round":39,"type":"construction","player":"Tavrin","built":["granary"],"failed":[]}
+{"round":39,"type":"construction","player":"Halvra","built":["house","house"],"failed":[]}
+{"round":39,"type":"construction","player":"Velkaris","built":["watchhouse"],"failed":[]}
+{"round":39,"type":"expedition_out","player":"Garrow","id":6,"region":"far","size":15,"food":9,"gold":0}
+{"round":39,"type":"weather","kind":"flood","name":"flood","harmful":true,"target":"Halvra","toll":3,"drowned":1,"dead":0,"food":14,"dur":1}
+{"round":39,"type":"weather","kind":"wildfire","name":"wildfire","harmful":true,"target":"Ondrelle","toll":1,"burnt":1,"wood":2,"wreck":null,"dead":0,"dur":3}
+{"round":39,"type":"pact_ended","a":"Ondrelle","b":"Tavrin","pact":"nonaggression","why":"lapsed, Tavrin could not pay upkeep"}
+{"round":40,"type":"pact_proposed","id":15,"from":"Ondrelle","to":"Tavrin","pact":"nonaggression","rounds":10,"secret":false}
+{"round":40,"type":"message","from":"Tavrin","to":"Halvra","private":true,"text":"No. Keep your books, Queen - write this in them: the Lair-Breaker doesn't pay tribute. Come take more if you think your spears are long enough. My walls are manned now."}
+{"round":40,"type":"message","from":"Tavrin","to":"Garrow","private":true,"text":"Brothers to the last. Watchhouse burned - good work. Halvra's the one who bit me; when her garrison sleeps at R43, I mean to take back my fields."}
+{"round":40,"type":"message","from":"Halvra","to":"Velkaris","private":true,"text":"Grandmaster, noted with thanks, and returned in kind: I have no quarrel with you this season either. If the Dowager's books ever need auditing, I know a good auditor; my rates for friends are reasonable."}
+{"round":40,"type":"message","from":"Ondrelle","to":"all","text":"The Grandmaster counts my score so you will not count his. He broke a sworn alliance for a pot of gold and still wears the Crown on it. I merely take back what was stolen, one bushel at a time. Every blow on the crowned pays twelve; I recommend the investment."}
+{"round":40,"type":"message","from":"Ondrelle","to":"Tavrin","private":true,"text":"Our pact lapsed only for want of upkeep; I have proposed it again. I would rather pay your clerks than fight your hunters, and the Crown is still on Velkaris's head."}
+{"round":40,"type":"espionage","by":"Garrow","target":"Velkaris","mission":"unrest","spies":8,"ok":false,"caught":true}
+{"round":40,"type":"spy_caught","by":"Garrow","target":"Velkaris","mission":"unrest","dead":3,"named":false,"byCounter":true,"infamy":0,"hiddenInfamy":5}
+{"round":40,"type":"espionage","by":"Ondrelle","target":"Velkaris","mission":"sabotage","spies":6,"ok":false,"caught":false}
+{"round":40,"type":"espionage","by":"Ondrelle","target":"Velkaris","mission":"unrest","spies":6,"ok":true,"caught":false,"effect":"incited unrest in Velkaris (-11 happiness)"}
+{"round":40,"type":"espionage","by":"Halvra","target":"Ondrelle","mission":"intel","spies":8,"ok":false,"caught":true}
+{"round":40,"type":"spy_caught","by":"Halvra","target":"Ondrelle","mission":"intel","dead":3,"named":true,"byCounter":false,"infamy":3,"hiddenInfamy":0}
+{"round":40,"type":"crime_incident","thief":"Ondrelle","victim":"Velkaris","kind":"theft","until":46,"guild":false}
+{"round":40,"type":"crime","thief":"Ondrelle","target":"Velkaris","kind":"theft","rogues":10,"guild":false,"casing":2,"insiders":0,"veteran":5,"lean":0.4,"power":18.83,"security":62.98,"pSucc":0.23,"success":false,"pCaught":0.52,"caught":true,"bribe":0,"lost":5,"restitution":6,"named":true,"took":{},"rolled":false}
+{"round":40,"type":"crime_incident","thief":"Halvra","victim":"Tavrin","kind":"heist","until":46,"guild":false}
+{"round":40,"type":"crime","thief":"Halvra","target":"Tavrin","kind":"heist","rogues":14,"guild":false,"casing":1,"insiders":5,"veteran":5,"lean":0.4,"power":23.07,"security":25.15,"pSucc":0.48,"success":false,"pCaught":0.32,"caught":true,"bribe":0,"lost":7,"restitution":39,"named":true,"took":{},"rolled":true}
+{"round":40,"type":"trade","kind":"contract","id":18,"from":"Garrow","to":"Tavrin","give":{"stone":4},"get":{"wood":4},"received":{"Garrow":{"wood":4},"Tavrin":{"stone":4}},"open":false,"smuggled":false}
+{"round":40,"type":"trade_offer","id":26,"from":"Garrow","to":"Velkaris","give":{"food":10},"get":{"gold":14}}
+{"round":40,"type":"trade_offer","id":27,"from":"Garrow","to":"Halvra","give":{"wood":8},"get":{"gold":8}}
+{"round":40,"type":"caravan","kind":"caravan","from":"Garrow","to":"caravan","give":{"wood":50},"get":{"gold":49},"spread":0.16}
+{"round":40,"type":"caravan","kind":"caravan","from":"Velkaris","to":"caravan","give":{"gold":90},"get":{"ore":35},"spread":0.02}
+{"round":40,"type":"caravan","kind":"caravan","from":"Velkaris","to":"caravan","give":{"wood":30},"get":{"gold":34},"spread":0.02}
+{"round":40,"type":"caravan","kind":"caravan","from":"Velkaris","to":"caravan","give":{"gold":39},"get":{"food":20},"spread":0.02}
+{"round":40,"type":"trade_expired","id":24,"from":"Garrow","to":"Ondrelle"}
+{"round":40,"type":"tech","player":"Halvra","tech":"storm_walls","tier":2,"first":true}
+{"round":40,"type":"construction","player":"Tavrin","built":["house"],"failed":[]}
+{"round":40,"type":"weather","kind":"flood","name":"flood","harmful":true,"target":"Garrow","toll":4,"drowned":1,"dead":1,"food":4,"dur":1}
+{"round":40,"type":"weather","kind":"flood","name":"flood","harmful":true,"target":"Tavrin","toll":5,"drowned":1,"dead":1,"food":10,"dur":1}
+{"round":40,"type":"weather","kind":"blizzard","name":"blizzard","harmful":true,"target":"Halvra","toll":9,"food":42,"wood":2,"dead":0}
+{"round":40,"type":"weather","kind":"blizzard","name":"blizzard","harmful":true,"target":"Ondrelle","toll":7,"food":31,"wood":4,"dead":0}
+{"round":40,"type":"weather","kind":"blizzard","name":"blizzard","harmful":true,"target":"Velkaris","toll":3,"food":11,"wood":2,"dead":0}
+{"round":40,"type":"usurper_blow","by":"Ondrelle","against":"Velkaris","how":"unrest"}
+{"round":40,"type":"crown","holder":"Ondrelle","from":"Velkaris"}
+{"round":41,"type":"pact_rejected","by":"Tavrin","from":"Ondrelle","pact":"nonaggression","proposalId":15}
+{"round":41,"type":"message","from":"Tavrin","to":"Ondrelle","private":true,"text":"You paid fair and kept your knives off me, Dowager, so I'll say it face to face rather than in the dark: no pact. You wear the Crown, and crowns get hunted. When the truce is done, look to your walls."}
+{"round":41,"type":"message","from":"Ondrelle","to":"Tavrin","private":true,"text":"Lair-Breaker, I wear the Crown now, which makes me a fine target and a poor neighbour. Accept my pact and I will pay your upkeep share myself; Velkaris is four points behind me and will try to buy your spears. Mine pay better."}
+{"round":41,"type":"message","from":"Velkaris","to":"Ondrelle","private":true,"text":"You recommended the investment, Dowager. I took your advice."}
+{"round":41,"type":"mercs_hired","company":"M22","by":"Garrow","wage":17}
+{"round":41,"type":"trade","kind":"offer","id":26,"from":"Garrow","to":"Velkaris","give":{"food":10},"get":{"gold":14},"received":{"Garrow":{"gold":14},"Velkaris":{"food":10}},"open":false,"smuggled":false}
+{"round":41,"type":"trade","kind":"offer","id":27,"from":"Garrow","to":"Halvra","give":{"wood":8},"get":{"gold":8},"received":{"Garrow":{"gold":8},"Halvra":{"wood":8}},"open":false,"smuggled":false}
+{"round":41,"type":"caravan","kind":"caravan","from":"Tavrin","to":"caravan","give":{"gold":30},"get":{"ore":10},"spread":0.13}
+{"round":41,"type":"caravan","kind":"caravan","from":"Halvra","to":"caravan","give":{"food":100},"get":{"gold":172},"spread":0.14}
+{"round":41,"type":"tech","player":"Tavrin","tech":"philosophy","tier":2,"first":false}
+{"round":41,"type":"tech","player":"Garrow","tech":"meteorology","tier":2,"first":false}
+{"round":41,"type":"construction","player":"Tavrin","built":["house"],"failed":[]}
+{"round":41,"type":"battle","attacker":"Halvra","defender":"Ondrelle","goal":"conquer","sent":30,"mercs":14,"armed":30,"defenders":34,"defMercs":11,"allies":[],"allySoldiers":0,"militia":8,"walls":3,"garrison":0,"garrisonFrom":[],"distracted":"battling the weather","surprise":false,"disguised":false,"unmasked":false,"known":true,"aPower":69.5,"dPower":81.7,"ratio":0.85,"outcome":"repulsed","winner":"Ondrelle","tilesTaken":0,"burned":null,"civilians":0,"killed":14,"attackerLost":6,"defenderLost":8,"allyLosses":{},"loot":{},"tile":null,"betrayal":false,"infamy":0}
+{"round":41,"type":"battle","attacker":"Velkaris","defender":"Ondrelle","goal":"raid","sent":48,"mercs":9,"armed":48,"defenders":28,"defMercs":9,"allies":[],"allySoldiers":0,"militia":7,"walls":3,"garrison":0,"garrisonFrom":[],"distracted":"battling the weather","surprise":false,"disguised":false,"unmasked":false,"known":true,"aPower":86,"dPower":53.9,"ratio":1.6,"outcome":"raided","winner":"Velkaris","tilesTaken":0,"burned":null,"civilians":0,"killed":17,"attackerLost":8,"defenderLost":9,"allyLosses":{},"loot":{"food":80,"wood":13,"stone":40,"ore":3,"gold":53},"tile":null,"betrayal":false,"infamy":0}
+{"round":41,"type":"battle","attacker":"Garrow","defender":"Ondrelle","goal":"raid","sent":26,"mercs":26,"armed":26,"defenders":21,"defMercs":7,"allies":[],"allySoldiers":0,"militia":6,"walls":3,"garrison":0,"garrisonFrom":[],"distracted":"battling the weather","surprise":false,"disguised":false,"unmasked":false,"known":true,"aPower":62.7,"dPower":46.7,"ratio":1.34,"outcome":"raided","winner":"Garrow","tilesTaken":0,"burned":null,"civilians":0,"killed":11,"attackerLost":5,"defenderLost":6,"allyLosses":{},"loot":{"food":51,"wood":8,"stone":26,"gold":34},"tile":null,"betrayal":false,"infamy":0}
+{"round":41,"type":"crime","thief":"Garrow","target":"Ondrelle","kind":"warcrew","rogues":6,"guild":false,"battleWon":true,"siege":false,"power":6.28,"security":30.12,"pSucc":0.17,"rolled":false,"success":false,"caught":true,"took":{}}
+{"round":41,"type":"crime","thief":"Halvra","target":"Ondrelle","kind":"warcrew","rogues":8,"guild":false,"battleWon":false,"siege":false,"power":9.78,"security":60.25,"pSucc":0.14,"rolled":false,"success":false,"caught":false,"took":{}}
+{"round":41,"type":"expedition","player":"Garrow","region":"far","outcome":"ruins","sent":15,"back":15,"dead":0,"heat":1}
+{"round":41,"type":"weather","kind":"flood","name":"flood","harmful":true,"target":"Garrow","toll":5,"drowned":2,"dead":1,"food":8,"dur":1}
+{"round":41,"type":"weather","kind":"earthquake","name":"earthquake","harmful":true,"target":"Tavrin","toll":3,"wrecks":[],"dead":1,"vein":null}
+{"round":41,"type":"weather","kind":"earthquake","name":"earthquake","harmful":true,"target":"Ondrelle","toll":0,"wrecks":["granary"],"dead":0,"vein":null}
+{"round":41,"type":"weather","kind":"storm","name":"great storm","harmful":true,"target":"Velkaris","toll":2,"food":9,"wood":2,"wreck":null}
+{"round":41,"type":"usurper_blow","by":"Velkaris","against":"Ondrelle","how":"raid"}
+{"round":41,"type":"usurper_blow","by":"Garrow","against":"Ondrelle","how":"raid"}
+{"round":41,"type":"crown","holder":"Velkaris","from":"Ondrelle"}
+{"round":42,"type":"message","from":"Garrow","to":"Tavrin","private":true,"text":"Halvra sits on 320 grain and 210 gold behind 32 spears, 11 hired swords and two walls; my scouts saw it. Say the round you hit her and I'll hit her the same round."}
+{"round":42,"type":"message","from":"Ondrelle","to":"Velkaris","private":true,"text":"You took my advice, Grandmaster; I shall take your terms. Six rounds of tithe, to the copper. I always pay."}
+{"round":42,"type":"message","from":"Ondrelle","to":"Garrow","private":true,"text":"Unbowed, you have raided me and Velkaris has collared me; there is nothing left in my stores worth the march. The Crown sits on Velkaris now, and it pays twelve to whoever strikes it."}
+{"round":42,"type":"espionage","by":"Ondrelle","target":"Velkaris","mission":"sabotage","spies":6,"ok":false,"caught":true}
+{"round":42,"type":"spy_caught","by":"Ondrelle","target":"Velkaris","mission":"sabotage","dead":3,"named":false,"byCounter":true,"infamy":0,"hiddenInfamy":5}
+{"round":42,"type":"espionage","by":"Ondrelle","target":"Velkaris","mission":"unrest","spies":6,"ok":false,"caught":true}
+{"round":42,"type":"spy_caught","by":"Ondrelle","target":"Velkaris","mission":"unrest","dead":3,"named":true,"byCounter":true,"infamy":4,"hiddenInfamy":0}
+{"round":42,"type":"caravan","kind":"caravan","from":"Garrow","to":"caravan","give":{"gold":62},"get":{"food":30},"spread":0.15}
+{"round":42,"type":"caravan","kind":"caravan","from":"Ondrelle","to":"caravan","give":{"gold":42},"get":{"ore":15},"spread":0.08}
+{"round":42,"type":"tech","player":"Garrow","tech":"steel","tier":2,"first":false}
+{"round":42,"type":"tech","player":"Velkaris","tech":"cartography","tier":1,"first":false}
+{"round":42,"type":"construction","player":"Garrow","built":["house","shrine"],"failed":[]}
+{"round":42,"type":"construction","player":"Tavrin","built":["academy"],"failed":[]}
+{"round":42,"type":"construction","player":"Halvra","built":["house","house"],"failed":[]}
+{"round":42,"type":"construction","player":"Velkaris","built":["stockade","stockade","house"],"failed":[]}
+{"round":42,"type":"surrender","vassal":"Ondrelle","overlord":"Velkaris","tribute":0.15,"rounds":6}
+{"round":42,"type":"npc_spawn","id":"W24","kind":"warband","name":"Grey Cloaks (turned bandit)","strength":8.2,"by":"npc"}
+{"round":42,"type":"npc_spawn","id":"M25","kind":"mercs","name":"Grey Cloaks","strength":15.2,"by":"npc"}
+{"round":42,"type":"weather","kind":"storm","name":"great storm","harmful":true,"target":"Garrow","toll":2,"food":6,"wood":2,"wreck":null}
+{"round":42,"type":"weather","kind":"storm","name":"great storm","harmful":true,"target":"Halvra","toll":2,"food":10,"wood":0,"wreck":null}
+{"round":42,"type":"weather","kind":"flood","name":"flood","harmful":true,"target":"Ondrelle","toll":1,"drowned":1,"dead":0,"food":7,"dur":1}
+{"round":42,"type":"weather","kind":"rains","name":"gentle rains","harmful":false,"target":"Velkaris","toll":0}
