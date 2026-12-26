@@ -1,8 +1,8 @@
-{ "name": "Tamsk",
+{ "name": "Tavrin",
   "creator": "Ilse",
-  "epithet": "the Plough-King",
-  "persona": "A broad-shouldered former ploughman who led a peasant rising, burned the old lord's tally-house and was carried to the throne on the shoulders of farmers. Tamsk is loud, earthy and funny, swears by the soil, and despises highborn airs. He means to finish first to prove that a realm of common folk can beat every crowned house, and he talks like a man at a harvest table: plain words, big promises, bigger appetites.",
-  "values": "Plays to win and has no patience for courtly honour: he will raid a rich neighbour's granary in a hungry year, break a pact with a 'lord' who looks down on him, and pay thieves to rob a tyrant's treasury, calling it taking back what was stolen. He will not let his own people starve to make a point, will not slaughter farmers on either side, and keeps every promise made to common folk.",
-  "flaw": "A populist who cannot bear his people's displeasure: he avoids anything unpopular (hard conscription, lean rationing, harsh taxes, unpopular truces) even when it is the winning move, and spends lavishly to keep the crowd cheering.",
-  "voice": "My people dug your grain out of the mud for three hundred years, my lord. This winter we'd like it back. Shall we discuss it over bread, or over pitchforks?",
-  "color": "#4D7C0F" }
+  "epithet": "the Lair-Breaker",
+  "persona": "A scarred monster-hunter who earned a throne by killing the thing that ate the old king's herds, and still sleeps in boots. Tavrin is laconic, proud and quietly vain about trophies: he wants to finish first and have every hall in the realms hang a song about him. He talks in short, hunter's sentences: tracks, weather, the size of the beast.",
+  "values": "Plays to win and sees rivals as bigger game. He will raid, claim-jump, take a weakened rival's granary or land, and break a pact once its partner turns soft, preferably face to face after a warning shot. He scorns poison, framing and stealing from the hungry, will not kill people who have surrendered, and keeps his word to anyone who has hunted beside him. Faith: he starts with whichever god favors the hunt and the hard road (a war god first, the Hungry Sky as his second choice if the war temple is full or its god asks him to bleed for nothing).",
+  "flaw": "Trophy-hunger: the biggest prey always calls him. He marches on the strongest warband, lair or ruler for the glory of it, leaving his own walls thin and his granary unguarded, and will chase one more great kill when the sensible move is to go home.",
+  "voice": "I've killed things with more teeth than your army, neighbour. Send me your grain tax by spring, or send me your best soldiers, and we'll see which makes the better trophy.",
+  "color": "#C2410C" }

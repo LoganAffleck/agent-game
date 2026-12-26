@@ -25,10 +25,10 @@ const valueOf = (bundle) => Object.entries(bundle || {}).reduce((s, [r, n]) => s
 // weights in one place so the rules text and the code can't drift apart
 const W = {
   people: 8, land: 4, buildings: 8, techs: 10, wonder: 15, wealthPer100: 4, chestPer100: 4, stash: 0.8,
-  spoils: 5, conquest: 6, upkeep: 0.75, kept: 0.75, freePacts: 0, support: 1.5, glory: 6, brutality: 1, trade: 4, tradeVol: 0.4,
+  spoils: 4, conquest: 6, upkeep: 0.75, kept: 0.75, freePacts: 0, support: 1.5, glory: 6, brutality: 1, trade: 4, tradeVol: 0.4,
   renown: 4, happiness: 0.4, infamy: 5, pietyWin: 3, pietyFail: 2,
   crownFrom: 20, crownPerRound: 1, usurper: 12, crownHit: 6,
-  corneredFrom: 8, corneredDefense: 0.25, bullyConquest: 2,
+  corneredFrom: 8, corneredDefense: 0.25, bullyConquest: 4, bullyShare: 0.25,
 };
 const PLACEMENT = [30, 10, 0, -10, -20];
 // v3: market value of goods = trade.js caravan mid price (BASE x drifting price); gold is 1. Fallback: v2 weights.
@@ -182,7 +182,7 @@ function computeLiving(world, p, S) {
   if (!works) works = num(p.ext && p.ext.greatWorks);
   if (works > 0) b.works = works;
   const m = militaryOf(p);
-  b.glory = W.glory * sq(Math.max(0, 3 * (m.wins - 0.5 * bullyWins) + 2 * m.defended + m.raids + 2 * npcWinsOf(p)));
+  b.glory = W.glory * sq(Math.max(0, 3 * (m.wins - W.bullyShare * bullyWins) + 2 * m.defended + m.raids + 2 * npcWinsOf(p)));
   b.brutality = -W.brutality * sq(m.kills + 2 * m.civilians);
   const t = tradeOf(world, p);
   b.trade = W.trade * sq(t.deals + 2 * t.partners) + W.tradeVol * sq(t.volume) + 2 * sq(t.active);
@@ -221,13 +221,13 @@ module.exports = {
   rulesText:
     'SCORE (highest at round 50 wins). people 8×√pop; land 4/tile; CONQUEST +6 per tile you took in battle or by claim-jumping a frontier outpost (on top of land; only +2 if taken from the CORNERED realm); buildings 8×√count; ' +
     'techs 10×√(Σ 4+3×tier per tech + 3 per lore level); Grand Library +15; Great Works: their stated points. ' +
-    'WEALTH: 4 per 100 MARKET VALUE of your stores up to 2000, 2 per 100 beyond (each good at the caravan mid price, gold 1, a hot crime stash at 80%). WAR CHEST: gold you hold now that you also kept through a whole hunger year counts DOUBLE (+4 per 100 more): for each hunger year the lowest gold you held during it is recorded; your chest is the best such mark, capped at your current gold (the core\'s 3% hoard tax on gold above 400 still applies every round). ' +
-    'SPOILS 5×√(lifetime market value you stole, looted or plundered): 100 = +50, 400 = +100. GLORY 6×√(3×attacks won + 2×defenses held + raids + 2×NPC threats beaten); brutality −√(people you killed attacking + 2×civilians). ' +
+    'WEALTH: 4 per 100 MARKET VALUE of your stores up to 2000, 2 per 100 beyond (each good at the caravan mid price, gold 1, a hot crime stash at 80%). WAR CHEST: for each hunger year, the gold you held at the end of its FIRST round and at the end of its LAST round are compared and the LOWER is recorded; your chest is the best such reading, and it fades 10% a round outside hunger years. Gold up to your chest counts DOUBLE (+4 per 100 more) and is spared the 3% hoard tax (which still hits other gold above 400). ' +
+    'SPOILS 4×√(lifetime market value you stole, looted or plundered): 100 = +40, 400 = +80. GLORY 6×√(3×attacks won + 2×defenses held + raids + 2×NPC threats beaten); brutality −√(people you killed attacking + 2×civilians). ' +
     'HONOR is modest: 0.75×√(gold value of pact upkeep you paid: gold + ½ food) + 0.75 per completed pact term of 8+ rounds + 1.5×√(soldiers you lent that fought in an ally\'s battle or siege). Free pact-rounds score nothing. ' +
     'trade 4×√(deals + 2×partners) + 0.4×√volume + 2×√(rounds with trade); renown 4×√(relics, colonies, lairs, bounties); happiness (h−50)×0.4; ' +
     'INFAMY −5×√(infamy + ½ hidden infamy): infamy only rises when a crime, spy or betrayal is DISCOVERED. PIETY +3 per divine decree fulfilled, −2 per decree failed. ' +
     'THE CROWN (zero-sum): from R20 the ruler leading the standings at the end of a round is CROWNED, and everyone sees who. The crowned banks +1 per round held. Every real blow against the crowned pays the striker +12 USURPER and costs the crowned −6 (at most one award per striker per round): a battle won against them (raid, conquest, siege or claim-jump); a theft or heist that got away clean with at least 30 value (or an arson); a racket that bled them at least 30 in the round; or a successful sabotage, blight, unrest, rumour or gates mission with 3+ spies. The Crown passes the moment someone else leads. ' +
-    'CORNERED (last-place relief): from R8 the realm last in the standings is publicly CORNERED: it fights at +25% defense, an attacker needs 1.5x its strength to take its land, it cannot be made to fall (military), tiles conquered from it score +2 instead of +6, wins against it count half for glory, and loot or clean thefts taken from it count half for spoils. ' +
+    'CORNERED (last-place relief): from R8 the realm last in the standings is publicly CORNERED. It gets ONE GRACE ROUND, the NEXT round after it becomes last: +25% defense that round (plus any military grace rules); a realm gets at most one grace round per 10 rounds. For as long as it stays last, tiles conquered from it score +4 instead of +6, and wins, loot and clean thefts against it count 75% for glory and spoils. ' +
     'FINAL STANDING at R50: 1st +30, 2nd +10, 3rd 0, 4th −10, 5th −20. ' +
     'Feats (one-time, 4-5 pts): FIRST to 100/250 pop, 1st/8th tech, 25 tiles, 15 buildings, happiness 85, 500 food stored between a hunger year\'s warning and its end, 8 trades, 20 lent soldiers who fought for allies, a conquest, beating an NPC, 300 spoils, a relic; ' +
     'and at game end every realm with no famine deaths after R25 that also traded in 5+ rounds or sent soldiers to fight for an ally gets "Weathered the Lean Years" (+4). Fallen realms keep half their last score. ' +
@@ -275,23 +275,31 @@ module.exports = {
         const worth = (b) => (b && typeof b === 'object' ? Object.entries(b).reduce((t, [r, n]) => t + Math.max(0, num(n)) * num(price[r]), 0) : num(b));
         for (const ev of Array.isArray(world.pendingEvents) ? world.pendingEvents : []) {
           if (!ev) continue;
-          if (ev.type === 'battle' && ev.defender === cornered && ev.attacker && ev.winner === ev.attacker && ev.loot) led(ev.attacker).bullySpoils = num(led(ev.attacker).bullySpoils) + 0.5 * worth(ev.loot);
-          else if (ev.type === 'crime' && ev.target === cornered && ev.success && ev.thief) led(ev.thief).bullySpoils = num(led(ev.thief).bullySpoils) + 0.5 * worth(ev.took);
+          if (ev.type === 'battle' && ev.defender === cornered && ev.attacker && ev.winner === ev.attacker && ev.loot) led(ev.attacker).bullySpoils = num(led(ev.attacker).bullySpoils) + W.bullyShare * worth(ev.loot);
+          else if (ev.type === 'crime' && ev.target === cornered && ev.success && ev.thief) led(ev.thief).bullySpoils = num(led(ev.thief).bullySpoils) + W.bullyShare * worth(ev.took);
         }
       }
-      // v5 war chest: lowest gold held through each hunger year; the best such low-water mark is your chest
+      // v6 WAR CHEST: for each hunger year, the reading is the LOWER of the gold you held at the end of its FIRST round and
+      // at the end of its LAST round (so a last-round fire-sale can't fake it). Your chest is the best reading so far; it
+      // decays 10% a round outside hunger years. min(current gold, chest) scores double and is spared the hoard tax.
       if (!S.chest || typeof S.chest !== 'object') S.chest = {};
-      if (!S.hyLow || typeof S.hyLow !== 'object') S.hyLow = {};
+      if (!S.chestDone || typeof S.chestDone !== 'object') S.chestDone = {};
+      if (!S.chestStart || typeof S.chestStart !== 'object') S.chestStart = {};
       const Lw = world.ext && world.ext.weather && world.ext.weather.lean;
-      const hy = Lw && Array.isArray(Lw.hunger) ? Lw.hunger.find((h) => h && world.round >= num(h.from) && world.round <= num(h.until)) : null;
-      if (hy) {
-        const key = String(hy.from);
+      const hyNow = Lw && Array.isArray(Lw.hunger) ? Lw.hunger.find((h) => h && world.round >= num(h.from) && world.round <= num(h.until)) : null;
+      if (hyNow && world.round === num(hyNow.from)) for (const p of players) if (p.alive) S.chestStart[p.name + '@' + hyNow.from] = Math.max(0, Math.floor(num(p.res && p.res.gold)));
+      if (!hyNow) for (const n of Object.keys(S.chest)) S.chest[n] = Math.floor(num(S.chest[n]) * 0.9);
+      const ending = hyNow && world.round === num(hyNow.until) ? hyNow : null;
+      if (ending && !S.chestDone[String(ending.from)]) {
+        S.chestDone[String(ending.from)] = true;
         for (const p of players) if (p.alive) {
-          const g = Math.max(0, num(p.res && p.res.gold));
-          const k = p.name + '@' + key;
-          S.hyLow[k] = S.hyLow[k] === undefined ? g : Math.min(S.hyLow[k], g);
-          if (world.round >= num(hy.until)) S.chest[p.name] = Math.max(num(S.chest[p.name]), S.hyLow[k]);
+          const endG = Math.max(0, Math.floor(num(p.res && p.res.gold)));
+          const startG = S.chestStart[p.name + '@' + ending.from];
+          const g = Math.min(endG, startG === undefined ? endG : num(startG));
+          if (g > num(S.chest[p.name])) S.chest[p.name] = g;
+          if (g > 0) ctx.notify(p.name, `WAR CHEST: you held ${g} gold from the start to the end of the hunger year. Your chest is now ${S.chest[p.name]}: that much of your gold counts double for wealth and is spared the hoard tax (it fades 10% a round outside hunger years).`);
         }
+        ctx.log('war_chest', { hunger: ending.from, chests: { ...S.chest } });
       }
       const holder = S.crown && S.crown.holder;
       if (holder && world.players[holder] && world.players[holder].alive) {
@@ -363,9 +371,12 @@ module.exports = {
       if (world.round >= W.corneredFrom && living.length >= 3) {
         const last = living[living.length - 1][0];
         if (!S.cornered || S.cornered.name !== last) {
-          S.cornered = { name: last, since: world.round };
+          if (!S.graceAt || typeof S.graceAt !== 'object') S.graceAt = {};
+          const grace = !(num(S.graceAt[last]) && world.round - num(S.graceAt[last]) < 10);
+          if (grace) S.graceAt[last] = world.round;
+          S.cornered = { name: last, since: world.round, grace };
           ctx.log('cornered', { player: last });
-          for (const o of ctx.alive()) ctx.notify(o.name, `CORNERED: ${last} stands last in the realms. The cornered fight hardest (+25% defense), and beating them earns little: conquests from them score +2 instead of +6, wins against them half glory.`);
+          for (const o of ctx.alive()) ctx.notify(o.name, `CORNERED: ${last} stands last in the realms. ${S.cornered.grace ? 'NEXT round is their GRACE ROUND (+25% defense)' : 'no grace round this time (they had one within 10 rounds)'}; for as long as they stay last, conquests from them score +4 instead of +6 and wins, loot and thefts against them count 75%.`);
         }
       }
       S.leader = board[0] ? board[0][0] : null;
@@ -374,7 +385,17 @@ module.exports = {
   },
   modifiers(p, world) {
     const S = world && world.ext && world.ext.scoring;
-    return S && S.cornered && S.cornered.name === p.name && p.alive ? { defense: W.corneredDefense } : {};
+    const out = {};
+    // v6: the cornered shield is ONE GRACE ROUND (the round after a realm becomes last), not a permanent wall
+    if (S && S.cornered && S.cornered.name === p.name && p.alive && S.cornered.grace !== false && world.round === num(S.cornered.since) + 1) out.defense = W.corneredDefense;
+    // v6: war-chest gold is exempt from the core hoard tax (core reads mods.hoardExempt)
+    const chest = S && S.chest ? Math.min(Math.max(0, num(p.res && p.res.gold)), num(S.chest[p.name])) : 0;
+    if (chest > 0) out.hoardExempt = chest;
+    return out;
+  },
+  isGraceRound(world, name) {
+    const S = world && world.ext && world.ext.scoring;
+    return !!(S && S.cornered && S.cornered.name === name && S.cornered.grace !== false && world.round === num(S.cornered.since) + 1);
   },
   view(p, world) {
     const S = (world.ext && world.ext.scoring) || {};
@@ -383,7 +404,8 @@ module.exports = {
     const st = standingLabel(S, p.name, world.round);
     const feats = (S.feats || []).filter((f) => f.player === p.name).map((f) => f.id);
     const cr = S.crown && S.crown.holder ? (S.crown.holder === p.name ? 'YOU hold the Crown (+1/round; every blow against you pays the striker +12, costs you 6)' : `Crown: ${S.crown.holder} (strike them for +12 usurper)`) : `Crown: awarded to the leader from R${W.crownFrom}`;
-    lines.push([cr, st ? `Standing: ${st}` : '', feats.length ? 'Your feats: ' + feats.join(', ') : ''].filter(Boolean).join(' | '));
+    const co = S.cornered && S.cornered.name === p.name ? (S.cornered.grace !== false && world.round <= num(S.cornered.since) + 1 ? `YOU are CORNERED: grace round (+25% defense) in R${num(S.cornered.since) + 1}` : 'YOU are CORNERED (conquests from you score +4, not +6)') : '';
+    lines.push([cr, co, st ? `Standing: ${st}` : '', feats.length ? 'Your feats: ' + feats.join(', ') : ''].filter(Boolean).join(' | '));
     return lines.filter(Boolean).slice(0, 2);
   },
   publicView(p, world, ctx, seen) {
