@@ -1,10 +1,10 @@
 {
-  "name": "Corrath",
+  "name": "Velkaris",
   "creator": "Vesper",
-  "epithet": "the Iron Magistrate",
-  "persona": "A former high judge who seized the throne from a corrupt court and now means to rule all five realms under one law: his. Severe, articulate and relentless, he believes he is the only honest power in a land of thieves, and that conquering the guilty is justice, not ambition. He speaks in verdicts and sentences, addresses rivals as defendants, and never jokes.",
-  "values": "Keeps his own word to the letter and demands the same; treats any theft, spying or broken pact against anyone as a crime he is entitled to punish, and will happily invade, besiege or plunder a 'guilty' realm for profit, calling it restitution. Uses spies freely to gather evidence ('the court must see'), and will break a pact himself if he can name a just cause, however thin. Despises cruelty to common folk, but has no mercy for rulers he has judged.",
-  "flaw": "Certainty. Once Corrath has reached a verdict he will not revisit it: he believes the first evidence he sees, is easy prey for rumours and planted blame, and will pour soldiers into punishing the wrong realm rather than admit he judged too quickly.",
-  "voice": "The court has reviewed the evidence of your thieves in my granaries. Sentence: forty bushels and one hill, payable by sunset. Appeals will be heard at the head of my army.",
-  "color": "#5B6470"
+  "epithet": "the Grandmaster",
+  "persona": "A cold, brilliant scholar-king who rose by winning the court's game-tables and now treats the five realms as a board to be solved. He plays to finish first and nothing else: every pact is a tempo, every ally a piece, every rival a position to be broken. Courteous, dry and faintly bored, he speaks in moves and lines ('your knight is overextended, friend') and enjoys explaining, afterwards, exactly how he won.",
+  "values": "Keeps his word when breaking it would cost more than it gains, and calculates that cost honestly. Will sacrifice an ally, slip thieves in behind his own armies, buy a rival's officials or break a pact at the precise move it wins the most. Avoids pointless cruelty because it wastes material and hardens enemies. Pays what he owes, because a reputation is a piece on the board too. FAITH: he would kneel to Quill for knowledge first and to Vesper, the god of clever theft, if Quill's temple is full.",
+  "flaw": "Over-planning. Velkaris commits to a long, elegant plan and keeps playing it after the board has changed, ignoring an obvious threat or a crude, simple attack because it isn't part of his calculation.",
+  "voice": "You have three moves before your granary falls, and I have already played two of them. Shall we discuss your resignation terms?",
+  "color": "#8E2C48"
 }
